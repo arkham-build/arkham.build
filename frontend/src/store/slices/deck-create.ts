@@ -64,6 +64,7 @@ export const createDeckCreateSlice: StateCreator<
           selections: {},
           sets: ["requiredCards"],
           tabooSetId: selectSettingsTabooId(settings, metadata),
+          applyUltimatumOfChaos: false,
           applyStarterDeck: false,
           title: getDefaultDeckName(
             displayAttribute(investigator, "name"),
@@ -89,6 +90,19 @@ export const createDeckCreateSlice: StateCreator<
         deckCreate: {
           ...state.deckCreate,
           title: value,
+        },
+      };
+    });
+  },
+
+  deckCreateSetApplyUltimatumOfChaos(value: boolean) {
+    set((state) => {
+      assert(state.deckCreate, "DeckCreate slice must be initialized.");
+
+      return {
+        deckCreate: {
+          ...state.deckCreate,
+          applyUltimatumOfChaos: value,
         },
       };
     });
