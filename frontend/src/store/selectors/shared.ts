@@ -334,13 +334,14 @@ export const selectPrintingsForCard = createSelector(
   },
 );
 
-export const selectBuildQlInterpreter = createSelector(
+export const selectBuildQlInterpreterWithOptions = createSelector(
   selectMetadata,
   selectLookupTables,
   selectSearchTextCache,
-  (state: StoreState) => !!selectActiveList(state)?.search?.includeBacks,
+  (_: StoreState, __: ResolvedDeck | undefined, matchBacks: boolean) =>
+    matchBacks,
   (state: StoreState) => state.cardTags,
-  (_: StoreState, deck?: ResolvedDeck) => deck,
+  (_: StoreState, deck: ResolvedDeck | undefined) => deck,
   (metadata, lookupTables, searchTextCache, matchBacks, cardTags, deck) => {
     return new Interpreter({
       fields,
@@ -357,6 +358,17 @@ export const selectBuildQlInterpreter = createSelector(
     });
   },
 );
+
+export function selectBuildQlInterpreter(
+  state: StoreState,
+  deck?: ResolvedDeck,
+) {
+  return selectBuildQlInterpreterWithOptions(
+    state,
+    deck,
+    !!selectActiveList(state)?.search?.includeBacks,
+  );
+}
 
 export const selectStaticBuildQlInterpreter = createSelector(
   selectMetadata,

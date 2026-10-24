@@ -1,5 +1,5 @@
 import type { ResolvedDeck } from "@/store/lib/types";
-import type { TargetDeck } from "@/store/selectors/lists";
+import type { TargetDeck } from "@/store/selectors/cards";
 
 export type FilterProps = {
   id: number;

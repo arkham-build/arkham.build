@@ -1,6 +1,7 @@
 import type { Card, Slots } from "@arkham-build/shared";
 import type { ResolvedDeck } from "@/store/lib/types";
-import type { ListState, TargetDeck } from "@/store/selectors/lists";
+import type { TargetDeck } from "@/store/selectors/cards";
+import type { ListState } from "@/store/selectors/lists";
 import type { ListDisplay, Search } from "@/store/slices/lists.types";
 import type { Metadata } from "@/store/slices/metadata.types";
 import type { Props as ListCardProps } from "../list-card/list-card";
