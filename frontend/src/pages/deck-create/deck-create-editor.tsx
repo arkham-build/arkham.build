@@ -279,8 +279,8 @@ function useCreateDeck() {
       navigate(`/deck/edit/${id}`, { replace: true });
       toast.dismiss(toastId);
     } catch (err) {
-      toast.dismiss(toastId);
       toast.show({
+        id: toastId,
         children: t("deck_create.error", { error: (err as Error).message }),
         variant: "error",
       });

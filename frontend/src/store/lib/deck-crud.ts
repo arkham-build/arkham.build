@@ -53,6 +53,7 @@ import {
 } from "./sync";
 import { rebuildDeckHistory } from "./sync-reconciliation";
 import type { ResolvedDeck } from "./types";
+import { fillDeck } from "./draft";
 
 export const createAdapter = {
   format(state: StoreState): Deck {
@@ -76,6 +77,12 @@ export const createAdapter = {
     assert(
       !state.deckCreate.applyStarterDeck || starterDeck,
       "No starter deck is available for the investigator.",
+    );
+
+    assert(
+      (state.deckCreate.applyStarterDeck &&
+        state.deckCreate.applyUltimatumOfChaos) !== true,
+      "Starter deck and Ultimatum of Chaos cannot be used together.",
     );
 
     const extraSlots: Record<string, number> = {};
@@ -154,7 +161,7 @@ export const createAdapter = {
       Object.assign(meta, encodeSealedDeck(sealedDeck));
     }
 
-    const deck = makeDeck({
+    let deck = makeDeck({
       investigator_code: state.deckCreate.investigatorCode,
       investigator_name: back.real_name,
       name: state.deckCreate.title,
@@ -165,14 +172,18 @@ export const createAdapter = {
       problem: "too_few_cards",
     });
 
-    const deckResolved = resolveDeck(
-      {
-        lookupTables: selectLookupTables(state),
-        metadata,
-      },
-      selectLocaleSortingCollator(state),
-      deck,
-    );
+    const collator = selectLocaleSortingCollator(state);
+
+    const deps = {
+      lookupTables: selectLookupTables(state),
+      metadata,
+    };
+
+    if (state.deckCreate.applyUltimatumOfChaos) {
+      deck = fillDeck(state, deck);
+    }
+
+    const deckResolved = resolveDeck(deps, collator, deck);
 
     updateFanMadeData(deck, deckResolved);
 
