@@ -68,11 +68,19 @@ type TooFewCardsError = {
   };
 };
 
+export type DeckCompositionMinimum = {
+  property: "faction" | "type" | "trait";
+  count: number;
+  groups: number;
+  counts: Record<string, number>;
+};
+
 type DeckOptionsError = {
   type: "INVALID_DECK_OPTION";
   details: {
     count: string;
     error: string;
+    minimum?: DeckCompositionMinimum;
   };
 };
 
@@ -986,6 +994,17 @@ class DeckOptionsValidator implements SlotValidator {
           details: {
             count: `(${actual} / ${required})`,
             error: option.error ?? "Atleast constraint violated.",
+            minimum: {
+              property: factionCount ? "faction" : typeCount ? "type" : "trait",
+              count: min,
+              groups: targetCount ?? 0,
+              counts: Object.fromEntries(
+                (targetOption ?? []).map((value) => [
+                  value,
+                  clustered[value] ?? 0,
+                ]),
+              ),
+            },
           },
         });
       }

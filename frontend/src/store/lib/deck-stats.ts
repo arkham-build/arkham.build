@@ -27,7 +27,7 @@ export function computeDeckStats(
       myriadCounted[card.real_name] = true;
     }
 
-    if (!isSpecialCard(card)) {
+    if (countsTowardDeckSize(card)) {
       deckSize += Math.max(
         quantity - (deck.ignoreDeckLimitSlots?.[code] ?? 0),
         0,
@@ -48,8 +48,8 @@ export function computeDeckStats(
   return { xpRequired, deckSize, deckSizeTotal };
 }
 
-function isSpecialCard(card: Card): boolean {
-  return (
+export function countsTowardDeckSize(card: Card): boolean {
+  return !(
     (!!card.encounter_code && !isRewardCard(card)) ||
     !!card.subtype_code ||
     card.permanent ||

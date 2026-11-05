@@ -43,6 +43,7 @@ export type CardConstraints = {
   showUnusableCards?: boolean;
   showLimitedAccess?: boolean;
   matchBacks?: boolean;
+  customizable?: "actual" | "all";
 };
 
 // Compare only the deck fields that affect card access:
@@ -116,6 +117,8 @@ export const selectDeckInvestigatorFilter = createSelector(
     constraints.showUnusableCards ?? false,
   (_: StoreState, constraints: CardConstraints) =>
     constraints.showLimitedAccess ?? true,
+  (_: StoreState, constraints: CardConstraints) =>
+    constraints.customizable ?? "all",
   (
     metadata,
     lookupTables,
@@ -125,6 +128,7 @@ export const selectDeckInvestigatorFilter = createSelector(
     targetDeck,
     showUnusableCards,
     showLimitedAccess,
+    customizable,
   ) => {
     if (!resolvedDeck) return undefined;
 
@@ -152,8 +156,8 @@ export const selectDeckInvestigatorFilter = createSelector(
       {
         additionalDeckOptions: getAdditionalDeckOptions(resolvedDeck),
         customizable: {
-          properties: "all",
-          level: "all",
+          properties: customizable,
+          level: customizable,
         },
         investigatorFront: resolvedDeck.investigatorFront.card,
         selections: resolvedDeck.selections,

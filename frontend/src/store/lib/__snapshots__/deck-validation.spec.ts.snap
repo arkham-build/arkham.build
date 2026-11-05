@@ -6,6 +6,18 @@ exports[`Deck Validation > invalid: 'at least x cards of y factions' requirement
     "details": {
       "count": "(2 / 3)",
       "error": "You must have at least 7 cards from 3 different factions",
+      "minimum": {
+        "count": 7,
+        "counts": {
+          "guardian": 7,
+          "mystic": 6,
+          "rogue": 2,
+          "seeker": 7,
+          "survivor": 2,
+        },
+        "groups": 3,
+        "property": "faction",
+      },
     },
     "type": "INVALID_DECK_OPTION",
   },
@@ -60,6 +72,18 @@ exports[`Deck Validation > invalid: || Lola faction validation 1`] = `
     "details": {
       "count": "(4 / 5)",
       "error": "You must have at least 6 cards from each faction.",
+      "minimum": {
+        "count": 6,
+        "counts": {
+          "guardian": 7,
+          "mystic": 6,
+          "rogue": 5,
+          "seeker": 10,
+          "survivor": 6,
+        },
+        "groups": 5,
+        "property": "faction",
+      },
     },
     "type": "INVALID_DECK_OPTION",
   },
@@ -150,6 +174,14 @@ exports[`Deck Validation > invalid: Ancestral Knowledge with less than 10 skill 
     "details": {
       "count": "(8 / 10)",
       "error": "Deck must have at least 10 skill cards.",
+      "minimum": {
+        "count": 10,
+        "counts": {
+          "skill": 8,
+        },
+        "groups": 1,
+        "property": "type",
+      },
     },
     "type": "INVALID_DECK_OPTION",
   },
@@ -324,6 +356,18 @@ exports[`Deck Validation > invalid: Suzi with invalid 'at_least' constraint and 
     "details": {
       "count": "(4 / 5)",
       "error": "You must have at least 7 cards from each class",
+      "minimum": {
+        "count": 7,
+        "counts": {
+          "guardian": 14,
+          "mystic": 13,
+          "rogue": 12,
+          "seeker": 9,
+          "survivor": 6,
+        },
+        "groups": 5,
+        "property": "faction",
+      },
     },
     "type": "INVALID_DECK_OPTION",
   },
@@ -416,6 +460,14 @@ exports[`Deck Validation > invalid: at least x of trait 1`] = `
     "details": {
       "count": "(10 / 11)",
       "error": "Deck must have at least 11 Insights.",
+      "minimum": {
+        "count": 11,
+        "counts": {
+          "Insight": 10,
+        },
+        "groups": 1,
+        "property": "trait",
+      },
     },
     "type": "INVALID_DECK_OPTION",
   },

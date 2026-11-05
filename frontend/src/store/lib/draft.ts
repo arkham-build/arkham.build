@@ -1,80 +1,268 @@
-import type { Deck } from "@arkham-build/shared";
-import type { StoreState } from "../slices";
-import { resolveDeck } from "./resolve-deck";
-import { ResolvedDeck } from "./types";
-import { validateDeck } from "./deck-validation";
+import {
+  type Card,
+  type Deck,
+  SPECIAL_CARD_CODES,
+  canonicalCardName,
+  cardLevel,
+  countExperience,
+} from "@arkham-build/shared";
+import { assert } from "@/utils/assert";
+import { getCanonicalCardCode, splitMultiValue } from "@/utils/card-utils";
+import { selectConstrainedCardPool } from "../selectors/cards";
 import {
   selectBuildQlInterpreter,
   selectLocaleSortingCollator,
   selectLookupTables,
   selectMetadata,
 } from "../selectors/shared";
-import { assert } from "@/utils/assert";
-import { selectConstrainedCardPool } from "../selectors/cards";
+import type { StoreState } from "../slices";
+import { countsTowardDeckSize } from "./deck-stats";
+import {
+  type DeckCompositionMinimum,
+  isDeckOptionsError,
+  isTooFewCardsError,
+  validateDeck,
+} from "./deck-validation";
 import { isRewardCard } from "./filtering";
+import { getDeckLimitOverride, resolveDeck } from "./resolve-deck";
+import type { ResolvedDeck } from "./types";
+
+const MAX_SEARCH_STATES = 5_000;
+
+type DraftChoice = {
+  card: Card;
+  available: number;
+};
 
 export function fillDeck(state: StoreState, deck: Deck) {
   const buildQlInterpreter = selectBuildQlInterpreter(state);
   const lookupTables = selectLookupTables(state);
   const metadata = selectMetadata(state);
   const collator = selectLocaleSortingCollator(state);
+  const deps = { lookupTables, metadata };
+  const visited = new Set<string>();
 
-  const baseDeck = resolveDeck({ lookupTables, metadata }, collator, deck);
+  const baseDeck = resolveDeck(deps, collator, deck);
   validateSelectionsPresent(baseDeck);
 
-  let currentDeck = deck;
-  let valid = false;
+  const result = search(deck);
+  assert(result, "Card pool exhausted before valid deck could be constructed");
+  return result;
 
-  while (!valid) {
-    const resolved = resolveDeck(
-      { lookupTables, metadata },
-      collator,
-      currentDeck,
+  function search(currentDeck: Deck): Deck | undefined {
+    const key = JSON.stringify(
+      Object.entries(currentDeck.slots).sort(([a], [b]) => a.localeCompare(b)),
     );
+    if (visited.has(key)) return undefined;
 
+    assert(
+      visited.size < MAX_SEARCH_STATES,
+      "Draft search limit reached before a valid deck could be constructed",
+    );
+    visited.add(key);
+
+    const resolved = resolveDeck(deps, collator, currentDeck);
     const validation = validateDeck(
       resolved,
       metadata,
       lookupTables,
       buildQlInterpreter,
     );
+    if (validation.valid) return currentDeck;
 
-    if (validation.errors.find((e) => e.type === "TOO_MANY_CARDS")) {
-      throw new Error("Drafted deck exceeds targeted deck size");
+    const minimums: DeckCompositionMinimum[] = [];
+    let remainingSlots = 0;
+
+    for (const error of validation.errors) {
+      if (isTooFewCardsError(error) && error.details.target === "slots") {
+        remainingSlots = error.details.countRequired - error.details.count;
+      } else if (isDeckOptionsError(error) && error.details.minimum) {
+        minimums.push(error.details.minimum);
+      } else {
+        return undefined;
+      }
     }
 
-    if (validation.valid) break;
+    const choices = availableChoices(resolved);
 
-    const cards = selectConstrainedCardPool(state, {
+    // Include possible size changes before rejecting a path for lack of space.
+    const possibleSlots =
+      remainingSlots +
+      choices.reduce(
+        (total, { card, available }) =>
+          total + Math.max(card.deck_requirements?.size ?? 0, 0) * available,
+        0,
+      );
+
+    const minimumSlots =
+      remainingSlots +
+      choices.reduce(
+        (total, { card, available }) =>
+          total + Math.min(card.deck_requirements?.size ?? 0, 0) * available,
+        0,
+      );
+
+    const capacity = choices.reduce(
+      (total, { card, available }) =>
+        total + (countsTowardDeckSize(card) ? available : 0),
+      0,
+    );
+
+    if (
+      capacity < minimumSlots ||
+      !minimums.every((minimum) =>
+        canMeetMinimum(minimum, choices, possibleSlots),
+      )
+    ) {
+      return undefined;
+    }
+
+    while (choices.length) {
+      const index = Math.floor(Math.random() * choices.length);
+      const [{ card }] = choices.splice(index, 1);
+
+      const next = search({
+        ...currentDeck,
+        slots: {
+          ...currentDeck.slots,
+          [card.code]: (currentDeck.slots[card.code] ?? 0) + 1,
+        },
+      });
+      if (next) return next;
+    }
+
+    return undefined;
+  }
+
+  function availableChoices(resolved: ResolvedDeck): DraftChoice[] {
+    const pool = selectConstrainedCardPool(state, {
       deck: resolved,
       targetDeck: "slots",
       cardType: "player",
+      customizable: "actual",
     });
-    assert(cards?.filteredCards, "Could not construct card choices for deck");
+    assert(pool, "Could not construct card choices for deck");
 
-    const choices = cards.filteredCards.filter(
-      (c) =>
-        c.xp === 0 &&
-        !isRewardCard(c) &&
-        (currentDeck.slots[c.code] ?? 0) < (c.deck_limit ?? 0),
-    );
+    const countsByName = new Map<string, number>();
+    const countsByCode = new Map<string, number>();
 
-    const nextChoice = randomChoice(choices);
-    assert(
-      nextChoice,
-      "Card pool exhausted before valid deck could be constructed",
-    );
+    for (const [code, quantity] of Object.entries(resolved.slots)) {
+      const card = resolved.cards.slots[code]?.card;
+      if (!card || card.xp == null) continue;
 
-    currentDeck = {
-      ...currentDeck,
-      slots: {
-        ...currentDeck.slots,
-        [nextChoice.code]: (currentDeck.slots[nextChoice.code] ?? 0) + 1,
-      },
-    };
+      const canonicalCode = getCanonicalCardCode(card);
+      countsByCode.set(
+        canonicalCode,
+        (countsByCode.get(canonicalCode) ?? 0) + quantity,
+      );
+
+      const name = canonicalCardName(card);
+      countsByName.set(
+        name,
+        (countsByName.get(name) ?? 0) +
+          quantity -
+          (resolved.ignoreDeckLimitSlots?.[code] ?? 0),
+      );
+    }
+
+    const choices = new Map<string, DraftChoice>();
+
+    for (const card of pool.filteredCards) {
+      if (
+        cardLevel(card) !== 0 ||
+        countExperience(card, 1) !== 0 ||
+        isRewardCard(card)
+      ) {
+        continue;
+      }
+
+      const canonicalCode = getCanonicalCardCode(card);
+
+      const limit = resolved.slots[SPECIAL_CARD_CODES.UNDERWORLD_SUPPORT]
+        ? 1
+        : card.myriad
+          ? 3
+          : (card.deck_limit ?? 0);
+
+      const sealedLimit = getDeckLimitOverride(lookupTables, resolved, card);
+
+      const available = Math.min(
+        limit - (countsByName.get(canonicalCardName(card)) ?? 0),
+        sealedLimit == null
+          ? Infinity
+          : sealedLimit - (countsByCode.get(canonicalCode) ?? 0),
+      );
+
+      if (
+        available > 0 &&
+        (!choices.has(canonicalCode) || card.code === canonicalCode)
+      ) {
+        choices.set(canonicalCode, { card, available });
+      }
+    }
+
+    return [...choices.values()];
+  }
+}
+
+function canMeetMinimum(
+  minimum: DeckCompositionMinimum,
+  choices: DraftChoice[],
+  remainingSlots: number,
+) {
+  const contributions = choices.map(({ card, available }) => ({
+    card,
+    available,
+    groups: compositionGroups(card, minimum),
+  }));
+  const deficits: number[] = [];
+
+  for (const [group, count] of Object.entries(minimum.counts)) {
+    let possible = count;
+    let free = count;
+
+    for (const contribution of contributions) {
+      if (!contribution.groups.includes(group)) continue;
+      possible += contribution.available;
+      if (!countsTowardDeckSize(contribution.card)) {
+        free += contribution.available;
+      }
+    }
+
+    if (possible >= minimum.count) {
+      deficits.push(Math.max(minimum.count - free, 0));
+    }
   }
 
-  return currentDeck;
+  if (deficits.length < minimum.groups) return false;
+
+  const required = deficits.sort((a, b) => a - b).slice(0, minimum.groups);
+  // One card can satisfy several groups, such as two classes on a multiclass card.
+  const maxOverlap = Math.max(
+    1,
+    ...contributions.map(({ groups }) => groups.length),
+  );
+
+  const lowerBound = Math.max(
+    0,
+    ...required,
+    Math.ceil(required.reduce((sum, deficit) => sum + deficit, 0) / maxOverlap),
+  );
+
+  return lowerBound <= remainingSlots;
+}
+
+function compositionGroups(card: Card, minimum: DeckCompositionMinimum) {
+  const groups =
+    minimum.property === "faction"
+      ? [card.faction_code, card.faction2_code, card.faction3_code]
+      : minimum.property === "type"
+        ? [card.type_code]
+        : splitMultiValue(card.real_traits);
+
+  return [...new Set(groups)].filter(
+    (group): group is string => group != null && group in minimum.counts,
+  );
 }
 
 function validateSelectionsPresent(resolved: ResolvedDeck) {
@@ -90,22 +278,4 @@ function validateSelectionsPresent(resolved: ResolvedDeck) {
       `The following configuration options require a selection: ${missingNames}`,
     );
   }
-}
-
-function randomChoice<T extends readonly unknown[]>(
-  values: T,
-  indexBlacklist: readonly number[] = [],
-): T[number] | undefined {
-  const blockedIndices = new Set(indexBlacklist);
-
-  const availableIndices = Array.from(values.keys()).filter(
-    (index) => !blockedIndices.has(index),
-  );
-
-  if (!availableIndices.length) return undefined;
-
-  const index =
-    availableIndices[Math.floor(Math.random() * availableIndices.length)];
-
-  return values[index];
 }
