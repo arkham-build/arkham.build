@@ -45,11 +45,11 @@ export function fillDeck(state: StoreState, deck: Deck) {
   const baseDeck = resolveDeck(deps, collator, deck);
   validateSelectionsPresent(baseDeck);
 
-  const result = search(deck);
+  const result = search(deck, createCardPool(baseDeck));
   assert(result, "Card pool exhausted before valid deck could be constructed");
   return result;
 
-  function search(currentDeck: Deck): Deck | undefined {
+  function search(currentDeck: Deck, pool?: readonly Card[]): Deck | undefined {
     const key = JSON.stringify(
       Object.entries(currentDeck.slots).sort(([a], [b]) => a.localeCompare(b)),
     );
@@ -83,7 +83,9 @@ export function fillDeck(state: StoreState, deck: Deck) {
       }
     }
 
-    const choices = availableChoices(resolved);
+    const currentPool = pool ?? createCardPool(resolved);
+    const choices = availableChoices(resolved, currentPool);
+    const canChangePool = choices.some(({ card }) => changesCardPool(card));
 
     // Include possible size changes before rejecting a path for lack of space.
     const possibleSlots =
@@ -109,10 +111,11 @@ export function fillDeck(state: StoreState, deck: Deck) {
     );
 
     if (
-      capacity < minimumSlots ||
-      !minimums.every((minimum) =>
-        canMeetMinimum(minimum, choices, possibleSlots),
-      )
+      !canChangePool &&
+      (capacity < minimumSlots ||
+        !minimums.every((minimum) =>
+          canMeetMinimum(minimum, choices, possibleSlots),
+        ))
     ) {
       return undefined;
     }
@@ -121,20 +124,23 @@ export function fillDeck(state: StoreState, deck: Deck) {
       const index = Math.floor(Math.random() * choices.length);
       const [{ card }] = choices.splice(index, 1);
 
-      const next = search({
-        ...currentDeck,
-        slots: {
-          ...currentDeck.slots,
-          [card.code]: (currentDeck.slots[card.code] ?? 0) + 1,
+      const next = search(
+        {
+          ...currentDeck,
+          slots: {
+            ...currentDeck.slots,
+            [card.code]: (currentDeck.slots[card.code] ?? 0) + 1,
+          },
         },
-      });
+        changesCardPool(card) ? undefined : currentPool,
+      );
       if (next) return next;
     }
 
     return undefined;
   }
 
-  function availableChoices(resolved: ResolvedDeck): DraftChoice[] {
+  function createCardPool(resolved: ResolvedDeck): Card[] {
     const pool = selectConstrainedCardPool(state, {
       deck: resolved,
       targetDeck: "slots",
@@ -143,6 +149,28 @@ export function fillDeck(state: StoreState, deck: Deck) {
     });
     assert(pool, "Could not construct card choices for deck");
 
+    const cards = new Map<string, Card>();
+    for (const card of pool.filteredCards) {
+      if (
+        cardLevel(card) !== 0 ||
+        countExperience(card, 1) !== 0 ||
+        isRewardCard(card)
+      ) {
+        continue;
+      }
+
+      const canonicalCode = getCanonicalCardCode(card);
+      if (!cards.has(canonicalCode) || card.code === canonicalCode) {
+        cards.set(canonicalCode, card);
+      }
+    }
+    return [...cards.values()];
+  }
+
+  function availableChoices(
+    resolved: ResolvedDeck,
+    pool: readonly Card[],
+  ): DraftChoice[] {
     const countsByName = new Map<string, number>();
     const countsByCode = new Map<string, number>();
 
@@ -165,17 +193,9 @@ export function fillDeck(state: StoreState, deck: Deck) {
       );
     }
 
-    const choices = new Map<string, DraftChoice>();
+    const choices: DraftChoice[] = [];
 
-    for (const card of pool.filteredCards) {
-      if (
-        cardLevel(card) !== 0 ||
-        countExperience(card, 1) !== 0 ||
-        isRewardCard(card)
-      ) {
-        continue;
-      }
-
+    for (const card of pool) {
       const canonicalCode = getCanonicalCardCode(card);
 
       const limit = resolved.slots[SPECIAL_CARD_CODES.UNDERWORLD_SUPPORT]
@@ -193,16 +213,17 @@ export function fillDeck(state: StoreState, deck: Deck) {
           : sealedLimit - (countsByCode.get(canonicalCode) ?? 0),
       );
 
-      if (
-        available > 0 &&
-        (!choices.has(canonicalCode) || card.code === canonicalCode)
-      ) {
-        choices.set(canonicalCode, { card, available });
+      if (available > 0) {
+        choices.push({ card, available });
       }
     }
 
-    return [...choices.values()];
+    return choices;
   }
+}
+
+function changesCardPool(card: Card) {
+  return "deck_options" in card || "restrictions" in card;
 }
 
 function canMeetMinimum(
