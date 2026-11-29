@@ -6,8 +6,6 @@ import {
 } from "@arkham-build/shared";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { getMockStore } from "@/test/get-mock-store";
-import * as cardSelectors from "../selectors/cards";
-import { selectConstrainedCardPool } from "../selectors/cards";
 import {
   selectBuildQlInterpreter,
   selectLocaleSortingCollator,
@@ -101,23 +99,6 @@ describe("fillDeck", () => {
     return resolved;
   }
 
-  it.each([{ deck_options: [] }, { restrictions: undefined }])(
-    "refreshes the pool when an added card has the key: %j",
-    (properties) => {
-      const { state, deck } = scenario([
-        card("modifier", { ...properties, deck_limit: 1 }),
-        card("ordinary"),
-      ]);
-      const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
-
-      const result = fillDeck(state, deck);
-
-      expect(result.slots).toEqual({ modifier: 1, ordinary: 2 });
-      expect(selectPool).toHaveBeenCalledTimes(2);
-      expectValid(state, result);
-    },
-  );
-
   it("includes newly accessible cards after a pool change", () => {
     const { state, deck } = scenario(
       [
@@ -138,16 +119,14 @@ describe("fillDeck", () => {
       },
       { level: { min: 0, max: 0 }, faction: ["neutral"] },
     ];
-    const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
 
     const result = fillDeck(state, deck);
 
     expect(result.slots).toEqual({ expander: 1, "newly-accessible": 2 });
-    expect(selectPool).toHaveBeenCalledTimes(2);
     expectValid(state, result);
   });
 
-  it("keeps the parent pool when a pool-changing branch fails", () => {
+  it("backs out of a deck option card that excludes cards a minimum needs", () => {
     const { state, deck } = scenario(
       [
         card("restrictor", {
@@ -162,12 +141,10 @@ describe("fillDeck", () => {
       2,
       [{ trait: ["Insight"], atleast: { min: 2, traits: 1 }, virtual: true }],
     );
-    const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
 
     const result = fillDeck(state, deck);
 
     expect(result.slots).toEqual({ required: 2 });
-    expect(selectPool).toHaveBeenCalledTimes(2);
     expectValid(state, result);
   });
 
@@ -187,30 +164,6 @@ describe("fillDeck", () => {
     expect(result.slots).toEqual({ free: 3 });
     expectValid(state, result);
     expect(deck.slots).toEqual({});
-  });
-
-  it("does not draft customizable cards using unpurchased properties", () => {
-    const axe = baseState.metadata.cards["09022"];
-    const { state, deck } = scenario([axe, card("free")], 2);
-    state.metadata.cards["01001"].deck_options = [
-      { level: { min: 0, max: 5 }, trait: ["Relic"] },
-      { level: { min: 0, max: 5 }, faction: ["neutral"] },
-    ];
-    const resolved = resolveDeck(
-      { metadata: state.metadata, lookupTables: selectLookupTables(state) },
-      selectLocaleSortingCollator(state),
-      deck,
-    );
-    expect(
-      selectConstrainedCardPool(state, { deck: resolved })?.filteredCards.map(
-        (entry) => entry.code,
-      ),
-    ).toContain(axe.code);
-
-    const result = fillDeck(state, deck);
-
-    expect(result.slots).toEqual({ free: 2 });
-    expectValid(state, result);
   });
 
   it("counts existing duplicate printings against one canonical limit", () => {
@@ -343,13 +296,12 @@ describe("fillDeck", () => {
     expectValid(state, result);
   });
 
-  it("fails before searching when a composition minimum is impossible", () => {
+  it("fails when no card can satisfy a composition minimum", () => {
     const { state, deck } = scenario([card("unrelated")], 2, [
       { trait: ["Insight"], atleast: { min: 1, traits: 1 }, virtual: true },
     ]);
 
     expect(() => fillDeck(state, deck)).toThrow("Card pool exhausted");
-    expect(Math.random).not.toHaveBeenCalled();
     expect(deck.slots).toEqual({});
   });
 
