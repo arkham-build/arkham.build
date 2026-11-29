@@ -16,6 +16,7 @@ import {
   selectMetadata,
 } from "../selectors/shared";
 import type { StoreState } from "../slices";
+import { decodeDeckMeta } from "./deck-meta";
 import { countsTowardDeckSize } from "./deck-stats";
 import {
   type DeckCompositionMinimum,
@@ -25,9 +26,12 @@ import {
 } from "./deck-validation";
 import { isRewardCard } from "./filtering";
 import { getDeckLimitOverride, resolveDeck } from "./resolve-deck";
+import { decodeExtraSlots, encodeExtraSlots } from "./slots";
 import type { ResolvedDeck } from "./types";
 
 const MAX_SEARCH_STATES = 5_000;
+
+type DraftTarget = "slots" | "extraSlots";
 
 type DraftChoice = {
   card: Card;
@@ -45,14 +49,26 @@ export function fillDeck(state: StoreState, deck: Deck) {
   const baseDeck = resolveDeck(deps, collator, deck);
   validateSelectionsPresent(baseDeck);
 
-  const result = search(deck, createCardPool(baseDeck));
+  const firstTarget = baseDeck.hasExtraDeck ? "extraSlots" : "slots";
+  const result = search(
+    deck,
+    firstTarget,
+    createCardPool(baseDeck, firstTarget),
+  );
   assert(result, "Card pool exhausted before valid deck could be constructed");
   return result;
 
-  function search(currentDeck: Deck, pool?: readonly Card[]): Deck | undefined {
-    const key = JSON.stringify(
+  function search(
+    currentDeck: Deck,
+    target: DraftTarget,
+    pool?: readonly Card[],
+  ): Deck | undefined {
+    const extraSlots = decodeExtraSlots(decodeDeckMeta(currentDeck));
+    const key = JSON.stringify([
+      target,
       Object.entries(currentDeck.slots).sort(([a], [b]) => a.localeCompare(b)),
-    );
+      Object.entries(extraSlots).sort(([a], [b]) => a.localeCompare(b)),
+    ]);
     if (visited.has(key)) return undefined;
 
     assert(
@@ -67,14 +83,24 @@ export function fillDeck(state: StoreState, deck: Deck) {
       metadata,
       lookupTables,
       buildQlInterpreter,
+      target,
     );
-    if (validation.valid) return currentDeck;
+    if (validation.valid) {
+      if (target === "extraSlots") {
+        return search(currentDeck, "slots");
+      }
+
+      return validateDeck(resolved, metadata, lookupTables, buildQlInterpreter)
+        .valid
+        ? currentDeck
+        : undefined;
+    }
 
     const minimums: DeckCompositionMinimum[] = [];
     let remainingSlots = 0;
 
     for (const error of validation.errors) {
-      if (isTooFewCardsError(error) && error.details.target === "slots") {
+      if (isTooFewCardsError(error) && error.details.target === target) {
         remainingSlots = error.details.countRequired - error.details.count;
       } else if (isDeckOptionsError(error) && error.details.minimum) {
         minimums.push(error.details.minimum);
@@ -83,14 +109,17 @@ export function fillDeck(state: StoreState, deck: Deck) {
       }
     }
 
-    const currentPool = pool ?? createCardPool(resolved);
-    const choices = availableChoices(resolved, currentPool);
-    const canChangePool = choices.some(({ card }) => changesCardPool(card));
+    const currentPool = pool ?? createCardPool(resolved, target);
+    const choices = availableChoices(resolved, currentPool, target);
+    const canChangePool = choices.some(({ card }) =>
+      changesCardPool(card, target),
+    );
+    const sizeChanges = target === "slots" ? choices : [];
 
     // Include possible size changes before rejecting a path for lack of space.
     const possibleSlots =
       remainingSlots +
-      choices.reduce(
+      sizeChanges.reduce(
         (total, { card, available }) =>
           total + Math.max(card.deck_requirements?.size ?? 0, 0) * available,
         0,
@@ -98,7 +127,7 @@ export function fillDeck(state: StoreState, deck: Deck) {
 
     const minimumSlots =
       remainingSlots +
-      choices.reduce(
+      sizeChanges.reduce(
         (total, { card, available }) =>
           total + Math.min(card.deck_requirements?.size ?? 0, 0) * available,
         0,
@@ -106,7 +135,7 @@ export function fillDeck(state: StoreState, deck: Deck) {
 
     const capacity = choices.reduce(
       (total, { card, available }) =>
-        total + (countsTowardDeckSize(card) ? available : 0),
+        total + (countsTowardTargetSize(card, target) ? available : 0),
       0,
     );
 
@@ -114,7 +143,7 @@ export function fillDeck(state: StoreState, deck: Deck) {
       !canChangePool &&
       (capacity < minimumSlots ||
         !minimums.every((minimum) =>
-          canMeetMinimum(minimum, choices, possibleSlots),
+          canMeetMinimum(minimum, choices, possibleSlots, target),
         ))
     ) {
       return undefined;
@@ -125,14 +154,9 @@ export function fillDeck(state: StoreState, deck: Deck) {
       const [{ card }] = choices.splice(index, 1);
 
       const next = search(
-        {
-          ...currentDeck,
-          slots: {
-            ...currentDeck.slots,
-            [card.code]: (currentDeck.slots[card.code] ?? 0) + 1,
-          },
-        },
-        changesCardPool(card) ? undefined : currentPool,
+        addCard(currentDeck, resolved, target, card),
+        target,
+        changesCardPool(card, target) ? undefined : currentPool,
       );
       if (next) return next;
     }
@@ -140,10 +164,10 @@ export function fillDeck(state: StoreState, deck: Deck) {
     return undefined;
   }
 
-  function createCardPool(resolved: ResolvedDeck): Card[] {
+  function createCardPool(resolved: ResolvedDeck, target: DraftTarget): Card[] {
     const pool = selectConstrainedCardPool(state, {
       deck: resolved,
-      targetDeck: "slots",
+      targetDeck: target,
       cardType: "player",
       customizable: "actual",
     });
@@ -170,35 +194,47 @@ export function fillDeck(state: StoreState, deck: Deck) {
   function availableChoices(
     resolved: ResolvedDeck,
     pool: readonly Card[],
+    target: DraftTarget,
   ): DraftChoice[] {
     const countsByName = new Map<string, number>();
     const countsByCode = new Map<string, number>();
 
-    for (const [code, quantity] of Object.entries(resolved.slots)) {
-      const card = resolved.cards.slots[code]?.card;
-      if (!card || card.xp == null) continue;
+    for (const deckTarget of ["slots", "extraSlots"] as const) {
+      for (const [code, quantity] of Object.entries(
+        resolved[deckTarget] ?? {},
+      )) {
+        const card = resolved.cards[deckTarget][code]?.card;
+        if (!card || card.xp == null) continue;
 
-      const canonicalCode = getCanonicalCardCode(card);
-      countsByCode.set(
-        canonicalCode,
-        (countsByCode.get(canonicalCode) ?? 0) + quantity,
-      );
+        const canonicalCode = getCanonicalCardCode(card);
+        countsByCode.set(
+          canonicalCode,
+          (countsByCode.get(canonicalCode) ?? 0) + quantity,
+        );
 
-      const name = canonicalCardName(card);
-      countsByName.set(
-        name,
-        (countsByName.get(name) ?? 0) +
-          quantity -
-          (resolved.ignoreDeckLimitSlots?.[code] ?? 0),
-      );
+        if (deckTarget !== target) continue;
+
+        const ignored =
+          target === "slots" ? (resolved.ignoreDeckLimitSlots?.[code] ?? 0) : 0;
+        const name = canonicalCardName(card);
+        countsByName.set(
+          name,
+          (countsByName.get(name) ?? 0) + quantity - ignored,
+        );
+      }
     }
 
     const choices: DraftChoice[] = [];
+    const hasSingletonLimit =
+      (target === "extraSlots" &&
+        resolved.investigatorBack.card.code ===
+          SPECIAL_CARD_CODES.PARALLEL_JIM) ||
+      !!resolved.slots[SPECIAL_CARD_CODES.UNDERWORLD_SUPPORT];
 
     for (const card of pool) {
       const canonicalCode = getCanonicalCardCode(card);
 
-      const limit = resolved.slots[SPECIAL_CARD_CODES.UNDERWORLD_SUPPORT]
+      const limit = hasSingletonLimit
         ? 1
         : card.myriad
           ? 3
@@ -222,14 +258,43 @@ export function fillDeck(state: StoreState, deck: Deck) {
   }
 }
 
-function changesCardPool(card: Card) {
-  return "deck_options" in card || "restrictions" in card;
+function addCard(
+  deck: Deck,
+  resolved: ResolvedDeck,
+  target: DraftTarget,
+  card: Card,
+): Deck {
+  const slots = {
+    ...resolved[target],
+    [card.code]: (resolved[target]?.[card.code] ?? 0) + 1,
+  };
+
+  return target === "slots"
+    ? { ...deck, slots }
+    : {
+        ...deck,
+        meta: JSON.stringify({
+          ...resolved.metaParsed,
+          extra_deck: encodeExtraSlots(slots),
+        }),
+      };
+}
+
+function changesCardPool(card: Card, target: DraftTarget) {
+  return (
+    target === "slots" && ("deck_options" in card || "restrictions" in card)
+  );
+}
+
+function countsTowardTargetSize(card: Card, target: DraftTarget) {
+  return target === "extraSlots" || countsTowardDeckSize(card);
 }
 
 function canMeetMinimum(
   minimum: DeckCompositionMinimum,
   choices: DraftChoice[],
   remainingSlots: number,
+  target: DraftTarget,
 ) {
   const contributions = choices.map(({ card, available }) => ({
     card,
@@ -245,7 +310,7 @@ function canMeetMinimum(
     for (const contribution of contributions) {
       if (!contribution.groups.includes(group)) continue;
       possible += contribution.available;
-      if (!countsTowardDeckSize(contribution.card)) {
+      if (!countsTowardTargetSize(contribution.card, target)) {
         free += contribution.available;
       }
     }

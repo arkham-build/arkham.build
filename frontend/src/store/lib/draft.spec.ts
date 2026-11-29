@@ -13,6 +13,7 @@ import {
   selectMetadata,
 } from "../selectors/shared";
 import type { StoreState } from "../slices";
+import { createAdapter } from "./deck-crud";
 import { makeDeck } from "./deck-factory";
 import { encodeSealedDeck } from "./deck-meta";
 import { validateDeck } from "./deck-validation";
@@ -98,6 +99,55 @@ describe("fillDeck", () => {
     ).toEqual([]);
     return resolved;
   }
+
+  it("fills parallel Jim's main and Spirit decks", async () => {
+    const store = await getMockStore();
+    store.getState().initCreate("02004", SPECIAL_CARD_CODES.PARALLEL_JIM);
+    store.getState().deckCreateSetApplyUltimatumOfChaos(true);
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    const result = createAdapter.format(store.getState());
+    const resolved = expectValid(store.getState(), result);
+    const spirits = Object.values(resolved.cards.extraSlots).filter(
+      ({ card }) => card.xp != null,
+    );
+
+    expect(resolved.stats.deckSize).toBe(30);
+    expect(resolved.stats.xpRequired).toBe(0);
+    expect(resolved.extraSlots?.["90053"]).toBe(1);
+    expect(spirits).toHaveLength(9);
+    expect(new Set(spirits.map(({ card }) => card.real_name)).size).toBe(9);
+    for (const { card } of spirits) {
+      expect(card.xp).toBe(0);
+      expect(card.real_traits).toContain("Ally.");
+      expect(resolved.extraSlots?.[card.code]).toBe(1);
+    }
+  });
+
+  it("fails without changing the deck when the Spirit pool is exhausted", async () => {
+    const store = await getMockStore();
+    store.getState().initCreate("02004", SPECIAL_CARD_CODES.PARALLEL_JIM);
+    const filler = card("filler", { deck_limit: 30 });
+    store.setState((state) => ({
+      metadata: {
+        ...state.metadata,
+        cards: { ...state.metadata.cards, [filler.code]: filler },
+      },
+    }));
+    store.getState().deckCreateSetSealed({
+      name: "No allies",
+      cards: { [filler.code]: 30 },
+    });
+    const state = store.getState();
+    const deck = createAdapter.format(state);
+    const slots = { ...deck.slots };
+    const meta = deck.meta;
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    expect(() => fillDeck(state, deck)).toThrow("Card pool exhausted");
+    expect(deck.slots).toEqual(slots);
+    expect(deck.meta).toBe(meta);
+  });
 
   it("includes newly accessible cards after a pool change", () => {
     const { state, deck } = scenario(

@@ -189,6 +189,7 @@ export function validateDeck(
   metadata: Metadata,
   lookupTables: LookupTables,
   buildQlInterpreter: Interpreter,
+  target: "slots" | "extraSlots" | "both" = "both",
 ): DeckValidationResult {
   time("validate_deck");
 
@@ -206,13 +207,17 @@ export function validateDeck(
     };
   }
 
-  const errors: DeckValidationError[] = [
-    ...validateDeckSize(deck),
-    ...validateRewardCardLimit(deck),
-    ...validateSlots(deck, metadata, lookupTables, buildQlInterpreter),
-  ];
+  const errors: DeckValidationError[] =
+    target === "extraSlots" ? [] : validateDeckSize(deck);
+  errors.push(...validateRewardCardLimit(deck));
 
-  if (deck.hasExtraDeck) {
+  if (target !== "extraSlots") {
+    errors.push(
+      ...validateSlots(deck, metadata, lookupTables, buildQlInterpreter),
+    );
+  }
+
+  if (target !== "slots" && deck.hasExtraDeck) {
     errors.push(...validateExtraDeckSize(deck));
     errors.push(
       ...validateSlots(
