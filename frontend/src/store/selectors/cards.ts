@@ -3,6 +3,7 @@ import { createSelector } from "reselect";
 import type { Filter } from "@/utils/fp";
 import { and, not, or } from "@/utils/fp";
 import { isEmpty } from "@/utils/is-empty";
+import { time, timeEnd } from "@/utils/time";
 import { applyCardChanges } from "../lib/card-edits";
 import { getAdditionalDeckOptions } from "../lib/deck-options";
 import {
@@ -329,6 +330,8 @@ export const selectConstrainedCardPool = createSelector(
   ) => {
     if (isEmpty(metadata.cards)) return undefined;
 
+    time("select_base_list_cards");
+
     let filteredCards = Object.values(metadata.cards);
     const totalCardCount = filteredCards.length;
 
@@ -379,9 +382,9 @@ export const selectConstrainedCardPool = createSelector(
       filters.push(not(filterOfficial));
     }
 
-    return {
-      filteredCards: filteredCards.filter(and(filters)),
-      totalCardCount,
-    };
+    filteredCards = filteredCards.filter(and(filters));
+
+    timeEnd("select_base_list_cards");
+    return { filteredCards, totalCardCount };
   },
 );
