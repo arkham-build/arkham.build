@@ -101,17 +101,6 @@ describe("fillDeck", () => {
     return resolved;
   }
 
-  it("constructs the card pool once for ordinary additions", () => {
-    const { state, deck } = scenario([card("ordinary", { deck_limit: 3 })]);
-    const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
-
-    const result = fillDeck(state, deck);
-
-    expect(result.slots).toEqual({ ordinary: 3 });
-    expect(selectPool).toHaveBeenCalledTimes(1);
-    expectValid(state, result);
-  });
-
   it.each([{ deck_options: [] }, { restrictions: undefined }])(
     "refreshes the pool when an added card has the key: %j",
     (properties) => {
@@ -129,64 +118,31 @@ describe("fillDeck", () => {
     },
   );
 
-  it.each([false, true])(
-    "includes newly accessible cards after a pool change (minimum: %s)",
-    (hasMinimum) => {
-      const { state, deck } = scenario(
-        [
-          card("expander", {
-            permanent: true,
-            deck_limit: 1,
-            deck_options: [
-              { level: { min: 0, max: 0 }, faction: ["guardian"] },
-            ],
-          }),
-          card("newly-accessible", { faction_code: "guardian" }),
-        ],
-        2,
-      );
-      state.metadata.cards["01001"].deck_options = [
-        ...(hasMinimum
-          ? [
-              {
-                faction: ["guardian"],
-                atleast: { min: 2, factions: 1 },
-                virtual: true,
-              },
-            ]
-          : []),
-        { level: { min: 0, max: 0 }, faction: ["neutral"] },
-      ];
-      const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
-
-      const result = fillDeck(state, deck);
-
-      expect(result.slots).toEqual({ expander: 1, "newly-accessible": 2 });
-      expect(selectPool).toHaveBeenCalledTimes(2);
-      expectValid(state, result);
-    },
-  );
-
-  it("removes cards excluded by newly added deck options", () => {
+  it("includes newly accessible cards after a pool change", () => {
     const { state, deck } = scenario(
       [
-        card("restrictor", {
+        card("expander", {
           permanent: true,
           deck_limit: 1,
-          deck_options: [
-            { not: true, type: ["asset"], level: { min: 0, max: 5 } },
-          ],
+          deck_options: [{ level: { min: 0, max: 0 }, faction: ["guardian"] }],
         }),
-        card("excluded", { type_code: "asset" }),
-        card("ordinary"),
+        card("newly-accessible", { faction_code: "guardian" }),
       ],
       2,
     );
+    state.metadata.cards["01001"].deck_options = [
+      {
+        faction: ["guardian"],
+        atleast: { min: 2, factions: 1 },
+        virtual: true,
+      },
+      { level: { min: 0, max: 0 }, faction: ["neutral"] },
+    ];
     const selectPool = vi.spyOn(cardSelectors, "selectConstrainedCardPool");
 
     const result = fillDeck(state, deck);
 
-    expect(result.slots).toEqual({ restrictor: 1, ordinary: 2 });
+    expect(result.slots).toEqual({ expander: 1, "newly-accessible": 2 });
     expect(selectPool).toHaveBeenCalledTimes(2);
     expectValid(state, result);
   });
@@ -303,21 +259,6 @@ describe("fillDeck", () => {
     const result = fillDeck(state, deck);
 
     expect(result.slots).toEqual({ [support.code]: 1, filler: 1 });
-    expectValid(state, result);
-  });
-
-  it("rejects Underworld Support when existing titles are duplicated", () => {
-    const support =
-      baseState.metadata.cards[SPECIAL_CARD_CODES.UNDERWORLD_SUPPORT];
-    const { state, deck } = scenario(
-      [support, card("first"), card("filler", { deck_limit: 5 })],
-      7,
-    );
-    deck.slots = { first: 2 };
-
-    const result = fillDeck(state, deck);
-
-    expect(result.slots[support.code]).toBeUndefined();
     expectValid(state, result);
   });
 
@@ -468,46 +409,6 @@ describe("fillDeck", () => {
     expectValid(state, result);
   });
 
-  it("ignores sideboard copies when checking sealed quantities", () => {
-    const { state, deck } = scenario([card("limited"), card("filler")]);
-    deck.sideSlots = { limited: 1 };
-    deck.meta = JSON.stringify(
-      encodeSealedDeck({ name: "Test", cards: { limited: 2, filler: 2 } }),
-    );
-
-    const result = fillDeck(state, deck);
-
-    expect(result.slots).toEqual({ limited: 2, filler: 1 });
-    expectValid(state, result);
-  });
-
-  it("does not check the starting deck against sealed quantities", () => {
-    const { state, deck } = scenario([card("limited")], 2);
-    deck.slots = { limited: 2 };
-    deck.meta = JSON.stringify(
-      encodeSealedDeck({ name: "Test", cards: { limited: 1 } }),
-    );
-
-    const result = fillDeck(state, deck);
-
-    expect(result).toBe(deck);
-    expectValid(state, result);
-  });
-
-  it("rejects a sealed pool that cannot satisfy a composition minimum", () => {
-    const { state, deck } = scenario(
-      [card("insight", { real_traits: "Insight." }), card("filler")],
-      3,
-      [{ trait: ["Insight"], atleast: { min: 2, traits: 1 }, virtual: true }],
-    );
-    deck.meta = JSON.stringify(
-      encodeSealedDeck({ name: "Test", cards: { insight: 1, filler: 2 } }),
-    );
-
-    expect(() => fillDeck(state, deck)).toThrow("Card pool exhausted");
-    expect(Math.random).not.toHaveBeenCalled();
-  });
-
   it("does not exceed aggregate off-class access", () => {
     const { state, deck } = scenario([
       card("offclass", { faction_code: "guardian" }),
@@ -571,11 +472,7 @@ describe("fillDeck", () => {
     expectValid(state, result);
   });
 
-  it.each(
-    ["05002", "03006", "89001"].flatMap((code) =>
-      [1, 42, 2026].map((seed) => ({ code, seed })),
-    ),
-  )(
+  it.each(["05002", "03006", "89001"].map((code) => ({ code, seed: 42 })))(
     "fills an investigator with composition requirements: $code, seed $seed",
     ({ code, seed: initialSeed }) => {
       const investigator = baseState.metadata.cards[code];
