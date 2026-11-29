@@ -150,8 +150,18 @@ export function fillDeck(state: StoreState, deck: Deck) {
     }
 
     while (choices.length) {
-      const index = Math.floor(Math.random() * choices.length);
-      const [{ card }] = choices.splice(index, 1);
+      const requiredChoices = minimums.length
+        ? choices.filter(({ card }) =>
+            minimums.some((minimum) =>
+              compositionGroups(card, minimum).some(
+                (group) => minimum.counts[group] < minimum.count,
+              ),
+            ),
+          )
+        : [];
+      const candidates = requiredChoices.length ? requiredChoices : choices;
+      const choice = candidates[Math.floor(Math.random() * candidates.length)];
+      const [{ card }] = choices.splice(choices.indexOf(choice), 1);
 
       const next = search(
         addCard(currentDeck, resolved, target, card),
