@@ -31,16 +31,11 @@ export async function request<T, E extends HonoEnv = HonoEnv>(
   const startedAt = Date.now();
 
   try {
-    const signal = options.signal
-      ? AbortSignal.any([c.req.raw.signal, options.signal])
-      : c.req.raw.signal;
-
     return await fetchWithTimeout(
       `${config.ARKHAMDB_BASE_URL}${path}`,
       {
         ...options,
         headers: mergeHeaders(baseHeaders(method), options.headers),
-        signal,
         timeoutMs: ARKHAMDB_REQUEST_TIMEOUT_MS,
       },
       async (res) => {
