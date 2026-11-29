@@ -304,6 +304,74 @@ test.describe("deck edit", () => {
     );
   });
 
+  for (const { pack, packName, exclusion, otherExclusion, codes } of [
+    {
+      pack: "tdep",
+      packName: "The Dream-Eaters",
+      exclusion: "multiplayer-only",
+      otherExclusion: "campaign-only",
+      codes: ["06035", "06036", "06037", "06038"],
+    },
+    {
+      pack: "rtptc",
+      packName: "Return to the Path to Carcosa",
+      exclusion: "campaign-only",
+      otherExclusion: "multiplayer-only",
+      codes: ["52011", "52012", "52013"],
+    },
+  ]) {
+    test(`exclude ${exclusion} weaknesses from deck tools`, async ({
+      page,
+    }) => {
+      await page.goto("/deck/create/01001");
+      await page.getByTestId("create-save").click();
+      await page.getByTestId("editor-tab-config").click();
+      await page.getByTestId("combobox-input").click();
+      await page.getByTestId("combobox-input").fill(packName);
+      await page.getByTestId(`combobox-menu-item-${pack}`).click();
+      await page.getByTestId("editor-tools").click();
+
+      const draftButton = page.getByTestId("draft-basic-weakness-tool");
+      const checkbox = page.getByRole("checkbox", {
+        name: `Exclude ${exclusion} weaknesses`,
+        exact: true,
+      });
+      const otherCheckbox = page.getByRole("checkbox", {
+        name: `Exclude ${otherExclusion} weaknesses`,
+        exact: true,
+      });
+      await expect(checkbox).not.toBeChecked();
+      await expect(otherCheckbox).not.toBeChecked();
+      await expect(draftButton).toBeEnabled();
+
+      await page
+        .getByTestId(`random-basic-weakness-exclude-${otherExclusion}`)
+        .click();
+      await expect(otherCheckbox).toBeChecked();
+      await expect(draftButton).toBeEnabled();
+      await page
+        .getByTestId(`random-basic-weakness-exclude-${exclusion}`)
+        .click();
+      await expect(checkbox).toBeChecked();
+      await expect(draftButton).toBeDisabled();
+      await page.getByTestId("add-random-basic-weakness").click();
+      await expect(page.getByTestId("toast")).toContainText(
+        "Too few random basic weaknesses",
+      );
+
+      await page
+        .getByTestId(`random-basic-weakness-exclude-${exclusion}`)
+        .click();
+      await expect(checkbox).not.toBeChecked();
+      await expect(draftButton).toBeEnabled();
+      await draftButton.click();
+      await expect(page.getByTestId("drafted-weakness")).toHaveCount(3);
+      for (const weakness of await page.getByTestId("drafted-weakness").all()) {
+        expect(codes).toContain(await weakness.getAttribute("data-code"));
+      }
+    });
+  }
+
   test("draft random basic weakness", async ({ page }) => {
     await page.goto("/deck/create/01001");
     await page.getByTestId("create-save").click();
@@ -419,6 +487,40 @@ test.describe("deck edit", () => {
         .getByTestId("listcard-01117")
         .getByTestId("quantity-value"),
     ).toContainText("1");
+  });
+
+  test("add and remove a campaign Key", async ({ page }) => {
+    await importDeckFromFile(page, "validation/base_case.json", {
+      navigate: "edit",
+    });
+    await page.getByTestId("card-type-encounter").click();
+    await fillSearch(page, "The Eye of Ravens");
+
+    const listCard = page
+      .getByTestId("card-list-scroller")
+      .getByTestId("listcard-09519a");
+    await listCard.getByTestId("quantity-increment").click();
+    await expect(listCard.getByTestId("quantity-increment")).toBeDisabled();
+    await assertEditorDeckQuantity(page, "09519a", 1);
+    await expect(page.getByTestId("listcard-09519b")).not.toBeVisible();
+    await expect(page.getByTestId("decklist-validation")).not.toBeVisible();
+
+    await listCard.getByTestId("listcard-title").click();
+    const modalQuantity = page.getByTestId("card-modal-quantities-main");
+    await expect(
+      modalQuantity.getByTestId("quantity-increment"),
+    ).toBeDisabled();
+    await modalQuantity.getByTestId("quantity-decrement").click();
+    await expect(modalQuantity.getByTestId("quantity-value")).toHaveText("0");
+    await modalQuantity.getByTestId("quantity-increment").click();
+    await expect(
+      modalQuantity.getByTestId("quantity-increment"),
+    ).toBeDisabled();
+    await page.locator("body").press("Escape");
+
+    await page.getByTestId("editor-save").click();
+    await page.getByTestId("view-edit").click();
+    await assertEditorDeckQuantity(page, "09519a", 1);
   });
 
   test("add advanced signature", async ({ page }) => {

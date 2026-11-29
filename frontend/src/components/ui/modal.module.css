@@ -5,10 +5,24 @@
   height: 100%;
   width: 100%;
   background: color-mix(in srgb, var(--palette-0) 10%, rgba(0, 0, 0, 0.3) 90%);
-  padding: var(--safe-area-top) var(--safe-area-right) var(--safe-area-bottom)
-    var(--safe-area-left);
+  padding: var(--safe-area-top) var(--safe-area-right)
+    var(--layout-safe-area-bottom) var(--safe-area-left);
   z-index: 90;
   container-type: inline-size;
+}
+
+/* Keep this check unprefixed; its aliases also match older iOS (#494). */
+/* autoprefixer: ignore next */
+@supports (-webkit-touch-callout: none) and (height: stretch) {
+  @media (display-mode: standalone) {
+    .modal {
+      height: var(--app-viewport-height);
+    }
+
+    .inner {
+      padding-bottom: var(--safe-area-bottom);
+    }
+  }
 }
 
 .inner {

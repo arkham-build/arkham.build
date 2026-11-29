@@ -1,6 +1,6 @@
 {
   "name": "arkham-build-monorepo",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -46,6 +46,6 @@
     "pdfjs-dist": "6.3.289",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.0.5",
-    "wrangler": "4.152.0"
+    "wrangler": "4.157.0"
   }
 }

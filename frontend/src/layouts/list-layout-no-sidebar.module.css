@@ -3,12 +3,12 @@
 
   display: grid;
 
-  height: 100dvh;
+  height: var(--app-viewport-height);
   margin-inline: auto;
   max-width: var(--layout-max-width);
   padding-top: var(--safe-area-top);
   padding-right: max(var(--layout-padding), var(--safe-area-right));
-  padding-bottom: var(--safe-area-bottom);
+  padding-bottom: var(--layout-safe-area-bottom);
   padding-left: max(var(--layout-padding), var(--safe-area-left));
 
   overflow: hidden;
@@ -23,7 +23,7 @@
 
   @media screen and (min-width: 52rem) {
     column-gap: 1rem;
-    padding-bottom: calc(0.25rem + var(--safe-area-bottom));
+    padding-bottom: calc(0.25rem + var(--layout-safe-area-bottom));
     grid-template-columns: 1fr var(--filters-width);
   }
 }
@@ -86,6 +86,23 @@
   box-shadow: var(--shadow-md);
   &[data-state="open"] {
     transform: translateX(0);
+  }
+}
+
+/* Keep this check unprefixed; its aliases also match older iOS (#494). */
+/* autoprefixer: ignore next */
+@supports (-webkit-touch-callout: none) and (height: stretch) {
+  @media (display-mode: standalone) {
+    .layout::before {
+      height: var(--app-viewport-height);
+    }
+
+    .floating {
+      height: calc(
+        var(--app-viewport-height) - 0.5rem - var(--safe-area-top) -
+          var(--layout-safe-area-bottom)
+      );
+    }
   }
 }
 

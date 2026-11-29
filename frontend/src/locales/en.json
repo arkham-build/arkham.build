@@ -16,6 +16,7 @@
           "fr": "French",
           "ko": "Korean",
           "pl": "Polish",
+          "pt": "Portuguese",
           "ru": "Russian",
           "title": "This app is available in multiple languages thanks to the following contributors",
           "zh": "Simplified Chinese"
@@ -965,9 +966,11 @@
           "add": "Add random basic weakness",
           "draft": "Draft random basic weakness",
           "equal_probability": "Use equal probability for each weakness",
+          "exclude_campaign_only": "Exclude campaign-only weaknesses",
+          "exclude_multiplayer_only": "Exclude multiplayer-only weaknesses",
           "ignore_deck_card_pool": "Ignore deck card pool",
           "replace_random_basic_weakness": "Replace random basic weakness placeholder",
-          "require_trait": "Require trait",
+          "require_trait": "Require trait (1 of n)",
           "title": "Add Random Basic Weakness",
           "trait_placeholder": "Choose trait"
         },
@@ -1320,6 +1323,7 @@
         "required_cards": "Required cards",
         "submit": "Apply",
         "title": "Filter criteria",
+        "use_collection": "Use my collection",
         "xp_range": "XP required"
       },
       "sorting": {
@@ -1575,6 +1579,11 @@
         "slot": "Slot",
         "subtype": "Subtype",
         "type": "Type"
+      },
+      "empty_previews": {
+        "description": "Previews are hidden in your collection settings. Enable them to view this content.",
+        "enable": "Enable previews",
+        "title": "Preview cards hidden"
       },
       "group_by": "Group by",
       "nav": {

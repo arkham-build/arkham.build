@@ -27,12 +27,16 @@ export function computeDeckStats(
       myriadCounted[card.real_name] = true;
     }
 
-    if (countsTowardDeckSize(card)) {
-      deckSize += Math.max(
-        quantity - (deck.ignoreDeckLimitSlots?.[code] ?? 0),
-        0,
-      );
-    }
+    const invertedQuantity = Math.max(
+      0,
+      Math.min(quantity, deck.ignoreDeckLimitSlots?.[code] ?? 0),
+    );
+
+    // Invert the deck-size rule for these copies. This lets fan-made
+    // signature cards count toward deck size.
+    deckSize += countsTowardDeckSize(card)
+      ? Math.max(quantity - invertedQuantity, 0)
+      : invertedQuantity;
   }
 
   if (extraSlots) {

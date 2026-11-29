@@ -14,6 +14,7 @@ import {
   SPECIAL_CARD_CODES,
 } from "@arkham-build/shared";
 import {
+  cardLimit,
   cardUses,
   isSpecialist,
   official,
@@ -1186,7 +1187,13 @@ function parseOption(
     try {
       const parsed = buildQlInterpeter.evaluate(parse(option.buildql_query));
       parsed({} as Card); // test for runtime errors
-      optionFilter.push(parsed);
+      optionFilter.push((card) => {
+        try {
+          return parsed(card);
+        } catch {
+          return false;
+        }
+      });
     } catch (err) {
       console.warn(err);
     }
@@ -1298,10 +1305,9 @@ function makePlayerCardsFilter(
       (card: Card) => {
         return (
           !!card.encounter_code &&
-          !!card.deck_limit &&
+          card.xp == null &&
+          !!cardLimit(card) &&
           !card.double_sided &&
-          // some fan-made permanents have non-player backs
-          (!card.back_link_id || !!card.permanent) &&
           card.faction_code !== "mythos"
         );
       },

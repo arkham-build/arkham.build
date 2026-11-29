@@ -1,7 +1,6 @@
 import type { Scenario } from "@arkham-build/shared";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import EncounterIcon from "@/components/icons/encounter-icon";
 import PackIcon from "@/components/icons/pack-icon";
 import { MediaCard } from "@/components/ui/media-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -76,6 +75,9 @@ function CampaignCard({ entry }: { entry: CampaignListEntry }) {
   const { campaign, releaseYear, scenarios, variants } = entry;
   const versions = [{ campaign, scenarios }, ...variants];
   const [activeVersion, setActiveVersion] = useState(campaign.code);
+  const selectedCampaign =
+    versions.find(({ campaign }) => campaign.code === activeVersion)
+      ?.campaign ?? campaign;
 
   return (
     <MediaCard
@@ -87,9 +89,9 @@ function CampaignCard({ entry }: { entry: CampaignListEntry }) {
       classNames={{ content: css["campaign-content"] }}
       headerSlot={
         <a
-          aria-label={displayPackName(campaign)}
+          aria-label={displayPackName(selectedCampaign)}
           className={css["campaign-link"]}
-          href={`/campaign/${campaign.code}`}
+          href={`/campaign/${selectedCampaign.code}`}
         />
       }
       title={
@@ -208,7 +210,7 @@ function ScenarioList({ scenarios }: { scenarios: Scenario[] }) {
             full
           >
             <span className={css["scenario-icon"]}>
-              <EncounterIcon code={scenario.code} />
+              <PackIcon code={scenario.code} />
             </span>
             <span>{displayPackName(scenario)}</span>
           </Button>
