@@ -36,26 +36,22 @@ import {
   formatTabooSet,
 } from "@/utils/formatting";
 import type { Filter } from "@/utils/fp";
-import { and, not, or } from "@/utils/fp";
+import { and, or } from "@/utils/fp";
 import i18n from "@/utils/i18n";
 import { isEmpty } from "@/utils/is-empty";
 import { time, timeEnd } from "@/utils/time";
 import type { Interpreter } from "../lib/buildql/interpreter";
 import { parse as parseBuildQl } from "../lib/buildql/parser";
-import { applyCardChanges } from "../lib/card-edits";
 import {
   getCardTagFilterCode,
   getCardTagNameFromFilterCode,
   mergeCardTagNames,
   resolveCardTagCardCode,
 } from "../lib/card-tags";
-import { getAdditionalDeckOptions } from "../lib/deck-options";
 import {
-  containsCard,
   filterActions,
   filterAssets,
   filterBacksides,
-  filterCardPool,
   filterCardTags,
   filterCost,
   filterCycleCode,
@@ -71,12 +67,9 @@ import {
   filterInvestigatorWeaknessAccess,
   filterLevel,
   filterMythosCards,
-  filterOfficial,
-  filterOwnership,
   filterPackCode,
   filterPlayerCards,
   filterProperties,
-  filterSealed,
   filterSkillIcons,
   filterSubtypes,
   filterTabooSet,
@@ -92,7 +85,7 @@ import {
   sortByEncounterSet,
   sortByName,
 } from "../lib/sorting";
-import { isResolvedDeck, type ResolvedDeck } from "../lib/types";
+import type { ResolvedDeck } from "../lib/types";
 import type { StoreState } from "../slices";
 import { isFanMadeContentFilterObject } from "../slices/lists.type-guards";
 import type {
@@ -115,9 +108,14 @@ import type {
 } from "../slices/lists.types";
 import type { Metadata } from "../slices/metadata.types";
 import {
+  type CardConstraints,
+  selectConstrainedCardPool,
+  selectDeckInvestigatorFilter,
+  type TargetDeck,
+} from "./cards";
+import {
   selectActiveList,
   selectBuildQlInterpreter,
-  selectCollection,
   selectLocaleSortingCollator,
   selectLookupTables,
   selectMetadata,
@@ -139,8 +137,6 @@ export type ListState = {
   packQuantities?: Slots;
   totalCardCount: number;
 };
-
-export type TargetDeck = "slots" | "extraSlots" | "both";
 
 const EMPTY_CARD_TAG_STATE: CardTagsState = {
   tags: [],
@@ -471,373 +467,57 @@ export function selectActiveTabooSetFilterValue(state: StoreState) {
   return typeof filterValue?.value === "number" ? filterValue.value : undefined;
 }
 
-// Custom equality check for deck's card access.
-// Deck access is only affected by a few subset of deck changes:
-// 1. The deck changes.
-// 2. The taboo that the deck uses changes.
-// 3. An investigator side changes.
-// 4. Cards that change deckbuilding rules (i.e. On Your Own, Versatile...) are added or removed.
-// 5. Customizations change, some options change card properties.
-// 6. Investigator option selections change.
-// 7. Deck card pool changes.
-// 8. Sealed deck changes.
-// 9. Stored deck has changed.
-// 10. BuildQL deck option overrides
-const deckAccessEqual = (
-  a: ResolvedDeck | undefined,
-  b: ResolvedDeck | undefined,
-) => {
-  if (isResolvedDeck(a) && isResolvedDeck(b)) {
-    return (
-      a.id === b.id && // 1
-      a.taboo_id === b.taboo_id && // 2
-      a.investigatorFront.card.code === b.investigatorFront.card.code && // 3
-      a.investigatorBack.card.code === b.investigatorBack.card.code && // 3
-      JSON.stringify(getAdditionalDeckOptions(a)) ===
-        JSON.stringify(getAdditionalDeckOptions(b)) && // 4
-      JSON.stringify(a.customizations) === JSON.stringify(b.customizations) && // 5
-      JSON.stringify(a.selections) === JSON.stringify(b.selections) && // 6
-      JSON.stringify(a.cardPool) === JSON.stringify(b.cardPool) && // 7
-      a.sealedDeck === b.sealedDeck && // 8
-      a.date_update === b.date_update && // 9
-      a.metaParsed.buildql_deck_options_override ===
-        b.metaParsed.buildql_deck_options_override // 10
-    );
-  }
-
-  // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
-  return a == b;
-};
-
-// These cache selectors intentionally return their input so resultEqualityCheck can
-// preserve the previous deck reference when only unrelated deck data changes.
-const deckCacheDevModeChecks = {
-  identityFunctionCheck: "never",
-} as const;
-
-const selectDeckCachedByCardAccess = createSelector(
+const selectListCardConstraints = createSelector(
+  selectActiveList,
+  selectCanonicalTabooSetId,
   (_: StoreState, resolvedDeck: ResolvedDeck | undefined) => resolvedDeck,
-  (resolvedDeck) => resolvedDeck,
-  {
-    devModeChecks: deckCacheDevModeChecks,
-    memoizeOptions: {
-      resultEqualityCheck: deckAccessEqual,
-    },
-  },
-);
-
-const selectDeckInvestigatorFilter = createSelector(
-  selectMetadata,
-  selectLookupTables,
-  selectDeckCachedByCardAccess,
-  selectBuildQlInterpreter,
-  (state: StoreState) => state.settings,
   (
     _: StoreState,
     __: ResolvedDeck | undefined,
     targetDeck: TargetDeck | undefined,
-  ) => targetDeck ?? "slots",
+  ) => targetDeck,
   (state: StoreState) => state.ui.showUnusableCards,
   (state: StoreState) => state.ui.showLimitedAccess,
   (
-    metadata,
-    lookupTables,
-    resolvedDeck,
-    buildQlInterpreter,
-    settings,
+    list,
+    tabooSetId,
+    deck,
     targetDeck,
     showUnusableCards,
     showLimitedAccess,
-  ) => {
-    if (!resolvedDeck) return undefined;
+  ): CardConstraints => {
+    const filterValues = Object.values(list?.filterValues ?? {});
 
-    const investigatorBack = resolvedDeck.investigatorBack.card;
-    if (!investigatorBack) return undefined;
-
-    if (showUnusableCards) {
-      return and([
-        not(filterType(["investigator", "story", "location"])),
-        filterMythosCards,
-        (card: Card) =>
-          !lookupTables.relations.bonded[card.code] &&
-          (card?.xp != null ||
-            !card.restrictions ||
-            card.restrictions?.investigator?.[card.code]),
-      ]);
-    }
-
-    const ors = [];
-
-    const investigatorFilter = filterInvestigatorAccess(
-      investigatorBack,
-      buildQlInterpreter,
-      lookupTables,
-      {
-        additionalDeckOptions: getAdditionalDeckOptions(resolvedDeck),
-        customizable: {
-          properties: "all",
-          level: "all",
-        },
-        investigatorFront: resolvedDeck.investigatorFront.card,
-        selections: resolvedDeck.selections,
-        targetDeck,
-        showLimitedAccess,
-      },
-    );
-
-    const weaknessFilter = filterInvestigatorWeaknessAccess(
-      investigatorBack,
-      lookupTables,
-      {
-        targetDeck,
-      },
-    );
-
-    if (investigatorFilter) ors.push(investigatorFilter);
-    if (weaknessFilter) ors.push(weaknessFilter);
-
-    const investigatorAccessFilter = or(ors);
-
-    const ands = [investigatorAccessFilter];
-
-    const cardPool = resolvedDeck.cardPool;
-    const sealedDeck = resolvedDeck.sealedDeck?.cards;
-
-    if (!cardPool?.length && !sealedDeck) {
-      return and(ands);
-    }
-
-    const cardInDeckFilter = (card: Card) => containsCard(resolvedDeck, card);
-
-    const xpNullPoolFilter = (card: Card) => {
-      if (card.subtype_code === "basicweakness") {
-        // allow rbw only if useLimitedPoolForWeaknessDraw is set to false
-        return (
-          card.code === SPECIAL_CARD_CODES.RANDOM_BASIC_WEAKNESS ||
-          !settings.useLimitedPoolForWeaknessDraw
-        );
-      }
-
-      // allow signatures or campaign cards
-      return (
-        !card.duplicate_of_code &&
-        card.xp == null &&
-        (!!card.restrictions || !!card.encounter_code)
-      );
+    return {
+      deck,
+      targetDeck,
+      tabooSetId,
+      showUnusableCards,
+      showLimitedAccess,
+      filter: list?.systemFilter,
+      fanMadeCardCodes: list?.fanMadeCardCodes,
+      matchBacks: !!list?.search.includeBacks,
+      ownership: filterValues.find((filter) => filter.type === "ownership")
+        ?.value as OwnershipFilter | undefined,
+      cardType: filterValues.find((filter) => filter.type === "card_type")
+        ?.value as CardTypeFilter | undefined,
+      fanMadeContent: filterValues.find(
+        (filter) => filter.type === "fan_made_content",
+      )?.value as FanMadeContentFilter | undefined,
     };
-
-    if (cardPool?.length) {
-      const cardPoolFilter = filterCardPool(cardPool, metadata, lookupTables);
-
-      if (cardPoolFilter) {
-        ands.push(or([cardPoolFilter, xpNullPoolFilter, cardInDeckFilter]));
-      }
-    }
-
-    if (sealedDeck) {
-      ands.push(
-        or([
-          filterSealed(sealedDeck, lookupTables),
-          xpNullPoolFilter,
-          cardInDeckFilter,
-        ]),
-      );
-    }
-
-    return and(ands);
   },
 );
 
-const customizationsEqual = (
-  a: ResolvedDeck | undefined,
-  b: ResolvedDeck | undefined,
-) => {
-  return isResolvedDeck(a) && isResolvedDeck(b)
-    ? JSON.stringify(a.customizations) === JSON.stringify(b.customizations)
-    : // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
-      a == b;
-};
-
-const selectDeckCachedByCustomizations = createSelector(
-  (_: StoreState, resolvedDeck: ResolvedDeck | undefined) => resolvedDeck,
-  (resolvedDeck) => resolvedDeck,
-  {
-    devModeChecks: deckCacheDevModeChecks,
-    memoizeOptions: {
-      resultEqualityCheck: customizationsEqual,
-    },
-  },
-);
-
-const selectDeckCustomizations = createSelector(
-  selectDeckCachedByCustomizations,
-  (resolvedDeck) => resolvedDeck?.customizations,
-);
-
-const fanMadeDataEqual = (
-  a: ResolvedDeck | undefined,
-  b: ResolvedDeck | undefined,
-) => {
-  return isResolvedDeck(a) && isResolvedDeck(b)
-    ? JSON.stringify(a.fanMadeData) === JSON.stringify(b.fanMadeData)
-    : // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
-      a == b;
-};
-
-const selectDeckCachedByFanMadeData = createSelector(
-  (_: StoreState, resolvedDeck: ResolvedDeck | undefined) => resolvedDeck,
-  (resolvedDeck) => resolvedDeck,
-  {
-    devModeChecks: deckCacheDevModeChecks,
-    memoizeOptions: {
-      resultEqualityCheck: fanMadeDataEqual,
-    },
-  },
-);
-
-const selectDeckFanMadeData = createSelector(
-  selectDeckCachedByFanMadeData,
-  (resolvedDeck) => resolvedDeck?.fanMadeData,
-);
-
-const selectInstalledFanMadeCardCodes = createSelector(
-  (state: StoreState) => state.fanMadeData.projects,
-  (projects) => {
-    const codes = new Set<string>();
-    for (const project of Object.values(projects)) {
-      for (const card of project.data.cards) codes.add(card.code);
-    }
-    return codes;
-  },
-);
-
-const selectBaseListCards = createSelector(
-  selectMetadata,
-  selectLookupTables,
-  selectInstalledFanMadeCardCodes,
-  (state: StoreState) => selectActiveList(state)?.systemFilter,
-  (state: StoreState) => selectActiveList(state)?.filterValues,
-  (state: StoreState) => selectActiveList(state)?.fanMadeCardCodes,
-  selectDeckInvestigatorFilter,
-  selectCanonicalTabooSetId,
-  selectDeckCustomizations,
-  selectDeckFanMadeData,
-  selectCollection,
-  (
-    metadata,
-    lookupTables,
-    installedFanMadeCardCodes,
-    systemFilter,
-    filterValues,
-    fanMadeCardCodes,
-    deckInvestigatorFilter,
-    tabooSetId,
-    customizations,
-    fanMadeData,
-    collection,
-  ) => {
-    if (isEmpty(metadata.cards)) {
-      console.warn("player cards selected before store is initialized.");
-      return undefined;
-    }
-
-    time("select_base_list_cards");
-
-    let filteredCards = Object.values(metadata.cards);
-    const totalCardCount = filteredCards.length;
-
-    // filters can be impacted by card changes, apply them now.
-    if (tabooSetId || customizations) {
-      filteredCards = filteredCards.map((c) =>
-        applyCardChanges(c, metadata, tabooSetId, customizations),
-      );
-    }
-
-    let filters = [];
-
-    if (systemFilter) filters.push(systemFilter);
-
-    // Filter fan made data that is not owned and does not belong to this specific deck.
-    filters.push((card: Card) => {
-      if (card.official) return true;
-
-      return Boolean(
-        fanMadeData?.cards?.[card.code] ||
-        installedFanMadeCardCodes.has(card.code) ||
-        fanMadeCardCodes?.has(card.code),
-      );
-    });
-
-    if (deckInvestigatorFilter) {
-      filters.push(deckInvestigatorFilter);
-    }
-
-    if (filterValues) {
-      const cardTypeFilter = Object.values(filterValues).find(
-        (f) => f.type === "card_type",
-      );
-
-      if (cardTypeFilter) {
-        const value = cardTypeFilter.value as CardTypeFilter;
-
-        if (value === "player") {
-          filters.push(filterPlayerCards);
-        } else if (value === "encounter") {
-          filters.push(filterEncounterCards);
-        }
-      }
-    }
-
-    filteredCards = filteredCards.filter(and(filters));
-
-    filters = [];
-
-    if (filterValues) {
-      const ownershipFilter = Object.values(filterValues).find(
-        (f) => f.type === "ownership",
-      );
-
-      if (ownershipFilter) {
-        const value = ownershipFilter.value as OwnershipFilter;
-
-        if (value !== "all") {
-          filters.push((card: Card) => {
-            const ownership = filterOwnership({
-              card,
-              metadata,
-              lookupTables,
-              collection,
-              showAllCards: false,
-            });
-
-            return value === "owned" ? ownership : !ownership;
-          });
-        }
-      }
-
-      const fanMadeContentFilter = Object.values(filterValues).find(
-        (f) => f.type === "fan_made_content",
-      );
-
-      if (fanMadeContentFilter) {
-        const value = fanMadeContentFilter.value as FanMadeContentFilter;
-
-        if (value === "official") {
-          filters.push(filterOfficial);
-        } else if (value === "fan-made") {
-          filters.push(not(filterOfficial));
-        }
-      }
-    }
-
-    if (filters.length) {
-      filteredCards = filteredCards.filter(and(filters));
-    }
-
-    timeEnd("select_base_list_cards");
-    return { filteredCards, totalCardCount };
-  },
-);
+function selectBaseListCards(
+  state: StoreState,
+  resolvedDeck: ResolvedDeck | undefined,
+  targetDeck: TargetDeck | undefined,
+) {
+  return selectConstrainedCardPool(
+    state,
+    selectListCardConstraints(state, resolvedDeck, targetDeck),
+  );
+}
 
 // Rebuild only cards, search options, language, or translated labels change.
 export const selectListSearchContent = createSelector(
@@ -1979,7 +1659,11 @@ export type AvailableUpgrades = {
 };
 
 export const selectAvailableUpgrades = createSelector(
-  selectDeckInvestigatorFilter,
+  (state: StoreState, deck: ResolvedDeck, target: "slots" | "extraSlots") =>
+    selectDeckInvestigatorFilter(
+      state,
+      selectListCardConstraints(state, deck, target),
+    ),
   selectMetadata,
   selectLookupTables,
   selectRelationsContentFilter,

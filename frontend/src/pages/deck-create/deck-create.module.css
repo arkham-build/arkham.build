@@ -93,12 +93,13 @@
 
 .card-pool,
 .parallel-selections,
-.starter-deck {
+.create-options {
   margin-top: 1rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--palette-1);
 }
 
+.create-options > * + *,
 .parallel-selections > * + * {
   margin-top: 0.5rem;
 }

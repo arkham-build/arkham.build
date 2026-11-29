@@ -1047,7 +1047,8 @@
         "loading": "Fetching sealed deck..."
       },
       "title": "Create {{name}} deck",
-      "use_starter_deck": "Use official starter deck"
+      "use_starter_deck": "Apply official starter deck",
+      "use_ultimatum_of_chaos": "Apply Ultimatum of Chaos"
     },
     "deck_edit": {
       "actions": {

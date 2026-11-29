@@ -15,6 +15,7 @@ type DeckCreateState = {
   extraCardQuantities: Record<string, number>;
   provider: StorageProvider;
   sets: CardSet[];
+  applyUltimatumOfChaos: boolean;
   applyStarterDeck: boolean;
   selections: {
     [key: string]: string;
@@ -35,6 +36,7 @@ export type DeckCreateSlice = {
   deckCreateSetSelection(key: string, value: string): void;
   deckCreateSetTabooSet: (value: number | undefined) => void;
   deckCreateSetTitle: (value: string) => void;
+  deckCreateSetApplyUltimatumOfChaos: (value: boolean) => void;
   deckCreateSetApplyStarterDeck: (value: boolean) => void;
   deckCreateToggleCardSet: (value: string) => void;
   deckCreateSetInvestigatorCode: (

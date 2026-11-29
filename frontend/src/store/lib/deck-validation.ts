@@ -68,11 +68,19 @@ type TooFewCardsError = {
   };
 };
 
+export type DeckCompositionMinimum = {
+  property: "faction" | "type" | "trait";
+  count: number;
+  groups: number;
+  counts: Record<string, number>;
+};
+
 type DeckOptionsError = {
   type: "INVALID_DECK_OPTION";
   details: {
     count: string;
     error: string;
+    minimum?: DeckCompositionMinimum;
   };
 };
 
@@ -181,6 +189,7 @@ export function validateDeck(
   metadata: Metadata,
   lookupTables: LookupTables,
   buildQlInterpreter: Interpreter,
+  target: "slots" | "extraSlots" | "both" = "both",
 ): DeckValidationResult {
   time("validate_deck");
 
@@ -198,13 +207,17 @@ export function validateDeck(
     };
   }
 
-  const errors: DeckValidationError[] = [
-    ...validateDeckSize(deck),
-    ...validateRewardCardLimit(deck),
-    ...validateSlots(deck, metadata, lookupTables, buildQlInterpreter),
-  ];
+  const errors: DeckValidationError[] =
+    target === "extraSlots" ? [] : validateDeckSize(deck);
+  errors.push(...validateRewardCardLimit(deck));
 
-  if (deck.hasExtraDeck) {
+  if (target !== "extraSlots") {
+    errors.push(
+      ...validateSlots(deck, metadata, lookupTables, buildQlInterpreter),
+    );
+  }
+
+  if (target !== "slots" && deck.hasExtraDeck) {
     errors.push(...validateExtraDeckSize(deck));
     errors.push(
       ...validateSlots(
@@ -989,6 +1002,17 @@ class DeckOptionsValidator implements SlotValidator {
           details: {
             count: `(${actual} / ${required})`,
             error: option.error ?? "Atleast constraint violated.",
+            minimum: {
+              property: factionCount ? "faction" : typeCount ? "type" : "trait",
+              count: min,
+              groups: targetCount ?? 0,
+              counts: Object.fromEntries(
+                (targetOption ?? []).map((value) => [
+                  value,
+                  clustered[value] ?? 0,
+                ]),
+              ),
+            },
           },
         });
       }

@@ -44,6 +44,9 @@ export function DeckCreateEditor() {
   const setTabooSet = useStore((state) => state.deckCreateSetTabooSet);
   const setSelection = useStore((state) => state.deckCreateSetSelection);
   const setProvider = useStore((state) => state.deckCreateSetProvider);
+  const setApplyUltimatumOfChaos = useStore(
+    (state) => state.deckCreateSetApplyUltimatumOfChaos,
+  );
   const setApplyStarterDeck = useStore(
     (state) => state.deckCreateSetApplyStarterDeck,
   );
@@ -226,16 +229,22 @@ export function DeckCreateEditor() {
 
       <DeckCreateCardPool investigator={investigator.card} />
 
-      {starterDeck && (
-        <div className={css["starter-deck"]}>
+      <div className={css["create-options"]}>
+        <Checkbox
+          checked={deckCreate.applyUltimatumOfChaos}
+          data-testid="create-use-ultimatum-of-chaos"
+          label={t("deck_create.use_ultimatum_of_chaos")}
+          onCheckedChange={setApplyUltimatumOfChaos}
+        />
+        {starterDeck && (
           <Checkbox
             checked={deckCreate.applyStarterDeck}
             data-testid="create-apply-starter-deck"
             label={t("deck_create.use_starter_deck")}
             onCheckedChange={setApplyStarterDeck}
           />
-        </div>
-      )}
+        )}
+      </div>
 
       <nav className={css["editor-nav"]}>
         <Button
@@ -270,8 +279,8 @@ function useCreateDeck() {
       navigate(`/deck/edit/${id}`, { replace: true });
       toast.dismiss(toastId);
     } catch (err) {
-      toast.dismiss(toastId);
       toast.show({
+        id: toastId,
         children: t("deck_create.error", { error: (err as Error).message }),
         variant: "error",
       });

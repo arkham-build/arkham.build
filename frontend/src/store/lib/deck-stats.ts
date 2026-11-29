@@ -32,8 +32,8 @@ export function computeDeckStats(
       Math.min(quantity, deck.ignoreDeckLimitSlots?.[code] ?? 0),
     );
 
-    // invert the meaning of "ignore deck limit" for cards that already don't count - e.g. signatures can now count.
-    // this is used by fan-made content.
+    // Invert the deck-size rule for these copies. This lets fan-made
+    // signature cards count toward deck size.
     deckSize += countsTowardDeckSize(card)
       ? Math.max(quantity - invertedQuantity, 0)
       : invertedQuantity;
