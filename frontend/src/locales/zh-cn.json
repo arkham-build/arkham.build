@@ -1014,7 +1014,8 @@
         "loading": "获取封印卡组中..."
       },
       "title": "创建 {{name}} 卡组",
-      "use_starter_deck": "使用官方入门卡组"
+      "use_starter_deck": "应用起始卡组",
+      "use_ultimatum_of_chaos": "应用混乱的究极试炼"
     },
     "deck_edit": {
       "actions": {
