@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useDismissBannerMutation } from "@/queries/mutations/app";
-import { useApplySettingsMutation } from "@/queries/mutations/settings";
+import { useSaveSettings } from "@/pages/settings/use-save-settings";
 import { useStore } from "@/store";
 import css from "./preview-banner.module.css";
 import { Button } from "./ui/button";
@@ -68,13 +68,13 @@ function useEnablePreviewBanner(
   settings: ReturnType<typeof useStore.getState>["settings"],
 ) {
   const dismissBannerMutation = useDismissBannerMutation();
-  const applySettingsMutation = useApplySettingsMutation();
+  const { saveSettings } = useSaveSettings({
+    settings: { ...settings, showPreviews: true },
+  });
 
   return async () => {
     try {
-      await applySettingsMutation.mutateAsync({
-        settings: { ...settings, showPreviews: true },
-      });
+      await saveSettings();
       await dismissBannerMutation.mutateAsync(BANNER_ID);
     } catch (err) {
       console.error(err);
