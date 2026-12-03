@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSaveSettings } from "@/pages/settings/use-save-settings";
 import { useStore } from "@/store";
 
 const AGATHA_TRIGGER = "agathaallalong";
@@ -9,8 +10,15 @@ const _MONTEREY_CODES = ["08007", "08007b"];
 const _MONTEREY_FLAG = "easter_egg_monty";
 
 export function useAgathaEasterEggTrigger() {
-  const toggleFlag = useStore((state) => state.toggleFlag);
-  const flag = useStore((state) => !!state.settings.flags?.[AGATHA_FLAG]);
+  const settings = useStore((state) => state.settings);
+  const flag = !!settings.flags?.[AGATHA_FLAG];
+
+  const { saveSettings } = useSaveSettings({
+    settings: {
+      ...settings,
+      flags: { ...settings.flags, [AGATHA_FLAG]: !flag },
+    },
+  });
 
   const callback = (val: string) => {
     const match = val === AGATHA_TRIGGER;
@@ -22,7 +30,7 @@ export function useAgathaEasterEggTrigger() {
             "You are about to transform Agatha into her true self. If you ever want to return her to her original form, cast this incantation again.",
           );
 
-      if (confirmed) toggleFlag(AGATHA_FLAG).catch(console.error);
+      if (confirmed) void saveSettings();
     }
 
     return match;
