@@ -32,6 +32,7 @@
 }
 
 .children {
+  padding-inline: var(--filters-spacing-x);
   padding-top: var(--filters-spacing-y);
 }
 
