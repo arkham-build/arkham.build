@@ -4,7 +4,7 @@ import { DefaultTooltip } from "./tooltip";
 
 export type ButtonType = "a" | "button" | "summary" | "label";
 
-type ButtonRounding = "full" | "lg" | "xl";
+type ButtonRounding = "full" | "xl";
 
 export type Props<T extends ButtonType> = React.ComponentProps<T> & {
   as?: T;

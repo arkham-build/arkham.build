@@ -89,8 +89,8 @@
     --icon-3xl: 2rem;
 
     --rounded: 0.25rem;
-    --rounded-lg: 1rem;
     --rounded-xl: 1.5rem;
+    --rounded-full: 9999px;
     --rounded-scan: 5%;
 
     --layout-padding: 0.75rem;

@@ -26,7 +26,7 @@
   height: 10px;
   background: currentColor;
   width: var(--width);
-  border-radius: var(--rounded-lg);
+  border-radius: var(--rounded-full);
 }
 
 @keyframes grow {

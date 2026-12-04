@@ -11,10 +11,6 @@
   margin-bottom: 1rem;
 }
 
-.back-toggle button {
-  border-radius: var(--rounded-lg);
-}
-
 .deck-investigator-container > * + * {
   margin-top: 0.5rem;
 }

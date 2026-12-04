@@ -995,11 +995,13 @@ function cardsFilters({
   showOwnershipFilter = false,
   showInvestigatorsFilter = false,
 }) {
-  const filters: FilterKey[] = showLimitedAccessFilter
-    ? ["limited_access"]
-    : [];
+  const filters: FilterKey[] = ["card_type", "faction"];
 
-  filters.push("card_type", "faction", "type", "level", "cost", "trait");
+  if (showLimitedAccessFilter) {
+    filters.push("limited_access");
+  }
+
+  filters.push("type", "level", "cost", "trait");
 
   if (showOwnershipFilter) {
     filters.push("ownership");

@@ -4,6 +4,7 @@
   flex-flow: row wrap;
   gap: 0.375rem;
   background: var(--palette-point-five);
+  border-radius: var(--rounded);
   padding: 0.125rem 0.375rem;
   min-height: 2.25rem; /* icon height + padding */
   font-size: var(--text-sm);
@@ -25,7 +26,6 @@
 .grouphead.alt {
   background: var(--palette-0);
   border: 1px solid var(--palette-1);
-  border-radius: var(--rounded);
 }
 
 .grouphead .icon {

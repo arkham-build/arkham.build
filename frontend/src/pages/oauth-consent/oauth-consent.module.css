@@ -17,6 +17,7 @@
   margin: 0;
   padding: 0;
   border: 1px solid var(--palette-1);
+  border-radius: var(--rounded);
   padding: 0.5rem;
 }
 

@@ -32,7 +32,7 @@
   display: inline-block;
   background: var(--color-error);
   color: var(--color-inverted);
-  border-radius: 100%;
+  border-radius: var(--rounded-full);
   padding: 1px;
   position: absolute;
   bottom: -0.125rem;
@@ -43,7 +43,7 @@
   display: inline-block;
   background: var(--color-warning);
   color: var(--color-warning-contrast);
-  border-radius: 100%;
+  border-radius: var(--rounded-full);
   padding: 1px;
   position: absolute;
   bottom: -0.125rem;

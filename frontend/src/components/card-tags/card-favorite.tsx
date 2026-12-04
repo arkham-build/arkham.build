@@ -47,7 +47,6 @@ export function CardFavoriteAction({ card }: Props) {
       className={cx(css["favorite-action"], isFavorite && css["active"])}
       onClick={onClick}
       iconOnly
-      rounded="full"
     >
       <HeartIcon className={css["favorite-action-icon"]} />
     </Button>

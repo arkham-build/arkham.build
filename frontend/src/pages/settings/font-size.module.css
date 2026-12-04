@@ -13,6 +13,7 @@
 
 .preview {
   border: 1px solid var(--palette-point-five);
+  border-radius: var(--rounded);
   padding: 0.25rem;
 }
 

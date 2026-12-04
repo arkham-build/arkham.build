@@ -52,7 +52,7 @@
   transform: translateX(-50%);
   background: var(--palette-1);
   border: 1px solid var(--palette-2);
-  border-radius: 999px;
+  border-radius: var(--rounded-full);
   color: var(--text);
   box-shadow: 0 0.125rem 0.5rem
     color-mix(in srgb, var(--palette-0) 20%, transparent);

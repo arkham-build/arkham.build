@@ -8,7 +8,7 @@
   height: 0.75rem;
   background: var(--color-error);
   color: var(--color-inverted);
-  border-radius: 100%;
+  border-radius: var(--rounded-full);
   padding: 1px;
   position: absolute;
 }

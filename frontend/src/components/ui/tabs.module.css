@@ -26,7 +26,7 @@
 
   .trigger {
     background-color: var(--background-inactive);
-    border-radius: 0;
+    border-radius: var(--rounded) var(--rounded) 0 0;
     border-width: 0;
     border-bottom: 0.125rem solid transparent;
     container-type: inline-size;

@@ -17,6 +17,6 @@
     @media screen and (max-width: 52rem) {
       right: 0;
     }
-    border-radius: var(--rounded-xl);
+    border-radius: var(--rounded-full);
   }
 }

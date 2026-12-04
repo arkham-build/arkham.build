@@ -67,7 +67,7 @@
 .installed {
   align-items: center;
   background: var(--rogue-dark);
-  border-radius: var(--rounded-lg);
+  border-radius: var(--rounded);
   border: 2px solid var(--rogue-dark);
   color: var(--color-inverted);
   display: inline-flex;

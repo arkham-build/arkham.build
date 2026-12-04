@@ -151,11 +151,7 @@
   }
 
   .button.rounded-full {
-    border-radius: 100%;
-  }
-
-  .button.rounded-lg {
-    border-radius: var(--rounded-lg);
+    border-radius: var(--rounded-full);
   }
 
   .button.rounded-xl {
