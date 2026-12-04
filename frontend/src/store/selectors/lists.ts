@@ -77,6 +77,7 @@ import {
   filterType,
 } from "../lib/filtering";
 import { getGroupedCards } from "../lib/grouping";
+import { formatLimitedAccessLabel } from "../lib/limited-access";
 import type { LookupTables } from "../lib/lookup-tables.types";
 import { resolveCardWithRelations } from "../lib/resolve-card";
 import { applySearch, prepareSearchContent } from "../lib/searching";
@@ -97,6 +98,7 @@ import type {
   HealthFilter,
   InvestigatorSkillsFilter,
   LevelFilter,
+  LimitedAccessFilter,
   List,
   MultiselectFilter,
   OwnershipFilter,
@@ -414,6 +416,7 @@ function makeUserFilter(
       // TODO: At some point, we might want to refactor the store data structure to reflect this.
       case "fan_made_content":
       case "card_type":
+      case "limited_access":
       case "ownership": {
         break;
       }
@@ -477,15 +480,7 @@ const selectListCardConstraints = createSelector(
     targetDeck: TargetDeck | undefined,
   ) => targetDeck,
   (state: StoreState) => state.ui.showUnusableCards,
-  (state: StoreState) => state.ui.showLimitedAccess,
-  (
-    list,
-    tabooSetId,
-    deck,
-    targetDeck,
-    showUnusableCards,
-    showLimitedAccess,
-  ): CardConstraints => {
+  (list, tabooSetId, deck, targetDeck, showUnusableCards): CardConstraints => {
     const filterValues = Object.values(list?.filterValues ?? {});
 
     return {
@@ -493,7 +488,9 @@ const selectListCardConstraints = createSelector(
       targetDeck,
       tabooSetId,
       showUnusableCards,
-      showLimitedAccess,
+      limitedAccess: filterValues.find(
+        (filter) => filter.type === "limited_access",
+      )?.value as LimitedAccessFilter | undefined,
       filter: list?.systemFilter,
       fanMadeCardCodes: list?.fanMadeCardCodes,
       matchBacks: !!list?.search.includeBacks,
@@ -1851,6 +1848,18 @@ function selectFanMadeContentChanges(value: FanMadeContentFilter) {
       : t("filters.fan_made_content.fan_made");
 }
 
+function selectLimitedAccessChanges(value: LimitedAccessFilter) {
+  const hidden = Object.entries(value)
+    .filter(([, shown]) => !shown)
+    .map(([key]) => formatLimitedAccessLabel(key));
+
+  if (!hidden.length) return "";
+
+  return i18n.t("filters.limited_access.hidden", {
+    options: hidden.join(", "),
+  });
+}
+
 function selectHealthChanges(value: [number, number] | undefined) {
   return formatHealthChanges(value, i18n.t("filters.health.title"));
 }
@@ -2057,6 +2066,10 @@ export function selectFilterChanges<T extends keyof FilterMapping>(
 
     case "level": {
       return selectLevelChanges(value as LevelFilter);
+    }
+
+    case "limited_access": {
+      return selectLimitedAccessChanges(value as LimitedAccessFilter);
     }
 
     case "ownership": {

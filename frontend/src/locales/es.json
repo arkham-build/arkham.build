@@ -1348,8 +1348,6 @@
         "open_card_modal": "Abrir vista de la carta seleccionada",
         "previous_card": "Carta anterior",
         "reset_filters": "Restablecer filtros",
-        "show_limited_access": "Mostrar acceso limitado",
-        "show_limited_access_help": "Los investigadores pueden tener acceso limitado y opcional a cartas según el nivel, clase, rasgo, tipo y/u otros criterios. Cuando está habilitado, se mostrarán las cartas de ese acceso limitado.",
         "show_unusable_cards": "Mostrar cartas no utilizables",
         "toggle_filter_menu": "Menú de filtros",
         "toggle_filters": "Alternar filtros",

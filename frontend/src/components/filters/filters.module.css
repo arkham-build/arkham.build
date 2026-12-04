@@ -35,6 +35,10 @@
   padding-top: var(--filters-spacing-y);
 }
 
+.children:empty {
+  display: none;
+}
+
 .children > * + * {
   margin-top: var(--filters-spacing-y);
 }

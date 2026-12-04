@@ -534,6 +534,38 @@ describe("filter: investigator access", () => {
       ).toBeTruthy();
     });
 
+    it("hides cards from deck options that are turned off", () => {
+      const state = store.getState();
+
+      const config = (limitedAccess: Record<string, boolean>) => ({
+        additionalDeckOptions: [
+          {
+            name: "Versatile",
+            level: { min: 0, max: 0 },
+            limit: 1,
+            error: "Too many off-class cards for Versatile.",
+          },
+        ],
+        limitedAccess,
+      });
+
+      const withoutVersatile = config({ Versatile: false });
+      expect(
+        applyFilter(state, "05001", "01039", withoutVersatile),
+      ).toBeTruthy();
+      expect(
+        applyFilter(state, "05001", "01053", withoutVersatile),
+      ).toBeFalsy();
+
+      const onlyVersatile = config({ unlimited: false, limited_slots: false });
+      expect(applyFilter(state, "05001", "01027", onlyVersatile)).toBeFalsy();
+      expect(applyFilter(state, "05001", "01053", onlyVersatile)).toBeTruthy();
+
+      const withoutAny = config({ Versatile: false, limited_slots: false });
+      expect(applyFilter(state, "05001", "01039", withoutAny)).toBeFalsy();
+      expect(applyFilter(state, "05001", "01053", withoutAny)).toBeFalsy();
+    });
+
     it("handles a 'not' additional deck option", () => {
       const state = store.getState();
       expect(applyFilter(state, "01001", "01021")).toBeTruthy();

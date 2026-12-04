@@ -1524,8 +1524,6 @@
         "open_card_modal": "활성화 카드 정보를 새 창에서 열기",
         "previous_card": "이전 카드",
         "reset_filters": "필터 초기화",
-        "show_limited_access": "제한된 접근 보기",
-        "show_limited_access_help": "조사자는 레벨, 직업, 특성, 유형 등 기준에 따라 카드에 대한 선택적 접근 권한이 제한될 수 있습니다. 이 기능을 활성화하면 해당 제한된 접근 권한의 카드가 표시됩니다.",
         "show_unusable_cards": "사용불가 카드 전환",
         "toggle_filter_menu": "필터 메뉴 전환",
         "toggle_filters": "필터 전환",

@@ -1470,6 +1470,12 @@
         "no_level": "Null",
         "title": "Level"
       },
+      "limited_access": {
+        "hidden": "Hidden: {{options}}",
+        "title": "Card access",
+        "unlimited": "Unlimited access",
+        "unusable": "Unusable cards"
+      },
       "ownership": {
         "owned": "Owned",
         "title": "Ownership",
@@ -1558,11 +1564,10 @@
         "open_card_modal": "Open card modal for focused card",
         "previous_card": "Previous card",
         "reset_filters": "Reset filters",
-        "show_limited_access": "Show limited access",
-        "show_limited_access_help": "Investigators may have limited, optional access to cards based on level, class, trait, type, and/or other criteria. When this is enabled, cards from that limited access will be shown.",
         "show_unusable_cards": "Show unusable cards",
         "toggle_filter_menu": "Toggle filter menu",
         "toggle_filters": "Toggle filters",
+        "toggle_limited_access": "Toggle limited access",
         "toggle_sidebar": "Toggle sidebar"
       },
       "all_cards": "All cards",

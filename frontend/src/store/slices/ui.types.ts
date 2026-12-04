@@ -19,14 +19,12 @@ export type UIState = {
     keyboardShortcutsOpen: boolean;
     navigationHistory: string[];
     sessionInitialized: boolean;
-    showLimitedAccess: boolean;
     showUnusableCards: boolean;
   };
 };
 
 export type UISlice = UIState & {
   setShowUnusableCards(value: boolean): void;
-  setShowLimitedAccess(value: boolean): void;
   cacheFanMadeContent(decks: Deck[]): undefined;
   cacheFanMadeProject(content: FanMadeProject): void;
   uncacheFanMadeProject(content: FanMadeProject): void;

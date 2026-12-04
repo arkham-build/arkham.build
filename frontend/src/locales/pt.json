@@ -1549,8 +1549,6 @@
         "open_card_modal": "Abrir modal da carta focada",
         "previous_card": "Carta anterior",
         "reset_filters": "Redefinir filtros",
-        "show_limited_access": "Exibir acesso limitado",
-        "show_limited_access_help": "Investigadores podem ter acesso opcional e limitado a cartas com base no nível, classe, característica, tipo e/ou outros critérios. Quando ativado, as cartas desse acesso limitado serão exibidas.",
         "show_unusable_cards": "Exibir cartas não utilizáveis",
         "toggle_filter_menu": "Alternar menu de filtros",
         "toggle_filters": "Alternar filtros",
