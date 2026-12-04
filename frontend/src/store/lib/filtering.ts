@@ -36,6 +36,7 @@ import type {
   FilterMapping,
   InvestigatorSkillsFilter,
   LevelFilter,
+  LimitedAccessFilter,
   List,
   MultiselectFilter,
   PropertiesFilter,
@@ -50,6 +51,7 @@ import {
   getCardTagNameFromFilterCode,
   resolveCardTagCardCode,
 } from "./card-tags";
+import { isDeckOptionShown } from "./limited-access";
 import type { LookupTables } from "./lookup-tables.types";
 import type { ResolvedDeck, Selections } from "./types";
 import { isOptionSelect } from "./types";
@@ -991,8 +993,8 @@ export type InvestigatorAccessConfig = {
   // Some || investigators have different traits on their front.
   // In order for trait-based access like specialist to work, we need to consider both sides.
   investigatorFront?: Card;
+  limitedAccess?: LimitedAccessFilter;
   selections?: Selections;
-  showLimitedAccess?: boolean;
   targetDeck?: "slots" | "extraSlots" | "both";
 };
 
@@ -1314,15 +1316,12 @@ function makePlayerCardsFilter(
     );
   }
 
-  const showLimitedAccess = config?.showLimitedAccess ?? true;
-
   const filters: Filter[] = [];
 
   for (const option of options) {
-    const filter =
-      !option.limit || showLimitedAccess
-        ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
-        : () => false;
+    const filter = isDeckOptionShown(option, config?.limitedAccess)
+      ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
+      : () => false;
 
     if (!filter) continue;
 
@@ -1338,10 +1337,9 @@ function makePlayerCardsFilter(
 
   if (config?.targetDeck !== "extraSlots" && config?.additionalDeckOptions) {
     for (const option of config.additionalDeckOptions) {
-      const filter =
-        !option.limit || showLimitedAccess
-          ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
-          : () => false;
+      const filter = isDeckOptionShown(option, config?.limitedAccess)
+        ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
+        : () => false;
 
       if (!filter) continue;
 

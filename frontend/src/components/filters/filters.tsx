@@ -29,6 +29,7 @@ import { InvestigatorCardAccessFilter } from "./investigator-card-access-filter"
 import { InvestigatorFilter } from "./investigator-filter";
 import { InvestigatorSkillsFilter } from "./investigator-skills-filter";
 import { LevelFilter } from "./level-filter";
+import { LimitedAccessFilter } from "./limited-access-filter";
 import { OwnershipFilter } from "./ownership-filter";
 import { PackFilter } from "./pack-filter";
 import { PropertiesFilter } from "./properties-filter";
@@ -135,6 +136,9 @@ export function Filters(props: Props) {
                   <InvestigatorFilter {...params} />
                 )}
                 {filter === "level" && <LevelFilter {...params} />}
+                {filter === "limited_access" && (
+                  <LimitedAccessFilter {...params} />
+                )}
                 {filter === "ownership" && <OwnershipFilter {...params} />}
                 {filter === "fan_made_content" && (
                   <FanMadeContentFilter {...params} />

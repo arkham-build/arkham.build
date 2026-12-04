@@ -1525,8 +1525,6 @@
         "open_card_modal": "为聚焦卡牌打开卡牌窗口",
         "previous_card": "上一张",
         "reset_filters": "重置筛选条件",
-        "show_limited_access": "显示受构筑限制的卡牌",
-        "show_limited_access_help": "调查员可能受到等级、职阶、特性、类型或其他条件的构筑限制。启用此选项时，将显示这些受构筑限制的卡牌。",
         "show_unusable_cards": "显示不可用卡牌",
         "toggle_filter_menu": "切换筛选菜单",
         "toggle_filters": "切换筛选器",

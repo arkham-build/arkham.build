@@ -21,6 +21,7 @@ import {
 } from "../lib/filtering";
 import { isResolvedDeck, type ResolvedDeck } from "../lib/types";
 import type { StoreState } from "../slices";
+import type { LimitedAccessFilter } from "../slices/lists.types";
 import {
   selectBuildQlInterpreterWithOptions,
   selectCollection,
@@ -42,7 +43,7 @@ export type CardConstraints = {
   fanMadeCardCodes?: ReadonlySet<string>;
   filter?: Filter;
   showUnusableCards?: boolean;
-  showLimitedAccess?: boolean;
+  limitedAccess?: LimitedAccessFilter;
   matchBacks?: boolean;
   customizable?: "actual" | "all";
 };
@@ -116,8 +117,7 @@ export const selectDeckInvestigatorFilter = createSelector(
     constraints.targetDeck ?? "slots",
   (_: StoreState, constraints: CardConstraints) =>
     constraints.showUnusableCards ?? false,
-  (_: StoreState, constraints: CardConstraints) =>
-    constraints.showLimitedAccess ?? true,
+  (_: StoreState, constraints: CardConstraints) => constraints.limitedAccess,
   (_: StoreState, constraints: CardConstraints) =>
     constraints.customizable ?? "all",
   (
@@ -128,7 +128,7 @@ export const selectDeckInvestigatorFilter = createSelector(
     settings,
     targetDeck,
     showUnusableCards,
-    showLimitedAccess,
+    limitedAccess,
     customizable,
   ) => {
     if (!resolvedDeck) return undefined;
@@ -163,7 +163,7 @@ export const selectDeckInvestigatorFilter = createSelector(
         investigatorFront: resolvedDeck.investigatorFront.card,
         selections: resolvedDeck.selections,
         targetDeck,
-        showLimitedAccess,
+        limitedAccess,
       },
     );
 

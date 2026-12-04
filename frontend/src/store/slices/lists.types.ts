@@ -28,6 +28,8 @@ export type OwnershipFilter = "unowned" | "owned" | "all";
 
 export type FanMadeContentFilter = "fan-made" | "official" | "all";
 
+export type LimitedAccessFilter = Record<string, boolean>;
+
 export type PropertiesFilter = {
   bonded: boolean;
   customizable: boolean;
@@ -92,6 +94,7 @@ export type FilterMapping = {
   investigator_card_access: InvestigatorCardAccessFilter;
   investigator_skills: InvestigatorSkillsFilter;
   level: LevelFilter;
+  limited_access: LimitedAccessFilter;
   ownership: OwnershipFilter;
   pack: MultiselectFilter;
   properties: PropertiesFilter;

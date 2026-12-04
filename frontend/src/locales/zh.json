@@ -1503,8 +1503,6 @@
         "open_card_modal": "為聚焦卡牌開啟卡牌視窗",
         "previous_card": "上一張",
         "reset_filters": "重設篩選條件",
-        "show_limited_access": "顯示受構築限制的卡牌",
-        "show_limited_access_help": "調查員可能受到等級、職階、特性、類型或其他條件的構築限制。啟用此選項時，將顯示這些受構築限制的卡牌。",
         "show_unusable_cards": "顯示不可用卡牌",
         "toggle_filter_menu": "切換篩選選單",
         "toggle_filters": "切換篩選器",

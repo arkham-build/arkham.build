@@ -81,7 +81,7 @@ export function KeyboardShortcutsModal() {
         { keybind: "alt+c", description: t("common.encounter_cards") },
         {
           keybind: "alt+a",
-          description: t("lists.actions.show_limited_access"),
+          description: t("lists.actions.toggle_limited_access"),
         },
         {
           keybind: "alt+u",

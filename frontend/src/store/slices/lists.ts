@@ -42,6 +42,7 @@ import type {
   FilterMapping,
   GroupOrder,
   LevelFilter,
+  LimitedAccessFilter,
   List,
   ListDisplay,
   ListDisplaySettings,
@@ -252,6 +253,13 @@ export const createListsSlice: StateCreator<StoreState, [], [], ListsSlice> = (
             `filter ${id} value must be an level object.`,
           );
 
+          filterValues[id] = { ...filterValues[id], value };
+          break;
+        }
+
+        case "limited_access": {
+          const currentValue = filterValues[id].value as LimitedAccessFilter;
+          const value = { ...currentValue, ...payload };
           filterValues[id] = { ...filterValues[id], value };
           break;
         }
@@ -833,6 +841,10 @@ function makeFilterValue(
       );
     }
 
+    case "limited_access": {
+      return makeFilterObject(type, {}, false, locked);
+    }
+
     case "properties": {
       return makeFilterObject(
         type,
@@ -979,17 +991,15 @@ function investigatorFilters({
 
 function cardsFilters({
   additionalFilters = [] as FilterKey[],
+  showLimitedAccessFilter = false,
   showOwnershipFilter = false,
   showInvestigatorsFilter = false,
 }) {
-  const filters: FilterKey[] = [
-    "card_type",
-    "faction",
-    "type",
-    "level",
-    "cost",
-    "trait",
-  ];
+  const filters: FilterKey[] = showLimitedAccessFilter
+    ? ["limited_access"]
+    : [];
+
+  filters.push("card_type", "faction", "type", "level", "cost", "trait");
 
   if (showOwnershipFilter) {
     filters.push("ownership");
@@ -1073,6 +1083,7 @@ export function makeLists(
       key: "editor",
       systemFilter,
       filters: cardsFilters({
+        showLimitedAccessFilter: true,
         showOwnershipFilter: true,
         showInvestigatorsFilter: false,
       }),

@@ -1574,8 +1574,6 @@
         "open_card_modal": "Otwórz okno karty dla zaznaczonej karty",
         "previous_card": "Poprzednia karta",
         "reset_filters": "Resetuj filtry",
-        "show_limited_access": "Pokaż karty z limitowanym dostępem",
-        "show_limited_access_help": "Badacze mogą mieć limitowany, opcjonalny dostęp do kart na podstawie poziomu, klasy, cechy, typu i/lub innych kryteriów. Kiedy ta opcja jest włączona, karty z limitowanym dostępem będą pokazywane.",
         "show_unusable_cards": "Pokaż nieużyteczne karty",
         "toggle_filter_menu": "Przełącz menu filtrów",
         "toggle_filters": "Przełącz filtry",

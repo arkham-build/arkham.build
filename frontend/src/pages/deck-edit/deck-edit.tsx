@@ -40,7 +40,6 @@ import { isStaticInvestigator } from "@/utils/card-utils";
 import { useAccentColor } from "@/utils/use-accent-color";
 import { useHotkey } from "@/utils/use-hotkey";
 import { ErrorStatus } from "../errors/404";
-import { CardAccessToggles } from "./card-access-toggles";
 import { CardExtras } from "./card-extras";
 import css from "./deck-edit.module.css";
 import { Editor } from "./editor/editor";
@@ -220,7 +219,6 @@ function DeckEditInner() {
                   defaultOpen={validation.errors.length < 3}
                   validation={validation}
                 />
-                <CardAccessToggles deck={deck} />
               </Filters>
             ) : null
           }

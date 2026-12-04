@@ -13,7 +13,6 @@ function getInitialUIState(): UIState {
     ui: {
       initialized: false,
       showUnusableCards: false,
-      showLimitedAccess: true,
       fanMadeContentCache: {},
       keyboardShortcutsOpen: false,
       navigationHistory: [],
@@ -32,9 +31,6 @@ export const createUISlice: StateCreator<StoreState, [], [], UISlice> = (
   ...getInitialUIState(),
   setShowUnusableCards(showUnusableCards: boolean) {
     set((state) => ({ ui: { ...state.ui, showUnusableCards } }));
-  },
-  setShowLimitedAccess(showLimitedAccess: boolean) {
-    set((state) => ({ ui: { ...state.ui, showLimitedAccess } }));
   },
   cacheFanMadeContent(decks) {
     // FIXME: dont update if the cache is already up to date

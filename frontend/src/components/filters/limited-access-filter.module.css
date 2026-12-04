@@ -1,0 +1,10 @@
+.shortcut {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--palette-2);
+  border-radius: var(--rounded);
+  background: var(--palette-1);
+}
+
+.container:first-child {
+  margin-top: calc(-1 * var(--filters-spacing-y));
+}

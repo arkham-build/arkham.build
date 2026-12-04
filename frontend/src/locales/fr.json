@@ -1327,8 +1327,6 @@
         "open_card_modal": "Ouvrir la fenêtre de carte pour la carte en cours",
         "previous_card": "Carte précédente",
         "reset_filters": "Réinitialiser les filtres",
-        "show_limited_access": "Afficher l’accès limité",
-        "show_limited_access_help": "Certains investigateurs ont un accès limité et optionnel aux cartes selon le niveau, la classe, le trait, etc. Quand cela est activé, ces cartes seront affichées.",
         "show_unusable_cards": "Afficher les cartes non utilisables",
         "toggle_filter_menu": "Basculer le menu de filtres",
         "toggle_filters": "Basculer les filtres",
