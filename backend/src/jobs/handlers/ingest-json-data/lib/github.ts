@@ -2,8 +2,6 @@ import assert from "node:assert";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { Readable } from "node:stream";
-import { finished } from "node:stream/promises";
 import * as tar from "tar";
 import type { RepoRef } from "../../../../lib/config.ts";
 import { fetchWithTimeout } from "../../../../lib/fetch-with-timeout.ts";
@@ -24,9 +22,7 @@ export async function downloadRepo(repo: RepoRef, pathPrefix: string) {
 
   const targetPath = await mkdtemp(path.join(tmpdir(), `${pathPrefix}-`));
 
-  await finished(
-    Readable.fromWeb(res.body).pipe(tar.x({ cwd: targetPath, strip: 1 })),
-  );
+  await tar.extract({ input: res.body, cwd: targetPath, strip: 1 });
 
   return { path: targetPath, sha };
 }
