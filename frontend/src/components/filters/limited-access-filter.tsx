@@ -9,6 +9,7 @@ import { useHotkey } from "@/utils/use-hotkey";
 import { Checkbox } from "../ui/checkbox";
 import { CheckboxGroup } from "../ui/checkboxgroup";
 import { HotkeyTooltip } from "../ui/hotkey";
+import { LimitCounter } from "../ui/limit-counter";
 import type { FilterProps } from "./filters.types";
 import { FilterContainer } from "./primitives/filter-container";
 import css from "./limited-access-filter.module.css";
@@ -55,10 +56,20 @@ export function LimitedAccessFilter({ id, resolvedDeck }: FilterProps) {
   const limitedCheckboxes = groups.map(({ key, label, limit, total }, idx) => (
     <Checkbox
       checked={isShown(key)}
+      className={css["option"]}
       disabled={accessDisabled}
       id={`limited-access-${idx}`}
       key={key}
-      label={`${label} (${total}/${limit})`}
+      label={
+        <span className={css["option-label"]}>
+          <span>{label}</span>
+          <LimitCounter
+            limit={limit}
+            variant={total > limit ? "error" : "neutral"}
+            value={total}
+          />
+        </span>
+      }
       onCheckedChange={(val) => onChange({ [key]: !!val })}
     />
   ));

@@ -16,8 +16,15 @@ import { selectMetadata } from "@/store/selectors/shared";
 import { displayAttribute } from "@/utils/card-utils";
 import { formatDeckOptionString } from "@/utils/formatting";
 import { Collapsible, CollapsibleContent } from "../ui/collapsible";
+import { LimitCounter } from "../ui/limit-counter";
 import { Scroller } from "../ui/scroller";
 import css from "./decklist-validation.module.css";
+
+function renderDeckOptionCount(count: string) {
+  const match = count.match(/^\((\d+)\s*\/\s*(\d+)\)$/);
+  if (!match) return count;
+  return <LimitCounter limit={Number(match[2])} value={Number(match[1])} />;
+}
 
 type Props = {
   defaultOpen?: boolean;
@@ -57,7 +64,10 @@ export function DecklistValidation(props: Props) {
                     {t("deck.validation.too_many_cards", {
                       deck: t(`common.decks.${error.details.target}`),
                     })}{" "}
-                    ({error.details.count} / {error.details.countRequired})
+                    <LimitCounter
+                      limit={error.details.countRequired}
+                      value={error.details.count}
+                    />
                   </>
                 )}
                 {isTooFewCardsError(error) && (
@@ -65,7 +75,10 @@ export function DecklistValidation(props: Props) {
                     {t("deck.validation.too_few_cards", {
                       deck: t(`common.decks.${error.details.target}`),
                     })}{" "}
-                    ({error.details.count} / {error.details.countRequired})
+                    <LimitCounter
+                      limit={error.details.countRequired}
+                      value={error.details.count}
+                    />
                   </>
                 )}
                 {isInvalidInvestigatorError(error) &&
@@ -73,7 +86,7 @@ export function DecklistValidation(props: Props) {
                 {isDeckOptionsError(error) && (
                   <>
                     {formatDeckOptionString(error.details.error)}{" "}
-                    {error.details.count}
+                    {renderDeckOptionCount(error.details.count)}
                   </>
                 )}
                 {isInvalidCardCountError(error) && (
@@ -82,8 +95,11 @@ export function DecklistValidation(props: Props) {
                     <ol className={css["decklist-validation-result-cards"]}>
                       {error.details.map((detail) => (
                         <li key={detail.code}>
-                          {displayAttribute(cards[detail.code], "name")} (
-                          {detail.quantity}/{detail.limit})
+                          {displayAttribute(cards[detail.code], "name")}{" "}
+                          <LimitCounter
+                            limit={detail.limit}
+                            value={detail.quantity}
+                          />
                         </li>
                       ))}
                     </ol>
@@ -120,8 +136,11 @@ export function DecklistValidation(props: Props) {
                     <ol className={css["decklist-validation-result-cards"]}>
                       {error.details.map((detail) => (
                         <li key={detail.code}>
-                          {displayAttribute(cards[detail.code], "name")} (
-                          {detail.quantity}/{detail.required})
+                          {displayAttribute(cards[detail.code], "name")}{" "}
+                          <LimitCounter
+                            limit={detail.required}
+                            value={detail.quantity}
+                          />
                         </li>
                       ))}
                     </ol>

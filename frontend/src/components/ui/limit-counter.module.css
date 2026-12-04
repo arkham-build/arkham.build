@@ -1,0 +1,28 @@
+@layer ui-base {
+  .counter {
+    --counter-bg: rgba(0, 0, 0, 0.1);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    flex-shrink: 0;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--rounded);
+    background: var(--counter-bg);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  :where(:root[data-theme="light"]) .counter {
+    --counter-bg: rgba(0, 0, 0, 0.125);
+  }
+
+  .success {
+    --counter-bg: color-mix(in srgb, var(--color-success) 10%, transparent);
+  }
+
+  .error {
+    --counter-bg: color-mix(in srgb, var(--color-error) 10%, transparent);
+  }
+}
