@@ -333,7 +333,6 @@ export const selectConstrainedCardPool = createSelector(
     time("select_base_list_cards");
 
     let filteredCards = Object.values(metadata.cards);
-    const totalCardCount = filteredCards.length;
 
     if (tabooSetId || customizations) {
       filteredCards = filteredCards.map((card) =>
@@ -341,12 +340,12 @@ export const selectConstrainedCardPool = createSelector(
       );
     }
 
-    const filters: Filter[] = [];
+    const baseFilters: Filter[] = [];
 
-    if (filter) filters.push(filter);
+    if (filter) baseFilters.push(filter);
 
     // Include fan-made cards only from installed projects, the deck, or a preview.
-    filters.push((card: Card) =>
+    baseFilters.push((card: Card) =>
       Boolean(
         card.official ||
         fanMadeData?.cards?.[card.code] ||
@@ -355,16 +354,21 @@ export const selectConstrainedCardPool = createSelector(
       ),
     );
 
-    if (deckInvestigatorFilter) filters.push(deckInvestigatorFilter);
+    if (deckInvestigatorFilter) baseFilters.push(deckInvestigatorFilter);
 
     if (cardType === "player") {
-      filters.push(filterPlayerCards);
+      baseFilters.push(filterPlayerCards);
     } else if (cardType === "encounter") {
-      filters.push(filterEncounterCards);
+      baseFilters.push(filterEncounterCards);
     }
 
+    filteredCards = filteredCards.filter(and(baseFilters));
+    const totalCardCount = filteredCards.length;
+
+    const userFilters: Filter[] = [];
+
     if (ownership && ownership !== "all") {
-      filters.push((card: Card) => {
+      userFilters.push((card: Card) => {
         const owned = filterOwnership({
           card,
           metadata,
@@ -377,12 +381,14 @@ export const selectConstrainedCardPool = createSelector(
     }
 
     if (fanMadeContent === "official") {
-      filters.push(filterOfficial);
+      userFilters.push(filterOfficial);
     } else if (fanMadeContent === "fan-made") {
-      filters.push(not(filterOfficial));
+      userFilters.push(not(filterOfficial));
     }
 
-    filteredCards = filteredCards.filter(and(filters));
+    if (userFilters.length) {
+      filteredCards = filteredCards.filter(and(userFilters));
+    }
 
     timeEnd("select_base_list_cards");
     return { filteredCards, totalCardCount };

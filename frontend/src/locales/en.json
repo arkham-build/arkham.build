@@ -1441,6 +1441,9 @@
         "placeholder": "Select encounter sets...",
         "title": "Encounter set"
       },
+      "faction": {
+        "title": "Class"
+      },
       "fan_made_content": {
         "all": "Show everything",
         "fan_made": "Fan-made content only",

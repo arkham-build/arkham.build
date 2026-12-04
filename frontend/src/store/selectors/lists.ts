@@ -1839,6 +1839,22 @@ const selectEncounterSetChanges = createSelector(
   },
 );
 
+function selectFactionChanges(value: MultiselectFilter) {
+  if (!value.length) return "";
+
+  const factions = value
+    .filter((code) => code !== "multiclass")
+    .map((code) => i18n.t(`common.factions.${code}`))
+    .join(` ${i18n.t("common.or")} `);
+
+  if (!value.includes("multiclass")) return factions;
+
+  const multiclass = i18n.t("common.factions.multiclass");
+  return factions
+    ? `${factions} ${i18n.t("filters.and")} ${multiclass}`
+    : multiclass;
+}
+
 function selectFanMadeContentChanges(value: FanMadeContentFilter) {
   const t = i18n.t;
   return value === "all"
@@ -2035,7 +2051,7 @@ export function selectFilterChanges<T extends keyof FilterMapping>(
     }
 
     case "faction": {
-      return "";
+      return selectFactionChanges(value as MultiselectFilter);
     }
 
     case "fan_made_content": {

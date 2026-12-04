@@ -39,22 +39,24 @@ export function CardlistCount(props: { data: ListState | undefined }) {
             className={css["cardlist-count-tooltip"]}
             options={tooltipOptions}
             tooltip={
-              <dl>
-                {filterChanges.map(({ type, change }, i) => (
-                  // oxlint-disable-next-line react/no-array-index-key -- no stable key available.
-                  <Fragment key={i}>
-                    <dt>
-                      <strong>
-                        {type === "search"
-                          ? t("lists.search.title")
-                          : t(`filters.${type}.title`)}
-                        :
-                      </strong>
-                    </dt>
-                    <dd>{change}</dd>
-                  </Fragment>
-                ))}
-              </dl>
+              filterChanges.length > 0 ? (
+                <dl>
+                  {filterChanges.map(({ type, change }, i) => (
+                    // oxlint-disable-next-line react/no-array-index-key -- no stable key available.
+                    <Fragment key={i}>
+                      <dt>
+                        <strong>
+                          {type === "search"
+                            ? t("lists.search.title")
+                            : t(`filters.${type}.title`)}
+                          :
+                        </strong>
+                      </dt>
+                      <dd>{change}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              ) : undefined
             }
           >
             <small>
