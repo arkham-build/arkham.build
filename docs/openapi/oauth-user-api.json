@@ -1029,6 +1029,16 @@
               }
             }
           },
+          "409": {
+            "description": "Only the latest deck in a history can be deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthUserError"
+                }
+              }
+            }
+          },
           "503": {
             "description": "ArkhamDB is unavailable",
             "content": {
@@ -1189,28 +1199,28 @@
             "const": "authorization_code"
           },
           "client_id": {
-            "description": "Confidential OAuth client identifier",
-            "examples": ["019c1234-5678-7000-8000-000000000000"],
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Confidential OAuth client identifier",
+            "examples": ["019c1234-5678-7000-8000-000000000000"]
           },
           "client_secret": {
-            "description": "Confidential OAuth client secret",
-            "examples": ["ab_cs_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Confidential OAuth client secret",
+            "examples": ["ab_cs_..."]
           },
           "code": {
-            "examples": ["ab_code_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "examples": ["ab_code_..."]
           },
           "redirect_uri": {
-            "description": "Exact redirect URI supplied to the authorization endpoint",
-            "examples": ["https://example.com/oauth/callback"],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Exact redirect URI supplied to the authorization endpoint",
+            "examples": ["https://example.com/oauth/callback"]
           },
           "code_verifier": {
             "description": "PKCE verifier for an authorization code bound to PKCE",
@@ -1273,7 +1283,6 @@
       },
       "OAuthDeck": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "description": "Full external deck representation.",
         "type": "object",
         "properties": {
           "date_creation": {
@@ -1286,14 +1295,7 @@
             "type": "string"
           },
           "exile_string": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["string", "null"]
           },
           "ignoreDeckLimitSlots": {
             "anyOf": [
@@ -1326,14 +1328,7 @@
             "type": "string"
           },
           "investigator_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["string", "null"]
           },
           "meta": {
             "type": "string"
@@ -1440,27 +1435,13 @@
             ]
           },
           "taboo_id": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "tags": {
             "type": "string"
           },
           "user_id": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "version": {
             "type": "string",
@@ -1468,34 +1449,13 @@
             "pattern": "^\\d+\\.\\d+$"
           },
           "xp_adjustment": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "xp_spent": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "xp": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           }
         },
         "required": [
@@ -1510,14 +1470,14 @@
           "tags",
           "version"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Full external deck representation."
       },
       "OAuthDeckBatchRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "arkhamdbSyncToken": {
-            "description": "Opaque token selecting the exact ArkhamDB snapshot returned by the manifest, or null when ArkhamDB was not included or available",
             "anyOf": [
               {
                 "type": "string",
@@ -1527,10 +1487,10 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Opaque token selecting the exact ArkhamDB snapshot returned by the manifest, or null when ArkhamDB was not included or available"
           },
           "decks": {
-            "description": "At most 250 source-and-ID targets",
             "maxItems": 250,
             "type": "array",
             "items": {
@@ -1568,7 +1528,8 @@
                   "additionalProperties": false
                 }
               ]
-            }
+            },
+            "description": "At most 250 source-and-ID targets"
           }
         },
         "required": ["decks"],
@@ -1581,7 +1542,6 @@
           "decks": {
             "type": "array",
             "items": {
-              "description": "Full external deck representation.",
               "type": "object",
               "properties": {
                 "date_creation": {
@@ -1594,14 +1554,7 @@
                   "type": "string"
                 },
                 "exile_string": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["string", "null"]
                 },
                 "ignoreDeckLimitSlots": {
                   "anyOf": [
@@ -1634,14 +1587,7 @@
                   "type": "string"
                 },
                 "investigator_name": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["string", "null"]
                 },
                 "meta": {
                   "type": "string"
@@ -1748,27 +1694,13 @@
                   ]
                 },
                 "taboo_id": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["number", "null"]
                 },
                 "tags": {
                   "type": "string"
                 },
                 "user_id": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["number", "null"]
                 },
                 "version": {
                   "type": "string",
@@ -1776,34 +1708,13 @@
                   "pattern": "^\\d+\\.\\d+$"
                 },
                 "xp_adjustment": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["number", "null"]
                 },
                 "xp_spent": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["number", "null"]
                 },
                 "xp": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                  "type": ["number", "null"]
                 }
               },
               "required": [
@@ -1818,7 +1729,8 @@
                 "tags",
                 "version"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "description": "Full external deck representation."
             }
           }
         },
@@ -1839,21 +1751,13 @@
       },
       "OAuthDeckWrite": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "description": "Mutable deck content. Additional properties, including server-owned fields, are ignored.",
         "type": "object",
         "properties": {
           "description_md": {
             "type": "string"
           },
           "exile_string": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["string", "null"]
           },
           "ignoreDeckLimitSlots": {
             "anyOf": [
@@ -1875,14 +1779,7 @@
             "type": "string"
           },
           "investigator_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["string", "null"]
           },
           "meta": {
             "type": "string"
@@ -1942,47 +1839,19 @@
             }
           },
           "taboo_id": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "tags": {
             "type": "string"
           },
           "xp_adjustment": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "xp_spent": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           },
           "xp": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": ["number", "null"]
           }
         },
         "required": [
@@ -1993,7 +1862,8 @@
           "slots",
           "tags"
         ],
-        "additionalProperties": true
+        "additionalProperties": true,
+        "description": "Mutable deck content. Additional properties, including server-owned fields, are ignored."
       },
       "OAuthDeckManifestItem": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2049,9 +1919,9 @@
         "type": "object",
         "properties": {
           "source": {
-            "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies.",
             "type": "string",
-            "enum": ["account", "arkhamdb"]
+            "enum": ["account", "arkhamdb"],
+            "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies."
           }
         },
         "additionalProperties": false
@@ -2061,10 +1931,10 @@
         "type": "object",
         "properties": {
           "version": {
-            "type": "string"
+            "type": "string",
+            "description": "Content hash of the current manifest entries, not a monotonic revision. Clear any cached value after local writes, or compare decks directly."
           },
           "arkhamdbSyncToken": {
-            "description": "Opaque token selecting the exact ArkhamDB snapshot returned by the manifest, or null when ArkhamDB was not included or available",
             "anyOf": [
               {
                 "type": "string",
@@ -2074,7 +1944,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Opaque token selecting the exact ArkhamDB snapshot returned by the manifest, or null when ArkhamDB was not included or available"
           },
           "providers": {
             "type": "object",
@@ -2160,15 +2031,15 @@
       },
       "OAuthDeckRouteId": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string",
         "description": "Provider-specific deck ID encoded as a path segment: an account string ID or an ArkhamDB positive integer.",
-        "examples": ["a148f775-4eeb-4c13-9340-60f6b8527512", "12345"],
-        "type": "string"
+        "examples": ["a148f775-4eeb-4c13-9340-60f6b8527512", "12345"]
       },
       "OAuthDeckSource": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies.",
         "type": "string",
-        "enum": ["account", "arkhamdb"]
+        "enum": ["account", "arkhamdb"],
+        "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies."
       },
       "OAuthDeckTarget": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2235,10 +2106,10 @@
         "type": "object",
         "properties": {
           "id": {
-            "description": "Stable arkham.build account ID",
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Stable arkham.build account ID"
           },
           "username": {
             "type": "string"
@@ -2256,22 +2127,22 @@
             "const": "refresh_token"
           },
           "client_id": {
-            "description": "Confidential OAuth client identifier",
-            "examples": ["019c1234-5678-7000-8000-000000000000"],
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Confidential OAuth client identifier",
+            "examples": ["019c1234-5678-7000-8000-000000000000"]
           },
           "client_secret": {
-            "description": "Confidential OAuth client secret",
-            "examples": ["ab_cs_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Confidential OAuth client secret",
+            "examples": ["ab_cs_..."]
           },
           "refresh_token": {
-            "examples": ["ab_rt_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "examples": ["ab_rt_..."]
           }
         },
         "required": [
@@ -2287,22 +2158,22 @@
         "type": "object",
         "properties": {
           "client_id": {
-            "description": "Confidential OAuth client identifier",
-            "examples": ["019c1234-5678-7000-8000-000000000000"],
             "type": "string",
             "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Confidential OAuth client identifier",
+            "examples": ["019c1234-5678-7000-8000-000000000000"]
           },
           "client_secret": {
-            "description": "Confidential OAuth client secret",
-            "examples": ["ab_cs_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Confidential OAuth client secret",
+            "examples": ["ab_cs_..."]
           },
           "token": {
-            "examples": ["ab_rt_..."],
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "examples": ["ab_rt_..."]
           },
           "token_type_hint": {
             "description": "Optional access_token or refresh_token lookup hint",
@@ -2330,6 +2201,7 @@
           },
           "access_token": {
             "type": "string",
+            "format": "starts_with",
             "pattern": "^ab_at_.*"
           },
           "expires_in": {
@@ -2338,6 +2210,7 @@
           },
           "refresh_token": {
             "type": "string",
+            "format": "starts_with",
             "pattern": "^ab_rt_.*"
           },
           "scope": {

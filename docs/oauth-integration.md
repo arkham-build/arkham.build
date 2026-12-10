@@ -266,6 +266,12 @@ API does a conditional synchronization with the upstream service.
 The manifest version changes when a deck's source, ID, version, or update time
 changes.
 
+> [!NOTE]
+> `version` is a content hash of the current manifest entries, not a monotonic revision number.
+> If the set of decks returns to a previous state, `version` returns to the previous hash.
+> If your client caches `version` to skip reconciliation, clear the cached value after each
+> local write (create, replace, upgrade, or delete), or compare `decks` directly.
+
 A successful ArkhamDB manifest includes an opaque `arkhamdbSyncToken`. Use this
 token for each ArkhamDB batch that belongs to the manifest. Each batch reads the
 exact stored snapshot and does not contact ArkhamDB again.
