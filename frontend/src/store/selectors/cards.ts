@@ -5,6 +5,7 @@ import { and, not, or } from "@/utils/fp";
 import { isEmpty } from "@/utils/is-empty";
 import { time, timeEnd } from "@/utils/time";
 import { applyCardChanges } from "../lib/card-edits";
+import { isUnlimitedAccessShown } from "../lib/limited-access";
 import { getAdditionalDeckOptions } from "../lib/deck-options";
 import {
   containsCard,
@@ -167,13 +168,11 @@ export const selectDeckInvestigatorFilter = createSelector(
       },
     );
 
-    const weaknessFilter = filterInvestigatorWeaknessAccess(
-      investigatorBack,
-      lookupTables,
-      {
-        targetDeck,
-      },
-    );
+    const weaknessFilter = isUnlimitedAccessShown(limitedAccess)
+      ? filterInvestigatorWeaknessAccess(investigatorBack, lookupTables, {
+          targetDeck,
+        })
+      : undefined;
 
     if (investigatorFilter) ors.push(investigatorFilter);
     if (weaknessFilter) ors.push(weaknessFilter);

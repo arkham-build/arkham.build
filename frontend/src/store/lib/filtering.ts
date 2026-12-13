@@ -51,7 +51,7 @@ import {
   getCardTagNameFromFilterCode,
   resolveCardTagCardCode,
 } from "./card-tags";
-import { isDeckOptionShown } from "./limited-access";
+import { isDeckOptionShown, isUnlimitedAccessShown } from "./limited-access";
 import type { LookupTables } from "./lookup-tables.types";
 import type { ResolvedDeck, Selections } from "./types";
 import { isOptionSelect } from "./types";
@@ -1289,6 +1289,8 @@ function makePlayerCardsFilter(
     });
   }
 
+  const showUnlimited = isUnlimitedAccessShown(config?.limitedAccess);
+
   const ands: Filter[] = [
     (card: Card) => filterRestrictions(card, investigator),
     not(filterType(["investigator", "location", "story"])),
@@ -1296,38 +1298,47 @@ function makePlayerCardsFilter(
 
   const ors: Filter[] = [];
 
-  if (config?.targetDeck === "extraSlots") {
-    ors.push((card: Card) => card.code in requirements);
-  } else {
-    ors.push(
-      filterRequired(investigator, lookupTables, config?.investigatorFront),
-      (card: Card) =>
-        card.subtype_code === "basicweakness" &&
-        filterRestrictions(card, investigator),
-      (card: Card) => {
-        return (
-          !!card.encounter_code &&
-          card.xp == null &&
-          !!cardLimit(card) &&
-          !card.double_sided &&
-          card.faction_code !== "mythos"
-        );
-      },
-    );
+  if (showUnlimited) {
+    if (config?.targetDeck === "extraSlots") {
+      ors.push((card: Card) => card.code in requirements);
+    } else {
+      ors.push(
+        filterRequired(investigator, lookupTables, config?.investigatorFront),
+        (card: Card) =>
+          card.subtype_code === "basicweakness" &&
+          filterRestrictions(card, investigator),
+        (card: Card) => {
+          return (
+            !!card.encounter_code &&
+            card.xp == null &&
+            !!cardLimit(card) &&
+            !card.double_sided &&
+            card.faction_code !== "mythos"
+          );
+        },
+      );
+    }
   }
 
   const filters: Filter[] = [];
 
   for (const option of options) {
-    const filter = isDeckOptionShown(option, config?.limitedAccess)
-      ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
-      : () => false;
+    const filter = makeOptionFilter(
+      option,
+      buildQlInterpeter,
+      lookupTables,
+      config,
+    );
 
     if (!filter) continue;
 
     if (option.not) {
       // When encountering a NOT, every filter that comes before can be considered an "unless".
       ands.push(filters.length ? notUnless(filter, [...filters]) : not(filter));
+    } else if (!isDeckOptionShown(option, config?.limitedAccess)) {
+      if (!option.limit) {
+        ands.push(not(filter));
+      }
     } else {
       filters.push(filter);
     }
@@ -1337,18 +1348,29 @@ function makePlayerCardsFilter(
 
   if (config?.targetDeck !== "extraSlots" && config?.additionalDeckOptions) {
     for (const option of config.additionalDeckOptions) {
-      const filter = isDeckOptionShown(option, config?.limitedAccess)
-        ? makeOptionFilter(option, buildQlInterpeter, lookupTables, config)
-        : () => false;
+      const filter = makeOptionFilter(
+        option,
+        buildQlInterpeter,
+        lookupTables,
+        config,
+      );
 
       if (!filter) continue;
 
       if (option.not) {
         ands.push(not(filter));
+      } else if (!isDeckOptionShown(option, config?.limitedAccess)) {
+        if (!option.limit) {
+          ands.push(not(filter));
+        }
       } else {
         ors.push(filter);
       }
     }
+  }
+
+  if (!ors.length) {
+    return () => false;
   }
 
   return and([or(ors), ...ands]);

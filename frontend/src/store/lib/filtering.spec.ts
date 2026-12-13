@@ -558,12 +558,41 @@ describe("filter: investigator access", () => {
       ).toBeFalsy();
 
       const onlyVersatile = config({ unlimited: false, limited_slots: false });
+      expect(applyFilter(state, "05001", "01016", onlyVersatile)).toBeFalsy();
       expect(applyFilter(state, "05001", "01027", onlyVersatile)).toBeFalsy();
       expect(applyFilter(state, "05001", "01053", onlyVersatile)).toBeTruthy();
 
       const withoutAny = config({ Versatile: false, limited_slots: false });
       expect(applyFilter(state, "05001", "01039", withoutAny)).toBeFalsy();
       expect(applyFilter(state, "05001", "01053", withoutAny)).toBeFalsy();
+    });
+
+    it("excludes unlimited access cards when viewing only limited slots", () => {
+      const state = store.getState();
+      const onlyLimited = { limitedAccess: { unlimited: false } };
+
+      // Dunwich splash (Zoey): excludes Guardian, Neutral, and signature cards.
+      expect(applyFilter(state, "02001", "01020", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "02001", "01088", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "02001", "02006", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "02001", "01039", onlyLimited)).toBeTruthy();
+
+      // "Up to X other cards with Y" (Hank Samson): excludes Survivor and Neutral Spirit/Innate cards.
+      expect(applyFilter(state, "10015", "09101", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "10015", "11096", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "10015", "09028", onlyLimited)).toBeTruthy();
+
+      // Multi-class cards (Finn Edwards): excludes cards covered by unlimited access.
+      expect(applyFilter(state, "04003", "05117", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "04003", "08112", onlyLimited)).toBeFalsy();
+      expect(applyFilter(state, "04003", "01073", onlyLimited)).toBeTruthy();
+
+      // Unchecking all access groups hides all cards.
+      const noneShown = {
+        limitedAccess: { unlimited: false, limited_slots: false },
+      };
+      expect(applyFilter(state, "02001", "01039", noneShown)).toBeFalsy();
+      expect(applyFilter(state, "02001", "01020", noneShown)).toBeFalsy();
     });
 
     it("handles a 'not' additional deck option", () => {

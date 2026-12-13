@@ -17,6 +17,12 @@ function limitedAccessKey(option: DeckOption) {
   return option.name ?? UNNAMED_LIMITED_ACCESS_KEY;
 }
 
+export function isUnlimitedAccessShown(
+  limitedAccess: LimitedAccessFilter | undefined,
+) {
+  return limitedAccess?.[UNLIMITED_ACCESS_KEY] !== false;
+}
+
 export function isDeckOptionShown(
   option: DeckOption,
   limitedAccess: LimitedAccessFilter | undefined,
