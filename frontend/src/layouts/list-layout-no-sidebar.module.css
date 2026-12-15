@@ -117,7 +117,10 @@
 
 .content .header {
   padding-bottom: 0.5rem;
-  padding-inline: var(--scrollbar-padding);
+
+  @media screen and (min-width: 45rem) {
+    padding-inline: var(--scrollbar-padding);
+  }
 }
 
 .header-top {
@@ -154,4 +157,33 @@
   flex-direction: column;
   margin-left: auto;
   white-space: nowrap;
+}
+
+@media screen and (max-width: 52rem) {
+  .layout .masthead {
+    height: calc(0.75rem + var(--icon-3xl));
+    padding-block: 0.375rem;
+  }
+
+  .content .header {
+    padding-bottom: 0.25rem;
+  }
+
+  .header-top {
+    margin-bottom: 0.125rem;
+  }
+
+  .title-row {
+    gap: 0.125rem 0.5rem;
+  }
+
+  .header-actions {
+    align-items: center;
+    flex: 0 1 auto;
+    flex-flow: row wrap;
+    gap: 0.25rem;
+    margin-left: 0;
+    min-width: 0;
+    white-space: normal;
+  }
 }

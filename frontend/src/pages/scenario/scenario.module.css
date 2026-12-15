@@ -3,6 +3,10 @@
   align-items: center;
   display: inline-flex;
   gap: 0.25rem;
+
+  @media screen and (max-width: 52rem) {
+    font-size: var(--text-base);
+  }
 }
 
 .title-icon {

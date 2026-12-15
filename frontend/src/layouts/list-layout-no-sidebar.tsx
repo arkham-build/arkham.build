@@ -75,7 +75,7 @@ export function ListLayoutNoSidebar(props: Props) {
       onClick={onContentClick}
     >
       <PageTitle>{titleString}</PageTitle>
-      <Masthead>
+      <Masthead className={css["masthead"]}>
         {!omitBackButton && (
           <Button onClick={goBack} variant="bare" size="sm">
             <ChevronLeftIcon /> {t("common.back")}
