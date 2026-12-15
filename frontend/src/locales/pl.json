@@ -437,11 +437,11 @@
         "willpower": "Wola"
       },
       "taboo": "Lista tabu",
-      "taboo_chained": "Kosztuje {{xp}} dodatkowego doświadczenia.",
+      "taboo_chained": "Kosztuje o {{xp}} pkt doświadczenia więcej.",
       "taboo_mutated": "Zmutowana",
       "taboo_none": "żadna",
       "taboo_original_text": "Oryginalny tekst karty",
-      "taboo_unchained": "Kosztuje {{xp}} doświadczenia mniej.",
+      "taboo_unchained": "Kosztuje o {{xp}} pkt doświadczenia mniej.",
       "total": "łącznie",
       "trait_few": "Cechy",
       "trait_many": "Cech",
