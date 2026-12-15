@@ -51,13 +51,11 @@ export function LimitedAccessFilter({ id, resolvedDeck }: FilterProps) {
 
   useHotkey("alt+u", () => setShowUnusable(!showUnusable));
 
-  const accessDisabled = locked || showUnusable;
-
   const limitedCheckboxes = groups.map(({ key, label, limit, total }, idx) => (
     <Checkbox
       checked={isShown(key)}
       className={css["option"]}
-      disabled={accessDisabled}
+      disabled={locked}
       id={`limited-access-${idx}`}
       key={key}
       label={
@@ -98,7 +96,7 @@ export function LimitedAccessFilter({ id, resolvedDeck }: FilterProps) {
         {!!groups.length && (
           <Checkbox
             checked={isShown(UNLIMITED_ACCESS_KEY)}
-            disabled={accessDisabled}
+            disabled={locked}
             id="limited-access-unlimited"
             label={t("filters.limited_access.unlimited")}
             onCheckedChange={(val) =>
