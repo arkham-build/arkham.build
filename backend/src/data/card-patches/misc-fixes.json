@@ -8,5 +8,17 @@
     "code": "88045b",
     "faction_code": "neutral",
     "patch": true
+  },
+  {
+    "code": "98007",
+    "errata_date": "2021-06-28",
+    "patch": true
+  },
+  {
+    "code": "98010",
+    "back_flavor": "Visiting psychologist Carolyn Fern's newest patient is Josephine Ruggles, an heiress whose nightmares leave glyph-shaped wounds across her back. Miss Ruggles's case is unusual, even for an institution like Arkham Sanatorium. Her case takes an even stranger turn after she claims to have met Malachi - Carolyn's former patient whose treatment was cut short when he was brutally murdered - in her dreams. When Carolyn uses hypnotherapy to address Josephine's trauma, they find themselves both journeying to a strange place Josephine calls \"the Dreamlands.\"",
+    "errata_date": "2019-04-23",
+    "position": 10,
+    "patch": true
   }
 ]
