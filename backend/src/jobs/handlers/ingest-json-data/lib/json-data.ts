@@ -2,6 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { type JsonDataCard, JsonDataCardSchema } from "@arkham-build/shared";
 import type { z } from "zod";
+import { patchFlavorText } from "../../../../data/card-patches/flavor-text.ts";
 import type { Config } from "../../../../lib/config.ts";
 import type {
   Coded,
@@ -67,7 +68,7 @@ async function readCardDirectory(root: string, optional = false) {
       .map((file) => readSourceData(path.join(root, file), cardDataSchema)),
   );
 
-  return packs.flat();
+  return packs.flat().map(patchFlavorText);
 }
 
 type MetadataOptions<
