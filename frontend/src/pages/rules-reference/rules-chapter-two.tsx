@@ -122,7 +122,7 @@ export function RulesChapterTwo() {
               <p>{t("rules.grimoire.intro_description")}</p>
               <Button
                 as="a"
-                href="https://images-cdn.fantasyflightgames.com/filer_public/5c/c7/5cc79eb6-3d9c-4345-a5f1-27051251a6e4/arkham_grimoire_v11_web.pdf"
+                href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/12/Arkham-Grimoire-v1.2-web.pdf"
                 rel="noreferrer"
                 full
                 target="_blank"
