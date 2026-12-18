@@ -20,5 +20,10 @@
     "errata_date": "2019-04-23",
     "position": 10,
     "patch": true
+  },
+  {
+    "code": "12181",
+    "xp": 0,
+    "patch": true
   }
 ]
