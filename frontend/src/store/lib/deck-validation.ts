@@ -688,6 +688,9 @@ class DeckRequiredCardsValidator implements SlotValidator {
               card.real_name === "Discipline" && this.quantities[card.code] > 0,
           ).length,
         );
+      } else if (code === SPECIAL_CARD_CODES.ON_THE_MEND) {
+        mode = "exact";
+        requiredCount = Math.max(1, this.quantities[code] ?? 0);
       }
 
       const matches =
