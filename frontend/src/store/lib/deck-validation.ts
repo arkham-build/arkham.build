@@ -476,9 +476,10 @@ function validateSlots(
     const card = slotEntry.card;
 
     const isStoryAsset =
-      card.encounter_code &&
-      card.faction_code === "neutral" &&
+      !!card.encounter_code &&
+      card.faction_code !== "mythos" &&
       !isRewardCard(card);
+
     if (isStoryAsset || quantity === 0) {
       continue;
     }
