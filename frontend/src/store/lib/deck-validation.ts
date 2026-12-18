@@ -944,6 +944,7 @@ class DeckOptionsValidator implements SlotValidator {
       const clustered: Record<string, number> = {};
 
       const cards = this.cards.concat(this.signatures);
+
       const quantities = { ...this.quantities, ...this.signatureQuantities };
 
       if (factionCount) {
@@ -964,7 +965,10 @@ class DeckOptionsValidator implements SlotValidator {
       } else if (typeCount) {
         for (const card of cards) {
           clustered[card.type_code] ??= 0;
-          clustered[card.type_code] += quantities[card.code];
+          // Ruling: On the Mend does not count towards skill requirements like Ancestral Knowledge.
+          if (card.code !== SPECIAL_CARD_CODES.ON_THE_MEND) {
+            clustered[card.type_code] += quantities[card.code];
+          }
         }
       } else if (traitCount) {
         for (const card of cards) {
