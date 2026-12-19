@@ -491,7 +491,7 @@ function validateSlots(
       : card;
 
     for (const validator of validators) {
-      validator.add(normalized, quantity);
+      validator.add(normalized, quantity, code);
     }
   }
 
@@ -499,7 +499,7 @@ function validateSlots(
 }
 
 interface SlotValidator {
-  add(card: Card, quantity: number): void;
+  add(card: Card, quantity: number, code: string): void;
   validate(): DeckValidationError[];
 }
 
@@ -520,7 +520,7 @@ class DeckLimitsValidator implements SlotValidator {
     this.eldritchBranded = this.parseBrandedCard(deck);
   }
 
-  add(card: Card, quantity: number) {
+  add(card: Card, quantity: number, code: string) {
     if (card.xp == null) return;
 
     const name = SPECIAL_CARD_CODES.PRECIOUS_MEMENTOS.includes(card.code)
@@ -528,7 +528,7 @@ class DeckLimitsValidator implements SlotValidator {
       : card.real_name;
 
     // some copies of this card might be ignored, e.g. for parallel Agnes and TCU "Ace of Rods".
-    const copies = quantity - (this.ignoreDeckLimitSlots[card.code] ?? 0);
+    const copies = quantity - (this.ignoreDeckLimitSlots[code] ?? 0);
     const limit = this.getCardLimit(card);
 
     this.propertiesByName[name] ??= {
@@ -580,7 +580,9 @@ class DeckLimitsValidator implements SlotValidator {
     }
 
     for (const [code, quantity] of Object.entries(branded)) {
-      if (quantity > 0) return code;
+      if (quantity > 0) {
+        return deck.cards.slots[code]?.card.duplicate_of_code ?? code;
+      }
     }
   }
 }

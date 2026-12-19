@@ -209,6 +209,10 @@ const tests = [
     "invalid: Eldritch Brand with too many copies of an attachment",
     "eldritch_brand_invalid",
   ],
+  [
+    "invalid: Eldritch Brand with too many copies of a reprinted attachment",
+    "eldritch_brand_invalid_duplicate",
+  ],
   // Lily Chen
   [
     "valid: Lily Chen with correct pairs of signatures and weaknesses",
@@ -242,6 +246,10 @@ const tests = [
   ],
   // || Agnes
   ["valid: || Agnes with ignored duplicates", "parallel_agnes"],
+  [
+    "valid: ignored copies of a reprint do not count toward the deck limit",
+    "ignore_deck_limit_duplicate",
+  ],
   ["valid: || Agnes with card over deck_limit", "parallel_agnes_deck_limit"],
   [
     "invalid: || Agnes with card over deck_limit",
