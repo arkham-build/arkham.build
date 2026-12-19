@@ -65,7 +65,12 @@ export function Masthead(props: Props) {
 
   return (
     <header
-      className={cx(className, css["masthead"], invert && css["invert"])}
+      className={cx(
+        className,
+        css["masthead"],
+        invert && css["invert"],
+        isAuthPage && css["borderless"],
+      )}
       id="masthead"
     >
       <div className={css["left"]}>

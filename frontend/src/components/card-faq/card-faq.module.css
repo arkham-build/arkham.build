@@ -34,7 +34,8 @@
   margin-bottom: 0.5rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
-  background-color: var(--palette-2);
+  background-color: var(--palette-1);
+  filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.18));
 }
 
 .question::after,
@@ -42,7 +43,7 @@
   content: "";
   position: absolute;
   bottom: -0.5rem;
-  border-top: 0.5rem solid var(--palette-2);
+  border-top: 0.5rem solid var(--palette-1);
 }
 
 .question {
@@ -81,5 +82,6 @@
 }
 
 .meta .citation {
-  background-color: var(--palette-2);
+  background-color: var(--palette-1);
+  padding: 0.25rem;
 }

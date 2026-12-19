@@ -29,8 +29,8 @@
 
 .item {
   --background-inactive: var(--palette-1);
-  --background-hover: var(--palette-2);
-  --background-active: var(--palette-3);
+  --background-hover: var(--palette-point-five);
+  --background-active: var(--palette-2);
   --color-border: var(--palette-2);
   --active-color: var(--palette-6);
 
@@ -69,6 +69,7 @@
 
   &[data-state="on"] {
     color: var(--active-color);
+    font-weight: 600;
     background: var(--background-active);
     border-right-color: var(--color-border);
   }
