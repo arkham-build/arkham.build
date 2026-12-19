@@ -57,18 +57,19 @@ export function CardFaq(props: Props) {
       {!!faqMarkup?.length && (
         <ul className={css["list"]} {...referenceProps}>
           {faqMarkup.map((item) => (
-            <li key={item.id}>
+            <li className={css["item"]} key={item.id}>
               <div
                 className={css["question"]}
                 // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
                 dangerouslySetInnerHTML={item.questionMarkup}
               />
               <div
+                className={css["ruling"]}
                 // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
                 dangerouslySetInnerHTML={item.rulingMarkup}
               />
-              <p>
-                <Tag size="sm">{item.citation}</Tag>{" "}
+              <p className={css["meta"]}>
+                <Tag size="sm">{item.citation}</Tag>
                 {item.date && <Tag size="sm">{item.date}</Tag>}
               </p>
             </li>
