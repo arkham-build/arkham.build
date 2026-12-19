@@ -73,6 +73,7 @@ export function Editor(props: Props) {
         <TabsList>
           {tabs.map((tab) => (
             <TabsTrigger
+              className={css["editor-tabs-trigger"]}
               key={tab.value}
               data-testid={`editor-tab-${tab.value.toLowerCase()}`}
               value={tab.value}

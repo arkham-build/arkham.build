@@ -49,6 +49,10 @@
   flex: 0 0 auto;
 }
 
+.editor-tabs-trigger {
+  padding-block: 0.375rem;
+}
+
 .editor-tabs > .editor-tabs-content {
   flex: 1 1 auto;
 }
