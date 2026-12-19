@@ -8,5 +8,21 @@
     "code": "88045b",
     "faction_code": "neutral",
     "patch": true
+  },
+  {
+    "code": "98007",
+    "errata_date": "2021-06-28",
+    "patch": true
+  },
+  {
+    "code": "98010",
+    "errata_date": "2019-04-23",
+    "position": 10,
+    "patch": true
+  },
+  {
+    "code": "12181",
+    "xp": 0,
+    "patch": true
   }
 ]
