@@ -9,9 +9,9 @@
   margin-inline: auto;
   max-width: var(--layout-max-width);
   padding-top: var(--safe-area-top);
-  padding-right: max(var(--layout-padding), var(--safe-area-right));
+  padding-right: var(--safe-area-right);
   padding-bottom: var(--layout-safe-area-bottom);
-  padding-left: max(var(--layout-padding), var(--safe-area-left));
+  padding-left: var(--safe-area-left);
 
   overflow: hidden;
   will-change: contents;
@@ -37,6 +37,10 @@
       container-type: inline-size;
     }
   }
+}
+
+.layout .header {
+  padding-inline: var(--layout-padding);
 }
 
 .layout:not(.has-filters) .content {
@@ -65,11 +69,11 @@
 .filters {
   position: relative;
   transform: translateX(0);
-  background: var(--palette-0);
+  background: var(--palette-point-two-five);
   z-index: 2;
   height: 100%;
   border: 1px solid var(--palette-1);
-  border-radius: var(--rounded);
+  border-top: none;
   contain: size layout style;
 
   > :not(.collapse) {
@@ -117,7 +121,8 @@
   max-width: 86.25%;
   top: calc(0.25rem + var(--safe-area-top));
   z-index: 3;
-  background: var(--palette-0);
+  background: var(--palette-point-two-five);
+  border-top: 1px solid var(--palette-1);
   box-shadow: var(--shadow-md);
   &[data-state="open"] {
     transform: translateX(0);
@@ -144,6 +149,11 @@
 .content {
   grid-area: content;
   contain: size layout style;
+  padding-top: 0.5rem;
+
+  @media screen and (max-width: 45rem) {
+    padding-inline: var(--layout-padding);
+  }
 
   &.collapsed-sidebar {
     grid-column-start: sidebar;

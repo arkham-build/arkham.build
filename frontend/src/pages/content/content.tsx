@@ -30,9 +30,9 @@ function Content() {
   const title = t("content.title");
 
   return (
-    <AppLayout title={title}>
+    <AppLayout flush title={title}>
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
+        <TabsList sticky>
           <TabsTrigger value="campaigns">
             {t("content.tabs.campaigns")}
           </TabsTrigger>

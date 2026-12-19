@@ -3,13 +3,20 @@
   top: 0;
   z-index: 1;
   margin-bottom: 0.75rem;
-  background-color: var(--palette-0);
-  border-top-left-radius: var(--rounded);
-  border-top-right-radius: var(--rounded);
+  padding-inline: 0.625rem;
+  background-color: var(--palette-point-two-five);
+}
+
+.chapter-tabs-list {
+  flex-wrap: nowrap;
 }
 
 .chapter-tabs-item {
+  container-type: normal;
+  min-width: 0;
   padding-block: 0.5rem;
+  border-radius: 0;
+  white-space: nowrap;
 }
 
 .sets-header {
@@ -22,7 +29,8 @@
 }
 
 .sets-label {
-  font-weight: 700;
+  color: var(--palette-4);
+  font-weight: 600;
 }
 
 .sets-header select {
@@ -37,6 +45,7 @@
   flex-flow: column nowrap;
   gap: 0.25rem;
   min-height: 0;
+  padding-top: calc(0.5rem + 1px);
   padding-bottom: 0.25rem;
   position: relative;
   font-size: var(--text-sm);
@@ -67,7 +76,6 @@
   color: currentColor;
   text-decoration: none;
   padding: 0.625rem;
-  background-color: var(--palette-0);
   border-radius: var(--rounded);
 
   & :first-child {

@@ -69,8 +69,14 @@ export function CardFaq(props: Props) {
                 dangerouslySetInnerHTML={item.rulingMarkup}
               />
               <p className={css["meta"]}>
-                <Tag size="sm">{item.citation}</Tag>
-                {item.date && <Tag size="sm">{item.date}</Tag>}
+                <Tag className={css["citation"]} size="sm">
+                  {item.citation}
+                </Tag>
+                {item.date && (
+                  <Tag className={css["citation"]} size="sm">
+                    {item.date}
+                  </Tag>
+                )}
               </p>
             </li>
           ))}

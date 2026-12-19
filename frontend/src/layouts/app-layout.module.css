@@ -16,6 +16,11 @@
 
 .main {
   flex: 1 1 auto;
+  padding-top: 0.5rem;
+
+  &.flush {
+    padding-top: 0;
+  }
 }
 
 .footer {

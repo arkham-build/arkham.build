@@ -162,7 +162,7 @@
 .summary.interactive {
   @media (hover: hover) and (pointer: fine) {
     &:not(:hover):not(:focus-within) {
-      border-color: var(--palette-1);
+      border-color: var(--palette-2);
     }
   }
 

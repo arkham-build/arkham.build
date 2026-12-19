@@ -11,14 +11,19 @@
     /** Nord palette: used for dark mode */
     --white: #f3f6f6;
     --nord-0: #2e3440;
-    --nord-1: #3b4252;
+    --nord-point-two-five: color-mix(
+      in srgb,
+      var(--nord-0) 50%,
+      var(--nord-point-five) 50%
+    );
     --nord-point-five: #353b49;
+    --nord-1: #3b4252;
     --nord-2: #434c5e;
     --nord-3: #4c566a;
     --nord-three-point-five: color-mix(
       in srgb,
-      var(--nord-3) 70%,
-      var(--nord-4) 30%
+      var(--nord-3) 45%,
+      var(--nord-4) 55%
     );
     --nord-4: #d8dee9;
     --nord-5: #e5e9f0;
@@ -36,6 +41,11 @@
     /** One light palette: used for light mode */
     --one-light-canvas: #fafafa;
     --one-light-surface-subtle: #f4f4f4;
+    --one-light-surface-faint: color-mix(
+      in srgb,
+      var(--one-light-canvas) 25%,
+      var(--one-light-surface-subtle) 75%
+    );
     --one-light-surface: #ebebec;
     --one-light-border-subtle: #dfdfe0;
     --one-light-border: #c9c9ca;
@@ -122,6 +132,7 @@
 
   html[data-theme="dark"] {
     --palette-0: var(--nord-0);
+    --palette-point-two-five: var(--nord-point-two-five);
     --palette-point-five: var(--nord-point-five);
     --palette-1: var(--nord-1);
     --palette-2: var(--nord-2);
@@ -192,6 +203,7 @@
   html[data-theme="light"] {
     --white: var(--one-light-canvas);
     --palette-0: var(--one-light-canvas);
+    --palette-point-two-five: var(--one-light-surface-faint);
     --palette-point-five: var(--one-light-surface-subtle);
     --palette-1: var(--one-light-surface);
     --palette-2: var(--one-light-border-subtle);

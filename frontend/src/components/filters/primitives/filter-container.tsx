@@ -64,7 +64,8 @@ export function FilterContainer(props: Props) {
           </Button>
         ) : undefined
       }
-      className={cx(className, locked && css["locked"])}
+      className={cx(className, css["filter"], locked && css["locked"])}
+      triggerClassName={css["trigger"]}
       onOpenChange={onOpenChange}
       open={open}
       sub={

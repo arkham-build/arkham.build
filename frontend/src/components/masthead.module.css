@@ -6,6 +6,7 @@
   gap: 0.5rem;
   padding: 0.75rem 0;
   height: calc(1.5rem + var(--icon-3xl));
+  border-bottom: 1px solid var(--palette-2);
 }
 
 @media (max-width: 52rem) {
@@ -16,6 +17,7 @@
 
 .masthead.invert {
   color: var(--color-inverted);
+  border-color: transparent;
 }
 
 .left {

@@ -187,7 +187,7 @@ export function Decklist(props: Props) {
         </ToggleGroup>
         <Popover placement="bottom-start">
           <PopoverTrigger asChild>
-            <Button iconOnly size="sm" variant="bare">
+            <Button rounded="xl" size="sm" variant="bare">
               <SortDescIcon /> {t("lists.nav.sort")}
             </Button>
           </PopoverTrigger>
@@ -215,7 +215,12 @@ export function Decklist(props: Props) {
               </ToggleGroupItem>
             </ToggleGroup>
             {checklistMode && checkedCardQuantities.size > 0 && (
-              <Button onClick={onChecklistClear} size="xs" variant="bare">
+              <Button
+                onClick={onChecklistClear}
+                rounded="xl"
+                size="xs"
+                variant="bare"
+              >
                 {t("common.clear")}
               </Button>
             )}

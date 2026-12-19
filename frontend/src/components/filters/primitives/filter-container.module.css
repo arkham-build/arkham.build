@@ -1,3 +1,37 @@
+.filter {
+  padding: 0.675rem 0;
+  border: none;
+  border-radius: 0;
+}
+
+.filter + .filter {
+  margin-top: 0;
+  border-top: 1px solid var(--palette-1);
+}
+
+.trigger > :first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.trigger h4 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.trigger button {
+  color: var(--palette-4);
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  color: var(--palette-6);
+}
+
 .title-container {
   display: inline-flex;
   justify-content: space-between;

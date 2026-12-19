@@ -110,19 +110,19 @@ export function SetTree({
         value={chapterTab}
         onValueChange={(value) => onChapterTabChange(value as ChapterTab)}
       >
-        <TabsList>
+        <TabsList className={css["chapter-tabs-list"]}>
           <TabsTrigger className={css["chapter-tabs-item"]} value="all">
-            {t("filters.all")}
+            <span>{t("filters.all")}</span>
           </TabsTrigger>
           <TabsTrigger className={css["chapter-tabs-item"]} value="1">
-            {t("settings.collection.chapter", { number: 1 })}
+            <span>{t("settings.collection.chapter", { number: 1 })}</span>
           </TabsTrigger>
           <TabsTrigger className={css["chapter-tabs-item"]} value="2">
-            {t("settings.collection.chapter", { number: 2 })}
+            <span>{t("settings.collection.chapter", { number: 2 })}</span>
           </TabsTrigger>
           {hasFanMadeCycles && (
             <TabsTrigger className={css["chapter-tabs-item"]} value="fan-made">
-              {t("fan_made_content.short_title")}
+              <span>{t("fan_made_content.short_title")}</span>
             </TabsTrigger>
           )}
         </TabsList>

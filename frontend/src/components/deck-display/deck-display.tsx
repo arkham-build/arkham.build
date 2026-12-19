@@ -39,6 +39,7 @@ import {
 } from "../ui/modal";
 import { Plane } from "../ui/plane";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import { Tag } from "../ui/tag";
 import { useTabUrlState } from "../ui/tabs.hooks";
 import { useToast } from "../ui/toast.hooks";
 import { DefaultTooltip } from "../ui/tooltip";
@@ -97,7 +98,10 @@ export function DeckDisplay(props: DeckDisplayProps) {
 
   const titleNode = (
     <h1 data-testid="view-title">
-      {deck.name} <small>{deck.version}</small>
+      {deck.name}{" "}
+      <Tag className={css["version"]} size="xs">
+        {deck.version}
+      </Tag>
     </h1>
   );
 

@@ -63,6 +63,7 @@ type ListProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
   className?: string;
   ref?: Ref<HTMLDivElement>;
+  sticky?: boolean;
   style?: CSSProperties;
   vertical?: boolean;
 };
@@ -72,6 +73,7 @@ export function TabsList({
   className,
   onKeyDown,
   ref,
+  sticky,
   vertical,
   ...rest
 }: ListProps) {
@@ -101,7 +103,12 @@ export function TabsList({
     <div
       {...rest}
       aria-orientation={vertical ? "vertical" : "horizontal"}
-      className={cx(css["list"], vertical && css["vertical"], className)}
+      className={cx(
+        css["list"],
+        sticky && css["sticky"],
+        vertical && css["vertical"],
+        className,
+      )}
       data-testid="tabs-list"
       onKeyDown={handleKeyDown}
       ref={ref}

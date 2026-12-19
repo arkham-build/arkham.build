@@ -22,9 +22,9 @@ function RulesReference() {
   }, [onTabChangeUrl]);
 
   return (
-    <AppLayout title={t("rules.title")}>
+    <AppLayout flush title={t("rules.title")}>
       <Tabs value={activeTab} onValueChange={onTabChange}>
-        <TabsList>
+        <TabsList sticky>
           <TabsTrigger value="chapter_1" onTabChange={onTabChange}>
             {t("settings.collection.chapter", { number: 1 })}
           </TabsTrigger>

@@ -1,5 +1,5 @@
 .editor {
-  padding: 0.25rem;
+  padding: 0.5rem 0.25rem 0.25rem;
   height: 100%;
   display: flex;
   flex-flow: column nowrap;

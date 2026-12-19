@@ -12,6 +12,7 @@
 
 .title {
   font-size: var(--text-2xl);
+  padding-top: 0.5rem;
 }
 
 .results {

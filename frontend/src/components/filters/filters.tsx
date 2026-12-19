@@ -1,4 +1,4 @@
-import { FilterXIcon } from "lucide-react";
+import { RotateCcwIcon } from "lucide-react";
 import { Fragment } from "react/jsx-runtime";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
@@ -107,7 +107,7 @@ export function Filters(props: Props) {
             size="sm"
             variant="bare"
           >
-            <FilterXIcon /> {t("common.reset")}
+            <RotateCcwIcon /> {t("common.reset")}
           </Button>
         </HotkeyTooltip>
       </div>
