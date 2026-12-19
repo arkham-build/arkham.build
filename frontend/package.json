@@ -54,6 +54,6 @@
     "@vitejs/plugin-react": "6.1.2",
     "autoprefixer": "10.6.1",
     "oxc-transform-react": "0.152.0",
-    "vite": "8.3.5"
+    "vite": "8.4.4"
   }
 }
