@@ -11,6 +11,8 @@ import deckResponse from "../../fixtures/stubs/get_deck.json" with { type: "json
 
 import metadataResponse from "../../fixtures/stubs/metadata.json" with { type: "json" };
 
+import sealedDeckResponse from "../../fixtures/stubs/sealed_deck_pbg_limited_season1.json" with { type: "json" };
+
 export async function mockApiCalls(page: Page) {
   const apiUrl = process.env.VITE_API_URL ?? "https://api.arkham.build";
 
@@ -72,6 +74,12 @@ export async function mockApiCalls(page: Page) {
       const json = deckResponse;
       await route.fulfill({ json });
     }),
+    page.route(
+      `${apiUrl}/v2/public/sealed-deck/pbg-limited-season1`,
+      async (route) => {
+        await route.fulfill({ json: sealedDeckResponse });
+      },
+    ),
     page.route("https://fan-made-project-mock.example.com", async (route) => {
       const json = fanMadeInvestigatorProject;
       await route.fulfill({ json });

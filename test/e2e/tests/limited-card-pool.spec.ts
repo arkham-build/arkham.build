@@ -325,6 +325,36 @@ test.describe("environments", () => {
 });
 
 test.describe("sealed deck", () => {
+  test("create a deck from a sealed pool investigator", async ({ page }) => {
+    await page.goto("/sealed-deck/pbg-limited-season1");
+
+    await fillSearch(page, "beguile");
+    await expect(page.getByTestId("listcard-10010")).toBeVisible();
+    await fillSearch(page, "machete");
+    await expect(page.getByTestId("cardlist-count").first()).toContainText(
+      "0 cards",
+    );
+
+    await fillSearch(page, "roland banks");
+    await page
+      .getByTestId("listcard-01001")
+      .getByTestId("create-choose-investigator")
+      .click();
+
+    await expect(page).toHaveURL(
+      /\/deck\/create\/01001\?sealed_deck_id=pbg-limited-season1/,
+    );
+    await expect(page.getByTestId("sealed-deck-field")).toContainText(
+      "pbg-limited-season1",
+    );
+
+    await page.getByTestId("create-save").click();
+    await fillSearch(page, "thorough inquiry");
+    await expect(page.getByTestId("listcard-10048")).toBeVisible();
+    await fillSearch(page, "machete");
+    await expect(page.getByTestId("listcard-01020")).not.toBeVisible();
+  });
+
   test("can create sealed deck", async ({ page }) => {
     await page.goto("/deck/create/01001");
     await uploadSealedDeck(page);
