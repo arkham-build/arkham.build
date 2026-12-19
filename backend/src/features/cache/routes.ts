@@ -29,7 +29,7 @@ import {
 
 const router = new Hono<HonoEnv>();
 
-const METADATA_VERSION = 5;
+const METADATA_VERSION = 6;
 
 const responseCaches = new WeakMap<Database, Map<string, ResponseCacheEntry>>();
 
