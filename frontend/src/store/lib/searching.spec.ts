@@ -3,7 +3,7 @@ import type { StoreApi } from "zustand";
 import { getMockStore } from "@/test/get-mock-store";
 import type { StoreState } from "../slices";
 import type { Search } from "../slices/lists.types";
-import { applySearch } from "./searching";
+import { applySearch, prepareSearchContent } from "./searching";
 
 describe("searching", () => {
   let store: StoreApi<StoreState>;
@@ -63,6 +63,53 @@ describe("searching", () => {
       const search = makeSearch(abbreviation, { includeName: true });
       expect(applySearch(search, [card], state.metadata)).toEqual([card]);
     }
+  });
+
+  describe("card id shortcut", () => {
+    it("matches only the card with that id", () => {
+      const { cards } = store.getState().metadata;
+      const candidates = [cards["01001"], cards["01145"], cards["09536"]];
+
+      expect(
+        applySearch(makeSearch("01001"), candidates, store.getState().metadata),
+      ).toEqual([cards["01001"]]);
+    });
+
+    it("matches the front of a linked back", () => {
+      const { cards } = store.getState().metadata;
+      const candidates = [cards["01001"], cards["09536"], cards["09536b"]];
+
+      expect(
+        applySearch(
+          makeSearch("09536b"),
+          candidates,
+          store.getState().metadata,
+        ),
+      ).toEqual([cards["09536"], cards["09536b"]]);
+    });
+  });
+
+  describe("non-english locales", () => {
+    const labels = { victory: "Sieg", vengeance: "Rache" };
+
+    function searchTranslatedCard(value: string) {
+      const { metadata } = store.getState();
+      const card = { ...metadata.cards["01145"], name: "Die Rache wartet" };
+      const fields = makeSearch(value, { includeName: true });
+      const content = prepareSearchContent(
+        [card],
+        metadata,
+        fields,
+        "de",
+        labels,
+      );
+      return applySearch(fields, [card], metadata, content).length;
+    }
+
+    it("matches both the translated and the english name", () => {
+      expect(searchTranslatedCard("Rache wartet")).toBe(1);
+      expect(searchTranslatedCard("Vengeance Awaits")).toBe(1);
+    });
   });
 });
 
