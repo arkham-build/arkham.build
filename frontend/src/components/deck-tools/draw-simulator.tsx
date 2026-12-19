@@ -72,7 +72,11 @@ export function DrawSimulator(props: Props) {
   }, [deck]);
 
   return (
-    <Plane className={css["container"]} as="article">
+    <Plane
+      className={css["container"]}
+      as="article"
+      data-testid="draw-simulator"
+    >
       <header className={css["header"]}>
         <h4 className={cx(css["title"])}>
           <ShuffleIcon /> {t("draw_simulator.title")}
@@ -135,7 +139,7 @@ export function DrawSimulator(props: Props) {
         </Button>
       </nav>
       {!isEmpty(state.drawn) && (
-        <ol className={css["drawn"]}>
+        <ol className={css["drawn"]} data-testid="draw-simulator-drawn">
           {state.drawn.map((code, index) => {
             if (!deck.cards.slots[code]) return null;
             return (
@@ -168,7 +172,11 @@ function AncestralKnowledgeButton(props: AncestralKnowledgeButtonProps) {
   return (
     <Popover clickDisabled placement="bottom-start">
       <PopoverTrigger asChild>
-        <Button size="sm" onClick={onClick}>
+        <Button
+          data-testid="draw-simulator-ancestral-knowledge"
+          onClick={onClick}
+          size="sm"
+        >
           {locked && <LockIcon className={css["ancestral-knowledge-locked"]} />}
           {displayAttribute(card, "name")}{" "}
           <span className={css["ancestral-knowledge-count"]}>
@@ -179,7 +187,10 @@ function AncestralKnowledgeButton(props: AncestralKnowledgeButtonProps) {
       {!!attachedSkills.length && (
         <PopoverContent>
           <Plane className={css["ancestral-knowledge-popover"]}>
-            <ol className={css["ancestral-knowledge-cards"]}>
+            <ol
+              className={css["ancestral-knowledge-cards"]}
+              data-testid="draw-simulator-ancestral-knowledge-cards"
+            >
               {attachedSkills.map((skill, index) => (
                 <ListCard
                   as="li"

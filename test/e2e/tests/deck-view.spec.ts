@@ -1,4 +1,4 @@
-import test, { expect, type Page } from "@playwright/test";
+import test, { expect, type Locator, type Page } from "@playwright/test";
 import {
   defaultScreenshotMask,
   importDeck,
@@ -17,6 +17,20 @@ async function importStandardDeck(page: Page) {
   const deckNode = page.getByTestId("collection-deck");
   await deckNode.click();
   await expect(page).toHaveURL(/\/deck\/view/);
+}
+
+async function drawAllCards(simulator: Locator) {
+  const drawn = simulator
+    .getByTestId("draw-simulator-drawn")
+    .locator(":scope > li");
+
+  let count = 0;
+  while (true) {
+    await simulator.getByRole("button", { name: "5", exact: true }).click();
+    const next = await drawn.count();
+    if (next === count) return count;
+    count = next;
+  }
 }
 
 function prepareScreenshot(page: Page) {
@@ -490,6 +504,28 @@ test.describe("deck view", () => {
     await page.getByRole("tab", { name: "Tools" }).click();
 
     await expect(page.getByTestId("limited-card-group")).toBeVisible();
+  });
+
+  test("attach skills with ancestral knowledge in the draw simulator", async ({
+    page,
+  }) => {
+    await importDeckFromFile(page, "validation/ancestral_knowledge.json", {
+      navigate: "view",
+    });
+    await page.getByRole("tab", { name: "Tools" }).click();
+
+    const simulator = page.getByTestId("draw-simulator");
+    const drawableCount = await drawAllCards(simulator);
+    await simulator.getByRole("button", { name: "Reset" }).click();
+
+    await simulator.getByTestId("draw-simulator-ancestral-knowledge").click();
+    await expect(
+      page
+        .getByTestId("draw-simulator-ancestral-knowledge-cards")
+        .locator(":scope > li"),
+    ).toHaveCount(5);
+
+    expect(await drawAllCards(simulator)).toBe(drawableCount - 5);
   });
 
   test("mixed parallel sides in modal", async ({ page }) => {
