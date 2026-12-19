@@ -35,7 +35,7 @@
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   background-color: var(--palette-1);
-  filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
 }
 
 .question::after,
