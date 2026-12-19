@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { fillSearch } from "./actions";
 import { mockApiCalls } from "./mocks";
@@ -67,5 +69,30 @@ test.describe("card list", () => {
 
     await expect(front).toBeVisible();
     await expect(back).toHaveCount(0);
+  });
+
+  test("import a deck by pasting it", async ({ context, page }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+    const deckJson = await readFile(
+      path.join(
+        import.meta.dirname,
+        "../../fixtures/decks/validation/base_case.json",
+      ),
+      "utf8",
+    );
+    const deckName = JSON.parse(deckJson).name;
+
+    await expect(page.getByTestId("collection-create-deck")).toBeVisible();
+    await expect(page.getByTestId("collection-deck")).toHaveCount(0);
+
+    await page.evaluate(
+      (text) => navigator.clipboard.writeText(text),
+      deckJson,
+    );
+    await page.keyboard.press("ControlOrMeta+V");
+
+    await expect(page.getByTestId(`collection-deck-${deckName}`)).toBeVisible();
+    await expect(page.getByTestId("collection-deck")).toHaveCount(1);
   });
 });
