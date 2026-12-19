@@ -136,7 +136,11 @@ export function CollectionSettings(props: Props) {
         id="collection"
       >
         {cyclesByChapter.map(([chapter, cycles]) => (
-          <div className={css["chapter"]} key={chapter}>
+          <div
+            className={css["chapter"]}
+            data-testid={`collection-chapter-${chapter}`}
+            key={chapter}
+          >
             <div className={css["chapter-header"]}>
               <h3 className={css["chapter-title"]}>
                 {t("settings.collection.chapter", {
@@ -188,7 +192,10 @@ export function CollectionSettings(props: Props) {
                           />
                         )}
                       </div>
-                      <ol className={css["packs"]}>
+                      <ol
+                        className={css["packs"]}
+                        data-testid={`collection-cycle-${cycle.code}-reprint-packs`}
+                      >
                         {cycle.reprintPacks.map((pack) => (
                           <CollectionPack
                             canEdit={canEdit}
@@ -218,7 +225,10 @@ export function CollectionSettings(props: Props) {
                         )}
                       </div>
                     )}
-                    <ol className={css["packs"]}>
+                    <ol
+                      className={css["packs"]}
+                      data-testid={`collection-cycle-${cycle.code}-packs`}
+                    >
                       {cycle.packs.map((pack) => (
                         <CollectionPack
                           canEdit={canEdit}

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import versionsResponse from "../../fixtures/stubs/data_version.json" with { type: "json" };
 import metadataResponse from "../../fixtures/stubs/metadata.json" with { type: "json" };
 import { fillSearch, importDeckFromFile } from "./actions";
@@ -7,6 +7,19 @@ import { mockApiCalls } from "./mocks";
 test.beforeEach(async ({ page }) => {
   await mockApiCalls(page);
 });
+
+async function expectAllPacksChecked(packs: Locator, checked: boolean) {
+  await expect(packs.first()).toBeVisible();
+  for (const pack of await packs.all()) {
+    await expect(pack).toBeChecked({ checked });
+  }
+}
+
+function readCheckedStates(packs: Locator) {
+  return packs.evaluateAll((inputs) =>
+    inputs.map((input) => (input as HTMLInputElement).checked),
+  );
+}
 
 test.describe("settings", () => {
   test("restores the language when the card data request times out", async ({
@@ -118,6 +131,44 @@ test.describe("settings", () => {
     await expect(
       page.locator("div").filter({ hasText: /^Ownership$/ }),
     ).not.toBeVisible();
+  });
+
+  test("select and clear all packs of a collection chapter", async ({
+    page,
+  }) => {
+    await page.goto("/settings?tab=collection");
+
+    const packs = page
+      .getByTestId("collection-chapter-2")
+      .getByRole("checkbox");
+
+    await page.getByTestId("collection-chapter-2-select").click();
+    await expectAllPacksChecked(packs, true);
+
+    await page.getByTestId("collection-chapter-2-clear").click();
+    await expectAllPacksChecked(packs, false);
+  });
+
+  test("select and clear all packs of a collection cycle", async ({ page }) => {
+    await page.goto("/settings?tab=collection");
+
+    const packs = page
+      .getByTestId("collection-cycle-dwl-packs")
+      .getByRole("checkbox");
+    const reprintPacks = page
+      .getByTestId("collection-cycle-dwl-reprint-packs")
+      .getByRole("checkbox");
+
+    await expect(reprintPacks.first()).toBeVisible();
+    const reprintStates = await readCheckedStates(reprintPacks);
+
+    await page.getByTestId("collection-cycle-dwl-clear").click();
+    await expectAllPacksChecked(packs, false);
+
+    await page.getByTestId("collection-cycle-dwl-select").click();
+    await expectAllPacksChecked(packs, true);
+
+    expect(await readCheckedStates(reprintPacks)).toEqual(reprintStates);
   });
 
   test("update default taboo", async ({ page }) => {

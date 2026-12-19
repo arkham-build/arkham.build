@@ -10,12 +10,14 @@ type Props = {
 
 export function CollectionCycleActions(props: Props) {
   const { cycleCode, onToggleCycle, reprint } = props;
+  const testId = `collection-cycle-${cycleCode}${reprint ? "-reprint" : ""}`;
 
   return (
     <div className={css["cycle-actions"]}>
       <Button
         data-cycle={cycleCode}
         data-reprint={reprint ? "true" : "false"}
+        data-testid={`${testId}-select`}
         data-val={1}
         onClick={onToggleCycle}
         iconOnly
@@ -28,6 +30,7 @@ export function CollectionCycleActions(props: Props) {
         data-cycle={cycleCode}
         data-val={0}
         data-reprint={reprint ? "true" : "false"}
+        data-testid={`${testId}-clear`}
         onClick={onToggleCycle}
         iconOnly
         type="button"

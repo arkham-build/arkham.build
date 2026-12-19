@@ -14,6 +14,7 @@ export function CollectionChapterActions(props: Props) {
     <div className={css["cycle-actions"]}>
       <Button
         data-chapter={chapter}
+        data-testid={`collection-chapter-${chapter}-select`}
         data-val={1}
         onClick={onToggleChapter}
         iconOnly
@@ -25,6 +26,7 @@ export function CollectionChapterActions(props: Props) {
       </Button>
       <Button
         data-chapter={chapter}
+        data-testid={`collection-chapter-${chapter}-clear`}
         data-val={0}
         onClick={onToggleChapter}
         iconOnly
