@@ -137,7 +137,13 @@ export function CardScanControlled(props: Props) {
       data-testid="card-scan"
       data-component="card-scan"
     >
-      <div className={css["scan-front"]} data-testid="card-scan" ref={scanRef}>
+      <div
+        className={css["scan-front"]}
+        data-testid="card-scan"
+        aria-hidden={flipped}
+        inert={flipped}
+        ref={scanRef}
+      >
         <CardScanInner
           alt={t("card_view.scan", { code: imageCode })}
           draggable={draggable}
@@ -148,7 +154,12 @@ export function CardScanControlled(props: Props) {
       </div>
       {!preventFlip && (
         <>
-          <div className={css["scan-back"]} ref={scanRef}>
+          <div
+            aria-hidden={!flipped}
+            className={css["scan-back"]}
+            inert={!flipped}
+            ref={scanRef}
+          >
             {backType === "card" ? (
               <CardScanInner
                 alt={t("card_view.scan", { code: reverseImageCode })}
