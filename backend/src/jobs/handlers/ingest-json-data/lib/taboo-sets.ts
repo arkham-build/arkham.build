@@ -42,6 +42,8 @@ function tabooSetName(id: number) {
       return "2.4";
     case 10:
       return "2.5";
+    case 11:
+      return "Grimoire v1.2";
     default:
       return "x.x";
   }

@@ -20,6 +20,7 @@ import { formatDeckImport } from "../lib/deck-io";
 import { buildCacheFromDecks } from "../lib/fan-made-content";
 import { mappedByCode, mappedById } from "../lib/metadata-utils";
 import { isSyncedStorageProvider, settlePersistedSync } from "../lib/sync";
+import { addInheritedTaboos } from "../lib/taboo-inheritance";
 import { dehydrate, hydrate } from "../persist";
 import type { StoreState } from ".";
 import type { AppSlice } from "./app.types";
@@ -170,6 +171,8 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
         delete metadata.encounterSets[code];
       }
     }
+
+    addInheritedTaboos(metadata.taboos, metadataResponse.taboo_set);
 
     set((prev) => {
       const merged = mergeInitialState(prev, persistedState, overrides);
