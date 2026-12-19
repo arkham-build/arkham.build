@@ -45,6 +45,7 @@
   height: 0.5rem;
   fill: var(--color-primary);
   stroke: none;
+  translate: 0 0.075em;
 }
 
 .locked {

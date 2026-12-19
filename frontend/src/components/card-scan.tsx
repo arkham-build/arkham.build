@@ -84,7 +84,7 @@ export function CardScanControlled(props: Props) {
       : backType;
 
   const tabooSetId =
-    card.taboo_set_id && card.taboo_set_id <= 10
+    card.taboo_set_id && card.taboo_set_id <= 11
       ? card.taboo_set_id
       : undefined;
 
