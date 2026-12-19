@@ -20,6 +20,7 @@ import {
   cardLimit,
 } from "@/utils/card-utils";
 import { displayPackName } from "@/utils/formatting";
+import { lookupTaboo } from "../taboo-inheritance";
 import type {
   FieldDescriptor,
   FieldLookup,
@@ -542,7 +543,7 @@ const fieldDefinitions: FieldDefinition[] = [
       (card, { metadata }) => {
         const tabooSetNames = Object.values(metadata.tabooSets)
           .filter((tabooSet) =>
-            Boolean(metadata.taboos[`${card.code}-${tabooSet.id}`]),
+            Boolean(lookupTaboo(metadata, card.code, tabooSet.id)),
           )
           .map((tabooSet) => tabooSet.name);
 

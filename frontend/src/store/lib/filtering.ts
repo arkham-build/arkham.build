@@ -30,6 +30,7 @@ import type { Filter } from "@/utils/fp";
 import { and, not, notUnless, or } from "@/utils/fp";
 import { isEmpty } from "@/utils/is-empty";
 import { range } from "@/utils/range";
+import { lookupTaboo } from "./taboo-inheritance";
 import type {
   AssetFilter,
   CostFilter,
@@ -854,7 +855,7 @@ export function filterSubtypes(filter: SubtypeFilter) {
  */
 
 export function filterTabooSet(tabooSetId: number, metadata: Metadata) {
-  return (card: Card) => !!metadata.taboos[`${card.code}-${tabooSetId}`];
+  return (card: Card) => !!lookupTaboo(metadata, card.code, tabooSetId);
 }
 
 /**

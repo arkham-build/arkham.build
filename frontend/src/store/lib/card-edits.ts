@@ -6,6 +6,7 @@ import {
   splitMultiValue,
 } from "@/utils/card-utils";
 import i18n from "@/utils/i18n";
+import { lookupTaboo } from "./taboo-inheritance";
 import type { Customizations } from "./types";
 
 type Insert = {
@@ -201,7 +202,7 @@ export function applyTaboo(
 ): Card {
   if (!tabooSetId) return card;
 
-  const taboo = metadata.taboos[`${card.code}-${tabooSetId}`];
+  const taboo = lookupTaboo(metadata, card.code, tabooSetId);
   if (!taboo) return card;
 
   const nextCard: Card = { ...card };
