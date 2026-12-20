@@ -6,6 +6,7 @@ import {
   DicesIcon,
   EllipsisIcon,
   ExternalLinkIcon,
+  FolderInputIcon,
   ImportIcon,
   PencilIcon,
   ShareIcon,
@@ -17,6 +18,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link, useLocation, useSearch } from "wouter";
 import { DeckConflictPanel } from "@/components/deck-conflict/deck-conflict-panel";
 import { DeckInvestigator } from "@/components/deck-investigator/deck-investigator";
+import { MoveDecksDialog } from "@/components/folders/move-decks-dialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { DropdownButton, DropdownMenu } from "@/components/ui/dropdown-menu";
@@ -127,6 +129,7 @@ function SidebarActions(props: {
   const toast = useToast();
 
   const [actionsOpen, setActionsOpen] = useState(false);
+  const [moveOpen, setMoveOpen] = useState(false);
 
   const hasSyncConflict = useStore((state) =>
     selectDeckHasConflict(state, deck.id),
@@ -390,6 +393,17 @@ function SidebarActions(props: {
                         </DropdownButton>
                       ))}
                     <DropdownButton
+                      data-testid="view-move"
+                      disabled={isReadOnly}
+                      onClick={() => {
+                        setActionsOpen(false);
+                        setMoveOpen(true);
+                      }}
+                    >
+                      <FolderInputIcon />
+                      {t("deck.actions.move")}
+                    </DropdownButton>
+                    <DropdownButton
                       data-testid="view-archive"
                       hotkey="cmd+a"
                       onClick={toggleArchived}
@@ -459,6 +473,11 @@ function SidebarActions(props: {
             </DialogContent>
           )}
         </Dialog>
+        <MoveDecksDialog
+          deckIds={[deck.id]}
+          onOpenChange={setMoveOpen}
+          open={moveOpen}
+        />
       </div>
     </>
   );

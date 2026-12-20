@@ -869,6 +869,7 @@
         "edit_short": "편집",
         "export_json": "JSON 형태로 파일 내보내기",
         "export_text": "텍스트 형태로 파일 내보내기",
+        "move": "Move to folder",
         "unarchive": "덱 보관해제",
         "upgrade": "덱 향상",
         "upgrade_short": "향상"

@@ -866,6 +866,7 @@
         "edit_short": "Редактирование",
         "export_json": "Экспортировать JSON",
         "export_text": "Экспортировать текст",
+        "move": "Move to folder",
         "unarchive": "Разархивировать",
         "upgrade": "Улучшить колоду",
         "upgrade_short": "Улучшение"

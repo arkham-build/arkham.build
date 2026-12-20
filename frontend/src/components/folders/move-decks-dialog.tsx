@@ -1,10 +1,9 @@
 import { FOLDER_NAME_MAX_LENGTH, type Id } from "@arkham-build/shared";
-import { FolderInputIcon, FolderPlusIcon, FolderXIcon } from "lucide-react";
+import { FolderPlusIcon, FolderXIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderIcon } from "@/components/folders/folder-icon";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
   DefaultModalContent,
@@ -19,7 +18,8 @@ import { selectFolderTree } from "@/store/selectors/deck-collection";
 import { useHttpClient } from "@/store/services/http-client.context";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
-import css from "./deck-selection-move.module.css";
+import { FolderIcon } from "./folder-icon";
+import css from "./move-decks-dialog.module.css";
 
 const FOLDER_COLORS = [
   { faction: "neutral", value: "var(--palette-1)" },
@@ -44,24 +44,26 @@ type MoveOption = {
 
 type Props = {
   deckIds: Id[];
+  onMoved?: () => void;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
 };
 
-export function DeckSelectionMove({ deckIds }: Props) {
+export function MoveDecksDialog(props: Props) {
+  const { deckIds, onMoved, onOpenChange, open } = props;
+
   const { t } = useTranslation();
   const toast = useToast();
   const client = useHttpClient();
 
-  const [open, setOpen] = useState(false);
-
   const setDecksFolder = useStore((state) => state.setDecksFolder);
-  const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
 
   const moveTo = async (folderId: string | null) => {
-    setOpen(false);
+    onOpenChange(false);
 
     try {
       await setDecksFolder(client, deckIds, folderId);
-      setAllDecksSelected(false);
+      onMoved?.();
     } catch (err) {
       toast.show({
         children: t("deck_collection.selection.move_error", {
@@ -73,19 +75,9 @@ export function DeckSelectionMove({ deckIds }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          data-testid="collection-selection-move"
-          size="sm"
-          variant="bare"
-        >
-          <FolderInputIcon />
-          {t("deck_collection.selection.move")}
-        </Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <Modal data-testid="collection-move-modal">
+        <Modal data-testid="move-decks-modal">
           <ModalInner size="28rem">
             <ModalActions />
             <DefaultModalContent
@@ -169,7 +161,7 @@ function MoveDecksForm({
                 css["folder"],
                 option.value === NEW_FOLDER && css["new"],
               )}
-              data-testid={`collection-move-folder-${option.label}`}
+              data-testid={`move-decks-folder-${option.label}`}
               style={{ "--folder-color": option.color } as React.CSSProperties}
             >
               <input
@@ -240,7 +232,7 @@ function MoveDecksForm({
       )}
 
       <Button
-        data-testid="collection-move-submit"
+        data-testid="move-decks-submit"
         disabled={target === undefined}
         type="submit"
         variant="primary"

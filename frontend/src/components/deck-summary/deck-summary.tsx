@@ -5,9 +5,11 @@ import {
   CircleAlertIcon,
   CircleQuestionMarkIcon,
   CopyIcon,
+  FolderInputIcon,
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import type { DeckValidationResult } from "@/store/lib/deck-validation";
@@ -26,6 +28,7 @@ import {
   SealedDeckTag,
 } from "../deck-tags/deck-tags";
 import { FolderTag } from "../folders/folder-tag";
+import { MoveDecksDialog } from "../folders/move-decks-dialog";
 import { Button } from "../ui/button";
 import { CopyToClipboard } from "../ui/copy-to-clipboard";
 import { DefaultTooltip } from "../ui/tooltip";
@@ -175,6 +178,13 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
     toggleArchived();
   };
 
+  const [moveOpen, setMoveOpen] = useState(false);
+
+  const onMove = (evt: React.MouseEvent) => {
+    cancelEvent(evt);
+    setMoveOpen(true);
+  };
+
   return (
     <nav className={css["quick-actions"]}>
       <Link href={`/deck/edit/${deck.id}`} asChild>
@@ -209,6 +219,20 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
       >
         {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
       </Button>
+      <Button
+        aria-label={t("deck.actions.move")}
+        className={css["quick-action"]}
+        iconOnly
+        onClick={onMove}
+        tooltip={t("deck.actions.move")}
+      >
+        <FolderInputIcon />
+      </Button>
+      <MoveDecksDialog
+        deckIds={[deck.id]}
+        onOpenChange={setMoveOpen}
+        open={moveOpen}
+      />
       <Button
         className={css["quick-action"]}
         iconOnly

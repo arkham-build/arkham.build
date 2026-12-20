@@ -883,6 +883,7 @@
         "edit_short": "Bearbeiten",
         "export_json": "Deck als JSON exportieren",
         "export_text": "Deck als Text exportieren",
+        "move": "Move to folder",
         "unarchive": "Deck wiederherstellen",
         "upgrade": "Deck verbessern",
         "upgrade_short": "Verbessern"

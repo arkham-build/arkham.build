@@ -860,6 +860,7 @@
         "edit_short": "编辑",
         "export_json": "导出JSON",
         "export_text": "导出文本",
+        "move": "Move to folder",
         "unarchive": "取消归档卡组",
         "upgrade": "升级卡组",
         "upgrade_short": "升级"

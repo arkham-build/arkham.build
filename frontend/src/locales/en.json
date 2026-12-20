@@ -894,6 +894,7 @@
         "edit_short": "Edit",
         "export_json": "Export JSON",
         "export_text": "Export text",
+        "move": "Move to folder",
         "unarchive": "Unarchive deck",
         "upgrade": "Upgrade deck",
         "upgrade_short": "Upgrade"

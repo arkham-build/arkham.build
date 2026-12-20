@@ -762,6 +762,7 @@
         "edit_short": "Modifier",
         "export_json": "Exporter le JSON",
         "export_text": "Exporter le texte",
+        "move": "Move to folder",
         "unarchive": "Désarchiver le deck",
         "upgrade": "Améliorer le deck",
         "upgrade_short": "Améliorer"

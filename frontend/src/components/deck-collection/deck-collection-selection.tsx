@@ -1,6 +1,8 @@
 import { FloatingPortal } from "@floating-ui/react";
-import { ListChecksIcon, Trash2Icon } from "lucide-react";
+import { FolderInputIcon, ListChecksIcon, Trash2Icon } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { MoveDecksDialog } from "@/components/folders/move-decks-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/components/ui/toast.hooks";
@@ -13,7 +15,6 @@ import {
   selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
 import css from "./deck-collection-selection.module.css";
-import { DeckSelectionMove } from "./deck-selection-move";
 
 export function DeckSelectionToggle() {
   const { t } = useTranslation();
@@ -72,7 +73,10 @@ export function DeckSelectionActions() {
   const { t } = useTranslation();
   const toast = useToast();
 
+  const [moveOpen, setMoveOpen] = useState(false);
+
   const selectedDeckIds = useStore(selectSelectedDeckIds);
+  const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
   const deleteDecksMutation = useDeleteDecksMutation();
 
   if (!selectedDeckIds.length) return null;
@@ -118,8 +122,22 @@ export function DeckSelectionActions() {
           <Trash2Icon />
           {t("deck_collection.selection.delete")}
         </Button>
-        <DeckSelectionMove deckIds={selectedDeckIds} />
+        <Button
+          data-testid="collection-selection-move"
+          onClick={() => setMoveOpen(true)}
+          size="sm"
+          variant="bare"
+        >
+          <FolderInputIcon />
+          {t("deck_collection.selection.move")}
+        </Button>
       </div>
+      <MoveDecksDialog
+        deckIds={selectedDeckIds}
+        onMoved={() => setAllDecksSelected(false)}
+        onOpenChange={setMoveOpen}
+        open={moveOpen}
+      />
     </FloatingPortal>
   );
 }

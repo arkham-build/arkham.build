@@ -848,6 +848,7 @@
         "edit_short": "編輯",
         "export_json": "匯出JSON",
         "export_text": "匯出文字",
+        "move": "Move to folder",
         "unarchive": "取消歸檔牌組",
         "upgrade": "升級牌組",
         "upgrade_short": "升級"

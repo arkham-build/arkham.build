@@ -742,6 +742,7 @@
         "edit_short": "Editar",
         "export_json": "Exportar JSON",
         "export_text": "Exportar texto",
+        "move": "Move to folder",
         "unarchive": "Desarchivar mazo",
         "upgrade": "Mejorar mazo (XP)",
         "upgrade_short": "Mejorar (XP)"
