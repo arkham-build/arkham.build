@@ -1,6 +1,11 @@
 .textarea {
   display: block;
-  resize: none;
-  min-height: 0;
-  overflow: hidden;
+}
+
+@supports (field-sizing: content) {
+  .textarea {
+    field-sizing: content;
+    resize: none;
+    min-height: calc(3lh + 0.75rem + 2px);
+  }
 }
