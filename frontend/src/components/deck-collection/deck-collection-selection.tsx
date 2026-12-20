@@ -90,9 +90,9 @@ export function DeckSelectionActions() {
         }),
         variant: "error",
       });
-    } finally {
-      toast.dismiss(toastId);
     }
+
+    toast.dismiss(toastId);
   };
 
   return (
