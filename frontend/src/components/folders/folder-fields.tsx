@@ -22,23 +22,6 @@ export function FolderFields(props: Props) {
 
   const defaultColor = folder?.color ?? DEFAULT_FOLDER_COLOR;
 
-  const renderSwatch = (label: string, value: string) => (
-    <label
-      className={css["swatch"]}
-      key={value}
-      style={{ "--folder-color": value } as React.CSSProperties}
-    >
-      <input
-        aria-label={label}
-        className="sr-only"
-        defaultChecked={value === defaultColor}
-        name="color"
-        type="radio"
-        value={value}
-      />
-    </label>
-  );
-
   return (
     <div className={css["fields"]}>
       <Field full>
@@ -75,9 +58,22 @@ export function FolderFields(props: Props) {
           {t("deck_collection.folder.color")}
         </legend>
         <div className={css["palette"]}>
-          {FOLDER_COLORS.flat().map(({ label, value }) =>
-            renderSwatch(label, value),
-          )}
+          {FOLDER_COLORS.map(({ label, value }) => (
+            <label
+              className={css["swatch"]}
+              key={value}
+              style={{ "--folder-color": value } as React.CSSProperties}
+            >
+              <input
+                aria-label={label}
+                className="sr-only"
+                defaultChecked={value === defaultColor}
+                name="color"
+                type="radio"
+                value={value}
+              />
+            </label>
+          ))}
         </div>
       </fieldset>
     </div>

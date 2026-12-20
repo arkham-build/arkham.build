@@ -37,23 +37,6 @@ function getInitialUIState(): DeckCollectionState {
   };
 }
 
-function withFilteredSelection(
-  state: StoreState,
-  deckCollection: DeckCollectionState,
-): Pick<StoreState, "deckCollection"> {
-  const { selection } = deckCollection;
-  const { deckOrder } = selectDecksDisplayList({ ...state, deckCollection });
-
-  const deckIds: Record<string, true> = {};
-  for (const id of deckOrder) {
-    if (selection.deckIds[id]) deckIds[id] = true;
-  }
-
-  return {
-    deckCollection: { ...deckCollection, selection: { ...selection, deckIds } },
-  };
-}
-
 export const createDeckCollectionSlice: StateCreator<
   StoreState,
   [],
@@ -66,10 +49,12 @@ export const createDeckCollectionSlice: StateCreator<
       const filterValues = structuredClone(state.deckCollection.filters);
       filterValues[type] = value;
 
-      return withFilteredSelection(state, {
-        ...state.deckCollection,
-        filters: filterValues,
-      });
+      return {
+        deckCollection: {
+          ...state.deckCollection,
+          filters: filterValues,
+        },
+      };
     });
   },
 
@@ -97,11 +82,13 @@ export const createDeckCollectionSlice: StateCreator<
   resetDeckFilter(filter) {
     set((state) => {
       const initialState = getInitialUIState().filters[filter];
-      return withFilteredSelection(state, {
-        ...state.deckCollection,
-        open: { ...state.deckCollection.open },
-        filters: { ...state.deckCollection.filters, [filter]: initialState },
-      });
+      return {
+        deckCollection: {
+          ...state.deckCollection,
+          open: { ...state.deckCollection.open },
+          filters: { ...state.deckCollection.filters, [filter]: initialState },
+        },
+      };
     });
   },
 

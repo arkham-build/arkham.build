@@ -1,7 +1,6 @@
 import {
   ChevronDownIcon,
   ChevronRightIcon,
-  FolderInputIcon,
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
@@ -13,7 +12,6 @@ import type { Folder } from "@/store/slices/data.types";
 import { cx } from "@/utils/cx";
 import { EditFolderDialog } from "../folders/edit-folder-dialog";
 import { FolderIcon } from "../folders/folder-icon";
-import { MoveFolderDialog } from "../folders/move-folder-dialog";
 import { Button } from "../ui/button";
 import { useToast } from "../ui/toast.hooks";
 import css from "./deck-collection-folder.module.css";
@@ -34,7 +32,6 @@ export function DeckCollectionFolder(props: Props) {
   const client = useHttpClient();
 
   const [editOpen, setEditOpen] = useState(false);
-  const [moveOpen, setMoveOpen] = useState(false);
 
   const toggleFolderExpanded = useStore((state) => state.toggleFolderExpanded);
   const deleteFolder = useStore((state) => state.deleteFolder);
@@ -92,15 +89,6 @@ export function DeckCollectionFolder(props: Props) {
             <PencilIcon />
           </Button>
           <Button
-            aria-label={t("deck.actions.move")}
-            data-testid="folder-action-move"
-            iconOnly
-            onClick={() => setMoveOpen(true)}
-            tooltip={t("deck.actions.move")}
-          >
-            <FolderInputIcon />
-          </Button>
-          <Button
             aria-label={t("deck_collection.folder.delete")}
             data-testid="folder-action-delete"
             iconOnly
@@ -113,11 +101,6 @@ export function DeckCollectionFolder(props: Props) {
             folder={folder}
             onOpenChange={setEditOpen}
             open={editOpen}
-          />
-          <MoveFolderDialog
-            folder={folder}
-            onOpenChange={setMoveOpen}
-            open={moveOpen}
           />
         </span>
       )}

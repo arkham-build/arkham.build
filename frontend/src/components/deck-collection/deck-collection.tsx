@@ -32,8 +32,8 @@ import {
 import { useStore } from "@/store";
 import {
   type DecklistEntry,
-  selectDeckSelectionActive,
   selectDecksDisplayList,
+  selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
 import { ARCHIVE_FOLDER_ID, ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
 import {
@@ -65,7 +65,9 @@ export function DeckCollection() {
 
   const deckCollection = useStore(selectDecksDisplayList);
 
-  const selecting = useStore(selectDeckSelectionActive);
+  const selecting = useStore(
+    (state) => selectSelectedDeckIds(state).length > 0,
+  );
 
   const importDecksMutation = useImportFromFilesMutation();
   const deleteAllDecksMutation = useDeleteAllDecksMutation();

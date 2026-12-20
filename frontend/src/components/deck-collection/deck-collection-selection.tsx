@@ -19,10 +19,7 @@ import css from "./deck-collection-selection.module.css";
 export function DeckCollectionSelectionBar() {
   const { t } = useTranslation();
 
-  const selectionState = useStore((state) =>
-    selectDeckRangeSelectionState(state),
-  );
-  const selectedCount = useStore(selectSelectedDeckIds).length;
+  const selectionState = useStore(selectDeckRangeSelectionState);
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
 
   return (
@@ -34,22 +31,6 @@ export function DeckCollectionSelectionBar() {
         label={t("deck_collection.selection.select_all")}
         onCheckedChange={setAllDecksSelected}
       />
-      <div className={css["summary"]}>
-        <span className={css["count"]}>
-          {t("deck_collection.selection.count", { count: selectedCount })}
-        </span>
-        <Button
-          aria-label={t("deck_collection.selection.clear")}
-          data-testid="collection-selection-clear"
-          iconOnly
-          onClick={() => setAllDecksSelected(false)}
-          size="sm"
-          tooltip={t("deck_collection.selection.clear")}
-          variant="bare"
-        >
-          <XIcon />
-        </Button>
-      </div>
     </div>
   );
 }
@@ -65,10 +46,8 @@ export function DeckSelectionActions() {
   const deleteDecksMutation = useDeleteDecksMutation();
 
   useHotkey("escape", () => setAllDecksSelected(false), {
-    disabled: moveOpen || !selectedDeckIds.length,
+    disabled: moveOpen,
   });
-
-  if (!selectedDeckIds.length) return null;
 
   const onDelete = async () => {
     const count = selectedDeckIds.length;

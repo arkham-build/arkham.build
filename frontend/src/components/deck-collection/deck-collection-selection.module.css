@@ -3,20 +3,8 @@
   margin-bottom: -0.625rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
   padding-inline: var(--scrollbar-padding);
   user-select: none;
-}
-
-.summary {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.count {
-  font-size: var(--text-sm);
 }
 
 .entry-checkbox {
@@ -33,7 +21,6 @@
   bottom: 1.5rem;
   left: 50%;
   translate: -50% 0;
-  z-index: 10;
   display: flex;
   align-items: center;
   gap: 0.25rem;

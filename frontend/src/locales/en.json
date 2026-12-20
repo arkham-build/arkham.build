@@ -1014,12 +1014,9 @@
         "delete_error": "Failed to delete folder: {{error}}",
         "edit": "Edit folder",
         "edit_error": "Failed to update folder: {{error}}",
-        "move_error": "Failed to move folder: {{error}}",
-        "move_title": "Move \"{{name}}\"",
         "name": "Name",
         "parent": "Parent folder",
-        "save": "Save",
-        "top_level": "Top level"
+        "save": "Save"
       },
       "import": "Import",
       "import_arkhamdb": "Import from ArkhamDB",

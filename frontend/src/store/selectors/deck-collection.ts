@@ -614,30 +614,7 @@ export const selectSelectedDeckIds = createSelector(
   ({ deckOrder }, deckIds) => deckOrder.filter((id) => deckIds[id]),
 );
 
-export function selectDeckSelectionActive(state: StoreState) {
-  return selectSelectedDeckIds(state).length > 0;
-}
-
 export type FolderTreeItem = { depth: number; folder: Folder };
-
-export function excludeFolderSubtree(
-  tree: FolderTreeItem[],
-  folderId: Folder["id"],
-) {
-  const result: FolderTreeItem[] = [];
-  let excludedDepth = Number.POSITIVE_INFINITY;
-
-  for (const item of tree) {
-    if (item.depth > excludedDepth) continue;
-
-    excludedDepth =
-      item.folder.id === folderId ? item.depth : Number.POSITIVE_INFINITY;
-
-    if (excludedDepth === Number.POSITIVE_INFINITY) result.push(item);
-  }
-
-  return result;
-}
 
 export const selectFolderTree = createSelector(
   (state: StoreState) => state.data.folders,
