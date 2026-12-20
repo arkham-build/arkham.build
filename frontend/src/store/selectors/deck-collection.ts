@@ -424,18 +424,25 @@ const selectDecksSortingFunc = createSelector(
 
 type DecklistEntry = DeckEntry | FolderEntry;
 
+// Range [start, end) of the decks in `deckOrder` that the entry contains.
+type DeckOrderRange = [number, number];
+
 type DeckEntry = {
   deck: DeckSummary;
+  deckRange: DeckOrderRange;
   depth: number;
   folder?: Folder;
+  key: string;
   type: "deck";
 };
 
 type FolderEntry = {
   count: number;
+  deckRange: DeckOrderRange;
   depth: number;
   expanded: boolean;
   folder: Folder;
+  key: string;
   type: "folder";
 };
 
@@ -481,12 +488,30 @@ export const selectDecksDisplayList = createSelector(
     }
 
     const sorted: DecklistEntry[] = [];
+    const deckOrder: DeckSummary["id"][] = [];
 
     const rootFolders = Object.values(resolvedFolders)
       .filter(
         (folder) => !folder.parent_id || !resolvedFolders[folder.parent_id],
       )
       .sort((a, b) => collator.compare(a.name, b.name));
+
+    const makeDeckEntry = (
+      deck: DeckSummary,
+      depth: number,
+      folder?: Folder,
+    ): DeckEntry => {
+      deckOrder.push(deck.id);
+
+      return {
+        deck,
+        deckRange: [deckOrder.length - 1, deckOrder.length],
+        depth,
+        folder,
+        key: `deck:${deck.id}`,
+        type: "deck",
+      };
+    };
 
     const traverse = (folder: Folder, depth: number) => {
       const expanded = expandedFolders[folder.id] ?? false;
@@ -496,30 +521,28 @@ export const selectDecksDisplayList = createSelector(
         .filter((childFolder): childFolder is Folder => childFolder != null)
         .sort((a, b) => collator.compare(a.name, b.name));
 
-      sorted.push({
+      const folderEntry: FolderEntry = {
         count: decksInFolder.length,
+        deckRange: [deckOrder.length, deckOrder.length],
         expanded,
         folder,
         depth,
+        key: `folder:${folder.id}`,
         type: "folder",
-      });
+      };
+
+      sorted.push(folderEntry);
 
       for (const childFolder of childFolders) {
         traverse(childFolder, depth + 1);
       }
 
-      if (!expanded) {
-        return;
+      for (const deck of [...decksInFolder].sort(sorting)) {
+        const deckEntry = makeDeckEntry(deck, depth + 1, folder);
+        if (expanded) sorted.push(deckEntry);
       }
 
-      for (const deck of [...decksInFolder].sort(sorting)) {
-        sorted.push({
-          deck,
-          depth: depth + 1,
-          folder,
-          type: "deck",
-        });
-      }
+      folderEntry.deckRange[1] = deckOrder.length;
     };
 
     for (const folder of rootFolders) {
@@ -527,10 +550,11 @@ export const selectDecksDisplayList = createSelector(
     }
 
     for (const deck of uncategorizedDecks.sort(sorting)) {
-      sorted.push({ deck, depth: 0, type: "deck" });
+      sorted.push(makeDeckEntry(deck, 0));
     }
 
     return {
+      deckOrder,
       entries: sorted,
       total: filteredDecks.total,
       deckCount: filteredDecks.decks.length,
@@ -568,3 +592,23 @@ export const selectDeckFilterChanges = createSelector(
   selectProviderChanges,
   (...changes) => changes.some((c) => c),
 );
+
+export function selectDeckRangeSelectionState(
+  state: StoreState,
+  range?: DeckOrderRange,
+) {
+  const { deckOrder } = selectDecksDisplayList(state);
+  const { deckIds } = state.deckCollection.selection;
+
+  const ids = range ? deckOrder.slice(range[0], range[1]) : deckOrder;
+  const selectedCount = ids.filter((id) => deckIds[id]).length;
+
+  if (!selectedCount) return "unchecked";
+  return selectedCount === ids.length ? "checked" : "indeterminate";
+}
+
+export function selectSelectedDeckCount(state: StoreState) {
+  const { deckOrder } = selectDecksDisplayList(state);
+  const { deckIds } = state.deckCollection.selection;
+  return deckOrder.filter((id) => deckIds[id]).length;
+}
