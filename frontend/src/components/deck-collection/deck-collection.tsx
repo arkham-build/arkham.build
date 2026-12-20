@@ -46,6 +46,7 @@ import { DeckCollectionFolder } from "./deck-collection-folder";
 import { DeckCollectionImport } from "./deck-collection-import";
 import {
   DeckCollectionSelectionBar,
+  DeckSelectionActions,
   EntrySelectCheckbox,
 } from "./deck-collection-selection";
 
@@ -302,6 +303,7 @@ export function DeckCollection() {
           </figure>
         </div>
       )}
+      {selecting && <DeckSelectionActions />}
     </div>
   );
 }

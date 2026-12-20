@@ -985,6 +985,12 @@
       "search_placeholder": "덱 탐색하기...",
       "selection": {
         "count": "{{count}} selected",
+        "delete": "Delete",
+        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
+        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
+        "delete_error": "Failed to delete decks: {{error}}",
+        "delete_loading_one": "Deleting {{count}} deck...",
+        "delete_loading_other": "Deleting {{count}} decks...",
         "select_all": "Select all",
         "toggle": "Select decks"
       },

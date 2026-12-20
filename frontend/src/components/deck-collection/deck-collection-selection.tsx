@@ -1,11 +1,16 @@
-import { ListChecksIcon } from "lucide-react";
+import { FloatingPortal } from "@floating-ui/react";
+import { ListChecksIcon, Trash2Icon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useToast } from "@/components/ui/toast.hooks";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useDeleteDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
+import { FLOATING_PORTAL_ID } from "@/utils/constants";
 import {
   selectDeckRangeSelectionState,
-  selectSelectedDeckCount,
+  selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
 import css from "./deck-collection-selection.module.css";
 
@@ -43,7 +48,7 @@ export function DeckCollectionSelectionBar() {
   const selectionState = useStore((state) =>
     selectDeckRangeSelectionState(state),
   );
-  const selectedCount = useStore(selectSelectedDeckCount);
+  const selectedCount = useStore(selectSelectedDeckIds).length;
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
 
   return (
@@ -59,6 +64,61 @@ export function DeckCollectionSelectionBar() {
         {t("deck_collection.selection.count", { count: selectedCount })}
       </span>
     </div>
+  );
+}
+
+export function DeckSelectionActions() {
+  const { t } = useTranslation();
+  const toast = useToast();
+
+  const selectedDeckIds = useStore(selectSelectedDeckIds);
+  const deleteDecksMutation = useDeleteDecksMutation();
+
+  if (!selectedDeckIds.length) return null;
+
+  const onDelete = async () => {
+    const count = selectedDeckIds.length;
+    if (!confirm(t("deck_collection.selection.delete_confirm", { count }))) {
+      return;
+    }
+
+    const toastId = toast.show({
+      children: t("deck_collection.selection.delete_loading", { count }),
+      variant: "loading",
+    });
+
+    try {
+      await deleteDecksMutation.mutateAsync(selectedDeckIds);
+    } catch (err) {
+      toast.show({
+        children: t("deck_collection.selection.delete_error", {
+          error: (err as Error).message,
+        }),
+        variant: "error",
+      });
+    } finally {
+      toast.dismiss(toastId);
+    }
+  };
+
+  return (
+    <FloatingPortal id={FLOATING_PORTAL_ID}>
+      <div
+        className={css["actions"]}
+        data-testid="collection-selection-actions"
+      >
+        <Button
+          data-testid="collection-selection-delete"
+          disabled={deleteDecksMutation.isPending}
+          onClick={onDelete}
+          size="sm"
+          variant="bare"
+        >
+          <Trash2Icon />
+          {t("deck_collection.selection.delete")}
+        </Button>
+      </div>
+    </FloatingPortal>
   );
 }
 

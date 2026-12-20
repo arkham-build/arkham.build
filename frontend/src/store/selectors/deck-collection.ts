@@ -607,8 +607,8 @@ export function selectDeckRangeSelectionState(
   return selectedCount === ids.length ? "checked" : "indeterminate";
 }
 
-export function selectSelectedDeckCount(state: StoreState) {
-  const { deckOrder } = selectDecksDisplayList(state);
-  const { deckIds } = state.deckCollection.selection;
-  return deckOrder.filter((id) => deckIds[id]).length;
-}
+export const selectSelectedDeckIds = createSelector(
+  selectDecksDisplayList,
+  (state: StoreState) => state.deckCollection.selection.deckIds,
+  ({ deckOrder }, deckIds) => deckOrder.filter((id) => deckIds[id]),
+);

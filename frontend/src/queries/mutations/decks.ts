@@ -59,6 +59,20 @@ export function useDeleteDeckMutation() {
   });
 }
 
+export function useDeleteDecksMutation() {
+  const client = useHttpClient();
+  const deleteDeck = useStore((state) => state.deleteDeck);
+
+  return useMutation({
+    mutationKey: ["decks", "delete-many"],
+    mutationFn: async (deckIds: Id[]) => {
+      for (const deckId of deckIds) {
+        await deleteDeck(client, deckId);
+      }
+    },
+  });
+}
+
 export function useDeleteUpgradeMutation() {
   const client = useHttpClient();
   const deleteUpgrade = useStore((state) => state.deleteUpgrade);
