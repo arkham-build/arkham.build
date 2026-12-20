@@ -981,6 +981,11 @@
       "import_loading": "正在导入卡组...",
       "more_filters": "更多筛选条件",
       "search_placeholder": "搜索卡组...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "按字母顺序 (A -> Z)",
         "alphabetical_desc": "按字母顺序 (Z -> A)",

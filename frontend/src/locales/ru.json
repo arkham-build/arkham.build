@@ -982,6 +982,11 @@
       "import_loading": "Импорт…",
       "more_filters": "Показать фильтры",
       "search_placeholder": "Поиск по колодам",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "По алфавиту (А -> Я)",
         "alphabetical_desc": "По алфавиту (Я -> А)",

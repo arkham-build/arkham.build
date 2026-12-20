@@ -17,6 +17,7 @@ import { SearchInput } from "../ui/search-input";
 import { DeckCardsFilter } from "./deck-cards-filter";
 import css from "./deck-collection-filters.module.css";
 import { DeckPropertiesFilter } from "./deck-properties-filter";
+import { DeckSelectionToggle } from "./deck-collection-selection";
 import { DeckProviderFilter } from "./deck-provider-filter";
 import { DeckSortingOptions } from "./deck-sorting-options";
 import { DeckTagsFilter } from "./deck-tags-filter";
@@ -106,10 +107,9 @@ export function DeckCollectionFilters(props: Props) {
           </PopoverContent>
         </Popover>
       </div>
-      <DeckSortingOptions
-        filteredCount={filteredCount}
-        totalCount={totalCount}
-      />
+      <DeckSortingOptions filteredCount={filteredCount} totalCount={totalCount}>
+        <DeckSelectionToggle />
+      </DeckSortingOptions>
     </section>
   );
 }

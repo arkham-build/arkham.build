@@ -962,6 +962,11 @@
       "import_loading": "正在匯入牌組...",
       "more_filters": "更多篩選條件",
       "search_placeholder": "搜尋牌組...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "按字母順序 (A -> Z)",
         "alphabetical_desc": "按字母順序 (Z -> A)",

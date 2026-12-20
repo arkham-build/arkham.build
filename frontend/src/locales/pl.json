@@ -1029,6 +1029,11 @@
       "import_loading": "Importowanie talii...",
       "more_filters": "Więcej filtrów",
       "search_placeholder": "Szukaj talii...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "Alfabetycznie (A -> Z)",
         "alphabetical_desc": "Alfabetycznie (Z -> A)",

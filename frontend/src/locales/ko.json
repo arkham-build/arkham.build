@@ -983,6 +983,11 @@
       "import_loading": "덱 가져오는 중...",
       "more_filters": "더 많은 필터",
       "search_placeholder": "덱 탐색하기...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "알파벳 순서 (A -> Z)",
         "alphabetical_desc": "알파벳 역순 (Z -> A)",

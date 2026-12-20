@@ -842,6 +842,11 @@
       "import_json": "Importar desde un archivo JSON",
       "more_filters": "Más filtros",
       "search_placeholder": "Buscar mazos...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "Alfabético (A -> Z)",
         "alphabetical_desc": "Alfabético (Z -> A)",

@@ -1008,6 +1008,11 @@
       "import_loading": "Importando baralho...",
       "more_filters": "Mais filtros",
       "search_placeholder": "Buscar baralhos...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "Alfabética (A -> Z)",
         "alphabetical_desc": "Alfabética (Z -> A)",

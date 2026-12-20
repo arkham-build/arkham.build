@@ -37,12 +37,17 @@ import {
   createAuthRedirectPath,
   getCurrentLocalPath,
 } from "@/utils/navigation-returns";
+import { cx } from "@/utils/cx";
 import { useHotkey } from "@/utils/use-hotkey";
 import { Notice } from "../ui/notice";
 import css from "./deck-collection.module.css";
 import { DeckCollectionFilters } from "./deck-collection-filters";
 import { DeckCollectionFolder } from "./deck-collection-folder";
 import { DeckCollectionImport } from "./deck-collection-import";
+import {
+  DeckCollectionSelectionBar,
+  EntrySelectCheckbox,
+} from "./deck-collection-selection";
 
 export function DeckCollection() {
   const { t } = useTranslation();
@@ -54,6 +59,11 @@ export function DeckCollection() {
   const toast = useToast();
 
   const deckCollection = useStore(selectDecksDisplayList);
+
+  const selectionActive = useStore(
+    (state) => state.deckCollection.selection.active,
+  );
+  const selecting = selectionActive && deckCollection.total > 1;
 
   const importDecksMutation = useImportFromFilesMutation();
   const deleteAllDecksMutation = useDeleteAllDecksMutation();
@@ -129,7 +139,7 @@ export function DeckCollection() {
   useHotkey("n", onNewDeck);
 
   return (
-    <div className={css["container"]}>
+    <div className={cx(css["container"], selecting && css["selecting"])}>
       <input
         className="sr-only"
         accept="application/json"
@@ -200,6 +210,7 @@ export function DeckCollection() {
           />
         </div>
       )}
+      {selecting && <DeckCollectionSelectionBar />}
       {deckCollection.total ? (
         <Scroller
           className={css["scroller"]}
@@ -217,31 +228,49 @@ export function DeckCollection() {
             totalCount={deckCollection.total}
             skipAnimationFrameInResizeObserver
             itemContent={(_, entry) => (
-              <div
-                key={entry.type === "deck" ? entry.deck.id : entry.folder.id}
-                className={css["collection-entry"]}
-                style={
-                  {
-                    "--depth": entry.depth,
-                    "--folder-color": entry.folder?.color,
-                  } as React.CSSProperties
-                }
-              >
-                {entry.type === "folder" && (
-                  <DeckCollectionFolder
-                    count={entry.count}
-                    expanded={entry.expanded}
-                    folder={entry.folder}
+              <div key={entry.key} className={css["collection-entry"]}>
+                {selecting && (
+                  <EntrySelectCheckbox
+                    className={
+                      entry.type === "deck"
+                        ? css["select-deck"]
+                        : css["select-folder"]
+                    }
+                    deckRange={entry.deckRange}
+                    entryKey={entry.key}
+                    label={
+                      entry.type === "deck"
+                        ? entry.deck.name
+                        : entry.folder.name
+                    }
                   />
                 )}
-                {entry.type === "deck" && (
-                  <DeckCollectionDeckEntry
-                    deck={entry.deck}
-                    deleteDeck={deleteDeck}
-                    depth={entry.depth}
-                    duplicateDeck={duplicateDeck}
-                  />
-                )}
+                <div
+                  className={css["entry-content"]}
+                  inert={selecting && entry.type === "deck"}
+                  style={
+                    {
+                      "--depth": entry.depth,
+                      "--folder-color": entry.folder?.color,
+                    } as React.CSSProperties
+                  }
+                >
+                  {entry.type === "folder" && (
+                    <DeckCollectionFolder
+                      count={entry.count}
+                      expanded={entry.expanded}
+                      folder={entry.folder}
+                    />
+                  )}
+                  {entry.type === "deck" && (
+                    <DeckCollectionDeckEntry
+                      deck={entry.deck}
+                      deleteDeck={deleteDeck}
+                      depth={entry.depth}
+                      duplicateDeck={duplicateDeck}
+                    />
+                  )}
+                </div>
               </div>
             )}
           />

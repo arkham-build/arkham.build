@@ -880,6 +880,11 @@
       "import_loading": "Importation du deck...",
       "more_filters": "Plus de filtres",
       "search_placeholder": "Rechercher dans les decks...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "Alphabétique (A → Z)",
         "alphabetical_desc": "Alphabétique (Z → A)",

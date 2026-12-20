@@ -1014,6 +1014,11 @@
       "import_loading": "Importing deck...",
       "more_filters": "More filters",
       "search_placeholder": "Search decks...",
+      "selection": {
+        "count": "{{count}} selected",
+        "select_all": "Select all",
+        "toggle": "Select decks"
+      },
       "sorting": {
         "alphabetical_asc": "Alphabetical (A -> Z)",
         "alphabetical_desc": "Alphabetical (Z -> A)",
