@@ -44,8 +44,6 @@
 }
 
 .deck-select {
-  --entry-checkbox-size: 1.125rem;
-
   margin-left: 0.3125rem;
   margin-right: auto;
 }

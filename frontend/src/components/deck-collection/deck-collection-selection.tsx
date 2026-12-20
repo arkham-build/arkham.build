@@ -101,6 +101,22 @@ export function DeckSelectionActions() {
         className={css["actions"]}
         data-testid="collection-selection-actions"
       >
+        <div className={css["actions-count"]}>
+          {t("deck_collection.selection.count", {
+            count: selectedDeckIds.length,
+          })}
+          <Button
+            aria-label={t("deck_collection.selection.clear")}
+            data-testid="collection-selection-actions-clear"
+            iconOnly
+            onClick={() => setAllDecksSelected(false)}
+            size="sm"
+            tooltip={t("deck_collection.selection.clear")}
+            variant="bare"
+          >
+            <XIcon />
+          </Button>
+        </div>
         <Button
           data-testid="collection-selection-delete"
           disabled={deleteDecksMutation.isPending}

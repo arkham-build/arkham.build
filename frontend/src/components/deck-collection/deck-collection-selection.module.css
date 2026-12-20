@@ -19,7 +19,7 @@
 }
 
 .entry-checkbox {
-  --checkbox-size: var(--entry-checkbox-size, 1rem);
+  --checkbox-size: 1.125rem;
 
   justify-content: center;
   width: 100%;
@@ -46,6 +46,17 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+.actions-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.5rem 0.25rem;
+  margin-right: 0.25rem;
+  border-right: 1px solid var(--palette-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
 @keyframes actions-enter {
