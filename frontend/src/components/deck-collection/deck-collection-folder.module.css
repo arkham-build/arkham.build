@@ -96,6 +96,13 @@
   text-shadow: none;
 }
 
+@supports (color: contrast-color(red)) {
+  .folder {
+    color: contrast-color(var(--folder-color));
+    text-shadow: none;
+  }
+}
+
 .count {
   font-size: var(--text-xs);
 }

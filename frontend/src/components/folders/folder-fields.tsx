@@ -5,16 +5,8 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
 import type { FolderTreeItem } from "@/store/selectors/deck-collection";
 import type { Folder } from "@/store/slices/data.types";
+import { DEFAULT_FOLDER_COLOR, FOLDER_COLORS } from "./folder-colors";
 import css from "./folder-fields.module.css";
-
-const FOLDER_COLORS = [
-  { faction: "neutral", value: "var(--palette-1)" },
-  { faction: "guardian", value: "var(--guardian-dark)" },
-  { faction: "seeker", value: "var(--seeker-dark)" },
-  { faction: "rogue", value: "var(--rogue-dark)" },
-  { faction: "mystic", value: "var(--mystic-dark)" },
-  { faction: "survivor", value: "var(--survivor-dark)" },
-];
 
 type Props = {
   defaultParentId?: string;
@@ -27,6 +19,25 @@ export function FolderFields(props: Props) {
 
   const { t } = useTranslation();
   const fieldId = useId();
+
+  const defaultColor = folder?.color ?? DEFAULT_FOLDER_COLOR;
+
+  const renderSwatch = (label: string, value: string) => (
+    <label
+      className={css["swatch"]}
+      key={value}
+      style={{ "--folder-color": value } as React.CSSProperties}
+    >
+      <input
+        aria-label={label}
+        className="sr-only"
+        defaultChecked={value === defaultColor}
+        name="color"
+        type="radio"
+        value={value}
+      />
+    </label>
+  );
 
   return (
     <div className={css["fields"]}>
@@ -63,22 +74,11 @@ export function FolderFields(props: Props) {
         <legend className={css["colors-legend"]}>
           {t("deck_collection.folder.color")}
         </legend>
-        {FOLDER_COLORS.map(({ faction, value }, index) => (
-          <label
-            className={css["swatch"]}
-            key={value}
-            style={{ "--folder-color": value } as React.CSSProperties}
-          >
-            <input
-              aria-label={t(`common.factions.${faction}`)}
-              className="sr-only"
-              defaultChecked={folder ? folder.color === value : index === 0}
-              name="color"
-              type="radio"
-              value={value}
-            />
-          </label>
-        ))}
+        <div className={css["palette"]}>
+          {FOLDER_COLORS.flat().map(({ label, value }) =>
+            renderSwatch(label, value),
+          )}
+        </div>
       </fieldset>
     </div>
   );

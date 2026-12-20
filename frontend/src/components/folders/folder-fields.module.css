@@ -6,7 +6,7 @@
 
 .colors {
   display: flex;
-  flex-flow: row wrap;
+  flex-flow: column nowrap;
   gap: 0.5rem;
   border: 0;
   padding: 0;
@@ -19,9 +19,23 @@
   font-size: var(--text-sm);
 }
 
+.palette {
+  display: grid;
+  grid-auto-columns: minmax(0, 1.25rem);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  gap: 0.25rem;
+
+  & .swatch {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
 .swatch {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: var(--rounded-full);
   border: 1px solid var(--palette-3);
   background: var(--folder-color);
@@ -29,11 +43,11 @@
 
   &:has(input:checked) {
     outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline-offset: 1px;
   }
 
   &:has(input:focus-visible) {
     outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    outline-offset: 1px;
   }
 }

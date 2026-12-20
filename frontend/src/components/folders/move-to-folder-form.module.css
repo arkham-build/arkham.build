@@ -60,3 +60,9 @@
   border-radius: var(--rounded);
   background: var(--palette-point-five);
 }
+
+@supports (color: contrast-color(red)) {
+  .folder {
+    color: contrast-color(var(--folder-color, var(--palette-0)));
+  }
+}
