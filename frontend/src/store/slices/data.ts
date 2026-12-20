@@ -122,6 +122,42 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
     return id;
   },
 
+  async updateFolder(client, folderId, changes) {
+    set((state) => ({
+      data: {
+        ...state.data,
+        folders: {
+          ...state.data.folders,
+          [folderId]: { ...state.data.folders[folderId], ...changes },
+        },
+      },
+    }));
+
+    await persistFolderState(get, client);
+  },
+
+  async deleteFolder(client, folderId) {
+    set((state) => {
+      const folders = { ...state.data.folders };
+      delete folders[folderId];
+
+      for (const [id, folder] of Object.entries(folders)) {
+        if (folder.parent_id === folderId) {
+          folders[id] = { ...folder, parent_id: undefined };
+        }
+      }
+
+      const deckFolders = { ...state.data.deckFolders };
+      for (const [deckId, id] of Object.entries(deckFolders)) {
+        if (id === folderId) delete deckFolders[deckId];
+      }
+
+      return { data: { ...state.data, folders, deckFolders } };
+    });
+
+    await persistFolderState(get, client);
+  },
+
   async setDecksFolder(client, deckIds, folderId) {
     set((state) => {
       if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {

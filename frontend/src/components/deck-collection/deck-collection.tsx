@@ -35,7 +35,7 @@ import {
   selectDeckSelectionActive,
   selectDecksDisplayList,
 } from "@/store/selectors/deck-collection";
-import { ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
+import { ARCHIVE_FOLDER_ID, ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
 import {
   createAuthRedirectPath,
   getCurrentLocalPath,
@@ -223,6 +223,7 @@ export function DeckCollection() {
           type="hover"
         >
           <Virtuoso
+            computeItemKey={(_, entry) => entry.key}
             customScrollParent={scrollParent}
             data={deckCollection.entries}
             defaultItemHeight={97}
@@ -311,6 +312,7 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
       {entry.type === "folder" ? (
         <DeckCollectionFolder
           count={entry.count}
+          editable={!selecting && entry.folder.id !== ARCHIVE_FOLDER_ID}
           expanded={entry.expanded}
           folder={entry.folder}
           selectControl={selecting && selectControl}
