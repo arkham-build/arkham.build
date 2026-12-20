@@ -1,7 +1,9 @@
 .folder {
+  --folder-background: var(--folder-color);
+
   position: relative;
   align-items: center;
-  background: var(--folder-color);
+  background: var(--folder-background);
   border-radius: var(--rounded);
   border: 1px solid transparent;
   display: flex;
@@ -12,14 +14,19 @@
   padding: 0.625rem;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
   width: 100%;
+  transition: background-color 150ms ease-out;
+
+  @supports (color: oklch(from red l c h)) {
+    &.muted {
+      --folder-background: oklch(
+        from var(--folder-color) calc(l * 0.85) calc(c * 0.85) h
+      );
+    }
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background: color-mix(
-        in srgb,
-        var(--folder-color) 90%,
-        var(--palette-6) 10%
-      );
+      --folder-background: var(--folder-color);
     }
   }
 }
@@ -98,7 +105,7 @@
 
 @supports (color: contrast-color(red)) {
   .folder {
-    color: contrast-color(var(--folder-color));
+    color: contrast-color(var(--folder-background));
     text-shadow: none;
   }
 }

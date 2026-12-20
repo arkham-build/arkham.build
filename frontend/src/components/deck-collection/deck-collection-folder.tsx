@@ -11,6 +11,7 @@ import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
 import { cx } from "@/utils/cx";
 import { EditFolderDialog } from "../folders/edit-folder-dialog";
+import { DEFAULT_FOLDER_COLOR } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
 import { Button } from "../ui/button";
 import { useToast } from "../ui/toast.hooks";
@@ -56,7 +57,11 @@ export function DeckCollectionFolder(props: Props) {
 
   return (
     <div
-      className={cx(css["folder"], editable && css["editable"])}
+      className={cx(
+        css["folder"],
+        editable && css["editable"],
+        folder.color !== DEFAULT_FOLDER_COLOR && css["muted"],
+      )}
       data-testid={`collection-folder-${folder.name}`}
       style={{ "--folder-color": folder.color } as React.CSSProperties}
     >
