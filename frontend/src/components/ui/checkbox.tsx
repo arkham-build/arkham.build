@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { cx } from "@/utils/cx";
 import css from "./checkbox.module.css";
 
@@ -11,6 +11,7 @@ interface Props extends Omit<
   "data-testid"?: string;
   hideLabel?: boolean;
   id?: string;
+  indeterminate?: boolean;
   ref?: React.Ref<HTMLLabelElement>;
   label: React.ReactNode;
   onCheckedChange?: (checked: boolean) => void;
@@ -23,6 +24,7 @@ export function Checkbox(props: Props) {
     "data-testid": testid,
     id,
     hideLabel,
+    indeterminate = false,
     label,
     onCheckedChange,
     ref,
@@ -33,18 +35,23 @@ export function Checkbox(props: Props) {
     onCheckedChange?.(evt.target.checked);
   };
 
+  const syncIndeterminate = (input: HTMLInputElement | null) => {
+    if (input) input.indeterminate = indeterminate;
+  };
+
   return (
     <label className={cx(css["checkbox"], className)} ref={ref}>
       <span className={css["control"]}>
         <input
           {...rest}
           id={id}
+          ref={syncIndeterminate}
           type="checkbox"
           className={cx(css["input"], "sr-only")}
           onChange={handleChange}
         />
         <span data-testid={testid} className={cx(css["box"], boxClassName)}>
-          <CheckIcon />
+          {indeterminate ? <MinusIcon /> : <CheckIcon />}
         </span>
       </span>
       <span className={cx(css["label"], hideLabel && "sr-only")}>{label}</span>
