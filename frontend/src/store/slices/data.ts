@@ -2,6 +2,7 @@ import type { Deck, Id } from "@arkham-build/shared";
 import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
+import { randomId } from "@/utils/crypto";
 import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";
@@ -108,7 +109,20 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
     return newDeck.id;
   },
 
-  async setDeckFolder(client, deckId, folderId) {
+  createFolder(folder) {
+    const id = randomId();
+
+    set((state) => ({
+      data: {
+        ...state.data,
+        folders: { ...state.data.folders, [id]: { ...folder, id } },
+      },
+    }));
+
+    return id;
+  },
+
+  async setDecksFolder(client, deckIds, folderId) {
     set((state) => {
       if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {
         assert(
@@ -119,10 +133,12 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
 
       const deckFolders = { ...state.data.deckFolders };
 
-      if (folderId == null) {
-        delete deckFolders[deckId];
-      } else {
-        deckFolders[deckId] = folderId;
+      for (const deckId of deckIds) {
+        if (folderId == null) {
+          delete deckFolders[deckId];
+        } else {
+          deckFolders[deckId] = folderId;
+        }
       }
 
       if (
@@ -153,7 +169,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
   },
 
   async removeDeckFromFolder(client, deckId) {
-    await get().setDeckFolder(client, deckId, null);
+    await get().setDecksFolder(client, [deckId], null);
   },
 });
 

@@ -613,3 +613,38 @@ export const selectSelectedDeckIds = createSelector(
   (state: StoreState) => state.deckCollection.selection.deckIds,
   ({ deckOrder }, deckIds) => deckOrder.filter((id) => deckIds[id]),
 );
+
+export const selectFolderTree = createSelector(
+  (state: StoreState) => state.data.folders,
+  selectLocaleSortingCollator,
+  (storedFolders, collator) => {
+    const folders: Record<string, Folder> = {
+      [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
+      ...storedFolders,
+    };
+
+    const childrenByParentId: Record<string, Folder[]> = {};
+    for (const folder of Object.values(folders)) {
+      const parentId =
+        folder.parent_id && folders[folder.parent_id] ? folder.parent_id : "";
+      childrenByParentId[parentId] ??= [];
+      childrenByParentId[parentId].push(folder);
+    }
+
+    const tree: { depth: number; folder: Folder }[] = [];
+
+    const traverse = (parentId: string, depth: number) => {
+      const children = (childrenByParentId[parentId] ?? []).sort((a, b) =>
+        collator.compare(a.name, b.name),
+      );
+
+      for (const folder of children) {
+        tree.push({ depth, folder });
+        traverse(folder.id, depth + 1);
+      }
+    };
+
+    traverse("", 0);
+    return tree;
+  },
+);

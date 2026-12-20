@@ -13,6 +13,7 @@ import {
   selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
 import css from "./deck-collection-selection.module.css";
+import { DeckSelectionMove } from "./deck-selection-move";
 
 export function DeckSelectionToggle() {
   const { t } = useTranslation();
@@ -117,6 +118,7 @@ export function DeckSelectionActions() {
           <Trash2Icon />
           {t("deck_collection.selection.delete")}
         </Button>
+        <DeckSelectionMove deckIds={selectedDeckIds} />
       </div>
     </FloatingPortal>
   );

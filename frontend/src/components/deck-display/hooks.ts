@@ -189,7 +189,7 @@ export function useExportText() {
 
 export function useChangeArchiveStatus(deckId: Id) {
   const client = useHttpClient();
-  const setDeckFolder = useStore((state) => state.setDeckFolder);
+  const setDecksFolder = useStore((state) => state.setDecksFolder);
   const removeDeckFromFolder = useStore((state) => state.removeDeckFromFolder);
 
   const isArchived = useStore(
@@ -202,7 +202,7 @@ export function useChangeArchiveStatus(deckId: Id) {
       if (isArchived) {
         void removeDeckFromFolder(client, deckId).catch(console.error);
       } else {
-        void setDeckFolder(client, deckId, ARCHIVE_FOLDER_ID).catch(
+        void setDecksFolder(client, [deckId], ARCHIVE_FOLDER_ID).catch(
           console.error,
         );
       }
