@@ -27,6 +27,7 @@
 }
 
 .entry-content {
+  padding-top: 0.625rem;
   margin-left: calc(1px * var(--depth) / max(var(--depth), 1));
   padding-left: calc(var(--depth) * 1rem);
   border-left: calc(1px * var(--depth) / max(var(--depth), 1)) dashed
@@ -44,12 +45,12 @@
 .select-folder,
 .select-deck {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0.625rem auto 0 0;
   z-index: 1;
 }
 
 .select-deck {
-  inset: 0.625rem 0 0 0;
+  right: 0;
 }
 
 .collection-entry:has(.select-deck input:checked) .deck > article {
@@ -58,10 +59,6 @@
 
 .deck {
   text-decoration: none;
-}
-
-.deck {
-  padding-top: 0.625rem;
 }
 
 .header {

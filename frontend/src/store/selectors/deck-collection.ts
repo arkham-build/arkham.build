@@ -513,7 +513,7 @@ export const selectDecksDisplayList = createSelector(
       };
     };
 
-    const traverse = (folder: Folder, depth: number) => {
+    const traverse = (folder: Folder, depth: number, visible: boolean) => {
       const expanded = expandedFolders[folder.id] ?? false;
       const decksInFolder = decksByFolderId[folder.id] ?? [];
       const childFolders = (folderHierarchy[folder.id] ?? [])
@@ -522,7 +522,7 @@ export const selectDecksDisplayList = createSelector(
         .sort((a, b) => collator.compare(a.name, b.name));
 
       const folderEntry: FolderEntry = {
-        count: decksInFolder.length,
+        count: 0,
         deckRange: [deckOrder.length, deckOrder.length],
         expanded,
         folder,
@@ -531,22 +531,23 @@ export const selectDecksDisplayList = createSelector(
         type: "folder",
       };
 
-      sorted.push(folderEntry);
+      if (visible) sorted.push(folderEntry);
 
       for (const childFolder of childFolders) {
-        traverse(childFolder, depth + 1);
+        traverse(childFolder, depth + 1, visible && expanded);
       }
 
       for (const deck of [...decksInFolder].sort(sorting)) {
         const deckEntry = makeDeckEntry(deck, depth + 1, folder);
-        if (expanded) sorted.push(deckEntry);
+        if (visible && expanded) sorted.push(deckEntry);
       }
 
       folderEntry.deckRange[1] = deckOrder.length;
+      folderEntry.count = deckOrder.length - folderEntry.deckRange[0];
     };
 
     for (const folder of rootFolders) {
-      traverse(folder, 0);
+      traverse(folder, 0, true);
     }
 
     for (const deck of uncategorizedDecks.sort(sorting)) {
