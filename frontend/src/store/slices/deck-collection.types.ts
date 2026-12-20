@@ -24,7 +24,6 @@ type CollapsibleFilter = Exclude<DeckFiltersKey, "faction" | "search">;
 export type SortOrder = "asc" | "desc";
 
 type DeckSelection = {
-  active: boolean;
   anchor: string | undefined;
   deckIds: Record<string, true>;
 };
@@ -55,7 +54,6 @@ export type DeckCollectionSlice = {
   resetDeckFilter(filter: DeckFiltersKey): void;
   setAllDecksSelected(selected: boolean): void;
   setDeckFilterOpen(filter: CollapsibleFilter, status: boolean): void;
-  setDeckSelectionActive(active: boolean): void;
   setDeckSort(payload: Partial<DeckSortPayload>): void;
   setEntrySelected(
     entry: { deckRange: [number, number]; key: string },

@@ -422,7 +422,7 @@ const selectDecksSortingFunc = createSelector(
   },
 );
 
-type DecklistEntry = DeckEntry | FolderEntry;
+export type DecklistEntry = DeckEntry | FolderEntry;
 
 // Range [start, end) of the decks in `deckOrder` that the entry contains.
 type DeckOrderRange = [number, number];
@@ -613,6 +613,10 @@ export const selectSelectedDeckIds = createSelector(
   (state: StoreState) => state.deckCollection.selection.deckIds,
   ({ deckOrder }, deckIds) => deckOrder.filter((id) => deckIds[id]),
 );
+
+export function selectDeckSelectionActive(state: StoreState) {
+  return selectSelectedDeckIds(state).length > 0;
+}
 
 export const selectFolderTree = createSelector(
   (state: StoreState) => state.data.folders,

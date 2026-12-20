@@ -8,11 +8,20 @@
   user-select: none;
 }
 
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 .count {
   font-size: var(--text-sm);
 }
 
 .entry-checkbox {
+  --checkbox-size: var(--entry-checkbox-size, 1rem);
+
+  justify-content: center;
   width: 100%;
   height: 100%;
   cursor: pointer;

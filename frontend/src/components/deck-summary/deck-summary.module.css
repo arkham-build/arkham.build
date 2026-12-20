@@ -144,7 +144,7 @@
   z-index: 2;
 }
 
-:root[data-theme="light"] .quick-actions {
+:root[data-theme="light"] .quick-actions:not(.visible) {
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -189,6 +189,17 @@
       border-bottom: 1px solid var(--palette-2);
     }
   }
+}
+
+.quick-actions.visible {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+  background: none;
+}
+
+.meta:has(> .quick-actions.visible) {
+  padding-left: 2rem;
 }
 
 @media (hover: hover) and (pointer: fine) {

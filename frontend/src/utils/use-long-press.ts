@@ -1,0 +1,47 @@
+import { useRef } from "react";
+
+const LONG_PRESS_MS = 500;
+const LONG_PRESS_MOVE_TOLERANCE_PX = 10;
+
+export function useLongPress(onLongPress: () => void) {
+  const timer = useRef<number>(undefined);
+  const origin = useRef({ x: 0, y: 0 });
+  const fired = useRef(false);
+
+  const cancel = () => {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+  };
+
+  return {
+    onPointerDown(evt: React.PointerEvent) {
+      fired.current = false;
+      if (evt.pointerType !== "touch") return;
+
+      origin.current = { x: evt.clientX, y: evt.clientY };
+      timer.current = window.setTimeout(() => {
+        timer.current = undefined;
+        fired.current = true;
+        onLongPress();
+      }, LONG_PRESS_MS);
+    },
+    onPointerMove(evt: React.PointerEvent) {
+      const distance = Math.hypot(
+        evt.clientX - origin.current.x,
+        evt.clientY - origin.current.y,
+      );
+      if (distance > LONG_PRESS_MOVE_TOLERANCE_PX) cancel();
+    },
+    onPointerUp: cancel,
+    onPointerCancel: cancel,
+    onContextMenu(evt: React.MouseEvent) {
+      if (timer.current != null || fired.current) evt.preventDefault();
+    },
+    onClickCapture(evt: React.MouseEvent) {
+      if (!fired.current) return;
+      fired.current = false;
+      evt.preventDefault();
+      evt.stopPropagation();
+    },
+  };
+}

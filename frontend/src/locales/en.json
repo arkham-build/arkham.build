@@ -1016,6 +1016,7 @@
       "more_filters": "More filters",
       "search_placeholder": "Search decks...",
       "selection": {
+        "clear": "Clear selection",
         "count": "{{count}} selected",
         "delete": "Delete",
         "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
@@ -1033,8 +1034,7 @@
         "move_parent": "Parent folder",
         "move_title_one": "Move {{count}} deck",
         "move_title_other": "Move {{count}} decks",
-        "select_all": "Select all",
-        "toggle": "Select decks"
+        "select_all": "Select all"
       },
       "sorting": {
         "alphabetical_asc": "Alphabetical (A -> Z)",

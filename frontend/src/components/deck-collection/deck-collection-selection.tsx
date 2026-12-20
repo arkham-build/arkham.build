@@ -1,12 +1,11 @@
 import { FloatingPortal } from "@floating-ui/react";
-import { FolderInputIcon, ListChecksIcon, Trash2Icon } from "lucide-react";
+import { FolderInputIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MoveDecksDialog } from "@/components/folders/move-decks-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/components/ui/toast.hooks";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useDeleteDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { FLOATING_PORTAL_ID } from "@/utils/constants";
@@ -14,35 +13,8 @@ import {
   selectDeckRangeSelectionState,
   selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
+import { useHotkey } from "@/utils/use-hotkey";
 import css from "./deck-collection-selection.module.css";
-
-export function DeckSelectionToggle() {
-  const { t } = useTranslation();
-
-  const selecting = useStore((state) => state.deckCollection.selection.active);
-  const setDeckSelectionActive = useStore(
-    (state) => state.setDeckSelectionActive,
-  );
-
-  return (
-    <ToggleGroup
-      icons
-      onValueChange={(value) => setDeckSelectionActive(value.length > 0)}
-      type="multiple"
-      value={selecting ? ["select"] : []}
-    >
-      <ToggleGroupItem
-        aria-label={t("deck_collection.selection.toggle")}
-        data-testid="collection-toggle-selection"
-        size="sm"
-        tooltip={t("deck_collection.selection.toggle")}
-        value="select"
-      >
-        <ListChecksIcon />
-      </ToggleGroupItem>
-    </ToggleGroup>
-  );
-}
 
 export function DeckCollectionSelectionBar() {
   const { t } = useTranslation();
@@ -62,9 +34,22 @@ export function DeckCollectionSelectionBar() {
         label={t("deck_collection.selection.select_all")}
         onCheckedChange={setAllDecksSelected}
       />
-      <span className={css["count"]}>
-        {t("deck_collection.selection.count", { count: selectedCount })}
-      </span>
+      <div className={css["summary"]}>
+        <span className={css["count"]}>
+          {t("deck_collection.selection.count", { count: selectedCount })}
+        </span>
+        <Button
+          aria-label={t("deck_collection.selection.clear")}
+          data-testid="collection-selection-clear"
+          iconOnly
+          onClick={() => setAllDecksSelected(false)}
+          size="sm"
+          tooltip={t("deck_collection.selection.clear")}
+          variant="bare"
+        >
+          <XIcon />
+        </Button>
+      </div>
     </div>
   );
 }
@@ -78,6 +63,10 @@ export function DeckSelectionActions() {
   const selectedDeckIds = useStore(selectSelectedDeckIds);
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
   const deleteDecksMutation = useDeleteDecksMutation();
+
+  useHotkey("escape", () => setAllDecksSelected(false), {
+    disabled: moveOpen || !selectedDeckIds.length,
+  });
 
   if (!selectedDeckIds.length) return null;
 
@@ -157,31 +146,28 @@ export function EntrySelectCheckbox(props: EntrySelectCheckboxProps) {
   );
   const setEntrySelected = useStore((state) => state.setEntrySelected);
 
-  const disabled = deckRange[0] === deckRange[1];
-
   // Some browsers do not forward shift+clicks on a label to its input.
   const onClick = (evt: React.MouseEvent<HTMLDivElement>) => {
+    evt.stopPropagation();
     if (!(evt.target instanceof HTMLInputElement)) evt.preventDefault();
-    if (!disabled) {
-      setEntrySelected(
-        { deckRange, key: entryKey },
-        selectionState !== "checked",
-        evt.shiftKey,
-      );
-    }
+    setEntrySelected(
+      { deckRange, key: entryKey },
+      selectionState !== "checked",
+      evt.shiftKey,
+    );
   };
 
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the input inside handles keyboard input.
     <div className={className} onClick={onClick}>
       <Checkbox
+        aria-label={label}
         checked={selectionState === "checked"}
         className={css["entry-checkbox"]}
         data-testid={`collection-select-${entryKey}`}
-        disabled={disabled}
         hideLabel
         indeterminate={selectionState === "indeterminate"}
-        label={label}
+        label={null}
       />
     </div>
   );

@@ -10,18 +10,16 @@ import { Select } from "../ui/select";
 import css from "./deck-sorting-options.module.css";
 
 type Props = {
-  children?: React.ReactNode;
   filteredCount: number;
   totalCount: number;
 };
 
 export function DeckSortingOptions(props: Props) {
-  const { children, filteredCount, totalCount } = props;
+  const { filteredCount, totalCount } = props;
   const { t } = useTranslation();
 
   const setSort = useStore((state) => state.setDeckSort);
   const sort = useStore((state) => state.deckCollection.sort);
-  const selecting = useStore((state) => state.deckCollection.selection.active);
 
   const sortingOptions: {
     label: string;
@@ -67,17 +65,12 @@ export function DeckSortingOptions(props: Props) {
 
   return (
     <div className={css["options-container"]}>
-      <div className={css["results"]}>
-        {children}
-        {!selecting && (
-          <p className={css["results-label"]}>
-            {t("deck_collection.count", { count: filteredCount })}
-            {diff > 0 && (
-              <em>{t("deck_collection.count_hidden", { count: diff })}</em>
-            )}
-          </p>
+      <p className={css["results-label"]}>
+        {t("deck_collection.count", { count: filteredCount })}
+        {diff > 0 && (
+          <em>{t("deck_collection.count_hidden", { count: diff })}</em>
         )}
-      </div>
+      </p>
       <div className={css["options-input"]}>
         <ArrowDownNarrowWideIcon />
         <Select

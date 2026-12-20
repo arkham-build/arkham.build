@@ -9,34 +9,38 @@ type Props = {
   count: number;
   expanded: boolean;
   folder: Folder;
+  selectControl?: React.ReactNode;
 };
 
 export function DeckCollectionFolder(props: Props) {
-  const { count, expanded, folder } = props;
+  const { count, expanded, folder, selectControl } = props;
 
   const { t } = useTranslation();
   const toggleFolderExpanded = useStore((state) => state.toggleFolderExpanded);
 
   return (
-    <button
+    <div
       className={css["folder"]}
       data-testid={`collection-folder-${folder.name}`}
-      onClick={() => toggleFolderExpanded(folder.id)}
-      style={
-        {
-          "--folder-color": folder.color,
-        } as React.CSSProperties
-      }
-      type="button"
+      style={{ "--folder-color": folder.color } as React.CSSProperties}
     >
+      <button
+        aria-expanded={expanded}
+        aria-label={folder.name}
+        className={css["toggle"]}
+        onClick={() => toggleFolderExpanded(folder.id)}
+        type="button"
+      />
       <span className={css["row"]}>
         <figure>{expanded ? <ChevronDownIcon /> : <ChevronRightIcon />}</figure>
-        <FolderIcon folder={folder} />
+        <span className={css["icon-slot"]}>
+          {selectControl || <FolderIcon folder={folder} />}
+        </span>
         {folder.name}
       </span>
       <span className={css["count"]}>
         {t("deck_collection.count", { count })}
       </span>
-    </button>
+    </div>
   );
 }

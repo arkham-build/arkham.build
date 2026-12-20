@@ -120,14 +120,12 @@ type GroupItemProps = Omit<
   "value"
 > & {
   ref?: React.Ref<HTMLButtonElement>;
-  size?: "sm";
   tooltip?: string;
   value: string;
 };
 
 export function ToggleGroupItem({
   className,
-  size,
   tooltip,
   value,
   onClick,
@@ -152,7 +150,7 @@ export function ToggleGroupItem({
       type="button"
       {...rest}
       ref={ref}
-      className={cx(css["item"], size === "sm" && css["small"], className)}
+      className={cx(css["item"], className)}
       data-state={selected ? "on" : "off"}
       aria-pressed={selected}
       disabled={disabled}

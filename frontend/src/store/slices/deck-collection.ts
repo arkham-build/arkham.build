@@ -29,7 +29,7 @@ function getInitialUIState(): DeckCollectionState {
       validity: false,
       xpCost: false,
     },
-    selection: { active: false, anchor: undefined, deckIds: {} },
+    selection: { anchor: undefined, deckIds: {} },
     sort: {
       criteria: "date_updated",
       order: "desc",
@@ -103,15 +103,6 @@ export const createDeckCollectionSlice: StateCreator<
         filters: { ...state.deckCollection.filters, [filter]: initialState },
       });
     });
-  },
-
-  setDeckSelectionActive(active) {
-    set((state) => ({
-      deckCollection: {
-        ...state.deckCollection,
-        selection: { active, anchor: undefined, deckIds: {} },
-      },
-    }));
   },
 
   setAllDecksSelected(selected) {
