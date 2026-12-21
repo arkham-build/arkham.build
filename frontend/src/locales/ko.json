@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "{{name}} 계정 로그인",
         "sync_account": "데이터 동기화",
-        "sync_error": "데이터 동기화에 실패하였습니다: {{error}}",
         "sync_status": {
           "conflict": "계정 동기화 충돌",
           "error": "계정 동기화 에러",
@@ -89,8 +88,7 @@
           "partial": "계정 동기화가 부분적으로 실패함",
           "saving": "계정 동기화 저장하는 중",
           "synced": "계정 동기화 완료"
-        },
-        "syncing": "계정 데이터를 동기화하는 중..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "ArkhamDB 사이트 로그인에 실패하였습니다. 다시 시도해 주세요.",
@@ -200,9 +198,6 @@
         "empty": "FAQ 항목 사용 불가.",
         "error": "FAQ 항목 불러오기 실패.",
         "title": "자주 묻는 질문"
-      },
-      "ratings": {
-        "title": "카드 등급"
       },
       "scan": "{{code}} 스캔",
       "section_actions": "행동",
@@ -912,8 +907,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "비공개",
-        "sealed": "봉인됨",
-        "shared": "공유됨"
+        "sealed": "봉인됨"
       },
       "toasts": {
         "delete_confirm": "덱을 완전히 삭제하려는 게 맞습니까??",
@@ -967,7 +961,6 @@
       "archive": "보관하기",
       "arkhamdb_response_time_banner": "ArkhamDB API가 현재 느립니다. 문제가 발생하면 대신 arkham.build에 덱을 직접 업로드해 주세요.",
       "collection_empty": "보유 게임이 비어있음",
-      "connect_arkhamdb": "아컴디비 사이트에 연결",
       "count": "덱 {{count}}개",
       "count_hidden": " ({{count}}개 숨겨짐)",
       "deck_url_or_id": "덱 URL 또는 ID",
@@ -1494,7 +1487,6 @@
     },
     "help": {
       "about": "이 사이트에 대하여",
-      "changelog": "변경 기록",
       "shortcuts": {
         "group_card_list": "카드 목록",
         "group_card_list_search": "카드 목록 (검색 중심)",
@@ -1505,8 +1497,7 @@
         "group_general": "일반",
         "group_upgrade_modal": "향상 화면",
         "title": "키보드 단축키"
-      },
-      "title": "도움말"
+      }
     },
     "lists": {
       "actions": {

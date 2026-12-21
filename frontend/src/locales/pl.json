@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "Zalogowano jako {{name}}",
         "sync_account": "Synchronizuj dane",
-        "sync_error": "Błąd synchronizacji danych: {{error}}",
         "sync_status": {
           "conflict": "Konflikt synchronizacji konta",
           "error": "Błąd synchronizacji konta",
@@ -89,8 +88,7 @@
           "partial": "Synchronizacja konta częściowo nieudana",
           "saving": "Zapisywanie synchronizacji konta",
           "synced": "Synchronizacja konta zakończona"
-        },
-        "syncing": "Synchronizacja konta..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Logowanie z ArkhamDB nieudane. Proszę spróbuj ponownie.",
@@ -200,9 +198,6 @@
         "empty": "Brak dostępnych wpisów FAQ.",
         "error": "Nie udało się załadować wpisów FAQ.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Oceny kart"
       },
       "scan": "Skan {{code}}",
       "section_actions": "Akcje",
@@ -953,8 +948,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Prywatna",
-        "sealed": "Zapieczętowana",
-        "shared": "Udostępniona"
+        "sealed": "Zapieczętowana"
       },
       "toasts": {
         "delete_confirm": "Jesteś pewien, że chcesz usunąć tą talię?",
@@ -1013,7 +1007,6 @@
       "archive": "Archiwum",
       "arkhamdb_response_time_banner": "Obecnie ArkhamDB API działa bardzo powolnie. Jeśli występują problemy, załaduj talie bezpośrednio na arkham.build.",
       "collection_empty": "Kolekcja talii pusta",
-      "connect_arkhamdb": "Połącz z ArkhamDB",
       "count": "{{count}} talie",
       "count_hidden": " ({{count}} ukryte)",
       "deck_url_or_id": "URL lub ID talii",
@@ -1544,7 +1537,6 @@
     },
     "help": {
       "about": "O tej stronie",
-      "changelog": "Dziennik zmian",
       "shortcuts": {
         "group_card_list": "Lista kart",
         "group_card_list_search": "Lista kart (w skupieniu na wyszukiwaniu)",
@@ -1555,8 +1547,7 @@
         "group_general": "Ogólne",
         "group_upgrade_modal": "Okno ulepszeń",
         "title": "Skróty klawiszowe"
-      },
-      "title": "Pomoc"
+      }
     },
     "lists": {
       "actions": {

@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "Вошли как {{name}}",
         "sync_account": "Синхронизировать данные",
-        "sync_error": "Не удалось синхронизировать данные: {{error}}",
         "sync_status": {
           "conflict": "Конфликт синхронизации аккаунта",
           "error": "Ошибка синхронизации аккаунта",
@@ -89,8 +88,7 @@
           "partial": "Синхронизация аккаунта завершена частично",
           "saving": "Сохранение данных аккаунта",
           "synced": "Синхронизация аккаунта завершена"
-        },
-        "syncing": "Синхронизация…"
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Ошибка при входе через ArkhamDB. Пожалуйста, попробуйте снова.",
@@ -183,9 +181,6 @@
         "empty": "Нет доступных FAQ.",
         "error": "Не удалось загрузить FAQ.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Оценки карт"
       },
       "scan": "Скан {{code}}",
       "section_actions": "Действия",
@@ -911,8 +906,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Устройство",
-        "sealed": "Sealed",
-        "shared": "Shared"
+        "sealed": "Sealed"
       },
       "toasts": {
         "delete_confirm": "Вы уверены, что хотите удалить эту колоду?",
@@ -966,7 +960,6 @@
       "archive": "Архив",
       "arkhamdb_response_time_banner": "В настоящее время API ArkhamDB работает медленно. Если у вас возникли проблемы, загрузите колоды напрямую на arkham.build.",
       "collection_empty": "Коллекция пуста",
-      "connect_arkhamdb": "Подключение к ArkhamDB",
       "count": "{{count}} колод",
       "count_hidden": " ({{count}} скрыто)",
       "deck_url_or_id": "URL или ID колоды",
@@ -1495,7 +1488,6 @@
     },
     "help": {
       "about": "О сайте",
-      "changelog": "Журнал изменений",
       "shortcuts": {
         "group_card_list": "Список карт",
         "group_card_list_search": "Список карт (курсор в поисковой строке)",
@@ -1506,8 +1498,7 @@
         "group_general": "Общие",
         "group_upgrade_modal": "Улучшение",
         "title": "Горячие клавиши"
-      },
-      "title": "Помощь"
+      }
     },
     "lists": {
       "actions": {

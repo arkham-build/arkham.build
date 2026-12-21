@@ -786,8 +786,7 @@
       "tags": {
         "limited_pool": "Conjunto limitado",
         "private": "Privado",
-        "sealed": "Sellado",
-        "shared": "Compartido"
+        "sealed": "Sellado"
       },
       "toasts": {
         "delete_confirm": "¿Seguro que quieres eliminar este mazo?",
@@ -828,7 +827,6 @@
     "deck_collection": {
       "archive": "Archivo",
       "collection_empty": "Colección vacía",
-      "connect_arkhamdb": "Conectar con ArkhamDB",
       "count": "{{count}} mazos",
       "count_hidden": " ({{count}} ocultos)",
       "deck_url_or_id": "URL o ID del mazo",
@@ -1319,7 +1317,6 @@
     },
     "help": {
       "about": "Acerca de este sitio",
-      "changelog": "Registro de cambios",
       "shortcuts": {
         "group_card_list": "Lista de cartas",
         "group_card_list_search": "Lista de cartas (búsqueda activa)",
@@ -1330,8 +1327,7 @@
         "group_general": "General",
         "group_upgrade_modal": "Vista de la mejora",
         "title": "Atajos de teclado"
-      },
-      "title": "Ayuda"
+      }
     },
     "lists": {
       "actions": {

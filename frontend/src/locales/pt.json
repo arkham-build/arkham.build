@@ -81,7 +81,6 @@
       "menu": {
         "logged_in_as": "Conectado como {{name}}",
         "sync_account": "Sincronizar dados",
-        "sync_error": "Falha ao sincronizar dados: {{error}}",
         "sync_status": {
           "conflict": "Conflito na sincronização da conta",
           "error": "Erro na sincronização da conta",
@@ -90,8 +89,7 @@
           "partial": "Sincronização da conta falhou parcialmente",
           "saving": "Salvando sincronização da conta",
           "synced": "Sincronização da conta concluída"
-        },
-        "syncing": "Sincronizando dados da conta..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Falha no login com ArkhamDB. Tente novamente.",
@@ -201,9 +199,6 @@
         "empty": "Nenhuma entrada de FAQ disponível.",
         "error": "Falha ao carregar entradas de FAQ.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Avaliações da carta"
       },
       "scan": "Digitalização de {{code}}",
       "section_actions": "Ações",
@@ -937,8 +932,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Dispositivo",
-        "sealed": "Selado",
-        "shared": "Compartilhado"
+        "sealed": "Selado"
       },
       "toasts": {
         "delete_confirm": "Tem certeza de que deseja excluir este baralho?",
@@ -992,7 +986,6 @@
       "archive": "Arquivo",
       "arkhamdb_response_time_banner": "A API do ArkhamDB está lenta no momento. Se tiver problemas, envie os baralhos diretamente para o arkham.build.",
       "collection_empty": "Coleção vazia",
-      "connect_arkhamdb": "Conectar ao ArkhamDB",
       "count": "{{count}} baralhos",
       "count_hidden": " ({{count}} filtrados)",
       "deck_url_or_id": "URL ou ID do baralho",
@@ -1519,7 +1512,6 @@
     },
     "help": {
       "about": "Sobre este site",
-      "changelog": "Histórico de alterações",
       "shortcuts": {
         "group_card_list": "Lista de cartas",
         "group_card_list_search": "Lista de cartas (busca focada)",
@@ -1530,8 +1522,7 @@
         "group_general": "Geral",
         "group_upgrade_modal": "Modal de aprimoramento",
         "title": "Atalhos de teclado"
-      },
-      "title": "Ajuda"
+      }
     },
     "lists": {
       "actions": {

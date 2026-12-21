@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "Eingeloggt als {{name}}",
         "sync_account": "Synchronisieren",
-        "sync_error": "Synchronisieren fehlgeschlagen: {{error}}",
         "sync_status": {
           "conflict": "Synchronisierungskonflikt",
           "error": "Synchronisierungsfehler",
@@ -89,8 +88,7 @@
           "partial": "Nicht vollständig synchronisiert",
           "saving": "Synchronisierung läuft",
           "synced": "Synchronisierung abgeschlossen"
-        },
-        "syncing": "Konto wird synchronisiert..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Anmeldung mit ArkhamDB fehlgeschlagen. Bitte versuche es erneut.",
@@ -200,9 +198,6 @@
         "empty": "Keine FAQ-Einträge vorhanden.",
         "error": "FAQ-Einträge konnten nicht geladen werden.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Bewertungen"
       },
       "scan": "Scan von {{code}}",
       "section_actions": "Aktionen",
@@ -926,8 +921,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Privat",
-        "sealed": "Versiegelt",
-        "shared": "Freigegeben"
+        "sealed": "Versiegelt"
       },
       "toasts": {
         "delete_confirm": "Bist du sicher, dass du das Deck löschen möchtest?",
@@ -981,7 +975,6 @@
       "archive": "Archiv",
       "arkhamdb_response_time_banner": "Die ArkhamDB-API ist derzeit langsam. Wenn du Probleme hast, lade Decks stattdessen direkt auf arkham.build hoch.",
       "collection_empty": "Keine Decks",
-      "connect_arkhamdb": "ArkhamDB verbinden",
       "count": "{{count}} Decks",
       "count_hidden": " ({{count}} ausgeblendet)",
       "deck_url_or_id": "Deck-URL oder ID",
@@ -1508,7 +1501,6 @@
     },
     "help": {
       "about": "Über diese Seite",
-      "changelog": "Änderungsprotokoll",
       "shortcuts": {
         "group_card_list": "Kartenliste",
         "group_card_list_search": "Kartenliste (Fokus auf Suche)",
@@ -1519,8 +1511,7 @@
         "group_general": "Allgemein",
         "group_upgrade_modal": "Verbesserungsdialog",
         "title": "Tastenkürzel"
-      },
-      "title": "Hilfe"
+      }
     },
     "lists": {
       "actions": {

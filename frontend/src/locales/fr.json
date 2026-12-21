@@ -88,10 +88,7 @@
       "section_deckbuilding": "Construction de deck",
       "section_faq": "FAQ",
       "section_printings": "Éditions",
-      "thumbnail": "Miniature de {{code}}",
-      "ratings": {
-        "title": "Évaluations des cartes"
-      }
+      "thumbnail": "Miniature de {{code}}"
     },
     "choose_investigator": {
       "create_tooltip": "Créez un deck pour {{name}}",
@@ -808,8 +805,7 @@
         "account": "arkham.build",
         "limited_pool": "Pool limité",
         "private": "Appareil",
-        "sealed": "Scellé",
-        "shared": "Partagé"
+        "sealed": "Scellé"
       },
       "toasts": {
         "delete_confirm": "Voulez-vous vraiment supprimer ce deck ?",
@@ -864,7 +860,6 @@
       "archive": "Archives",
       "arkhamdb_response_time_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, transférez vos decks directement vers arkham.build.",
       "collection_empty": "Collection vide",
-      "connect_arkhamdb": "Se connecter à ArkhamDB",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} masqués)",
       "deck_url_or_id": "URL ou ID du deck",
@@ -1296,7 +1291,6 @@
     },
     "help": {
       "about": "À propos de ce site",
-      "changelog": "Journal des modifications",
       "collection_stats": "Statistiques de collection",
       "shortcuts": {
         "group_card_list": "Liste de cartes",
@@ -1308,8 +1302,7 @@
         "group_general": "Général",
         "group_upgrade_modal": "Fenêtre d’amélioration",
         "title": "Raccourcis clavier"
-      },
-      "title": "Aide"
+      }
     },
     "lists": {
       "actions": {
@@ -1652,7 +1645,6 @@
       "menu": {
         "logged_in_as": "Connecté en tant que {{name}}",
         "sync_account": "Synchroniser les données",
-        "sync_error": "Impossible de synchroniser les données : {{error}}",
         "sync_status": {
           "conflict": "Conflit de synchronisation du compte",
           "error": "Erreur de synchronisation du compte",
@@ -1661,8 +1653,7 @@
           "partial": "Échec partiel de la synchronisation du compte",
           "saving": "Enregistrement de la synchronisation du compte",
           "synced": "Synchronisation du compte terminée"
-        },
-        "syncing": "Synchronisation des données du compte..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Échec de la connexion à ArkhamDB. Veuillez réessayer.",

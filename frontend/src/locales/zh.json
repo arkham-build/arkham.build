@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "已登入為 {{name}}",
         "sync_account": "同步資料",
-        "sync_error": "同步資料失敗：{{error}}",
         "sync_status": {
           "conflict": "帳號同步衝突",
           "error": "帳號同步錯誤",
@@ -89,8 +88,7 @@
           "partial": "帳號同步部分失敗",
           "saving": "帳號同步儲存中",
           "synced": "帳號同步完成"
-        },
-        "syncing": "正在同步帳號資料..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "ArkhamDB 登入失敗。請重試。",
@@ -188,10 +186,7 @@
       "section_actions": "行動",
       "section_deckbuilding": "牌組構建",
       "section_printings": "印刷版本",
-      "thumbnail": "{{code}}的縮圖",
-      "ratings": {
-        "title": "卡牌評分"
-      }
+      "thumbnail": "{{code}}的縮圖"
     },
     "choose_investigator": {
       "create_tooltip": "建立{{name}}牌組",
@@ -891,8 +886,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "裝置",
-        "sealed": "封印",
-        "shared": "共享"
+        "sealed": "封印"
       },
       "toasts": {
         "delete_confirm": "你確定要刪除這個牌組嗎？",
@@ -946,7 +940,6 @@
       "archive": "歸檔",
       "arkhamdb_response_time_banner": "ArkhamDB API 目前回應緩慢。若遇到問題，請改將牌組直接上傳到 arkham.build。",
       "collection_empty": "收藏為空",
-      "connect_arkhamdb": "連線至ArkhamDB",
       "count": "{{count}}個牌組",
       "count_hidden": "（已篩選 {{count}} 個）",
       "deck_url_or_id": "牌組URL或ID",
@@ -1473,7 +1466,6 @@
     },
     "help": {
       "about": "關於本站",
-      "changelog": "更新日誌",
       "shortcuts": {
         "group_card_list": "卡牌列表",
         "group_card_list_search": "卡牌列表（聚焦到搜尋框時）",
@@ -1484,8 +1476,7 @@
         "group_general": "通用",
         "group_upgrade_modal": "升級彈窗",
         "title": "鍵盤快捷鍵"
-      },
-      "title": "說明"
+      }
     },
     "lists": {
       "actions": {

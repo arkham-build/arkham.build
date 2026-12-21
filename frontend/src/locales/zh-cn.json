@@ -81,7 +81,6 @@
       "menu": {
         "logged_in_as": "已登录为 {{name}}",
         "sync_account": "同步数据",
-        "sync_error": "同步数据失败：{{error}}",
         "sync_status": {
           "conflict": "账号同步冲突",
           "error": "账号同步错误",
@@ -90,8 +89,7 @@
           "partial": "账号同步部分失败",
           "saving": "账号同步保存中",
           "synced": "账号同步完成"
-        },
-        "syncing": "正在同步账号数据..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "ArkhamDB 登录失败。请重试。",
@@ -189,10 +187,7 @@
       "section_actions": "行动",
       "section_deckbuilding": "卡组构建",
       "section_printings": "印刷版本",
-      "thumbnail": "{{code}}的缩略图",
-      "ratings": {
-        "title": "卡牌评分"
-      }
+      "thumbnail": "{{code}}的缩略图"
     },
     "choose_investigator": {
       "create_tooltip": "创建{{name}}卡组",
@@ -903,8 +898,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "私人",
-        "sealed": "封印",
-        "shared": "共享"
+        "sealed": "封印"
       },
       "toasts": {
         "delete_confirm": "你确定要删除这个卡组吗？",
@@ -965,7 +959,6 @@
       "archive": "归档",
       "arkhamdb_response_time_banner": "ArkhamDB API 目前响应缓慢。如果遇到问题，请改将卡组直接上传到 arkham.build。",
       "collection_empty": "收藏为空",
-      "connect_arkhamdb": "连接至ArkhamDB",
       "count": "{{count}}个卡组",
       "count_hidden": "（{{count}}张隐藏）",
       "deck_url_or_id": "卡组URL或ID",
@@ -1495,7 +1488,6 @@
     },
     "help": {
       "about": "关于本站",
-      "changelog": "更新日志",
       "shortcuts": {
         "group_card_list": "卡牌列表",
         "group_card_list_search": "卡牌列表（聚焦到搜索框时）",
@@ -1506,8 +1498,7 @@
         "group_general": "通用",
         "group_upgrade_modal": "升级弹窗",
         "title": "键盘快捷键"
-      },
-      "title": "帮助"
+      }
     },
     "lists": {
       "actions": {
@@ -1547,8 +1538,7 @@
       },
       "empty_previews": {
         "description": "预览已在您的收藏设置中隐藏，启用后即可查看此内容。",
-        "enable": "启用预览",
-        "title": "预览卡牌已隐藏"
+        "enable": "启用预览"
       },
       "group_by": "按",
       "nav": {
