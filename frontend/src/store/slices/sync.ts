@@ -55,22 +55,7 @@ import type { StoreState } from ".";
 import type { AuthState } from "./auth.types";
 import { getInitialCardTagsState } from "./card-tags";
 import { createArchiveFolder } from "./data";
-import type {
-  DeckSyncItemState,
-  DecksSyncState,
-  SyncSlice,
-  SyncState,
-} from "./sync.types";
-
-function getInitialDeckSyncItemState(): DeckSyncItemState {
-  return {
-    version: null,
-    status: "idle",
-    lastSyncedAt: null,
-    error: null,
-    conflict: null,
-  };
-}
+import type { DecksSyncState, SyncSlice, SyncState } from "./sync.types";
 
 function getInitialDecksSyncState(): DecksSyncState {
   return {
@@ -252,33 +237,6 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
           },
         },
       }));
-    },
-
-    setDeckSyncItem(id, payload) {
-      set((state) => {
-        const items = { ...state.sync.decks.items };
-        const key = String(id);
-
-        if (payload == null) {
-          delete items[key];
-        } else {
-          items[key] = {
-            ...getInitialDeckSyncItemState(),
-            ...items[key],
-            ...payload,
-          };
-        }
-
-        return {
-          sync: {
-            ...state.sync,
-            decks: {
-              ...state.sync.decks,
-              items,
-            },
-          },
-        };
-      });
     },
 
     loadRemoteFolders(client) {
