@@ -3,19 +3,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useStore } from "@/store";
 import { useHttpClient } from "@/store/services/http-client.context";
 
-export function useApplySettingsMutation() {
-  const client = useHttpClient();
-  const applySettings = useStore((state) => state.applySettings);
-
-  return useMutation({
-    mutationKey: ["settings", "apply"],
-    mutationFn: (payload: {
-      settings: Settings;
-      opts?: { keepListState?: boolean };
-    }) => applySettings(client, payload.settings, payload.opts),
-  });
-}
-
 export function useApplyRemoteSettingsMutation() {
   const client = useHttpClient();
   const applyRemoteSettings = useStore((state) => state.applyRemoteSettings);
