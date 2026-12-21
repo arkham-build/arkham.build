@@ -136,6 +136,7 @@ function MoveDecksModal(props: Props) {
                     className={cx(
                       css["folder"],
                       option.value === NEW_FOLDER && css["new"],
+                      option.value === null && css["no-folder"],
                     )}
                     data-testid={`move-target-${option.label}`}
                     style={

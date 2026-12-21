@@ -207,7 +207,8 @@ export function DeckCollection() {
         </Link>
       </div>
 
-      {deckCollection.total > 1 && (
+      {(deckCollection.total > 1 ||
+        deckCollection.deckCount < deckCollection.total) && (
         <div className={css["filters"]}>
           <DeckCollectionFilters
             filteredCount={deckCollection.deckCount}
