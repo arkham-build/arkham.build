@@ -25,15 +25,6 @@ export function errorHandler(err: unknown, c: Context<HonoEnv>) {
     return c.json(body, err.status);
   }
 
-  if (err instanceof ZodError) {
-    const body = {
-      message: "Validation Error",
-      cause: formatErrorCause(err),
-    };
-    logBadRequest(c, body);
-    return c.json(body, 400);
-  }
-
   logServerError(c, err, 500);
   return c.json({ message: STATUS_CODES[500] as string }, 500);
 }

@@ -1,32 +1,30 @@
 import { STATUS_CODES } from "node:http";
-import {
-  type DecklistSearchRequest,
-  DecklistSearchRequestSchema,
-  decodeSearch,
-} from "@arkham-build/shared";
+import { DecklistSearchRequestSchema } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { publicCache } from "../../lib/cache-headers.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
+import { zodValidator } from "../../lib/validation.ts";
 import { findDecklistMetaById, searchDecklists } from "./queries.ts";
 
 const routes = new Hono<HonoEnv>();
 
 routes.use("*", publicCache(86400, true));
 
-routes.get("/search", async (c) => {
-  const searchRequest = decodeSearch<DecklistSearchRequest>(
-    DecklistSearchRequestSchema,
-    c.req.queries(),
-  );
+routes.get(
+  "/search",
+  zodValidator("query", DecklistSearchRequestSchema),
+  async (c) => {
+    const searchRequest = c.req.valid("query");
 
-  if (searchRequest.packCodes !== undefined) {
-    c.header("Cache-Control", "private, no-store");
-  }
+    if (searchRequest.packCodes !== undefined) {
+      c.header("Cache-Control", "private, no-store");
+    }
 
-  const response = await searchDecklists(c.get("db"), searchRequest);
-  return c.json(response);
-});
+    const response = await searchDecklists(c.get("db"), searchRequest);
+    return c.json(response);
+  },
+);
 
 routes.get("/:id/meta", async (c) => {
   const id = c.req.param("id");

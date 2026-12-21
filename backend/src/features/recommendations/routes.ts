@@ -1,5 +1,4 @@
 import {
-  decodeSearch,
   type RecommendationsRequest,
   RecommendationsRequestSchema,
   RecommendationsResponseSchema,
@@ -9,6 +8,7 @@ import { HTTPException } from "hono/http-exception";
 import type { Database } from "../../db/db.ts";
 import { publicCache } from "../../lib/cache-headers.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
+import { zodValidator } from "../../lib/validation.ts";
 import {
   findCanonicalInvestigatorCode,
   getRecommendationsByAbsolutePercentage,
@@ -19,23 +19,28 @@ const routes = new Hono<HonoEnv>();
 
 routes.use("*", publicCache(86400, true));
 
-routes.get("/:canonical_investigator_code", async (c) => {
-  const request = decodeSearch<RecommendationsRequest>(
-    RecommendationsRequestSchema,
-    {
-      ...c.req.queries(),
-      canonical_investigator_code: [c.req.param("canonical_investigator_code")],
-    },
-  );
-
-  const recommendations = await getRecommendations(c.get("db"), request);
-
-  const response = RecommendationsResponseSchema.parse({
-    data: { recommendations },
-  });
-
-  return c.json(response);
+const RecommendationsQuerySchema = RecommendationsRequestSchema.omit({
+  canonical_investigator_code: true,
 });
+
+routes.get(
+  "/:canonical_investigator_code",
+  zodValidator("query", RecommendationsQuerySchema),
+  async (c) => {
+    const request: RecommendationsRequest = {
+      ...c.req.valid("query"),
+      canonical_investigator_code: c.req.param("canonical_investigator_code"),
+    };
+
+    const recommendations = await getRecommendations(c.get("db"), request);
+
+    const response = RecommendationsResponseSchema.parse({
+      data: { recommendations },
+    });
+
+    return c.json(response);
+  },
+);
 
 async function getRecommendations(
   db: Database,
