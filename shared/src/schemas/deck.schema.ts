@@ -17,7 +17,6 @@ export const DeckVersionSchema = z
   .string()
   .max(DECK_VERSION_MAX_LENGTH)
   .regex(/^\d+\.\d+$/);
-export type DeckVersion = z.infer<typeof DeckVersionSchema>;
 
 const DeckStringIdSchema = z.string().max(DECK_ID_MAX_LENGTH);
 export const DeckIdSchema = z.union([z.number(), DeckStringIdSchema]);

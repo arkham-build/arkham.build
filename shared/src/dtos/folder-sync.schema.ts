@@ -73,8 +73,6 @@ export const FolderSyncRequestSchema = z.object({
   state: FolderSyncStateSchema,
 });
 
-export type FolderSyncRequest = z.infer<typeof FolderSyncRequestSchema>;
-
 export const FolderSyncResponseSchema = z.object({
   revision: z.uuid().nullable(),
   state: FolderSyncStateSchema.nullable(),

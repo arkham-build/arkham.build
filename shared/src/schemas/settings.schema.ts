@@ -118,4 +118,3 @@ export const RemoteSettingsSchema = SettingsSchema.omit({
   devModeEnabled: true,
   fontSize: true,
 });
-export type RemoteSettings = z.infer<typeof RemoteSettingsSchema>;

@@ -84,7 +84,6 @@ export const DeckUpgradeRequestSchema = z.object({
 export type DeckUpgradeRequest = z.infer<typeof DeckUpgradeRequestSchema>;
 
 export const DeckBatchResponseSchema = z.array(DeckSchema);
-export type DeckBatchResponse = z.infer<typeof DeckBatchResponseSchema>;
 
 export const DeckUploadBatchRequestSchema = z.object({
   decks: z.array(DeckSchema),
