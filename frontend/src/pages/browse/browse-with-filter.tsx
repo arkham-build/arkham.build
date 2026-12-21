@@ -13,7 +13,6 @@ interface Props {
   filterKey: "pack" | "encounter_set" | "cycle";
   filterCode: string;
   listKeyPrefix: string;
-  icon: React.ReactNode;
   title: string;
 }
 
