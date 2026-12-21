@@ -226,11 +226,9 @@ function DeckEditInner() {
           sidebar={
             <Editor
               currentTab={currentTab}
-              currentTool={currentTool}
               getListCardProps={getListCardProps}
               onTabChange={setCurrentTab}
               tabs={tabs}
-              validation={validation}
             />
           }
           sidebarWidthMax="var(--sidebar-width-two-col)"
@@ -308,7 +306,7 @@ function DeckEditInner() {
                 <NotesEditor deck={deck} />
               </TabsContent>
               <TabsContent asChild value="deck-tools">
-                <DeckTools {...props} deck={deck} scrollable />
+                <DeckTools deck={deck} scrollable />
               </TabsContent>
               <TabsContent asChild value="versions">
                 <UndoHistory deck={deck} />
