@@ -160,7 +160,9 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
 
       const deckFolders = { ...state.data.deckFolders };
       for (const [deckId, id] of Object.entries(deckFolders)) {
-        if (id === folderId) delete deckFolders[deckId];
+        if (id !== folderId) continue;
+        if (deleted.parent_id) deckFolders[deckId] = deleted.parent_id;
+        else delete deckFolders[deckId];
       }
 
       return { data: { ...state.data, folders, deckFolders } };

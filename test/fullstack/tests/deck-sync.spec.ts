@@ -4,7 +4,7 @@ import {
   adjustListCardQuantity,
   fillSearch,
   importDeckFromFile,
-} from "../../e2e/tests/actions.ts";
+} from "../../shared/actions.ts";
 import {
   reloadAndSyncAccount,
   waitForAccountSync,

@@ -469,11 +469,7 @@ const selectFolderHierarchy = createSelector(
       children.sort((a, b) => collator.compare(a.name, b.name));
     }
 
-    return {
-      folders,
-      childrenByParentId,
-      hasStoredArchive: !!storedFolders[ARCHIVE_FOLDER_ID],
-    };
+    return { folders, childrenByParentId };
   },
 );
 
@@ -502,10 +498,9 @@ const selectOrderedDeckCollection = createSelector(
   (state: StoreState) => state.data.deckFolders,
   selectDeckFolderLookup,
   (filteredDecks, sorting, hierarchy, deckFolders, getDeckFolderId) => {
-    const { folders, childrenByParentId, hasStoredArchive } = hierarchy;
+    const { folders, childrenByParentId } = hierarchy;
     // Archive is always a move target, but only shown in the collection when in use.
     const showArchive =
-      hasStoredArchive ||
       !!childrenByParentId[ARCHIVE_FOLDER_ID] ||
       Object.values(deckFolders).includes(ARCHIVE_FOLDER_ID);
     const decksByFolderId: Record<string, DeckSummary[]> = {};

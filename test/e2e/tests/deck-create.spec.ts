@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fillSearch, locateCardInSlots } from "./actions";
+import { fillSearch, locateCardInSlots } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

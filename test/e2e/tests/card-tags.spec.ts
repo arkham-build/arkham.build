@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fillSearch } from "./actions";
+import { fillSearch } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 const CARD_CODE = "01020";

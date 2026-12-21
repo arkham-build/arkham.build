@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
 import versionsResponse from "../../fixtures/stubs/data_version.json" with { type: "json" };
 import metadataResponse from "../../fixtures/stubs/metadata.json" with { type: "json" };
-import { fillSearch, importDeckFromFile } from "./actions";
+import { fillSearch, importDeckFromFile } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

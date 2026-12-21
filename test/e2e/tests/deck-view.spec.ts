@@ -4,7 +4,7 @@ import {
   importDeck,
   importDeckFromFile,
   waitForImagesLoaded,
-} from "./actions";
+} from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

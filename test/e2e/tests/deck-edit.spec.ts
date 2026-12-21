@@ -6,7 +6,7 @@ import {
   fillSearch,
   importDeckFromFile,
   waitForImagesLoaded,
-} from "./actions";
+} from "../../shared/actions";
 import { assert } from "./assert";
 import { mockApiCalls } from "./mocks";
 

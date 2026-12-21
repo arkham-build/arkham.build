@@ -7,7 +7,7 @@ import type {
 } from "@arkham-build/shared";
 import { expect, type Page, test } from "@playwright/test";
 import { getDatabase } from "../../../backend/src/db/db.ts";
-import { importDeckFromFile, upgradeDeck } from "../../e2e/tests/actions.ts";
+import { importDeckFromFile, upgradeDeck } from "../../shared/actions.ts";
 import { waitForAccountSync } from "../lib/account-sync.ts";
 import { authorizeArkhamDbOAuth, createArkhamDbUser } from "../lib/arkhamdb.ts";
 import { login } from "../lib/auth.ts";

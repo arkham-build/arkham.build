@@ -1,6 +1,6 @@
 import path from "node:path";
 import test, { expect, type Page } from "@playwright/test";
-import { fillSearch, importPackFromFile } from "./actions";
+import { fillSearch, importPackFromFile } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

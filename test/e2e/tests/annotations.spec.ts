@@ -1,5 +1,5 @@
 import test, { expect } from "@playwright/test";
-import { importDeckFromFile } from "./actions";
+import { importDeckFromFile } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

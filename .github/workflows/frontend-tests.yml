@@ -8,12 +8,14 @@ on:
       - "frontend/**"
       - "test/e2e/**"
       - "test/fixtures/**"
+      - "test/shared/**"
       - ".github/workflows/frontend-tests.yml"
   pull_request:
     paths:
       - "frontend/**"
       - "test/e2e/**"
       - "test/fixtures/**"
+      - "test/shared/**"
       - ".github/workflows/frontend-tests.yml"
 
 jobs:

@@ -57,7 +57,7 @@ export async function importDeckFromFile(
   const fileChooser = await fileChooserPromise;
 
   const directory = import.meta.dirname;
-  const filePath = path.join(directory, "../../fixtures/decks", deckPath);
+  const filePath = path.join(directory, "../fixtures/decks", deckPath);
   const deckName = await readDeckName(filePath);
 
   const deck = page.getByTestId(`collection-deck-${deckName}`);
@@ -145,9 +145,7 @@ export async function importPackFromFile(page: Page, packPath: string) {
 
   const dir = import.meta.dirname;
 
-  await fileChooser.setFiles([
-    path.join(dir, "../../fixtures/stubs", packPath),
-  ]);
+  await fileChooser.setFiles([path.join(dir, "../fixtures/stubs", packPath)]);
 
   await page.waitForTimeout(300);
 }

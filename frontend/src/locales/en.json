@@ -1012,7 +1012,7 @@
         "color": "Color",
         "color_default": "Default",
         "delete": "Delete folder",
-        "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move to the top level.",
+        "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move up one level.",
         "delete_error": "Failed to delete folder: {{error}}",
         "edit": "Edit folder",
         "edit_error": "Failed to update folder: {{error}}",
