@@ -25,8 +25,6 @@ import type { SettingProps } from "./types";
 interface Props extends SettingProps {
   listKey: keyof Settings["lists"];
   title: React.ReactNode;
-  disabledSortings?: string[];
-  disabledGroupings?: string[];
 }
 
 function getGroupItemsForList(listKey: keyof Settings["lists"]) {
