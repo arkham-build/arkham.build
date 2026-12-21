@@ -5,7 +5,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
 import type { FolderTreeItem } from "@/store/selectors/deck-collection";
 import type { Folder } from "@/store/slices/data.types";
-import { DEFAULT_FOLDER_COLOR, FOLDER_COLORS } from "./folder-colors";
+import { FOLDER_COLORS, THEME_FOLDER_COLOR } from "./folder-colors";
 import css from "./folder-fields.module.css";
 
 type Props = {
@@ -19,8 +19,6 @@ export function FolderFields(props: Props) {
 
   const { t } = useTranslation();
   const fieldId = useId();
-
-  const defaultColor = folder?.color ?? DEFAULT_FOLDER_COLOR;
 
   return (
     <div className={css["fields"]}>
@@ -59,6 +57,21 @@ export function FolderFields(props: Props) {
           {t("deck_collection.folder.color")}
         </legend>
         <div className={css["palette"]}>
+          <label
+            className={css["swatch"]}
+            style={
+              { "--folder-color": THEME_FOLDER_COLOR } as React.CSSProperties
+            }
+          >
+            <input
+              aria-label={t("deck_collection.folder.color_default")}
+              className="sr-only"
+              defaultChecked={folder?.color == null}
+              name="color"
+              type="radio"
+              value=""
+            />
+          </label>
           {FOLDER_COLORS.map(({ label, value }) => (
             <label
               className={css["swatch"]}
@@ -68,7 +81,7 @@ export function FolderFields(props: Props) {
               <input
                 aria-label={label}
                 className="sr-only"
-                defaultChecked={value === defaultColor}
+                defaultChecked={value === folder?.color}
                 name="color"
                 type="radio"
                 value={value}

@@ -17,6 +17,7 @@ import { useHttpClient } from "@/store/services/http-client.context";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
 import css from "./move-decks-dialog.module.css";
+import { getFolderColor } from "./folder-colors";
 import { FolderFields } from "./folder-fields";
 import { FolderIcon } from "./folder-icon";
 
@@ -75,7 +76,7 @@ function MoveDecksModal(props: Props) {
       if (target === NEW_FOLDER) {
         await moveDecksToNewFolder(client, deckIds, {
           name: (formData.get("name") as string).trim(),
-          color: formData.get("color") as string,
+          color: (formData.get("color") as string) || undefined,
           parent_id: (formData.get("parent") as string) || undefined,
         });
       } else {
@@ -101,7 +102,7 @@ function MoveDecksModal(props: Props) {
       value: null,
     },
     ...folderTree.map(({ depth, folder }) => ({
-      color: folder.color,
+      color: getFolderColor(folder),
       depth,
       icon: <FolderIcon folder={folder} />,
       label: folder.name,

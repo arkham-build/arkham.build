@@ -187,7 +187,6 @@ export function createArchiveFolder() {
     id: ARCHIVE_FOLDER_ID,
     name: i18n.t("deck_collection.archive"),
     icon: "lucide://archive",
-    color: "var(--palette-1)",
   };
 }
 

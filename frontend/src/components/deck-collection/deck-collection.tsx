@@ -43,6 +43,7 @@ import {
 import { cx } from "@/utils/cx";
 import { useHotkey } from "@/utils/use-hotkey";
 import { useLongPress } from "@/utils/use-long-press";
+import { getFolderColor } from "../folders/folder-colors";
 import { Notice } from "../ui/notice";
 import css from "./deck-collection.module.css";
 import { DeckCollectionFilters } from "./deck-collection-filters";
@@ -307,7 +308,7 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
       style={
         {
           "--depth": entry.depth,
-          "--folder-color": entry.folder?.color,
+          "--folder-color": entry.folder && getFolderColor(entry.folder),
         } as React.CSSProperties
       }
     >

@@ -64,7 +64,7 @@ function EditFolderModal(props: Props) {
     try {
       await updateFolder(client, folder.id, {
         name: (formData.get("name") as string).trim(),
-        color: (formData.get("color") as string | null) ?? folder.color,
+        color: (formData.get("color") as string) || undefined,
         parent_id: (formData.get("parent") as string) || undefined,
       });
     } catch (err) {

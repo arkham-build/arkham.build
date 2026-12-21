@@ -9,7 +9,10 @@ export const FolderSchema = z.object({
   id: z.string().max(FOLDER_ID_MAX_LENGTH),
   name: z.string().trim().min(1).max(FOLDER_NAME_MAX_LENGTH),
   icon: z.string().max(255).optional(),
-  color: z.string().max(255).optional(),
+  color: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/)
+    .optional(),
   parent_id: z.string().max(FOLDER_ID_MAX_LENGTH).optional(),
 });
 

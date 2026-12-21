@@ -10,10 +10,9 @@ import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
-import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
 import { EditFolderDialog } from "../folders/edit-folder-dialog";
-import { DEFAULT_FOLDER_COLOR } from "../folders/folder-colors";
+import { getFolderColor } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
 import { Button } from "../ui/button";
 import { DropdownButton, DropdownMenu } from "../ui/dropdown-menu";
@@ -63,14 +62,11 @@ export function DeckCollectionFolder(props: Props) {
 
   return (
     <div
-      className={cx(
-        css["folder"],
-        folder.id !== ARCHIVE_FOLDER_ID &&
-          folder.color !== DEFAULT_FOLDER_COLOR &&
-          css["muted"],
-      )}
+      className={cx(css["folder"], folder.color != null && css["muted"])}
       data-testid={`collection-folder-${folder.name}`}
-      style={{ "--folder-color": folder.color } as React.CSSProperties}
+      style={
+        { "--folder-color": getFolderColor(folder) } as React.CSSProperties
+      }
     >
       <button
         aria-expanded={expanded}

@@ -1009,6 +1009,7 @@
       "delete_all_loading": "Deleting local decks...",
       "folder": {
         "color": "Color",
+        "color_default": "Default",
         "delete": "Delete folder",
         "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move to the top level.",
         "delete_error": "Failed to delete folder: {{error}}",

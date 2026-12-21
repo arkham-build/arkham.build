@@ -11,7 +11,6 @@
   line-height: 1;
   min-height: 2.25rem;
   padding: 0.1875rem 0.625rem;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
   width: 100%;
   transition: background-color 150ms ease-out;
 
@@ -19,17 +18,21 @@
     padding-right: 0.25rem;
   }
 
-  @supports (color: oklch(from red l c h)) {
-    &.muted {
-      --folder-background: oklch(
-        from var(--folder-color) calc(l * 0.85) calc(c * 0.85) h
-      );
-    }
+  color: contrast-color(var(--folder-background));
+
+  &.muted {
+    --folder-background: oklch(
+      from var(--folder-color) calc(l * 0.85) calc(c * 0.85) h
+    );
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       --folder-background: var(--folder-color);
+    }
+
+    &:not(.muted):hover {
+      --folder-background: var(--palette-2);
     }
   }
 }
@@ -89,17 +92,6 @@
   &:active,
   &[data-state="open"] {
     background: color-mix(in srgb, currentColor 20%, transparent);
-  }
-}
-
-[data-theme="light"] .folder {
-  text-shadow: none;
-}
-
-@supports (color: contrast-color(red)) {
-  .folder {
-    color: contrast-color(var(--folder-background));
-    text-shadow: none;
   }
 }
 

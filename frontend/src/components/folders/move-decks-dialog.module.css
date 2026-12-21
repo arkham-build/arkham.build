@@ -23,6 +23,7 @@
   gap: 0.5rem;
   padding: 0.375rem 0.5rem;
   background: var(--folder-color, transparent);
+  color: contrast-color(var(--folder-color, var(--palette-0)));
   border: 1px solid var(--palette-2);
   border-radius: var(--rounded);
   font-size: var(--text-sm);
@@ -59,10 +60,4 @@
   border: 1px solid var(--palette-2);
   border-radius: var(--rounded);
   background: var(--palette-point-five);
-}
-
-@supports (color: contrast-color(red)) {
-  .folder {
-    color: contrast-color(var(--folder-color, var(--palette-0)));
-  }
 }

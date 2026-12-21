@@ -630,8 +630,8 @@ export const selectFolderTree = createSelector(
   selectLocaleSortingCollator,
   (storedFolders, collator) => {
     const folders: Record<string, Folder> = {
-      [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
       ...storedFolders,
+      [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
     };
 
     const childrenByParentId: Record<string, Folder[]> = {};
