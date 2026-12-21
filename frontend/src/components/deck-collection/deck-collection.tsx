@@ -289,9 +289,10 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
 
   const selectable = entry.deckRange[1] > entry.deckRange[0];
 
-  const longPress = useLongPress(() => {
-    if (selectable && !selecting) setEntrySelected(entry, true, false);
-  });
+  const longPress = useLongPress(
+    () => setEntrySelected(entry.key, true, false),
+    { enabled: selectable && !selecting },
+  );
 
   const selectControl = selectable && (
     <EntrySelectCheckbox
@@ -352,7 +353,7 @@ function DeckCollectionDeckEntry(
   const onClick = (evt: React.MouseEvent) => {
     if (!selecting) return;
     evt.preventDefault();
-    setEntrySelected(entry, !selected, evt.shiftKey);
+    setEntrySelected(entry.key, !selected, evt.shiftKey);
   };
 
   return (

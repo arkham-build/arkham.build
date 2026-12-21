@@ -10,6 +10,7 @@ import { useDeleteDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { FLOATING_PORTAL_ID } from "@/utils/constants";
 import {
+  selectDeckOrder,
   selectDeckRangeSelectionState,
   selectDeckSelection,
   selectSelectedDeckIds,
@@ -21,6 +22,9 @@ export function DeckCollectionSelectionBar() {
   const { t } = useTranslation();
 
   const selectionState = useStore(selectDeckRangeSelectionState);
+  const hasVisibleDecks = useStore(
+    (state) => selectDeckOrder(state).length > 0,
+  );
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
 
   return (
@@ -28,6 +32,7 @@ export function DeckCollectionSelectionBar() {
       <Checkbox
         checked={selectionState === "checked"}
         data-testid="collection-select-all"
+        disabled={!hasVisibleDecks}
         indeterminate={selectionState === "indeterminate"}
         label={t("deck_collection.selection.select_all")}
         onCheckedChange={setAllDecksSelected}
@@ -51,7 +56,7 @@ export function DeckSelectionActions() {
   const deleting = deleteDecksMutation.isPending;
 
   useHotkey("escape", clearDeckSelection, {
-    disabled: moveOpen || deleting,
+    disabled: deleting,
   });
 
   const onDelete = async () => {
@@ -167,11 +172,7 @@ export function EntrySelectCheckbox(props: EntrySelectCheckboxProps) {
   const onClick = (evt: React.MouseEvent<HTMLDivElement>) => {
     evt.stopPropagation();
     if (!(evt.target instanceof HTMLInputElement)) evt.preventDefault();
-    setEntrySelected(
-      { deckRange, key: entryKey },
-      selectionState !== "checked",
-      evt.shiftKey,
-    );
+    setEntrySelected(entryKey, selectionState !== "checked", evt.shiftKey);
   };
 
   return (

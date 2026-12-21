@@ -20,6 +20,13 @@ export function FolderFields(props: Props) {
   const { t } = useTranslation();
   const fieldId = useId();
 
+  const customColor =
+    folder?.color && !FOLDER_COLORS.some((c) => c.value === folder.color)
+      ? { label: folder.color, value: folder.color }
+      : undefined;
+
+  const colors = customColor ? [customColor, ...FOLDER_COLORS] : FOLDER_COLORS;
+
   return (
     <div className={css["fields"]}>
       <Field full>
@@ -72,7 +79,7 @@ export function FolderFields(props: Props) {
               value=""
             />
           </label>
-          {FOLDER_COLORS.map(({ label, value }) => (
+          {colors.map(({ label, value }) => (
             <label
               className={css["swatch"]}
               key={value}

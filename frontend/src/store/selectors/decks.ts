@@ -54,26 +54,31 @@ export const selectResolvedDeckById = createSelector(
   },
 );
 
-export const selectDeckRootIdLookup = createSelector(
+export const selectDeckHistoryIdsLookup = createSelector(
   (state: StoreState) => state.data.history,
   (history) => {
-    const roots: Partial<Record<Id, Id>> = {};
+    const chains: Partial<Record<Id, Id[]>> = {};
 
     for (const [latestId, previousIds] of Object.entries(history)) {
-      const rootId = previousIds.at(-1);
-      if (rootId == null) continue;
-
-      roots[latestId] = rootId;
-      for (const id of previousIds) roots[id] = rootId;
+      const chain = [latestId, ...previousIds];
+      for (const id of chain) chains[id] = chain;
     }
 
-    return (id: Id) => roots[id] ?? id;
+    return (id: Id) => chains[id] ?? [id];
   },
 );
 
+export const selectDeckFolderLookup = createSelector(
+  selectDeckHistoryIdsLookup,
+  (state: StoreState) => state.data.deckFolders,
+  (getHistoryIds, deckFolders) => (deckId: Id) =>
+    getHistoryIds(deckId)
+      .map((id) => deckFolders[id])
+      .find((folderId) => folderId != null),
+);
+
 export function selectDeckFolderId(state: StoreState, deckId: Id) {
-  const getRootId = selectDeckRootIdLookup(state);
-  return state.data.deckFolders[getRootId(deckId)];
+  return selectDeckFolderLookup(state)(deckId);
 }
 
 export const selectLocalDeckSummaries = createSelector(

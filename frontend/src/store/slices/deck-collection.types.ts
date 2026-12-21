@@ -57,7 +57,7 @@ export type DeckCollectionSlice = {
   setDeckFilterOpen(filter: CollapsibleFilter, status: boolean): void;
   setDeckSort(payload: Partial<DeckSortPayload>): void;
   setEntrySelected(
-    entry: { deckRange: [number, number]; key: string },
+    entryKey: string,
     selected: boolean,
     extendRange: boolean,
   ): void;

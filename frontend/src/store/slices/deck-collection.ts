@@ -127,12 +127,14 @@ export const createDeckCollectionSlice: StateCreator<
     });
   },
 
-  setEntrySelected(entry, selected, extendRange) {
+  setEntrySelected(entryKey, selected, extendRange) {
     set((state) => {
       const { selection } = state.deckCollection;
       const { deckOrder, entries } = selectDecksDisplayList(state);
 
-      const range = entry.deckRange;
+      const range = entries.find(({ key }) => key === entryKey)?.deckRange;
+      if (!range) return state;
+
       const anchorRange =
         (extendRange &&
           entries.find(({ key }) => key === selection.anchor)?.deckRange) ||
@@ -150,7 +152,7 @@ export const createDeckCollectionSlice: StateCreator<
       return {
         deckCollection: {
           ...state.deckCollection,
-          selection: { ...selection, anchor: entry.key, deckIds },
+          selection: { ...selection, anchor: entryKey, deckIds },
         },
       };
     });

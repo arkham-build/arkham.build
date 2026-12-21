@@ -7,7 +7,7 @@ import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";
 import { dehydrate } from "../persist";
-import { selectDeckRootIdLookup } from "../selectors/decks";
+import { selectDeckHistoryIdsLookup } from "../selectors/decks";
 import type { HttpClient } from "../services/http-client";
 import { importDeck } from "../services/requests/public-decks";
 import type { StoreState } from ".";
@@ -147,14 +147,14 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
 
   async deleteFolder(client, folderId) {
     set((state) => {
-      assertEditableFolder(state, folderId);
+      const deleted = assertEditableFolder(state, folderId);
 
       const folders = { ...state.data.folders };
       delete folders[folderId];
 
       for (const [id, folder] of Object.entries(folders)) {
         if (folder.parent_id === folderId) {
-          folders[id] = { ...folder, parent_id: undefined };
+          folders[id] = { ...folder, parent_id: deleted.parent_id };
         }
       }
 
@@ -210,15 +210,14 @@ function assignDecksToFolder(
   }
 
   const deckFolders = { ...state.data.deckFolders };
-  const getRootId = selectDeckRootIdLookup(state);
+  const getHistoryIds = selectDeckHistoryIdsLookup(state);
 
   for (const deckId of deckIds) {
-    const rootId = getRootId(deckId);
-    if (folderId == null) {
-      delete deckFolders[rootId];
-    } else {
-      deckFolders[rootId] = folderId;
-    }
+    const historyIds = getHistoryIds(deckId);
+    for (const id of historyIds) delete deckFolders[id];
+
+    const rootId = historyIds.at(-1);
+    if (folderId != null && rootId != null) deckFolders[rootId] = folderId;
   }
 
   return {

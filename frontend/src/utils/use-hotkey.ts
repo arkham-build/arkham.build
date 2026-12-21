@@ -22,6 +22,7 @@ export function useHotkey(
     if (options?.disabled || !hotkey) return;
 
     function onKeyDown(evt: KeyboardEvent) {
+      if (evt.defaultPrevented) return;
       if (!options?.allowInputFocused && inputFocused()) return;
 
       if (hotkeyMatches(evt, hotkey)) {

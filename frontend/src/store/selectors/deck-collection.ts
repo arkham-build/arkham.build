@@ -22,7 +22,7 @@ import type {
   SortOrder,
 } from "../slices/deck-collection.types";
 import type { MultiselectFilter } from "../slices/lists.types";
-import { selectDeckRootIdLookup, selectLocalDeckSummaries } from "./decks";
+import { selectDeckFolderLookup, selectLocalDeckSummaries } from "./decks";
 import {
   selectLocaleSortingCollator,
   selectLookupTables,
@@ -500,8 +500,8 @@ const selectOrderedDeckCollection = createSelector(
   selectDecksSortingFunc,
   selectFolderHierarchy,
   (state: StoreState) => state.data.deckFolders,
-  selectDeckRootIdLookup,
-  (filteredDecks, sorting, hierarchy, deckFolders, getRootId) => {
+  selectDeckFolderLookup,
+  (filteredDecks, sorting, hierarchy, deckFolders, getDeckFolderId) => {
     const { folders, childrenByParentId, hasStoredArchive } = hierarchy;
     // Archive is always a move target, but only shown in the collection when in use.
     const showArchive =
@@ -512,7 +512,7 @@ const selectOrderedDeckCollection = createSelector(
     const uncategorizedDecks: DeckSummary[] = [];
 
     for (const deck of filteredDecks.decks) {
-      const folderId = deckFolders[getRootId(deck.id)];
+      const folderId = getDeckFolderId(deck.id);
       const folder = folderId ? folders[folderId] : undefined;
 
       if (folder) {
