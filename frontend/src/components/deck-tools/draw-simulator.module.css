@@ -110,12 +110,6 @@
   list-style: none;
 }
 
-.ancestral-knowledge-empty {
-  color: var(--palette-4);
-  font-size: var(--text-sm);
-  text-align: center;
-}
-
 .ancestral-knowledge-count {
   font-variant-numeric: normal;
   font-size: var(--text-2xs);
