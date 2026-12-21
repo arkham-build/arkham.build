@@ -15,7 +15,6 @@ import { Button } from "../ui/button";
 import css from "./card.module.css";
 
 type Props = {
-  hideCollectorInfo?: boolean;
   linked?: boolean;
   resolvedCard: ResolvedCard | CardWithRelations;
   onPrintingSelect?: (card: Card) => void;

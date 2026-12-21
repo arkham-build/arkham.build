@@ -83,8 +83,6 @@ export const CardTagsSyncRequestSchema = z.object({
   state: CardTagsStateSchema,
 });
 
-export type CardTagsSyncRequest = z.infer<typeof CardTagsSyncRequestSchema>;
-
 export const CardTagsSyncResponseSchema = z.object({
   revision: z.uuid().nullable(),
   state: CardTagsStateSchema.nullable(),

@@ -33,8 +33,6 @@ export function DeckCardsFilter({ containerClass }: Props) {
     selectDeckFilterValue(state, "cards"),
   ) as string[];
 
-  const locale = useStore((state) => state.settings.locale);
-
   const setFilterValue = useStore((state) => state.addDecksFilter);
   const setFilterOpen = useStore((state) => state.setDeckFilterOpen);
   const resetFilter = useStore((state) => state.resetDeckFilter);
@@ -86,7 +84,6 @@ export function DeckCardsFilter({ containerClass }: Props) {
         id="cards-deck-filter"
         items={playerCards}
         label={t("deck.cards")}
-        locale={locale}
         onValueChange={onChange}
         selectedItems={value
           .map((code) => metadata.cards[code])

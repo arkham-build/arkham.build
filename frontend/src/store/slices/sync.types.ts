@@ -77,7 +77,6 @@ export type SyncSlice = SyncState & {
     payload: Partial<SyncState["sync"][Key]>,
   ): void;
   setDecksSync(payload: Partial<DecksSyncState>): void;
-  setDeckSyncItem(id: Id, payload: Partial<DeckSyncItemState> | null): void;
   loadRemoteFolders(client: HttpClient): Promise<void>;
   applyRemoteFolders(payload: FolderSyncResponse): Promise<void>;
   saveFolders(

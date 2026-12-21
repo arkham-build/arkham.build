@@ -31,7 +31,6 @@ import type { DecklistFilterProps } from "./shared";
 
 export function AllowedPacks({ formState, setFormState }: DecklistFilterProps) {
   const { t } = useTranslation();
-  const locale = useStore((state) => state.settings.locale);
   const collectionPackCodes = useStore(selectCollectionEnvironmentPackCodes);
   const packOptions = useStore(selectLimitedPoolPackOptions).filter(
     (pack) => official(pack) && isDeckbuildingPoolPack(pack),
@@ -58,7 +57,6 @@ export function AllowedPacks({ formState, setFormState }: DecklistFilterProps) {
         items={packOptions}
         itemToString={(pack) => displayPackName(pack).toLowerCase()}
         label={t("decklists.filters.allowed_packs")}
-        locale={locale}
         onValueChange={(packs) => onValueChange(packs.map((pack) => pack.code))}
         placeholder={t("filters.pack.placeholder")}
         renderItem={renderPack}

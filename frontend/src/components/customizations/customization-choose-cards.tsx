@@ -106,8 +106,6 @@ export function CustomizationChooseCards(props: Props) {
 
   const cardMapper = useStore(selectCardMapper);
 
-  const locale = useStore((state) => state.settings.locale);
-
   const onValueChange = (newSelections: Card[]) => {
     onChange(newSelections.map((card) => card.code));
   };
@@ -119,7 +117,6 @@ export function CustomizationChooseCards(props: Props) {
       items={cards}
       label={t("common.card", { count: limit })}
       limit={limit}
-      locale={locale}
       onValueChange={onValueChange}
       readonly={readonly}
       selectedItems={selections.map(cardMapper)}

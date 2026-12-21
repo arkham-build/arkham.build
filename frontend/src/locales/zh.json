@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "已登入為 {{name}}",
         "sync_account": "同步資料",
-        "sync_error": "同步資料失敗：{{error}}",
         "sync_status": {
           "conflict": "帳號同步衝突",
           "error": "帳號同步錯誤",
@@ -89,8 +88,7 @@
           "partial": "帳號同步部分失敗",
           "saving": "帳號同步儲存中",
           "synced": "帳號同步完成"
-        },
-        "syncing": "正在同步帳號資料..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "ArkhamDB 登入失敗。請重試。",
@@ -166,6 +164,23 @@
       "title": "使用 <em>{{name}}</em> 的場景",
       "tooltip": "{{name}} <em>({{campaignName}})</em>"
     },
+    "card_tags": {
+      "account_title": "全域標籤",
+      "deck_placeholder": "新增牌組標籤...",
+      "deck_title": "牌組標籤",
+      "favorite": "最愛",
+      "manage": {
+        "action": "管理標籤",
+        "delete": "刪除",
+        "error": "更新卡牌標籤失敗：{{error}}",
+        "name": "標籤名稱",
+        "save": "更新標籤",
+        "title": "管理標籤",
+        "unknown_error": "未知錯誤"
+      },
+      "placeholder": "新增全域標籤...",
+      "title": "標籤"
+    },
     "card_view": {
       "actions": {
         "open_on_arkhamdb": "在ArkhamDB上開啟",
@@ -188,10 +203,7 @@
       "section_actions": "行動",
       "section_deckbuilding": "牌組構建",
       "section_printings": "印刷版本",
-      "thumbnail": "{{code}}的縮圖",
-      "ratings": {
-        "title": "卡牌評分"
-      }
+      "thumbnail": "{{code}}的縮圖"
     },
     "choose_investigator": {
       "create_tooltip": "建立{{name}}牌組",
@@ -835,6 +847,23 @@
       "victory": "勝利",
       "xp": "經驗值"
     },
+    "content": {
+      "empty": {
+        "campaigns": "目前沒有可用的戰役。",
+        "standalone_scenarios": "目前沒有可用的獨立劇本。"
+      },
+      "guide": {
+        "campaign_pdf": "戰役指南",
+        "return_to_pdf": "重返",
+        "rules_insert_pdf": "規則補充頁"
+      },
+      "tabs": {
+        "campaigns": "戰役",
+        "standalone_scenarios": "獨立劇本"
+      },
+      "title": "內容",
+      "unknown_release_year": "年份不明"
+    },
     "deck": {
       "actions": {
         "archive": "歸檔牌組",
@@ -891,8 +920,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "裝置",
-        "sealed": "封印",
-        "shared": "共享"
+        "sealed": "封印"
       },
       "toasts": {
         "delete_confirm": "你確定要刪除這個牌組嗎？",
@@ -915,11 +943,6 @@
         "factions_tooltip": "{{count}} {{faction}} {{cards}}",
         "loading": "載入牌組工具中...",
         "median_cost": "中位費用：{{cost}}",
-        "resource_cost": "費用",
-        "resource_cost_tooltip": "{{count}}張費用為{{cost}}的{{cards}}",
-        "resource_costs": "資源費用",
-        "skill_icons": "技能檢定圖示",
-        "skill_icons_tooltip": "{{count}} {{skill}} {{icons}}",
         "random_basic_weakness": {
           "add": "新增隨機基礎弱點",
           "draft": "輪抽隨機基礎弱點",
@@ -929,7 +952,12 @@
           "require_trait": "要求特性",
           "title": "新增隨機基礎弱點",
           "trait_placeholder": "選擇特性"
-        }
+        },
+        "resource_cost": "費用",
+        "resource_cost_tooltip": "{{count}}張費用為{{cost}}的{{cards}}",
+        "resource_costs": "資源費用",
+        "skill_icons": "技能檢定圖示",
+        "skill_icons_tooltip": "{{count}} {{skill}} {{icons}}"
       },
       "validation": {
         "card_not_in_limited_pool": "以下卡牌不屬於本牌組的卡池：",
@@ -946,7 +974,6 @@
       "archive": "歸檔",
       "arkhamdb_response_time_banner": "ArkhamDB API 目前回應緩慢。若遇到問題，請改將牌組直接上傳到 arkham.build。",
       "collection_empty": "收藏為空",
-      "connect_arkhamdb": "連線至ArkhamDB",
       "count": "{{count}}個牌組",
       "count_hidden": "（已篩選 {{count}} 個）",
       "deck_url_or_id": "牌組URL或ID",
@@ -1367,6 +1394,11 @@
       "asset": {
         "title": "支援卡牌"
       },
+      "card_tags": {
+        "favorites": "最愛",
+        "placeholder": "選擇標籤...",
+        "title": "卡牌標籤"
+      },
       "cost": {
         "even": "偶數",
         "nocost": "無費用",
@@ -1455,11 +1487,6 @@
       "uses": {
         "placeholder": "選擇使用屬性...",
         "title": "使用"
-      },
-      "card_tags": {
-        "favorites": "最愛",
-        "placeholder": "選擇標籤...",
-        "title": "卡牌標籤"
       }
     },
     "footer": {
@@ -1473,7 +1500,6 @@
     },
     "help": {
       "about": "關於本站",
-      "changelog": "更新日誌",
       "shortcuts": {
         "group_card_list": "卡牌列表",
         "group_card_list_search": "卡牌列表（聚焦到搜尋框時）",
@@ -1484,8 +1510,7 @@
         "group_general": "通用",
         "group_upgrade_modal": "升級彈窗",
         "title": "鍵盤快捷鍵"
-      },
-      "title": "說明"
+      }
     },
     "lists": {
       "actions": {
@@ -1563,6 +1588,36 @@
       "navigation": "主導航",
       "rules": "規則"
     },
+    "oauth_consent": {
+      "allow": "允許",
+      "authorize": "授權 {{clientName}}",
+      "deny": "拒絕",
+      "description": "{{clientName}} 要求存取你的 arkham.build 帳號。",
+      "error": "無法載入授權要求。請返回應用程式並重試。",
+      "expired": "此授權要求無效或已過期。請返回應用程式並重新開始。",
+      "loading": "正在載入授權要求...",
+      "permissions": "要求的權限",
+      "redirecting_to_login": "正在重新導向至登入頁面...",
+      "scopes": {
+        "decks_delete": {
+          "description": "刪除你的牌組。",
+          "title": "刪除牌組"
+        },
+        "decks_read": {
+          "description": "檢視你的牌組。",
+          "title": "讀取牌組"
+        },
+        "decks_write": {
+          "description": "建立及更新你的牌組。",
+          "title": "寫入牌組"
+        },
+        "profile_read": {
+          "description": "檢視你的帳號 ID 和使用者名稱。",
+          "title": "讀取個人資料"
+        }
+      },
+      "title": "應用程式授權"
+    },
     "popular_decks": {
       "decklists_link": "瀏覽所有牌組指南",
       "error": "熱門牌組指南載入失敗：{{error}}",
@@ -1593,11 +1648,30 @@
       "title": "規則參考",
       "toc": "目錄"
     },
+    "sealed_deck": {
+      "empty": "此封印卡牌池中沒有卡牌。",
+      "loading": "正在取得封印卡牌池...",
+      "title": "封印卡牌池：{{name}}"
+    },
     "search": {
       "title": "搜尋結果"
     },
     "settings": {
       "account": {
+        "connected_apps": {
+          "error": "無法載入已連結的應用程式。",
+          "granted_at": "已授予存取權",
+          "last_authorized_at": "上次授權",
+          "loading": "正在載入已連結的應用程式...",
+          "permissions": "權限",
+          "revoke_confirm": "撤銷 {{clientName}} 存取你的帳號的權限？",
+          "revoke_error": "撤銷 {{clientName}} 的存取權失敗：{{error}}",
+          "revoking_app": "正在撤銷 {{clientName}} 的存取權...",
+          "status": {
+            "active": "已連結",
+            "disabled": "已停用"
+          }
+        },
         "danger_zone": "危險區域",
         "delete": {
           "confirm_help": "輸入 {{username}} 以確認刪除帳號。",
@@ -1661,21 +1735,7 @@
           "username": "使用者名稱",
           "username_help": "僅限字母、數字、下劃線和連字元"
         },
-        "title": "帳號",
-        "connected_apps": {
-          "error": "無法載入已連結的應用程式。",
-          "granted_at": "已授予存取權",
-          "last_authorized_at": "上次授權",
-          "loading": "正在載入已連結的應用程式...",
-          "permissions": "權限",
-          "revoke_confirm": "撤銷 {{clientName}} 存取你的帳號的權限？",
-          "revoke_error": "撤銷 {{clientName}} 的存取權失敗：{{error}}",
-          "revoking_app": "正在撤銷 {{clientName}} 的存取權...",
-          "status": {
-            "active": "已連結",
-            "disabled": "已停用"
-          }
-        }
+        "title": "帳號"
       },
       "card_data": {
         "card_count": "卡牌數量",
@@ -1808,75 +1868,6 @@
         "hide_password": "隱藏密碼",
         "show_password": "顯示密碼"
       }
-    },
-    "card_tags": {
-      "account_title": "全域標籤",
-      "deck_placeholder": "新增牌組標籤...",
-      "deck_title": "牌組標籤",
-      "favorite": "最愛",
-      "manage": {
-        "action": "管理標籤",
-        "delete": "刪除",
-        "error": "更新卡牌標籤失敗：{{error}}",
-        "name": "標籤名稱",
-        "save": "更新標籤",
-        "title": "管理標籤",
-        "unknown_error": "未知錯誤"
-      },
-      "placeholder": "新增全域標籤...",
-      "title": "標籤"
-    },
-    "content": {
-      "empty": {
-        "campaigns": "目前沒有可用的戰役。",
-        "standalone_scenarios": "目前沒有可用的獨立劇本。"
-      },
-      "guide": {
-        "campaign_pdf": "戰役指南",
-        "return_to_pdf": "重返",
-        "rules_insert_pdf": "規則補充頁"
-      },
-      "tabs": {
-        "campaigns": "戰役",
-        "standalone_scenarios": "獨立劇本"
-      },
-      "title": "內容",
-      "unknown_release_year": "年份不明"
-    },
-    "oauth_consent": {
-      "allow": "允許",
-      "authorize": "授權 {{clientName}}",
-      "deny": "拒絕",
-      "description": "{{clientName}} 要求存取你的 arkham.build 帳號。",
-      "error": "無法載入授權要求。請返回應用程式並重試。",
-      "expired": "此授權要求無效或已過期。請返回應用程式並重新開始。",
-      "loading": "正在載入授權要求...",
-      "permissions": "要求的權限",
-      "redirecting_to_login": "正在重新導向至登入頁面...",
-      "scopes": {
-        "decks_delete": {
-          "description": "刪除你的牌組。",
-          "title": "刪除牌組"
-        },
-        "decks_read": {
-          "description": "檢視你的牌組。",
-          "title": "讀取牌組"
-        },
-        "decks_write": {
-          "description": "建立及更新你的牌組。",
-          "title": "寫入牌組"
-        },
-        "profile_read": {
-          "description": "檢視你的帳號 ID 和使用者名稱。",
-          "title": "讀取個人資料"
-        }
-      },
-      "title": "應用程式授權"
-    },
-    "sealed_deck": {
-      "empty": "此封印卡牌池中沒有卡牌。",
-      "loading": "正在取得封印卡牌池...",
-      "title": "封印卡牌池：{{name}}"
     }
   }
 }

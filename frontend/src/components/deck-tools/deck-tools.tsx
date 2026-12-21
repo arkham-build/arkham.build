@@ -15,9 +15,6 @@ type Props = {
   readonly?: boolean;
   ref?: React.Ref<HTMLDivElement>;
   scrollable?: boolean;
-  showTitle?: boolean;
-  slotLeft?: React.ReactNode;
-  slotRight?: React.ReactNode;
 };
 
 const LazyChartContainer = lazy(() => import("./chart-container"));

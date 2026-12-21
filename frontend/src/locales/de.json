@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "Eingeloggt als {{name}}",
         "sync_account": "Synchronisieren",
-        "sync_error": "Synchronisieren fehlgeschlagen: {{error}}",
         "sync_status": {
           "conflict": "Synchronisierungskonflikt",
           "error": "Synchronisierungsfehler",
@@ -89,8 +88,7 @@
           "partial": "Nicht vollständig synchronisiert",
           "saving": "Synchronisierung läuft",
           "synced": "Synchronisierung abgeschlossen"
-        },
-        "syncing": "Konto wird synchronisiert..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Anmeldung mit ArkhamDB fehlgeschlagen. Bitte versuche es erneut.",
@@ -200,9 +198,6 @@
         "empty": "Keine FAQ-Einträge vorhanden.",
         "error": "FAQ-Einträge konnten nicht geladen werden.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Bewertungen"
       },
       "scan": "Scan von {{code}}",
       "section_actions": "Aktionen",
@@ -926,8 +921,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Privat",
-        "sealed": "Versiegelt",
-        "shared": "Freigegeben"
+        "sealed": "Versiegelt"
       },
       "toasts": {
         "delete_confirm": "Bist du sicher, dass du das Deck löschen möchtest?",
@@ -950,11 +944,6 @@
         "factions_tooltip": "{{count}} {{faction}} {{cards}}",
         "loading": "Werkzeuge laden...",
         "median_cost": "Median: {{cost}}",
-        "resource_cost": "Ressourcenkosten",
-        "resource_cost_tooltip": "{{count}} {{cards}}, die {{cost}} kosten",
-        "resource_costs": "Ressourcenkosten",
-        "skill_icons": "Fertigkeitssymbole",
-        "skill_icons_tooltip": "{{count}} \"{{skill}}\" {{icons}}",
         "random_basic_weakness": {
           "add": "Zufällige Grundschwäche hinzufügen",
           "draft": "Zufällige Grundschwäche draften",
@@ -964,7 +953,12 @@
           "require_trait": "Merkmal voraussetzen",
           "title": "Zufällige Grundschwäche hinzufügen",
           "trait_placeholder": "Merkmal wählen"
-        }
+        },
+        "resource_cost": "Ressourcenkosten",
+        "resource_cost_tooltip": "{{count}} {{cards}}, die {{cost}} kosten",
+        "resource_costs": "Ressourcenkosten",
+        "skill_icons": "Fertigkeitssymbole",
+        "skill_icons_tooltip": "{{count}} \"{{skill}}\" {{icons}}"
       },
       "validation": {
         "card_not_in_limited_pool": "Die folgenden Karten sind nicht Teil des Kartenpools für dieses Deck:",
@@ -981,7 +975,6 @@
       "archive": "Archiv",
       "arkhamdb_response_time_banner": "Die ArkhamDB-API ist derzeit langsam. Wenn du Probleme hast, lade Decks stattdessen direkt auf arkham.build hoch.",
       "collection_empty": "Keine Decks",
-      "connect_arkhamdb": "ArkhamDB verbinden",
       "count": "{{count}} Decks",
       "count_hidden": " ({{count}} ausgeblendet)",
       "deck_url_or_id": "Deck-URL oder ID",
@@ -1508,7 +1501,6 @@
     },
     "help": {
       "about": "Über diese Seite",
-      "changelog": "Änderungsprotokoll",
       "shortcuts": {
         "group_card_list": "Kartenliste",
         "group_card_list_search": "Kartenliste (Fokus auf Suche)",
@@ -1519,8 +1511,7 @@
         "group_general": "Allgemein",
         "group_upgrade_modal": "Verbesserungsdialog",
         "title": "Tastenkürzel"
-      },
-      "title": "Hilfe"
+      }
     },
     "lists": {
       "actions": {
@@ -1598,6 +1589,36 @@
       "navigation": "Navigation",
       "rules": "Regeln"
     },
+    "oauth_consent": {
+      "allow": "Erlauben",
+      "authorize": "{{clientName}} autorisieren",
+      "deny": "Ablehnen",
+      "description": "{{clientName}} fordert Zugriff auf dein arkham.build-Konto an.",
+      "error": "Die Autorisierungsanfrage konnte nicht geladen werden. Kehre zur Anwendung zurück und versuche es erneut.",
+      "expired": "Diese Autorisierungsanfrage ist ungültig oder abgelaufen. Kehre zur Anwendung zurück und beginne erneut.",
+      "loading": "Autorisierungsanfrage wird geladen...",
+      "permissions": "Angeforderte Berechtigungen",
+      "redirecting_to_login": "Weiterleitung zur Anmeldung...",
+      "scopes": {
+        "decks_delete": {
+          "description": "Deine Decks löschen.",
+          "title": "Decks löschen"
+        },
+        "decks_read": {
+          "description": "Deine Decks ansehen.",
+          "title": "Decks lesen"
+        },
+        "decks_write": {
+          "description": "Decks erstellen und aktualisieren.",
+          "title": "Decks schreiben"
+        },
+        "profile_read": {
+          "description": "Deine Konto-ID und deinen Benutzernamen ansehen.",
+          "title": "Profil lesen"
+        }
+      },
+      "title": "Anwendungsautorisierung"
+    },
     "popular_decks": {
       "decklists_link": "Alle Deck-Guides ansehen",
       "error": "Beliebte Decks konnten nicht geladen werden: {{error}}",
@@ -1628,11 +1649,30 @@
       "title": "Spielregeln",
       "toc": "Inhaltsverzeichnis"
     },
+    "sealed_deck": {
+      "empty": "Dieser versiegelte Kartenpool enthält keine Karten.",
+      "loading": "Versiegelter Kartenpool wird abgerufen...",
+      "title": "Versiegelter Kartenpool: {{name}}"
+    },
     "search": {
       "title": "Ergebnisse"
     },
     "settings": {
       "account": {
+        "connected_apps": {
+          "error": "Verbundene Anwendungen konnten nicht geladen werden.",
+          "granted_at": "Zugriff gewährt",
+          "last_authorized_at": "Zuletzt autorisiert",
+          "loading": "Verbundene Anwendungen werden geladen...",
+          "permissions": "Berechtigungen",
+          "revoke_confirm": "Zugriff von {{clientName}} auf dein Konto widerrufen?",
+          "revoke_error": "Zugriff von {{clientName}} konnte nicht widerrufen werden: {{error}}",
+          "revoking_app": "Zugriff von {{clientName}} wird widerrufen...",
+          "status": {
+            "active": "Verbunden",
+            "disabled": "Deaktiviert"
+          }
+        },
         "danger_zone": "Gefahrenzone",
         "delete": {
           "confirm_help": "Gib {{username}} ein, um die Kontolöschung zu bestätigen.",
@@ -1696,21 +1736,7 @@
           "username": "Nutzername",
           "username_help": "Nur Buchstaben, Zahlen, Bindestriche, und Unterstriche"
         },
-        "title": "Konto",
-        "connected_apps": {
-          "error": "Verbundene Anwendungen konnten nicht geladen werden.",
-          "granted_at": "Zugriff gewährt",
-          "last_authorized_at": "Zuletzt autorisiert",
-          "loading": "Verbundene Anwendungen werden geladen...",
-          "permissions": "Berechtigungen",
-          "revoke_confirm": "Zugriff von {{clientName}} auf dein Konto widerrufen?",
-          "revoke_error": "Zugriff von {{clientName}} konnte nicht widerrufen werden: {{error}}",
-          "revoking_app": "Zugriff von {{clientName}} wird widerrufen...",
-          "status": {
-            "active": "Verbunden",
-            "disabled": "Deaktiviert"
-          }
-        }
+        "title": "Konto"
       },
       "card_data": {
         "card_count": "Kartenanzahl",
@@ -1843,41 +1869,6 @@
         "hide_password": "Passwort ausblenden",
         "show_password": "Passwort anzeigen"
       }
-    },
-    "oauth_consent": {
-      "allow": "Erlauben",
-      "authorize": "{{clientName}} autorisieren",
-      "deny": "Ablehnen",
-      "description": "{{clientName}} fordert Zugriff auf dein arkham.build-Konto an.",
-      "error": "Die Autorisierungsanfrage konnte nicht geladen werden. Kehre zur Anwendung zurück und versuche es erneut.",
-      "expired": "Diese Autorisierungsanfrage ist ungültig oder abgelaufen. Kehre zur Anwendung zurück und beginne erneut.",
-      "loading": "Autorisierungsanfrage wird geladen...",
-      "permissions": "Angeforderte Berechtigungen",
-      "redirecting_to_login": "Weiterleitung zur Anmeldung...",
-      "scopes": {
-        "decks_delete": {
-          "description": "Deine Decks löschen.",
-          "title": "Decks löschen"
-        },
-        "decks_read": {
-          "description": "Deine Decks ansehen.",
-          "title": "Decks lesen"
-        },
-        "decks_write": {
-          "description": "Decks erstellen und aktualisieren.",
-          "title": "Decks schreiben"
-        },
-        "profile_read": {
-          "description": "Deine Konto-ID und deinen Benutzernamen ansehen.",
-          "title": "Profil lesen"
-        }
-      },
-      "title": "Anwendungsautorisierung"
-    },
-    "sealed_deck": {
-      "empty": "Dieser versiegelte Kartenpool enthält keine Karten.",
-      "loading": "Versiegelter Kartenpool wird abgerufen...",
-      "title": "Versiegelter Kartenpool: {{name}}"
     }
   }
 }

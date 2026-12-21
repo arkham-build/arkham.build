@@ -31,8 +31,6 @@ export function LimitedCardPoolField(props: Props) {
 
   const packs = useStore(selectLimitedPoolPackOptions);
 
-  const locale = useStore((state) => state.settings.locale);
-
   const items = packs.filter(isDeckbuildingPoolPack);
 
   const packRenderer = (pack: Pack) => (
@@ -77,7 +75,6 @@ export function LimitedCardPoolField(props: Props) {
           items={items}
           itemToString={packToString}
           label={t("deck_edit.config.card_pool.title")}
-          locale={locale}
           onValueChange={onChange}
           placeholder={t("deck_edit.config.card_pool.placeholder")}
           renderItem={packRenderer}

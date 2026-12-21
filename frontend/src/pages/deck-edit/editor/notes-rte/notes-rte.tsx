@@ -156,7 +156,7 @@ function NotesRichTextEditorToolbar({ deck }: { deck: ResolvedDeck }) {
           </PopoverTrigger>
           <PopoverContent>
             <div className={css["toolbar-popover"]}>
-              <SymbolsPopover deck={deck} onEscapePress={onBlurPopover} />
+              <SymbolsPopover onEscapePress={onBlurPopover} />
             </div>
           </PopoverContent>
         </Popover>

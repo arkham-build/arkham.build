@@ -81,7 +81,6 @@
       "menu": {
         "logged_in_as": "Logged in as {{name}}",
         "sync_account": "Sync data",
-        "sync_error": "Failed to sync data: {{error}}",
         "sync_status": {
           "conflict": "Account sync conflict",
           "error": "Account sync error",
@@ -90,8 +89,7 @@
           "partial": "Account sync partially failed",
           "saving": "Account sync saving",
           "synced": "Account sync complete"
-        },
-        "syncing": "Syncing account data..."
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "ArkhamDB sign-in failed. Please try again.",
@@ -201,9 +199,6 @@
         "empty": "No FAQ entries available.",
         "error": "Failed to load FAQ entries.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Card ratings"
       },
       "scan": "Scan of {{code}}",
       "section_actions": "Actions",
@@ -939,8 +934,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Device",
-        "sealed": "Sealed",
-        "shared": "Shared"
+        "sealed": "Sealed"
       },
       "toasts": {
         "delete_confirm": "Are you sure you want to delete this deck?",
@@ -1000,7 +994,6 @@
       "archive": "Archive",
       "arkhamdb_response_time_banner": "The ArkhamDB API is currently slow. If you are having trouble, upload decks directly to arkham.build instead.",
       "collection_empty": "Collection empty",
-      "connect_arkhamdb": "Connect to ArkhamDB",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} filtered)",
       "deck_url_or_id": "Deck URL or ID",
@@ -1041,10 +1034,10 @@
         "clear": "Clear selection",
         "count": "{{count}} selected",
         "count_hidden": "{{count}} selected ({{hidden}} hidden)",
-        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
-        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
         "delete_confirm_hidden_one": "{{count}} of them is hidden by the current filters.",
         "delete_confirm_hidden_other": "{{count}} of them are hidden by the current filters.",
+        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
+        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
         "delete_error": "Failed to delete decks: {{error}}",
         "delete_loading_one": "Deleting {{count}} deck...",
         "delete_loading_other": "Deleting {{count}} decks...",
@@ -1573,7 +1566,6 @@
     },
     "help": {
       "about": "About this site",
-      "changelog": "Changelog",
       "shortcuts": {
         "group_card_list": "Card list",
         "group_card_list_search": "Card list (search focused)",
@@ -1584,8 +1576,7 @@
         "group_general": "General",
         "group_upgrade_modal": "Upgrade modal",
         "title": "Keyboard shortcuts"
-      },
-      "title": "Help"
+      }
     },
     "lists": {
       "actions": {
@@ -1626,8 +1617,7 @@
       },
       "empty_previews": {
         "description": "Previews are hidden in your collection settings. Enable them to view this content.",
-        "enable": "Enable previews",
-        "title": "Preview cards hidden"
+        "enable": "Enable previews"
       },
       "group_by": "Group by",
       "nav": {
@@ -1739,7 +1729,6 @@
     },
     "settings": {
       "account": {
-        "danger_zone": "Danger zone",
         "connected_apps": {
           "error": "Connected applications could not be loaded.",
           "granted_at": "Access granted",
@@ -1754,6 +1743,7 @@
             "disabled": "Disabled"
           }
         },
+        "danger_zone": "Danger zone",
         "delete": {
           "confirm_help": "Type {{username}} to confirm account deletion.",
           "confirm_label": "Confirmation",

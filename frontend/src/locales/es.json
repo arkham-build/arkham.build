@@ -100,7 +100,6 @@
       "tooltip_count_player": "Número total de cartas de Jugador en {{type}}"
     },
     "common": {
-      "or": "o",
       "actions": {
         "draw": "Robar",
         "engage": "Enfrentarse",
@@ -210,6 +209,7 @@
       "none": "Ninguno",
       "nonexceptional": "No excepcional",
       "ok": "Aceptar",
+      "or": "o",
       "pack_one": "pack",
       "pack_other": "packs",
       "packs_new_format": {
@@ -786,8 +786,7 @@
       "tags": {
         "limited_pool": "Conjunto limitado",
         "private": "Privado",
-        "sealed": "Sellado",
-        "shared": "Compartido"
+        "sealed": "Sellado"
       },
       "toasts": {
         "delete_confirm": "¿Seguro que quieres eliminar este mazo?",
@@ -828,7 +827,6 @@
     "deck_collection": {
       "archive": "Archivo",
       "collection_empty": "Colección vacía",
-      "connect_arkhamdb": "Conectar con ArkhamDB",
       "count": "{{count}} mazos",
       "count_hidden": " ({{count}} ocultos)",
       "deck_url_or_id": "URL o ID del mazo",
@@ -1319,7 +1317,6 @@
     },
     "help": {
       "about": "Acerca de este sitio",
-      "changelog": "Registro de cambios",
       "shortcuts": {
         "group_card_list": "Lista de cartas",
         "group_card_list_search": "Lista de cartas (búsqueda activa)",
@@ -1330,8 +1327,7 @@
         "group_general": "General",
         "group_upgrade_modal": "Vista de la mejora",
         "title": "Atajos de teclado"
-      },
-      "title": "Ayuda"
+      }
     },
     "lists": {
       "actions": {
@@ -1421,17 +1417,26 @@
       "title": "Resultados de búsqueda"
     },
     "settings": {
-      "support": {
-        "confirm": "¿Seguro que quieres restaurar esta copia de seguridad? Cualquier dato existente se sobreescribirá.",
-        "create": "Crear copia de seguridad",
-        "help": "Crea una copia de seguridad de tus ajustes, mazos y colección de cartas como un archivo JSON. Puedes usar este archivo para restaurar tus datos en cualquier dispositivo.",
-        "help_warning": "Cuando se restaura una copia de seguridad, <strong>cualquier dato existente se sobreescribirá.</strong>",
-        "metadata_title": "Datos de la aplicación",
-        "no_file_selected": "No se ha seleccionado ningún archivo",
-        "restore": "Restaurar copia de seguridad",
-        "restore_error": "Error al restaurar la copia de seguridad: {{error}}",
-        "restore_success": "Copia de seguridad restaurada correctamente.",
-        "title": "Copia de Seguridad y Restauración"
+      "account": {
+        "oauth": {
+          "connect": "Conectar",
+          "connect_help": "Conecta tu cuenta de {{provider}} para sincronizar tus mazos e iniciar sesión con ella.",
+          "connected": "Conectado",
+          "created_at": "Conectado desde",
+          "details": "Detalles",
+          "disconnect": "Desconectar",
+          "disconnect_error": "No se pudo desconectar {{provider}}: {{error}}",
+          "disconnected": "Hay un problema con esta conexión, por favor reconecta.",
+          "disconnecting": "Desconectando {{provider}}...",
+          "last_synced_at": "Última sincronización",
+          "not_connected": "No conectado",
+          "providers": {
+            "arkhamdb": "ArkhamDB"
+          },
+          "reconnect": "Refrescar",
+          "title": "Conexiones",
+          "user_id": "ID de usuario"
+        }
       },
       "card_data": {
         "card_count": "Número de cartas",
@@ -1529,28 +1534,19 @@
       "preview": "Vista previa",
       "save": "Guardar ajustes",
       "saving": "Guardando ajustes...",
-      "title": "Ajustes",
-      "account": {
-        "oauth": {
-          "connect": "Conectar",
-          "connect_help": "Conecta tu cuenta de {{provider}} para sincronizar tus mazos e iniciar sesión con ella.",
-          "connected": "Conectado",
-          "created_at": "Conectado desde",
-          "details": "Detalles",
-          "disconnect": "Desconectar",
-          "disconnect_error": "No se pudo desconectar {{provider}}: {{error}}",
-          "disconnecting": "Desconectando {{provider}}...",
-          "last_synced_at": "Última sincronización",
-          "not_connected": "No conectado",
-          "providers": {
-            "arkhamdb": "ArkhamDB"
-          },
-          "reconnect": "Refrescar",
-          "title": "Conexiones",
-          "user_id": "ID de usuario",
-          "disconnected": "Hay un problema con esta conexión, por favor reconecta."
-        }
-      }
+      "support": {
+        "confirm": "¿Seguro que quieres restaurar esta copia de seguridad? Cualquier dato existente se sobreescribirá.",
+        "create": "Crear copia de seguridad",
+        "help": "Crea una copia de seguridad de tus ajustes, mazos y colección de cartas como un archivo JSON. Puedes usar este archivo para restaurar tus datos en cualquier dispositivo.",
+        "help_warning": "Cuando se restaura una copia de seguridad, <strong>cualquier dato existente se sobreescribirá.</strong>",
+        "metadata_title": "Datos de la aplicación",
+        "no_file_selected": "No se ha seleccionado ningún archivo",
+        "restore": "Restaurar copia de seguridad",
+        "restore_error": "Error al restaurar la copia de seguridad: {{error}}",
+        "restore_success": "Copia de seguridad restaurada correctamente.",
+        "title": "Copia de Seguridad y Restauración"
+      },
+      "title": "Ajustes"
     },
     "suzi_standalone_setup": {
       "description": "La FAQ 2.4 define cómo se pueden construir mazos independientes para Suzi. Se roban cartas aleatorias entre nivel 1-5 de tu colección hasta alcanzar la cantidad de XP deseada. Después, se debe eliminar un número equivalente de cartas del mazo.",

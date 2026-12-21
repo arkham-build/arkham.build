@@ -45,7 +45,6 @@ type DeckSummaryProps = {
   showShadow?: boolean;
   showProviderTag?: boolean;
   size?: "sm";
-  variant?: "base" | "interactive" | "interactive-bright";
   type?: "deck" | "decklist";
   validation?: DeckValidationResult | string | null;
 } & React.ComponentProps<"article">;

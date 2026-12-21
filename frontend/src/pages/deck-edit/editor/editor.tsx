@@ -8,10 +8,8 @@ import { Scroller } from "@/components/ui/scroller";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useStore } from "@/store";
 import type { DeckGrouping } from "@/store/lib/deck-grouping";
-import type { DeckValidationResult } from "@/store/lib/deck-validation";
 import type { ResolvedDeck } from "@/store/lib/types";
 import { selectDeckGroups } from "@/store/selectors/decks";
-import type { ViewMode } from "@/store/slices/lists.types";
 import { getCardColor } from "@/utils/card-utils";
 import { cx } from "@/utils/cx";
 import { isEmpty } from "@/utils/is-empty";
@@ -29,14 +27,10 @@ type TabDefinition = {
 };
 
 type Props = {
-  className?: string;
   currentTab: string;
   tabs: TabDefinition[];
-  currentTool: string;
   onTabChange: (tab: string) => void;
   getListCardProps?: FilteredListCardPropsGetter;
-  validation?: DeckValidationResult;
-  viewMode?: ViewMode;
 };
 
 export function Editor(props: Props) {

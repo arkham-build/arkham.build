@@ -7,8 +7,6 @@ import { SkillIconFancy } from "../icons/skill-icon-fancy";
 import css from "./skill-icons.module.css";
 
 type Props = {
-  asEnemy?: boolean;
-  asInvestigator?: boolean;
   card: Card;
   className?: string;
   fancy?: boolean;

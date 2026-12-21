@@ -2,7 +2,6 @@
   "translation": {
     "about": {
       "description": "<p>Les informations présentées dans cette application sur <ffg>Horreur à Arkham : le jeu de cartes™</ffg>, qu’elles soient textuelles ou graphiques, sont © Fantasy Flight Games {{date}}. Cette application est un projet de fans ; elle n’est ni produite, ni approuvée, ni soutenue par Fantasy Flight Games, et ne lui est pas affiliée.</p><p>Cette application a été créée par <felix_url>Felix</felix_url> et des <contrib_url>contributeurs</contrib_url> pour soutenir la communauté d’Horreur à Arkham : le jeu de cartes. Le code source du projet est disponible sur <github_url>Github</github_url>. Les commentaires et les signalements de bugs sont les bienvenus via les tickets Github ou le canal dédié du serveur Discord Mythos Busters.</p><p>Toutes les œuvres et illustrations sont la propriété intellectuelle de leurs créateurs respectifs. Toutes les images et tous les éléments graphiques d’Horreur à Arkham : le jeu de cartes™ sont protégés par les droits d’auteur de Fantasy Flight Games.</p>",
-      "title": "À propos",
       "hall_of_fame": {
         "arkham_db": "Accès OAuth à ArkhamDB.",
         "card_design": "Création de cartes personnalisées.",
@@ -30,7 +29,8 @@
         "logo": "Conception du logo",
         "other": "Autres icônes",
         "title": "Crédits des images et icônes"
-      }
+      },
+      "title": "À propos"
     },
     "app": {
       "actions": {
@@ -45,6 +45,102 @@
       "attach": "Attacher à {{name}}",
       "attached": "Attaché à {{name}}",
       "eligible": "Éligible pour {{name}}"
+    },
+    "auth": {
+      "arkhamdb_login_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, connectez-vous avec votre adresse e-mail.",
+      "arkhamdb_signup_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, inscrivez-vous avec votre adresse e-mail.",
+      "email": "E-mail",
+      "email_or_username": "E-mail ou nom d’utilisateur",
+      "errors": {
+        "account_not_verified": "Votre compte n’a pas encore été vérifié. Veuillez <verifyLink>vérifier</verifyLink> votre adresse e-mail avant de vous connecter.",
+        "captcha_load_failed": "Impossible de charger le captcha Turnstile.",
+        "forgot_password_failed": "Impossible de lancer la réinitialisation du mot de passe : {{error}}",
+        "invalid_credentials": "Adresse e-mail ou mot de passe incorrect",
+        "login_failed": "Échec de la connexion : {{error}}",
+        "password_reset_failed": "Échec de la réinitialisation du mot de passe : {{error}}",
+        "rate_limited": "Trop de demandes. Veuillez attendre {{interval}} avant de réessayer",
+        "signup_failed": "Échec de l’inscription : {{error}}",
+        "verify_email_failed": "Échec de la vérification de l’adresse e-mail : {{error}}",
+        "verify_email_send_failed": "Impossible de renvoyer l’e-mail de vérification : {{error}}"
+      },
+      "forgot_password": {
+        "description": "Saisissez votre adresse e-mail ou votre nom d’utilisateur et nous vous enverrons les instructions pour réinitialiser votre mot de passe.",
+        "submit": "Envoyer les instructions de réinitialisation",
+        "success": "Si un compte existe, vous recevrez bientôt un lien de réinitialisation.",
+        "title": "Mot de passe oublié"
+      },
+      "login": {
+        "action": "Se connecter",
+        "forgot_password": "Mot de passe oublié ?",
+        "no_account": "Vous n’avez pas de compte ?",
+        "title": "Se connecter",
+        "with_arkhamdb": "Se connecter avec ArkhamDB"
+      },
+      "logout": "Se déconnecter",
+      "menu": {
+        "logged_in_as": "Connecté en tant que {{name}}",
+        "sync_account": "Synchroniser les données",
+        "sync_status": {
+          "conflict": "Conflit de synchronisation du compte",
+          "error": "Erreur de synchronisation du compte",
+          "idle": "Synchronisation du compte inactive",
+          "loading": "Chargement de la synchronisation du compte",
+          "partial": "Échec partiel de la synchronisation du compte",
+          "saving": "Enregistrement de la synchronisation du compte",
+          "synced": "Synchronisation du compte terminée"
+        }
+      },
+      "oauth_errors": {
+        "arkhamdb_invalid_response": "Échec de la connexion à ArkhamDB. Veuillez réessayer.",
+        "arkhamdb_no_decks": "Votre compte ArkhamDB doit contenir au moins un deck pour pouvoir continuer.",
+        "identity_belongs_to_another_account": "Ce compte ArkhamDB est déjà lié à un autre compte.",
+        "invalid_state": "La connexion à ArkhamDB a expiré ou n’est plus valide. Veuillez réessayer.",
+        "oauth_failed": "Échec de la connexion à ArkhamDB. Veuillez réessayer.",
+        "oauth_missing_code": "La connexion à ArkhamDB a été annulée ou n’a pas abouti. Veuillez réessayer."
+      },
+      "password": "Mot de passe",
+      "password_validation": "8 caractères minimum",
+      "reset_password": {
+        "confirm_password": "Confirmer le mot de passe",
+        "password": "Nouveau mot de passe",
+        "success": "Mot de passe réinitialisé. Vous pouvez maintenant vous connecter.",
+        "title": "Réinitialiser le mot de passe"
+      },
+      "signup": {
+        "action": "S’inscrire",
+        "complete_profile": {
+          "description": "Choisissez un nom d’utilisateur pour votre compte. Il sera affiché publiquement sur vos decks et contributions.",
+          "title": "Compléter votre profil",
+          "upload": {
+            "decks": {
+              "help": "Transfère votre collection locale de decks vers votre compte.",
+              "label": "Transférer les decks locaux"
+            },
+            "settings": {
+              "help": "Transfère vos préférences de collection et d’affichage.",
+              "label": "Transférer les paramètres"
+            },
+            "title": "Transférer les données locales"
+          }
+        },
+        "has_account": "Vous avez déjà un compte ?",
+        "legal_acceptance": "En créant un compte, vous acceptez les <terms>Conditions d’utilisation</terms> et prenez connaissance de la <privacy>Politique de confidentialité</privacy>.",
+        "success": "Inscription réussie ! Consultez vos e-mails pour vérifier votre compte. Vous choisirez un nom d’utilisateur après votre première connexion.",
+        "title": "S’inscrire",
+        "verifying": "Vérification...",
+        "with_arkhamdb": "S’inscrire avec ArkhamDB"
+      },
+      "username": "Nom d’utilisateur",
+      "username_validation": "Lettres, chiffres, traits de soulignement et tirets uniquement",
+      "verify_email": {
+        "action": "Vérifier l’adresse e-mail",
+        "resend": "Renvoyer l’e-mail de vérification",
+        "resend_action": "Renvoyer l’e-mail de vérification",
+        "resend_success": "E-mail de vérification envoyé. Veuillez consulter votre boîte de réception.",
+        "success": "Adresse e-mail vérifiée ! Vous pouvez maintenant vous connecter.",
+        "title": "Vérifier l’adresse e-mail",
+        "token": "Jeton de vérification"
+      }
     },
     "browse": {
       "sets": "Boîtes et extensions",
@@ -62,6 +158,28 @@
           "title": "Choix du trait de l’investigateur"
         }
       }
+    },
+    "card_scenarios": {
+      "standalone": "Indépendant",
+      "title": "Scénarios utilisant <em>{{name}}</em>",
+      "tooltip": "{{name}} <em>({{campaignName}})</em>"
+    },
+    "card_tags": {
+      "account_title": "Tags globaux",
+      "deck_placeholder": "Ajouter un tag de deck...",
+      "deck_title": "Tags du deck",
+      "favorite": "Favorite",
+      "manage": {
+        "action": "Gérer les tags",
+        "delete": "Supprimer",
+        "error": "Impossible de mettre à jour les tags des cartes : {{error}}",
+        "name": "Nom du tag",
+        "save": "Mettre à jour le tag",
+        "title": "Gérer les tags",
+        "unknown_error": "Erreur inconnue"
+      },
+      "placeholder": "Ajouter un tag global...",
+      "title": "Tags"
     },
     "card_view": {
       "actions": {
@@ -88,10 +206,7 @@
       "section_deckbuilding": "Construction de deck",
       "section_faq": "FAQ",
       "section_printings": "Éditions",
-      "thumbnail": "Miniature de {{code}}",
-      "ratings": {
-        "title": "Évaluations des cartes"
-      }
+      "thumbnail": "Miniature de {{code}}"
     },
     "choose_investigator": {
       "create_tooltip": "Créez un deck pour {{name}}",
@@ -105,16 +220,6 @@
       "tooltip_count_player": "Nombre total de cartes Joueur dans {{type}}"
     },
     "common": {
-      "card_back": "{{name}} - Verso",
-      "card_many": "cartes",
-      "clue_many": "Indices",
-      "create_named": "Créer « {{name}} »",
-      "cycle_many": "cycles",
-      "icon_many": "icônes de compétence",
-      "myriad": "Myriade",
-      "no_results": "Aucun résultat",
-      "non_collection_cards": "{{count}} cartes hors collection",
-      "or": "ou",
       "actions": {
         "draw": "Piocher",
         "engage": "Engager",
@@ -127,9 +232,12 @@
       },
       "back": "Retour",
       "cancel": "Annuler",
+      "card_back": "{{name}} - Verso",
+      "card_many": "cartes",
       "card_one": "carte",
       "card_other": "cartes",
       "clear": "Effacer",
+      "clue_many": "Indices",
       "clue_one": "Indice",
       "clue_other": "Indices",
       "cost": {
@@ -137,8 +245,10 @@
         "value": "Coût {{cost}}",
         "x": "Coût X"
       },
+      "create_named": "Créer « {{name}} »",
       "customizable": "Personnalisable",
       "customizations": "Personnalisations",
+      "cycle_many": "cycles",
       "cycle_one": "cycle",
       "cycle_other": "cycles",
       "deck_options": {
@@ -213,6 +323,7 @@
         "survivor": "Survivant"
       },
       "fast": "Rapide",
+      "icon_many": "icônes de compétence",
       "icon_one": "icône de compétence",
       "icon_other": "icônes de compétence",
       "level": {
@@ -222,10 +333,14 @@
         "value": "Niveau {{level}}"
       },
       "more_actions": "Plus d’actions",
+      "myriad": "Myriade",
       "no_entries": "Aucune entrée",
+      "no_results": "Aucun résultat",
+      "non_collection_cards": "{{count}} cartes hors collection",
       "none": "Aucun",
       "nonexceptional": "Non-exceptionnel",
       "ok": "OK",
+      "or": "ou",
       "pack_many": "paquets",
       "pack_one": "paquet",
       "pack_other": "paquets",
@@ -749,6 +864,23 @@
       "syncing": "Synchronisation avec {{provider}}...",
       "title": "Connexion à {{provider}}..."
     },
+    "content": {
+      "empty": {
+        "campaigns": "Aucune campagne disponible.",
+        "standalone_scenarios": "Aucun scénario indépendant disponible."
+      },
+      "guide": {
+        "campaign_pdf": "Guide de campagne",
+        "return_to_pdf": "Renouveau",
+        "rules_insert_pdf": "Feuillet de règles"
+      },
+      "tabs": {
+        "campaigns": "Campagnes",
+        "standalone_scenarios": "Scénarios indépendants"
+      },
+      "title": "Contenu",
+      "unknown_release_year": "Année inconnue"
+    },
     "deck": {
       "actions": {
         "archive": "Archiver le deck",
@@ -772,8 +904,8 @@
         "Bewitching": "Faire du Charme",
         "Eldritch Brand": "Marque Surnaturelle",
         "Hunch deck": "Deck Intuition",
-        "Stick to the Plan": "S'en Tenir au Plan",
-        "Market deck": "Deck Marché"
+        "Market deck": "Deck Marché",
+        "Stick to the Plan": "S'en Tenir au Plan"
       },
       "cards": "Cartes du deck",
       "customization_sheet": "Feuille de personnalisation pour {{name}}",
@@ -808,8 +940,7 @@
         "account": "arkham.build",
         "limited_pool": "Pool limité",
         "private": "Appareil",
-        "sealed": "Scellé",
-        "shared": "Partagé"
+        "sealed": "Scellé"
       },
       "toasts": {
         "delete_confirm": "Voulez-vous vraiment supprimer ce deck ?",
@@ -832,12 +963,6 @@
         "factions_tooltip": "{{count}} {{cards}} {{faction}}",
         "loading": "Chargement des outils du deck...",
         "median_cost": "Coût médian : {{cost}}",
-        "resource_cost": "Coût en ressources",
-        "resource_cost_tooltip": "{{count}} {{cards}} avec un coût de {{cost}}",
-        "resource_costs": "Coûts en ressources",
-        "skill_icons": "Icônes de compétence",
-        "skill_icons_tooltip": "{{count}} {{icons}} {{skill}}",
-        "title": "Outils de deck",
         "random_basic_weakness": {
           "add": "Ajouter une faiblesse de base aléatoire",
           "draft": "Drafter une faiblesse de base aléatoire",
@@ -847,7 +972,13 @@
           "require_trait": "Exiger un trait",
           "title": "Ajouter une faiblesse de base aléatoire",
           "trait_placeholder": "Choisir un trait"
-        }
+        },
+        "resource_cost": "Coût en ressources",
+        "resource_cost_tooltip": "{{count}} {{cards}} avec un coût de {{cost}}",
+        "resource_costs": "Coûts en ressources",
+        "skill_icons": "Icônes de compétence",
+        "skill_icons_tooltip": "{{count}} {{icons}} {{skill}}",
+        "title": "Outils de deck"
       },
       "validation": {
         "card_not_in_limited_pool": "Les cartes suivantes ne font pas partie de la réserve de cartes de ce deck :",
@@ -864,7 +995,6 @@
       "archive": "Archives",
       "arkhamdb_response_time_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, transférez vos decks directement vers arkham.build.",
       "collection_empty": "Collection vide",
-      "connect_arkhamdb": "Se connecter à ArkhamDB",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} masqués)",
       "deck_url_or_id": "URL ou ID du deck",
@@ -1019,6 +1149,15 @@
       },
       "discard": "Ignorer les modifications",
       "discard_confirm": "Voulez-vous vraiment ignorer vos modifications ?",
+      "draft_weakness_modal": {
+        "cancel_button": "Annuler",
+        "choice_title": "Choisir une faiblesse à écarter",
+        "confirm_button": "Confirmer",
+        "explanation_body": "La <em>Faveur de la Morrígan</em> permet aux joueurs de mieux contrôler le choix de leur faiblesse de base plutôt que de la tirer entièrement au hasard. Trois faiblesses de base sont tirées au hasard. Le joueur en écarte une, puis l’une des deux faiblesses restantes est ajoutée au deck au hasard.",
+        "explanation_title": "Explication",
+        "title": "Draft d’une faiblesse de base",
+        "too_few_rbw": "Il n’y a pas assez de faiblesses de base aléatoires disponibles pour effectuer un draft."
+      },
       "notes": {
         "banner_url": "URL de la bannière",
         "banner_url_help": "Image de bannière pour le deck. Elle s’affichera sur la vue du deck et dans les aperçus sur les réseaux sociaux. Le ratio est de 4:1, avec une largeur idéale de 1440 px.",
@@ -1087,15 +1226,19 @@
         "entry_title": "Version {{version}}",
         "entry_title_current": "Version courante",
         "title": "Versions"
-      },
-      "draft_weakness_modal": {
-        "cancel_button": "Annuler",
-        "choice_title": "Choisir une faiblesse à écarter",
-        "confirm_button": "Confirmer",
-        "explanation_body": "La <em>Faveur de la Morrígan</em> permet aux joueurs de mieux contrôler le choix de leur faiblesse de base plutôt que de la tirer entièrement au hasard. Trois faiblesses de base sont tirées au hasard. Le joueur en écarte une, puis l’une des deux faiblesses restantes est ajoutée au deck au hasard.",
-        "explanation_title": "Explication",
-        "title": "Draft d’une faiblesse de base",
-        "too_few_rbw": "Il n’y a pas assez de faiblesses de base aléatoires disponibles pour effectuer un draft."
+      }
+    },
+    "deck_sync": {
+      "conflict": {
+        "action_error": "Impossible de résoudre le conflit du deck : {{error}}",
+        "collection_badge": "Un conflit du deck demande votre attention",
+        "description": "Ce deck a été modifié à distance avant la fin de votre modification. Actualisez pour appliquer le dernier état distant.",
+        "description_remote_missing": "Ce deck a été supprimé à distance avant la fin de votre modification. Supprimez le deck local pour refléter l’état distant.",
+        "discard_local": "Supprimer le deck local",
+        "edit_locked": "Résolvez le conflit du deck avant de le modifier.",
+        "refresh": "Actualiser",
+        "remote_version": "Version distante : {{version}}",
+        "title": "Conflit de synchronisation du deck"
       }
     },
     "deck_view": {
@@ -1168,6 +1311,36 @@
         "xp_gained": "XP gagné"
       }
     },
+    "decklists": {
+      "browse": {
+        "loading": "Chargement des guides de decks...",
+        "no_results": "Aucun résultat",
+        "results_count": "{{count}} résultats",
+        "title": "Guides de decks"
+      },
+      "filters": {
+        "author": "Auteur",
+        "author_placeholder": "Saisir le nom de l’auteur (par ex. Valentin1331)...",
+        "description_length": "Longueur minimale du guide de deck",
+        "description_length_long": "Long",
+        "description_length_medium": "Moyen",
+        "description_length_short": "Court",
+        "excluded_cards": "Cartes exclues",
+        "investigator_factions": "Classes des investigateurs",
+        "name": "Nom du deck",
+        "name_placeholder": "Saisir un nom (par ex. Guide de deck)...",
+        "required_cards": "Cartes requises",
+        "submit": "Appliquer",
+        "title": "Critères de filtrage",
+        "xp_range": "XP requis"
+      },
+      "sorting": {
+        "date": "Les plus récents",
+        "likes": "Les plus appréciés",
+        "popularity": "Les plus populaires",
+        "user_reputation": "Meilleure réputation de l’utilisateur"
+      }
+    },
     "draw_simulator": {
       "draw_tooltip": "Piocher {{count}} {{cards}}.",
       "mulligan_mode": "Mode mulligan",
@@ -1189,6 +1362,64 @@
       "preview_publish": "Le deck contient des cartes non prises en charge par {{provider}} : {{names}}. Veuillez les retirer avant de le transférer.",
       "report": "Signaler un problème"
     },
+    "external_embed": {
+      "load": "Charger le contenu externe",
+      "notice": "Ce contenu externe est bloqué tant que vous ne choisissez pas de le charger. Son chargement peut permettre au fournisseur de traiter vos données et de déposer des cookies.",
+      "title": "Contenu externe"
+    },
+    "fan_made_content": {
+      "actions": {
+        "import_file": "Importer depuis un fichier",
+        "import_url": "Importer depuis une URL",
+        "install": "Installer le contenu",
+        "uninstall": "Désinstaller",
+        "view_cards": "Voir les cartes",
+        "view_external": "En savoir plus"
+      },
+      "available_content": "Contenu disponible",
+      "banner_credit": "Illustration : {{credit}}",
+      "content_types": "Types de contenu",
+      "content_version": "Version du contenu",
+      "empty": "Aucun contenu installé",
+      "filter_fan_made_content": "Rechercher du contenu...",
+      "import_url": {
+        "label": "URL du contenu",
+        "placeholder": "Saisir une URL...",
+        "submit": "Importer"
+      },
+      "installed_content": "Contenu installé",
+      "messages": {
+        "available_content_loading": "Chargement du contenu disponible...",
+        "content_loading": "Chargement du contenu...",
+        "fetch_failed": "Impossible de charger le contenu : {{error}}",
+        "no_match": "Aucun contenu disponible ne correspond à votre filtre",
+        "parse_failed": "Impossible d’ajouter le contenu : {{error}}",
+        "registry_failed": "Impossible de charger le contenu disponible depuis le registre : {{error}}"
+      },
+      "settings": {
+        "card_lists": "Listes de cartes",
+        "card_lists_help": "Ce paramètre contrôle la valeur par défaut du filtre « Contenu de fans » dans les listes de cartes."
+      },
+      "short_title": "Créations de fans",
+      "status": {
+        "alpha": "Alpha",
+        "beta": "Bêta",
+        "complete": "Complet",
+        "draft": "Brouillon",
+        "final": "Finalisé"
+      },
+      "status_installed": "Installé",
+      "status_update_available": "Mettre à jour le contenu",
+      "tags": "Tags",
+      "title": "Contenu de fans",
+      "types": {
+        "campaign": "Campagne",
+        "investigators": "Investigateurs",
+        "player_cards": "Cartes Joueur",
+        "rework": "Refonte",
+        "scenario": "Scénario"
+      }
+    },
     "filters": {
       "action": {
         "placeholder": "Sélectionner des actions...",
@@ -1199,15 +1430,30 @@
       "asset": {
         "title": "Soutien"
       },
+      "card_tags": {
+        "favorites": "Favorites",
+        "placeholder": "Sélectionner des tags...",
+        "title": "Tags des cartes"
+      },
       "cost": {
         "even": "Pair",
         "nocost": "Sans coût",
         "odd": "Impair",
         "title": "Coût"
       },
+      "cycle": {
+        "placeholder": "Sélectionner des cycles...",
+        "title": "Cycle"
+      },
       "encounter_set": {
         "placeholder": "Sélectionner des sets de rencontre...",
         "title": "Set de rencontre"
+      },
+      "fan_made_content": {
+        "all": "Tout afficher",
+        "fan_made": "Contenu de fans uniquement",
+        "official": "Contenu officiel uniquement",
+        "title": "Contenu de fans"
       },
       "health": {
         "title": "Santé"
@@ -1277,26 +1523,19 @@
       "uses": {
         "placeholder": "Sélectionner des attributs de charges...",
         "title": "Utilisations"
-      },
-      "card_tags": {
-        "favorites": "Favorites",
-        "placeholder": "Sélectionner des tags...",
-        "title": "Tags des cartes"
-      },
-      "cycle": {
-        "placeholder": "Sélectionner des cycles...",
-        "title": "Cycle"
-      },
-      "fan_made_content": {
-        "all": "Tout afficher",
-        "fan_made": "Contenu de fans uniquement",
-        "official": "Contenu officiel uniquement",
-        "title": "Contenu de fans"
       }
+    },
+    "footer": {
+      "arkham_title": "Horreur à Arkham : le jeu de cartes™",
+      "disclaimer": "<arkham>Horreur à Arkham : le jeu de cartes™</arkham> et tout le contenu associé © <ffg>Fantasy Flight Games (FFG)</ffg>. Ce site n’est ni produit ni approuvé par FFG et ne lui est pas affilié.",
+      "ffg": "Fantasy Flight Games (FFG)",
+      "legal": "Informations légales",
+      "legal_notice": "Mentions légales",
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d’utilisation"
     },
     "help": {
       "about": "À propos de ce site",
-      "changelog": "Journal des modifications",
       "collection_stats": "Statistiques de collection",
       "shortcuts": {
         "group_card_list": "Liste de cartes",
@@ -1308,8 +1547,7 @@
         "group_general": "Général",
         "group_upgrade_modal": "Fenêtre d’amélioration",
         "title": "Raccourcis clavier"
-      },
-      "title": "Aide"
+      }
     },
     "lists": {
       "actions": {
@@ -1382,6 +1620,49 @@
       },
       "sort_by": "Trier par"
     },
+    "masthead": {
+      "browse": "Parcourir",
+      "cards": "Cartes",
+      "navigation": "Navigation principale",
+      "rules": "Règles"
+    },
+    "oauth_consent": {
+      "allow": "Autoriser",
+      "authorize": "Autoriser {{clientName}}",
+      "deny": "Refuser",
+      "description": "{{clientName}} demande l’accès à votre compte arkham.build.",
+      "error": "Impossible de charger la demande d’autorisation. Retournez dans l’application et réessayez.",
+      "expired": "Cette demande d’autorisation est invalide ou a expiré. Retournez dans l’application et recommencez.",
+      "loading": "Chargement de la demande d’autorisation...",
+      "permissions": "Autorisations demandées",
+      "redirecting_to_login": "Redirection vers la connexion...",
+      "scopes": {
+        "decks_delete": {
+          "description": "Supprimer vos decks.",
+          "title": "Supprimer les decks"
+        },
+        "decks_read": {
+          "description": "Consulter vos decks.",
+          "title": "Lire les decks"
+        },
+        "decks_write": {
+          "description": "Créer et mettre à jour vos decks.",
+          "title": "Écrire les decks"
+        },
+        "profile_read": {
+          "description": "Consulter l’identifiant de votre compte et votre nom d’utilisateur.",
+          "title": "Lire le profil"
+        }
+      },
+      "title": "Autorisation de l’application"
+    },
+    "popular_decks": {
+      "decklists_link": "Parcourir tous les guides de decks",
+      "error": "Impossible de charger les guides de decks populaires : {{error}}",
+      "no_results": "Aucun guide de deck trouvé",
+      "title_card": "Guides de decks populaires contenant <tooltip>{{name}}</tooltip>",
+      "title_investigator": "Guides de decks populaires pour <tooltip>{{name}}</tooltip>"
+    },
     "preview_banner": {
       "actions": {
         "dismiss": "Fermer",
@@ -1390,20 +1671,111 @@
       "description": "En activant les prévisualisations, vous verrez les cartes à venir (non encore publiées) dans le navigateur de cartes. Vous pourrez changer ce réglage à tout moment dans la page des paramètres de collection.",
       "title": "La saison des prévisualisations est arrivée !"
     },
+    "rules": {
+      "back_to_top": "Retour en haut",
+      "grimoire": {
+        "empty": "Aucun contenu du Grimoire trouvé.",
+        "error": "Impossible de charger le contenu du Grimoire.",
+        "intro_description": "Le Grimoire d’Arkham est un recueil complet de décisions couvrant toutes les situations connues du jeu. Ce document évolutif est maintenu en ligne et mis à jour à mesure que de nouvelles cartes, règles et interactions sont introduites ou découvertes. Il contient des informations sur des sujets avancés, comme l’interprétation du texte des cartes, la résolution des conflits de timing, les questions fréquentes ainsi qu’une liste de tous les mots-clés et autres textes de règles.",
+        "intro_title": "Le Grimoire d’Arkham",
+        "loading": "Chargement du contenu du Grimoire...",
+        "open_link": "Ouvrir le Grimoire",
+        "references": "Références"
+      },
+      "search_placeholder": "Rechercher des mots-clés...",
+      "title": "Guide de référence",
+      "toc": "Table des matières"
+    },
+    "sealed_deck": {
+      "empty": "Cette réserve de cartes scellée ne contient aucune carte.",
+      "loading": "Récupération de la réserve de cartes scellée...",
+      "title": "Réserve de cartes scellée : {{name}}"
+    },
+    "search": {
+      "title": "Résultats de recherche"
+    },
     "settings": {
-      "load_error": "Impossible de charger les paramètres du compte. Utilisation des paramètres locaux : {{error}}",
-      "support": {
-        "confirm": "Êtes-vous sûr de vouloir restaurer cette sauvegarde ? Toutes les données existantes seront écrasées.",
-        "create": "Exporter les données",
-        "data_export_title": "Exportation des données",
-        "help": "Exportez une copie de vos paramètres, decks et collection de cartes dans un fichier JSON.",
-        "help_warning": "Lorsque vous restaurez une sauvegarde, <strong>toutes les données existantes seront écrasées.</strong>",
-        "metadata_title": "Données de l’application",
-        "no_file_selected": "Aucun fichier sélectionné",
-        "restore": "Restaurer la sauvegarde",
-        "restore_error": "Échec de la restauration de la sauvegarde : {{error}}",
-        "restore_success": "Sauvegarde restaurée avec succès.",
-        "title": "Assistance"
+      "account": {
+        "connected_apps": {
+          "error": "Impossible de charger les applications connectées.",
+          "granted_at": "Accès accordé",
+          "last_authorized_at": "Dernière autorisation",
+          "loading": "Chargement des applications connectées...",
+          "permissions": "Autorisations",
+          "revoke_confirm": "Révoquer l’accès de {{clientName}} à votre compte ?",
+          "revoke_error": "Impossible de révoquer l’accès de {{clientName}} : {{error}}",
+          "revoking_app": "Révocation de l’accès de {{clientName}}...",
+          "status": {
+            "active": "Connectée",
+            "disabled": "Désactivée"
+          }
+        },
+        "danger_zone": "Zone de danger",
+        "delete": {
+          "confirm_help": "Saisissez {{username}} pour confirmer la suppression du compte.",
+          "confirm_label": "Confirmation",
+          "deleting": "Suppression du compte...",
+          "help": "Supprime définitivement votre compte arkham.build et les données associées. Les identifiants, sessions, decks synchronisés avec le compte, paramètres et connexions OAuth sont supprimés du serveur. Les decks liés au compte sont retirés de cet appareil. Les decks présents uniquement sur l’appareil, les paramètres et les autres données du navigateur ne sont pas supprimés. Le contenu synchronisé avec ArkhamDB n’est pas supprimé d’ArkhamDB.",
+          "submit": "Supprimer le compte",
+          "title": "Supprimer le compte"
+        },
+        "email": {
+          "add": "Ajouter une adresse e-mail",
+          "add_help": "Ajoutez une adresse e-mail et un mot de passe comme autre moyen de connexion.",
+          "cancel_pending": "Annuler la vérification de l’adresse e-mail",
+          "canceling_pending": "Annulation de la vérification de l’adresse e-mail...",
+          "current_password": "Mot de passe actuel",
+          "new_email": "Nouvelle adresse e-mail",
+          "new_email_help": "Laissez vide pour conserver votre adresse e-mail actuelle.",
+          "new_password": "Nouveau mot de passe",
+          "new_password_help": "Laissez vide pour conserver votre mot de passe actuel.",
+          "pending": "Adresse e-mail en attente",
+          "pending_help": "Consultez {{email}} pour <verifyLink>la vérifier</verifyLink>.",
+          "save": "Mettre à jour les identifiants",
+          "saving": "Enregistrement des identifiants...",
+          "status": "État",
+          "status_pending": "En attente de vérification",
+          "status_verified": "Vérifiée",
+          "title": "Identifiants"
+        },
+        "oauth": {
+          "connect": "Se connecter",
+          "connect_help": "Connectez votre compte {{provider}} pour synchroniser vos decks et vous connecter avec celui-ci.",
+          "connected": "Connecté",
+          "created_at": "Connecté depuis",
+          "details": "Détails",
+          "disconnect": "Déconnecter",
+          "disconnect_error": "Échec de la déconnexion de {{provider}} : {{error}}",
+          "disconnected": "Il y a un problème avec cette connexion, veuillez la rafraîchir.",
+          "disconnecting": "Déconnexion de {{provider}}…",
+          "last_error": "Dernière erreur",
+          "last_synced_at": "Dernière synchro",
+          "none": "Aucune",
+          "not_connected": "Non connecté",
+          "providers": {
+            "arkhamdb": "ArkhamDB"
+          },
+          "reconnect": "Rafraîchir",
+          "status": {
+            "healthy": "Fonctionnel",
+            "unhealthy": "Non fonctionnel"
+          },
+          "sync_status": "État de synchronisation",
+          "title": "Connexions",
+          "user_id": "ID utilisateur"
+        },
+        "privacy_rights": {
+          "body": "Vous pouvez exporter vos données depuis l’onglet Assistance et supprimer votre compte ci-dessous. Pour les demandes relatives au RGPD qui ne sont pas accessibles en libre-service, comme les demandes de limitation ou d’opposition, contactez <privacyEmail />.",
+          "title": "Confidentialité et droits sur les données"
+        },
+        "profile": {
+          "save": "Enregistrer le profil",
+          "saving": "Enregistrement du profil...",
+          "title": "Profil",
+          "username": "Nom d’utilisateur",
+          "username_help": "Lettres, chiffres, traits de soulignement et tirets uniquement"
+        },
+        "title": "Compte"
       },
       "card_data": {
         "card_count": "Nombre de cartes",
@@ -1428,6 +1800,12 @@
         "show_previews_help": "Si cette option est cochée, les cartes non publiées apparaîtront dans l’application et pourront être ajoutées aux decks.",
         "title": "Collection"
       },
+      "conflict": {
+        "description": "Les paramètres de votre compte ont été modifiés ailleurs. Actualisez pour charger la version distante ou remplacez-la par vos modifications locales actuelles.",
+        "overwrite": "Remplacer",
+        "refresh": "Recharger la page",
+        "remote_revision": "Révision distante : {{revision}}"
+      },
       "connections": {
         "disconnected_all": "Il y a un problème avec l’une de vos connexions. Veuillez la rafraîchir dans les paramètres.",
         "items_synced": "Objets synchronisés",
@@ -1442,6 +1820,10 @@
         "sync_status": "Statut de synchronisation",
         "syncing": "Synchronisation en cours",
         "username": "Nom d’utilisateur"
+      },
+      "developer": {
+        "dev_mode_enabled": "Activer le mode développeur",
+        "title": "Développeur"
       },
       "display": {
         "card_display": "Paramètres d’affichage des cartes",
@@ -1492,6 +1874,7 @@
         "deck_view_scans": "Vue de deck (scans)",
         "title": "Listes"
       },
+      "load_error": "Impossible de charger les paramètres du compte. Utilisation des paramètres locaux : {{error}}",
       "locale": {
         "help": "Change la langue d’affichage de l’application, y compris les textes de cartes et de métadonnées.",
         "title": "Langue"
@@ -1499,437 +1882,20 @@
       "preview": "Aperçu",
       "save": "Enregistrer les paramètres",
       "saving": "Enregistrement des paramètres…",
-      "title": "Paramètres",
-      "account": {
-        "danger_zone": "Zone de danger",
-        "oauth": {
-          "connect": "Se connecter",
-          "connect_help": "Connectez votre compte {{provider}} pour synchroniser vos decks et vous connecter avec celui-ci.",
-          "connected": "Connecté",
-          "created_at": "Connecté depuis",
-          "details": "Détails",
-          "disconnect": "Déconnecter",
-          "disconnect_error": "Échec de la déconnexion de {{provider}} : {{error}}",
-          "disconnecting": "Déconnexion de {{provider}}…",
-          "last_error": "Dernière erreur",
-          "last_synced_at": "Dernière synchro",
-          "none": "Aucune",
-          "not_connected": "Non connecté",
-          "providers": {
-            "arkhamdb": "ArkhamDB"
-          },
-          "reconnect": "Rafraîchir",
-          "sync_status": "État de synchronisation",
-          "title": "Connexions",
-          "user_id": "ID utilisateur",
-          "disconnected": "Il y a un problème avec cette connexion, veuillez la rafraîchir.",
-          "status": {
-            "healthy": "Fonctionnel",
-            "unhealthy": "Non fonctionnel"
-          }
-        },
-        "connected_apps": {
-          "error": "Impossible de charger les applications connectées.",
-          "granted_at": "Accès accordé",
-          "last_authorized_at": "Dernière autorisation",
-          "loading": "Chargement des applications connectées...",
-          "permissions": "Autorisations",
-          "revoke_confirm": "Révoquer l’accès de {{clientName}} à votre compte ?",
-          "revoke_error": "Impossible de révoquer l’accès de {{clientName}} : {{error}}",
-          "revoking_app": "Révocation de l’accès de {{clientName}}...",
-          "status": {
-            "active": "Connectée",
-            "disabled": "Désactivée"
-          }
-        },
-        "delete": {
-          "confirm_help": "Saisissez {{username}} pour confirmer la suppression du compte.",
-          "confirm_label": "Confirmation",
-          "deleting": "Suppression du compte...",
-          "help": "Supprime définitivement votre compte arkham.build et les données associées. Les identifiants, sessions, decks synchronisés avec le compte, paramètres et connexions OAuth sont supprimés du serveur. Les decks liés au compte sont retirés de cet appareil. Les decks présents uniquement sur l’appareil, les paramètres et les autres données du navigateur ne sont pas supprimés. Le contenu synchronisé avec ArkhamDB n’est pas supprimé d’ArkhamDB.",
-          "submit": "Supprimer le compte",
-          "title": "Supprimer le compte"
-        },
-        "email": {
-          "add": "Ajouter une adresse e-mail",
-          "add_help": "Ajoutez une adresse e-mail et un mot de passe comme autre moyen de connexion.",
-          "cancel_pending": "Annuler la vérification de l’adresse e-mail",
-          "canceling_pending": "Annulation de la vérification de l’adresse e-mail...",
-          "current_password": "Mot de passe actuel",
-          "new_email": "Nouvelle adresse e-mail",
-          "new_email_help": "Laissez vide pour conserver votre adresse e-mail actuelle.",
-          "new_password": "Nouveau mot de passe",
-          "new_password_help": "Laissez vide pour conserver votre mot de passe actuel.",
-          "pending": "Adresse e-mail en attente",
-          "pending_help": "Consultez {{email}} pour <verifyLink>la vérifier</verifyLink>.",
-          "save": "Mettre à jour les identifiants",
-          "saving": "Enregistrement des identifiants...",
-          "status": "État",
-          "status_pending": "En attente de vérification",
-          "status_verified": "Vérifiée",
-          "title": "Identifiants"
-        },
-        "privacy_rights": {
-          "body": "Vous pouvez exporter vos données depuis l’onglet Assistance et supprimer votre compte ci-dessous. Pour les demandes relatives au RGPD qui ne sont pas accessibles en libre-service, comme les demandes de limitation ou d’opposition, contactez <privacyEmail />.",
-          "title": "Confidentialité et droits sur les données"
-        },
-        "profile": {
-          "save": "Enregistrer le profil",
-          "saving": "Enregistrement du profil...",
-          "title": "Profil",
-          "username": "Nom d’utilisateur",
-          "username_help": "Lettres, chiffres, traits de soulignement et tirets uniquement"
-        },
-        "title": "Compte"
+      "support": {
+        "confirm": "Êtes-vous sûr de vouloir restaurer cette sauvegarde ? Toutes les données existantes seront écrasées.",
+        "create": "Exporter les données",
+        "data_export_title": "Exportation des données",
+        "help": "Exportez une copie de vos paramètres, decks et collection de cartes dans un fichier JSON.",
+        "help_warning": "Lorsque vous restaurez une sauvegarde, <strong>toutes les données existantes seront écrasées.</strong>",
+        "metadata_title": "Données de l’application",
+        "no_file_selected": "Aucun fichier sélectionné",
+        "restore": "Restaurer la sauvegarde",
+        "restore_error": "Échec de la restauration de la sauvegarde : {{error}}",
+        "restore_success": "Sauvegarde restaurée avec succès.",
+        "title": "Assistance"
       },
-      "conflict": {
-        "description": "Les paramètres de votre compte ont été modifiés ailleurs. Actualisez pour charger la version distante ou remplacez-la par vos modifications locales actuelles.",
-        "overwrite": "Remplacer",
-        "refresh": "Recharger la page",
-        "remote_revision": "Révision distante : {{revision}}"
-      },
-      "developer": {
-        "dev_mode_enabled": "Activer le mode développeur",
-        "title": "Développeur"
-      }
-    },
-    "ui": {
-      "cards_combobox": {
-        "placeholder_many": "Sélectionner des cartes...",
-        "placeholder_one": "Sélectionner une carte...",
-        "placeholder_other": "Sélectionner des cartes..."
-      },
-      "collapsible": {
-        "collapse": "Fermer la section",
-        "expand": "Ouvrir la section",
-        "toggle": "Basculer la section"
-      },
-      "copy_to_clipboard": "Copier dans le presse-papiers",
-      "copy_to_clipboard_success": "Copié.",
-      "combobox": {
-        "unknown_option": "Option inconnue"
-      },
-      "pagination": {
-        "next": "Suivant",
-        "previous": "Précédent"
-      },
-      "password_input": {
-        "hide_password": "Masquer le mot de passe",
-        "show_password": "Afficher le mot de passe"
-      }
-    },
-    "auth": {
-      "arkhamdb_login_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, connectez-vous avec votre adresse e-mail.",
-      "arkhamdb_signup_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, inscrivez-vous avec votre adresse e-mail.",
-      "email": "E-mail",
-      "email_or_username": "E-mail ou nom d’utilisateur",
-      "errors": {
-        "account_not_verified": "Votre compte n’a pas encore été vérifié. Veuillez <verifyLink>vérifier</verifyLink> votre adresse e-mail avant de vous connecter.",
-        "captcha_load_failed": "Impossible de charger le captcha Turnstile.",
-        "forgot_password_failed": "Impossible de lancer la réinitialisation du mot de passe : {{error}}",
-        "invalid_credentials": "Adresse e-mail ou mot de passe incorrect",
-        "login_failed": "Échec de la connexion : {{error}}",
-        "password_reset_failed": "Échec de la réinitialisation du mot de passe : {{error}}",
-        "rate_limited": "Trop de demandes. Veuillez attendre {{interval}} avant de réessayer",
-        "signup_failed": "Échec de l’inscription : {{error}}",
-        "verify_email_failed": "Échec de la vérification de l’adresse e-mail : {{error}}",
-        "verify_email_send_failed": "Impossible de renvoyer l’e-mail de vérification : {{error}}"
-      },
-      "forgot_password": {
-        "description": "Saisissez votre adresse e-mail ou votre nom d’utilisateur et nous vous enverrons les instructions pour réinitialiser votre mot de passe.",
-        "submit": "Envoyer les instructions de réinitialisation",
-        "success": "Si un compte existe, vous recevrez bientôt un lien de réinitialisation.",
-        "title": "Mot de passe oublié"
-      },
-      "login": {
-        "action": "Se connecter",
-        "forgot_password": "Mot de passe oublié ?",
-        "no_account": "Vous n’avez pas de compte ?",
-        "title": "Se connecter",
-        "with_arkhamdb": "Se connecter avec ArkhamDB"
-      },
-      "logout": "Se déconnecter",
-      "menu": {
-        "logged_in_as": "Connecté en tant que {{name}}",
-        "sync_account": "Synchroniser les données",
-        "sync_error": "Impossible de synchroniser les données : {{error}}",
-        "sync_status": {
-          "conflict": "Conflit de synchronisation du compte",
-          "error": "Erreur de synchronisation du compte",
-          "idle": "Synchronisation du compte inactive",
-          "loading": "Chargement de la synchronisation du compte",
-          "partial": "Échec partiel de la synchronisation du compte",
-          "saving": "Enregistrement de la synchronisation du compte",
-          "synced": "Synchronisation du compte terminée"
-        },
-        "syncing": "Synchronisation des données du compte..."
-      },
-      "oauth_errors": {
-        "arkhamdb_invalid_response": "Échec de la connexion à ArkhamDB. Veuillez réessayer.",
-        "arkhamdb_no_decks": "Votre compte ArkhamDB doit contenir au moins un deck pour pouvoir continuer.",
-        "identity_belongs_to_another_account": "Ce compte ArkhamDB est déjà lié à un autre compte.",
-        "invalid_state": "La connexion à ArkhamDB a expiré ou n’est plus valide. Veuillez réessayer.",
-        "oauth_failed": "Échec de la connexion à ArkhamDB. Veuillez réessayer.",
-        "oauth_missing_code": "La connexion à ArkhamDB a été annulée ou n’a pas abouti. Veuillez réessayer."
-      },
-      "password": "Mot de passe",
-      "password_validation": "8 caractères minimum",
-      "reset_password": {
-        "confirm_password": "Confirmer le mot de passe",
-        "password": "Nouveau mot de passe",
-        "success": "Mot de passe réinitialisé. Vous pouvez maintenant vous connecter.",
-        "title": "Réinitialiser le mot de passe"
-      },
-      "signup": {
-        "action": "S’inscrire",
-        "complete_profile": {
-          "description": "Choisissez un nom d’utilisateur pour votre compte. Il sera affiché publiquement sur vos decks et contributions.",
-          "title": "Compléter votre profil",
-          "upload": {
-            "decks": {
-              "help": "Transfère votre collection locale de decks vers votre compte.",
-              "label": "Transférer les decks locaux"
-            },
-            "settings": {
-              "help": "Transfère vos préférences de collection et d’affichage.",
-              "label": "Transférer les paramètres"
-            },
-            "title": "Transférer les données locales"
-          }
-        },
-        "has_account": "Vous avez déjà un compte ?",
-        "legal_acceptance": "En créant un compte, vous acceptez les <terms>Conditions d’utilisation</terms> et prenez connaissance de la <privacy>Politique de confidentialité</privacy>.",
-        "success": "Inscription réussie ! Consultez vos e-mails pour vérifier votre compte. Vous choisirez un nom d’utilisateur après votre première connexion.",
-        "title": "S’inscrire",
-        "verifying": "Vérification...",
-        "with_arkhamdb": "S’inscrire avec ArkhamDB"
-      },
-      "username": "Nom d’utilisateur",
-      "username_validation": "Lettres, chiffres, traits de soulignement et tirets uniquement",
-      "verify_email": {
-        "action": "Vérifier l’adresse e-mail",
-        "resend": "Renvoyer l’e-mail de vérification",
-        "resend_action": "Renvoyer l’e-mail de vérification",
-        "resend_success": "E-mail de vérification envoyé. Veuillez consulter votre boîte de réception.",
-        "success": "Adresse e-mail vérifiée ! Vous pouvez maintenant vous connecter.",
-        "title": "Vérifier l’adresse e-mail",
-        "token": "Jeton de vérification"
-      }
-    },
-    "card_scenarios": {
-      "standalone": "Indépendant",
-      "title": "Scénarios utilisant <em>{{name}}</em>",
-      "tooltip": "{{name}} <em>({{campaignName}})</em>"
-    },
-    "card_tags": {
-      "account_title": "Tags globaux",
-      "deck_placeholder": "Ajouter un tag de deck...",
-      "deck_title": "Tags du deck",
-      "favorite": "Favorite",
-      "manage": {
-        "action": "Gérer les tags",
-        "delete": "Supprimer",
-        "error": "Impossible de mettre à jour les tags des cartes : {{error}}",
-        "name": "Nom du tag",
-        "save": "Mettre à jour le tag",
-        "title": "Gérer les tags",
-        "unknown_error": "Erreur inconnue"
-      },
-      "placeholder": "Ajouter un tag global...",
-      "title": "Tags"
-    },
-    "content": {
-      "empty": {
-        "campaigns": "Aucune campagne disponible.",
-        "standalone_scenarios": "Aucun scénario indépendant disponible."
-      },
-      "guide": {
-        "campaign_pdf": "Guide de campagne",
-        "return_to_pdf": "Renouveau",
-        "rules_insert_pdf": "Feuillet de règles"
-      },
-      "tabs": {
-        "campaigns": "Campagnes",
-        "standalone_scenarios": "Scénarios indépendants"
-      },
-      "title": "Contenu",
-      "unknown_release_year": "Année inconnue"
-    },
-    "deck_sync": {
-      "conflict": {
-        "action_error": "Impossible de résoudre le conflit du deck : {{error}}",
-        "collection_badge": "Un conflit du deck demande votre attention",
-        "description": "Ce deck a été modifié à distance avant la fin de votre modification. Actualisez pour appliquer le dernier état distant.",
-        "description_remote_missing": "Ce deck a été supprimé à distance avant la fin de votre modification. Supprimez le deck local pour refléter l’état distant.",
-        "discard_local": "Supprimer le deck local",
-        "edit_locked": "Résolvez le conflit du deck avant de le modifier.",
-        "refresh": "Actualiser",
-        "remote_version": "Version distante : {{version}}",
-        "title": "Conflit de synchronisation du deck"
-      }
-    },
-    "decklists": {
-      "browse": {
-        "loading": "Chargement des guides de decks...",
-        "no_results": "Aucun résultat",
-        "results_count": "{{count}} résultats",
-        "title": "Guides de decks"
-      },
-      "filters": {
-        "author": "Auteur",
-        "author_placeholder": "Saisir le nom de l’auteur (par ex. Valentin1331)...",
-        "description_length": "Longueur minimale du guide de deck",
-        "description_length_long": "Long",
-        "description_length_medium": "Moyen",
-        "description_length_short": "Court",
-        "excluded_cards": "Cartes exclues",
-        "investigator_factions": "Classes des investigateurs",
-        "name": "Nom du deck",
-        "name_placeholder": "Saisir un nom (par ex. Guide de deck)...",
-        "required_cards": "Cartes requises",
-        "submit": "Appliquer",
-        "title": "Critères de filtrage",
-        "xp_range": "XP requis"
-      },
-      "sorting": {
-        "date": "Les plus récents",
-        "likes": "Les plus appréciés",
-        "popularity": "Les plus populaires",
-        "user_reputation": "Meilleure réputation de l’utilisateur"
-      }
-    },
-    "external_embed": {
-      "load": "Charger le contenu externe",
-      "notice": "Ce contenu externe est bloqué tant que vous ne choisissez pas de le charger. Son chargement peut permettre au fournisseur de traiter vos données et de déposer des cookies.",
-      "title": "Contenu externe"
-    },
-    "fan_made_content": {
-      "actions": {
-        "import_file": "Importer depuis un fichier",
-        "import_url": "Importer depuis une URL",
-        "install": "Installer le contenu",
-        "uninstall": "Désinstaller",
-        "view_cards": "Voir les cartes",
-        "view_external": "En savoir plus"
-      },
-      "available_content": "Contenu disponible",
-      "banner_credit": "Illustration : {{credit}}",
-      "content_types": "Types de contenu",
-      "content_version": "Version du contenu",
-      "empty": "Aucun contenu installé",
-      "filter_fan_made_content": "Rechercher du contenu...",
-      "import_url": {
-        "label": "URL du contenu",
-        "placeholder": "Saisir une URL...",
-        "submit": "Importer"
-      },
-      "installed_content": "Contenu installé",
-      "messages": {
-        "available_content_loading": "Chargement du contenu disponible...",
-        "content_loading": "Chargement du contenu...",
-        "fetch_failed": "Impossible de charger le contenu : {{error}}",
-        "no_match": "Aucun contenu disponible ne correspond à votre filtre",
-        "parse_failed": "Impossible d’ajouter le contenu : {{error}}",
-        "registry_failed": "Impossible de charger le contenu disponible depuis le registre : {{error}}"
-      },
-      "settings": {
-        "card_lists": "Listes de cartes",
-        "card_lists_help": "Ce paramètre contrôle la valeur par défaut du filtre « Contenu de fans » dans les listes de cartes."
-      },
-      "short_title": "Créations de fans",
-      "status": {
-        "alpha": "Alpha",
-        "beta": "Bêta",
-        "complete": "Complet",
-        "draft": "Brouillon",
-        "final": "Finalisé"
-      },
-      "status_installed": "Installé",
-      "status_update_available": "Mettre à jour le contenu",
-      "tags": "Tags",
-      "title": "Contenu de fans",
-      "types": {
-        "campaign": "Campagne",
-        "investigators": "Investigateurs",
-        "player_cards": "Cartes Joueur",
-        "rework": "Refonte",
-        "scenario": "Scénario"
-      }
-    },
-    "footer": {
-      "arkham_title": "Horreur à Arkham : le jeu de cartes™",
-      "disclaimer": "<arkham>Horreur à Arkham : le jeu de cartes™</arkham> et tout le contenu associé © <ffg>Fantasy Flight Games (FFG)</ffg>. Ce site n’est ni produit ni approuvé par FFG et ne lui est pas affilié.",
-      "ffg": "Fantasy Flight Games (FFG)",
-      "legal": "Informations légales",
-      "legal_notice": "Mentions légales",
-      "privacy": "Politique de confidentialité",
-      "terms": "Conditions d’utilisation"
-    },
-    "masthead": {
-      "browse": "Parcourir",
-      "cards": "Cartes",
-      "navigation": "Navigation principale",
-      "rules": "Règles"
-    },
-    "oauth_consent": {
-      "allow": "Autoriser",
-      "authorize": "Autoriser {{clientName}}",
-      "deny": "Refuser",
-      "description": "{{clientName}} demande l’accès à votre compte arkham.build.",
-      "error": "Impossible de charger la demande d’autorisation. Retournez dans l’application et réessayez.",
-      "expired": "Cette demande d’autorisation est invalide ou a expiré. Retournez dans l’application et recommencez.",
-      "loading": "Chargement de la demande d’autorisation...",
-      "permissions": "Autorisations demandées",
-      "redirecting_to_login": "Redirection vers la connexion...",
-      "scopes": {
-        "decks_delete": {
-          "description": "Supprimer vos decks.",
-          "title": "Supprimer les decks"
-        },
-        "decks_read": {
-          "description": "Consulter vos decks.",
-          "title": "Lire les decks"
-        },
-        "decks_write": {
-          "description": "Créer et mettre à jour vos decks.",
-          "title": "Écrire les decks"
-        },
-        "profile_read": {
-          "description": "Consulter l’identifiant de votre compte et votre nom d’utilisateur.",
-          "title": "Lire le profil"
-        }
-      },
-      "title": "Autorisation de l’application"
-    },
-    "popular_decks": {
-      "decklists_link": "Parcourir tous les guides de decks",
-      "error": "Impossible de charger les guides de decks populaires : {{error}}",
-      "no_results": "Aucun guide de deck trouvé",
-      "title_card": "Guides de decks populaires contenant <tooltip>{{name}}</tooltip>",
-      "title_investigator": "Guides de decks populaires pour <tooltip>{{name}}</tooltip>"
-    },
-    "rules": {
-      "back_to_top": "Retour en haut",
-      "grimoire": {
-        "empty": "Aucun contenu du Grimoire trouvé.",
-        "error": "Impossible de charger le contenu du Grimoire.",
-        "intro_description": "Le Grimoire d’Arkham est un recueil complet de décisions couvrant toutes les situations connues du jeu. Ce document évolutif est maintenu en ligne et mis à jour à mesure que de nouvelles cartes, règles et interactions sont introduites ou découvertes. Il contient des informations sur des sujets avancés, comme l’interprétation du texte des cartes, la résolution des conflits de timing, les questions fréquentes ainsi qu’une liste de tous les mots-clés et autres textes de règles.",
-        "intro_title": "Le Grimoire d’Arkham",
-        "loading": "Chargement du contenu du Grimoire...",
-        "open_link": "Ouvrir le Grimoire",
-        "references": "Références"
-      },
-      "search_placeholder": "Rechercher des mots-clés...",
-      "title": "Guide de référence",
-      "toc": "Table des matières"
-    },
-    "sealed_deck": {
-      "empty": "Cette réserve de cartes scellée ne contient aucune carte.",
-      "loading": "Récupération de la réserve de cartes scellée...",
-      "title": "Réserve de cartes scellée : {{name}}"
-    },
-    "search": {
-      "title": "Résultats de recherche"
+      "title": "Paramètres"
     },
     "suzi_standalone_setup": {
       "description": "La FAQ 2.4 précise comment construire les decks de Suzi pour une partie indépendante. Des cartes aléatoires de niveau 1 à 5 sont tirées de votre collection jusqu’à atteindre le total d’XP souhaité. Il faut ensuite retirer du deck un nombre équivalent de cartes.",
@@ -1942,6 +1908,31 @@
       "title": "Sujet 5U-21 / « Suzi » : préparation d’une partie indépendante",
       "title_short": "Préparation d’une partie indépendante",
       "xp": "XP cible"
+    },
+    "ui": {
+      "cards_combobox": {
+        "placeholder_many": "Sélectionner des cartes...",
+        "placeholder_one": "Sélectionner une carte...",
+        "placeholder_other": "Sélectionner des cartes..."
+      },
+      "collapsible": {
+        "collapse": "Fermer la section",
+        "expand": "Ouvrir la section",
+        "toggle": "Basculer la section"
+      },
+      "combobox": {
+        "unknown_option": "Option inconnue"
+      },
+      "copy_to_clipboard": "Copier dans le presse-papiers",
+      "copy_to_clipboard_success": "Copié.",
+      "pagination": {
+        "next": "Suivant",
+        "previous": "Précédent"
+      },
+      "password_input": {
+        "hide_password": "Masquer le mot de passe",
+        "show_password": "Afficher le mot de passe"
+      }
     }
   }
 }

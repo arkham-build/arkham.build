@@ -52,7 +52,6 @@ export function CanonicalInvestigator({
   const metadata = useStore(selectMetadata);
   const lookupTables = useStore(selectLookupTables);
   const collator = useStore(selectLocaleSortingCollator);
-  const locale = useStore((state) => state.settings.locale);
 
   const choices = formState.canonical_investigator_code?.split("-");
   const selectedCard = choices ? metadata.cards[choices[1]] : undefined;
@@ -98,7 +97,6 @@ export function CanonicalInvestigator({
         items={investigators}
         label={t("common.type.investigator")}
         limit={1}
-        locale={locale}
         onValueChange={(cards) => {
           const card = cards[0];
           setFormState((prev) => ({

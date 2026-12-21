@@ -62,7 +62,6 @@ export type Props<T extends Coded> = {
   items: T[];
   itemToString?: (item: T) => string;
   label: React.ReactNode;
-  locale: string;
   limit?: number;
   noResultsLabel?: React.ReactNode;
   omitItemPadding?: boolean;

@@ -39,8 +39,6 @@ export function CustomizationChooseTraits(props: Props) {
   const traits = useStore(selectTraitOptions);
   const { t } = useTranslation();
 
-  const locale = useStore((state) => state.settings.locale);
-
   const mapper = useStore(selectTraitMapper);
 
   const nameRenderer = (trait: { code: string; name: string }) => trait.name;
@@ -80,7 +78,6 @@ export function CustomizationChooseTraits(props: Props) {
       itemToString={nameRenderer}
       label={t("common.trait", { count: limit })}
       limit={limit}
-      locale={locale}
       readonly={readonly}
       renderItem={nameRenderer}
       renderResult={resultRenderer}

@@ -21,8 +21,6 @@ export function RequiredCards({
   const playerCardsFilter = useStore(selectPlayerCardsFilter);
   const sortFn = useStore(selectPlayerCardsSort);
 
-  const locale = useStore((state) => state.settings.locale);
-
   const playerCards = (() => {
     const playerCards = Object.values(metadata.cards).filter(playerCardsFilter);
     return playerCards.sort(sortFn);
@@ -34,7 +32,6 @@ export function RequiredCards({
         id="required-cards"
         items={playerCards}
         label={t("decklists.filters.required_cards")}
-        locale={locale}
         onValueChange={(cards) => {
           setFormState((prev) => ({
             ...prev,

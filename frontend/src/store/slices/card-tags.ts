@@ -7,7 +7,6 @@ import {
 import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import {
-  canonicalizeCardTagsState,
   getEmptyCardTagsState,
   isKnownCardTagName,
   resolveCardTagCardCode,
@@ -30,18 +29,6 @@ export const createCardTagsSlice: StateCreator<
   CardTagsSlice
 > = (set, get) => ({
   ...getInitialCardTagsState(),
-
-  async applyCardTagsState(cardTags) {
-    set((state) => ({
-      cardTags: canonicalizeCardTagsState(
-        cardTags,
-        state.metadata,
-        selectLookupTables(state).relations.fronts,
-      ),
-    }));
-
-    await dehydrate(get(), "app");
-  },
 
   async createCardTag(name) {
     const tagName = createCardTagName(get().cardTags.tags, name);

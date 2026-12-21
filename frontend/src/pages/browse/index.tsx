@@ -4,8 +4,6 @@ import { Route, Switch, useParams } from "wouter";
 import { CardListContainer } from "@/components/card-list/card-list-container";
 import { CardModalProvider } from "@/components/card-modal/card-modal-provider";
 import { Filters } from "@/components/filters/filters";
-import EncounterIcon from "@/components/icons/encounter-icon";
-import PackIcon from "@/components/icons/pack-icon";
 import { PageTitle } from "@/components/ui/page-title";
 import { useTabUrlState } from "@/components/ui/tabs.hooks";
 import { ListLayout } from "@/layouts/list-layout";
@@ -87,7 +85,6 @@ function BrowsePack() {
       filterKey="pack"
       filterCode={pack_code}
       listKeyPrefix="browse-pack"
-      icon={<PackIcon code={pack_code} />}
       title={displayPackName(pack)}
     />
   );
@@ -106,7 +103,6 @@ function BrowseCycle() {
       filterKey="cycle"
       filterCode={cycle_code}
       listKeyPrefix="browse-cycle"
-      icon={<PackIcon code={cycle_code} />}
       title={displayPackName(cycle)}
     />
   );
@@ -143,7 +139,6 @@ function BrowseEncounterSet() {
       filterKey="encounter_set"
       filterCode={encounter_code}
       listKeyPrefix="browse-encounter-set"
-      icon={<EncounterIcon code={encounter_code} />}
       title={displayPackName(encounterSet)}
     />
   );

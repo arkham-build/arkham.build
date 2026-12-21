@@ -33,8 +33,6 @@ export function CustomizationChooseSkill(props: Props) {
   const { disabled, id, onChange, readonly, selections } = props;
   const { t } = useTranslation();
 
-  const locale = useStore((state) => state.settings.locale);
-
   const skillMapper = useStore(selectSkillMapper);
 
   const options = SKILL_KEYS.filter((x) => x !== "wild").map(skillMapper);
@@ -50,7 +48,6 @@ export function CustomizationChooseSkill(props: Props) {
       items={options}
       label={t("common.skill.title")}
       limit={1}
-      locale={locale}
       onValueChange={onValueChange}
       placeholder={t("deck_edit.customizable.skill_placeholder")}
       readonly={readonly}

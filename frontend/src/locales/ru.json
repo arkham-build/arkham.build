@@ -80,7 +80,6 @@
       "menu": {
         "logged_in_as": "Вошли как {{name}}",
         "sync_account": "Синхронизировать данные",
-        "sync_error": "Не удалось синхронизировать данные: {{error}}",
         "sync_status": {
           "conflict": "Конфликт синхронизации аккаунта",
           "error": "Ошибка синхронизации аккаунта",
@@ -89,8 +88,7 @@
           "partial": "Синхронизация аккаунта завершена частично",
           "saving": "Сохранение данных аккаунта",
           "synced": "Синхронизация аккаунта завершена"
-        },
-        "syncing": "Синхронизация…"
+        }
       },
       "oauth_errors": {
         "arkhamdb_invalid_response": "Ошибка при входе через ArkhamDB. Пожалуйста, попробуйте снова.",
@@ -166,6 +164,23 @@
       "title": "Сценарии использующие <em>{{name}}</em>",
       "tooltip": "{{name}} <em>({{campaignName}})</em>"
     },
+    "card_tags": {
+      "account_title": "Глобальные теги",
+      "deck_placeholder": "Добавить тег колоды...",
+      "deck_title": "Теги колоды",
+      "favorite": "Избранное",
+      "manage": {
+        "action": "Управление тегами",
+        "delete": "Удалить",
+        "error": "Не удалось обновить теги карт: {{error}}",
+        "name": "Название тега",
+        "save": "Обновить тег",
+        "title": "Управление тегами",
+        "unknown_error": "Неизвестная ошибка"
+      },
+      "placeholder": "Добавить глобальный тег...",
+      "title": "Теги"
+    },
     "card_view": {
       "actions": {
         "open_on_arkhamdb": "Открыть на ArkhamDB",
@@ -183,9 +198,6 @@
         "empty": "Нет доступных FAQ.",
         "error": "Не удалось загрузить FAQ.",
         "title": "FAQ"
-      },
-      "ratings": {
-        "title": "Оценки карт"
       },
       "scan": "Скан {{code}}",
       "section_actions": "Действия",
@@ -853,6 +865,23 @@
       "xp_one": "Опыт",
       "xp_other": "Опыта"
     },
+    "content": {
+      "empty": {
+        "campaigns": "Нет доступных кампаний.",
+        "standalone_scenarios": "Нет доступных одиночных сценариев."
+      },
+      "guide": {
+        "campaign_pdf": "Руководство кампании",
+        "return_to_pdf": "Возвращение",
+        "rules_insert_pdf": "Вкладыш с правилами"
+      },
+      "tabs": {
+        "campaigns": "Кампании",
+        "standalone_scenarios": "Одиночные сценарии"
+      },
+      "title": "Материалы",
+      "unknown_release_year": "Неизвестный год"
+    },
     "deck": {
       "actions": {
         "archive": "Архивировать",
@@ -911,8 +940,7 @@
       "tags": {
         "account": "arkham.build",
         "private": "Устройство",
-        "sealed": "Sealed",
-        "shared": "Shared"
+        "sealed": "Sealed"
       },
       "toasts": {
         "delete_confirm": "Вы уверены, что хотите удалить эту колоду?",
@@ -935,11 +963,6 @@
         "factions_tooltip": "{{faction}} — {{count}} {{cards}}",
         "loading": "Загрузка утилит…",
         "median_cost": "Медианная цена: {{cost}}",
-        "resource_cost": "Цены карт",
-        "resource_cost_tooltip": "{{count}} {{cards}} ценой {{cost}}",
-        "resource_costs": "Цены карт",
-        "skill_icons": "Символы навыков",
-        "skill_icons_tooltip": "{{skill}} — {{count}} {{icons}}",
         "random_basic_weakness": {
           "add": "Добавить случайную базовую слабость",
           "draft": "Драфтить случайную базовую слабость",
@@ -949,7 +972,12 @@
           "require_trait": "Необходимая черта",
           "title": "Добавить случайную базовую слабость",
           "trait_placeholder": "Выберите черту"
-        }
+        },
+        "resource_cost": "Цены карт",
+        "resource_cost_tooltip": "{{count}} {{cards}} ценой {{cost}}",
+        "resource_costs": "Цены карт",
+        "skill_icons": "Символы навыков",
+        "skill_icons_tooltip": "{{skill}} — {{count}} {{icons}}"
       },
       "validation": {
         "card_not_in_limited_pool": "Следующие карты не входят в пул карт этой колоды:",
@@ -966,7 +994,6 @@
       "archive": "Архив",
       "arkhamdb_response_time_banner": "В настоящее время API ArkhamDB работает медленно. Если у вас возникли проблемы, загрузите колоды напрямую на arkham.build.",
       "collection_empty": "Коллекция пуста",
-      "connect_arkhamdb": "Подключение к ArkhamDB",
       "count": "{{count}} колод",
       "count_hidden": " ({{count}} скрыто)",
       "deck_url_or_id": "URL или ID колоды",
@@ -1389,6 +1416,11 @@
       "asset": {
         "title": "Актив"
       },
+      "card_tags": {
+        "favorites": "Избранное",
+        "placeholder": "Выберите теги...",
+        "title": "Теги карт"
+      },
       "cost": {
         "even": "Чет",
         "nocost": "Нет",
@@ -1477,11 +1509,6 @@
       "uses": {
         "placeholder": "Выбрать тип многоразового",
         "title": "Многоразовый"
-      },
-      "card_tags": {
-        "favorites": "Избранное",
-        "placeholder": "Выберите теги...",
-        "title": "Теги карт"
       }
     },
     "footer": {
@@ -1495,7 +1522,6 @@
     },
     "help": {
       "about": "О сайте",
-      "changelog": "Журнал изменений",
       "shortcuts": {
         "group_card_list": "Список карт",
         "group_card_list_search": "Список карт (курсор в поисковой строке)",
@@ -1506,8 +1532,7 @@
         "group_general": "Общие",
         "group_upgrade_modal": "Улучшение",
         "title": "Горячие клавиши"
-      },
-      "title": "Помощь"
+      }
     },
     "lists": {
       "actions": {
@@ -1587,6 +1612,36 @@
       "navigation": "Основная навигация",
       "rules": "Правила"
     },
+    "oauth_consent": {
+      "allow": "Разрешить",
+      "authorize": "Авторизовать {{clientName}}",
+      "deny": "Отказать",
+      "description": "{{clientName}} запрашивает доступ к вашей учётной записи arkham.build.",
+      "error": "Не удалось загрузить запрос авторизации. Вернитесь в приложение и попробуйте снова.",
+      "expired": "Этот запрос авторизации недействителен или истёк. Вернитесь в приложение и начните заново.",
+      "loading": "Загрузка запроса авторизации...",
+      "permissions": "Запрашиваемые разрешения",
+      "redirecting_to_login": "Перенаправление на страницу входа...",
+      "scopes": {
+        "decks_delete": {
+          "description": "Удалять ваши колоды.",
+          "title": "Удаление колод"
+        },
+        "decks_read": {
+          "description": "Просматривать ваши колоды.",
+          "title": "Чтение колод"
+        },
+        "decks_write": {
+          "description": "Создавать и обновлять ваши колоды.",
+          "title": "Запись колод"
+        },
+        "profile_read": {
+          "description": "Просматривать ID учётной записи и имя пользователя.",
+          "title": "Чтение профиля"
+        }
+      },
+      "title": "Авторизация приложения"
+    },
     "popular_decks": {
       "decklists_link": "Смотреть все руководства",
       "error": "Популярные руководства не загрузились: {{error}}",
@@ -1617,11 +1672,30 @@
       "title": "Справочник правил",
       "toc": "Содержание"
     },
+    "sealed_deck": {
+      "empty": "Этот пул карт для sealed колоды не содержит карт.",
+      "loading": "Загрузка пула карт для sealed колоды...",
+      "title": "Пул карт для sealed колоды: {{name}}"
+    },
     "search": {
       "title": "Поисковые результаты"
     },
     "settings": {
       "account": {
+        "connected_apps": {
+          "error": "Не удалось загрузить подключённые приложения.",
+          "granted_at": "Доступ предоставлен",
+          "last_authorized_at": "Последняя авторизация",
+          "loading": "Загрузка подключённых приложений...",
+          "permissions": "Разрешения",
+          "revoke_confirm": "Отозвать доступ {{clientName}} к вашей учётной записи?",
+          "revoke_error": "Не удалось отозвать доступ {{clientName}}: {{error}}",
+          "revoking_app": "Отзыв доступа {{clientName}}...",
+          "status": {
+            "active": "Подключено",
+            "disabled": "Отключено"
+          }
+        },
         "danger_zone": "Опасная зона",
         "delete": {
           "confirm_help": "Введите {{username}} для подтверждения удаления аккаунта.",
@@ -1685,21 +1759,7 @@
           "username": "Имя пользователя",
           "username_help": "Только символы, цифры, подчеркивания и дефисы"
         },
-        "title": "Аккаунт",
-        "connected_apps": {
-          "error": "Не удалось загрузить подключённые приложения.",
-          "granted_at": "Доступ предоставлен",
-          "last_authorized_at": "Последняя авторизация",
-          "loading": "Загрузка подключённых приложений...",
-          "permissions": "Разрешения",
-          "revoke_confirm": "Отозвать доступ {{clientName}} к вашей учётной записи?",
-          "revoke_error": "Не удалось отозвать доступ {{clientName}}: {{error}}",
-          "revoking_app": "Отзыв доступа {{clientName}}...",
-          "status": {
-            "active": "Подключено",
-            "disabled": "Отключено"
-          }
-        }
+        "title": "Аккаунт"
       },
       "card_data": {
         "card_count": "Количество карт",
@@ -1834,75 +1894,6 @@
         "hide_password": "Скрыть пароль",
         "show_password": "Показать пароль"
       }
-    },
-    "card_tags": {
-      "account_title": "Глобальные теги",
-      "deck_placeholder": "Добавить тег колоды...",
-      "deck_title": "Теги колоды",
-      "favorite": "Избранное",
-      "manage": {
-        "action": "Управление тегами",
-        "delete": "Удалить",
-        "error": "Не удалось обновить теги карт: {{error}}",
-        "name": "Название тега",
-        "save": "Обновить тег",
-        "title": "Управление тегами",
-        "unknown_error": "Неизвестная ошибка"
-      },
-      "placeholder": "Добавить глобальный тег...",
-      "title": "Теги"
-    },
-    "content": {
-      "empty": {
-        "campaigns": "Нет доступных кампаний.",
-        "standalone_scenarios": "Нет доступных одиночных сценариев."
-      },
-      "guide": {
-        "campaign_pdf": "Руководство кампании",
-        "return_to_pdf": "Возвращение",
-        "rules_insert_pdf": "Вкладыш с правилами"
-      },
-      "tabs": {
-        "campaigns": "Кампании",
-        "standalone_scenarios": "Одиночные сценарии"
-      },
-      "title": "Материалы",
-      "unknown_release_year": "Неизвестный год"
-    },
-    "oauth_consent": {
-      "allow": "Разрешить",
-      "authorize": "Авторизовать {{clientName}}",
-      "deny": "Отказать",
-      "description": "{{clientName}} запрашивает доступ к вашей учётной записи arkham.build.",
-      "error": "Не удалось загрузить запрос авторизации. Вернитесь в приложение и попробуйте снова.",
-      "expired": "Этот запрос авторизации недействителен или истёк. Вернитесь в приложение и начните заново.",
-      "loading": "Загрузка запроса авторизации...",
-      "permissions": "Запрашиваемые разрешения",
-      "redirecting_to_login": "Перенаправление на страницу входа...",
-      "scopes": {
-        "decks_delete": {
-          "description": "Удалять ваши колоды.",
-          "title": "Удаление колод"
-        },
-        "decks_read": {
-          "description": "Просматривать ваши колоды.",
-          "title": "Чтение колод"
-        },
-        "decks_write": {
-          "description": "Создавать и обновлять ваши колоды.",
-          "title": "Запись колод"
-        },
-        "profile_read": {
-          "description": "Просматривать ID учётной записи и имя пользователя.",
-          "title": "Чтение профиля"
-        }
-      },
-      "title": "Авторизация приложения"
-    },
-    "sealed_deck": {
-      "empty": "Этот пул карт для sealed колоды не содержит карт.",
-      "loading": "Загрузка пула карт для sealed колоды...",
-      "title": "Пул карт для sealed колоды: {{name}}"
     }
   }
 }

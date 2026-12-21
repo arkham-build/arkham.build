@@ -60,8 +60,6 @@ export function AssetFilter({ id, resolvedDeck, targetDeck }: FilterProps) {
     selectAssetOptions(state, resolvedDeck, targetDeck),
   );
 
-  const locale = useStore((state) => state.settings.locale);
-
   const slotsMapper = useStore(selectSlotsMapper);
   const usesMapper = useStore(selectUsesMapper);
 
@@ -118,7 +116,6 @@ export function AssetFilter({ id, resolvedDeck, targetDeck }: FilterProps) {
         id="asset-slots"
         items={options.slots}
         label={t("filters.slot.title")}
-        locale={locale}
         onValueChange={onChangeSlot}
         placeholder={t("filters.slot.placeholder")}
         renderItem={renderSlot}
@@ -148,7 +145,6 @@ export function AssetFilter({ id, resolvedDeck, targetDeck }: FilterProps) {
         id="asset-uses"
         items={options.uses}
         label={t("filters.uses.title")}
-        locale={locale}
         onValueChange={onChangeUses}
         placeholder={t("filters.uses.placeholder")}
         renderItem={renderName}
