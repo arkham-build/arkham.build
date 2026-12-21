@@ -314,7 +314,7 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
       {entry.type === "folder" ? (
         <DeckCollectionFolder
           count={entry.count}
-          editable={!selecting && entry.folder.id !== ARCHIVE_FOLDER_ID}
+          editable={entry.folder.id !== ARCHIVE_FOLDER_ID}
           expanded={entry.expanded}
           folder={entry.folder}
           selectControl={selecting && selectControl}

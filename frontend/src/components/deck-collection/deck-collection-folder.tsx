@@ -1,6 +1,7 @@
 import {
   ChevronDownIcon,
   ChevronRightIcon,
+  EllipsisIcon,
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
@@ -9,11 +10,14 @@ import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
+import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
 import { EditFolderDialog } from "../folders/edit-folder-dialog";
 import { DEFAULT_FOLDER_COLOR } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
 import { Button } from "../ui/button";
+import { DropdownButton, DropdownMenu } from "../ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { useToast } from "../ui/toast.hooks";
 import css from "./deck-collection-folder.module.css";
 
@@ -32,12 +36,14 @@ export function DeckCollectionFolder(props: Props) {
   const toast = useToast();
   const client = useHttpClient();
 
+  const [actionsOpen, setActionsOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
   const toggleFolderExpanded = useStore((state) => state.toggleFolderExpanded);
   const deleteFolder = useStore((state) => state.deleteFolder);
 
   const onDelete = async () => {
+    setActionsOpen(false);
     const confirmed = confirm(
       t("deck_collection.folder.delete_confirm", { name: folder.name }),
     );
@@ -59,8 +65,9 @@ export function DeckCollectionFolder(props: Props) {
     <div
       className={cx(
         css["folder"],
-        editable && css["editable"],
-        folder.color !== DEFAULT_FOLDER_COLOR && css["muted"],
+        folder.id !== ARCHIVE_FOLDER_ID &&
+          folder.color !== DEFAULT_FOLDER_COLOR &&
+          css["muted"],
       )}
       data-testid={`collection-folder-${folder.name}`}
       style={{ "--folder-color": folder.color } as React.CSSProperties}
@@ -83,31 +90,52 @@ export function DeckCollectionFolder(props: Props) {
         {t("deck_collection.count", { count })}
       </span>
       {editable && (
-        <span className={css["actions"]}>
-          <Button
-            aria-label={t("deck_collection.folder.edit")}
-            data-testid="folder-action-edit"
-            iconOnly
-            onClick={() => setEditOpen(true)}
-            tooltip={t("deck_collection.folder.edit")}
+        <>
+          <Popover
+            hoverDisabled
+            onOpenChange={setActionsOpen}
+            open={actionsOpen}
+            placement="bottom-end"
           >
-            <PencilIcon />
-          </Button>
-          <Button
-            aria-label={t("deck_collection.folder.delete")}
-            data-testid="folder-action-delete"
-            iconOnly
-            onClick={onDelete}
-            tooltip={t("deck_collection.folder.delete")}
-          >
-            <Trash2Icon />
-          </Button>
+            <PopoverTrigger asChild>
+              <Button
+                aria-label={`${t("common.more_actions")}: ${folder.name}`}
+                className={css["actions"]}
+                data-testid="folder-more-actions"
+                iconOnly
+                variant="bare"
+              >
+                <EllipsisIcon />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent>
+              <DropdownMenu>
+                <DropdownButton
+                  data-testid="folder-action-edit"
+                  onClick={() => {
+                    setActionsOpen(false);
+                    setEditOpen(true);
+                  }}
+                >
+                  <PencilIcon />
+                  {t("deck_collection.folder.edit")}
+                </DropdownButton>
+                <DropdownButton
+                  data-testid="folder-action-delete"
+                  onClick={onDelete}
+                >
+                  <Trash2Icon />
+                  {t("deck_collection.folder.delete")}
+                </DropdownButton>
+              </DropdownMenu>
+            </PopoverContent>
+          </Popover>
           <EditFolderDialog
             folder={folder}
             onOpenChange={setEditOpen}
             open={editOpen}
           />
-        </span>
+        </>
       )}
     </div>
   );
