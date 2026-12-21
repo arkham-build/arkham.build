@@ -1,6 +1,9 @@
 import type { StateCreator } from "zustand";
 import type { StoreState } from ".";
-import { selectDecksDisplayList } from "../selectors/deck-collection";
+import {
+  selectDeckOrder,
+  selectDecksDisplayList,
+} from "../selectors/deck-collection";
 import type {
   DeckCollectionSlice,
   DeckCollectionState,
@@ -103,7 +106,7 @@ export const createDeckCollectionSlice: StateCreator<
 
   setAllDecksSelected(selected) {
     set((state) => {
-      const { deckOrder } = selectDecksDisplayList(state);
+      const deckOrder = selectDeckOrder(state);
 
       const deckIds = { ...state.deckCollection.selection.deckIds };
       for (const id of deckOrder) {

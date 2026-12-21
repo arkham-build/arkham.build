@@ -304,6 +304,7 @@
         "sideSlots_short": "Side",
         "slots": "Deck"
       },
+      "delete": "Delete",
       "doom": "Doom",
       "encounter_cards": "Campaign cards",
       "encounter_cards_short": "Campaign",
@@ -1015,9 +1016,10 @@
         "delete_error": "Failed to delete folder: {{error}}",
         "edit": "Edit folder",
         "edit_error": "Failed to update folder: {{error}}",
-        "name": "Name",
+        "name": "Folder name",
+        "none": "No folder",
         "parent": "Parent folder",
-        "save": "Save"
+        "save": "Save folder"
       },
       "import": "Import",
       "import_arkhamdb": "Import from ArkhamDB",
@@ -1026,12 +1028,19 @@
       "import_json": "Import from JSON files",
       "import_loading": "Importing deck...",
       "more_filters": "More filters",
+      "move": {
+        "action": "Move",
+        "create": "Create folder and move",
+        "error": "Failed to move decks: {{error}}",
+        "new_folder": "New folder",
+        "title_one": "Move {{count}} deck",
+        "title_other": "Move {{count}} decks"
+      },
       "search_placeholder": "Search decks...",
       "selection": {
         "clear": "Clear selection",
         "count": "{{count}} selected",
         "count_hidden": "{{count}} selected ({{hidden}} hidden)",
-        "delete": "Delete",
         "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
         "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
         "delete_confirm_hidden_one": "{{count}} of them is hidden by the current filters.",
@@ -1039,13 +1048,6 @@
         "delete_error": "Failed to delete decks: {{error}}",
         "delete_loading_one": "Deleting {{count}} deck...",
         "delete_loading_other": "Deleting {{count}} decks...",
-        "move": "Move",
-        "move_create": "Create folder and move",
-        "move_error": "Failed to move decks: {{error}}",
-        "move_new_folder": "New folder",
-        "move_no_folder": "No folder",
-        "move_title_one": "Move {{count}} deck",
-        "move_title_other": "Move {{count}} decks",
         "select_all": "Select all"
       },
       "sorting": {

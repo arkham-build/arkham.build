@@ -42,7 +42,7 @@ export function FolderFields(props: Props) {
           </FieldLabel>
           <Select
             defaultValue={defaultParentId ?? ""}
-            emptyLabel={t("common.none")}
+            emptyLabel={t("deck_collection.folder.none")}
             id={`${fieldId}-parent`}
             name="parent"
             options={parentOptions.map(({ depth, folder }) => ({

@@ -446,47 +446,74 @@ type FolderEntry = {
   type: "folder";
 };
 
-export const selectDecksDisplayList = createSelector(
+export type FolderTreeItem = { depth: number; folder: Folder };
+
+const selectFolderHierarchy = createSelector(
+  (state: StoreState) => state.data.folders,
+  selectLocaleSortingCollator,
+  (storedFolders, collator) => {
+    const folders: Record<string, Folder> = {
+      ...storedFolders,
+      [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
+    };
+
+    const childrenByParentId: Record<string, Folder[]> = {};
+    for (const folder of Object.values(folders)) {
+      const parentId =
+        folder.parent_id && folders[folder.parent_id] ? folder.parent_id : "";
+      childrenByParentId[parentId] ??= [];
+      childrenByParentId[parentId].push(folder);
+    }
+
+    for (const children of Object.values(childrenByParentId)) {
+      children.sort((a, b) => collator.compare(a.name, b.name));
+    }
+
+    return {
+      folders,
+      childrenByParentId,
+      hasStoredArchive: !!storedFolders[ARCHIVE_FOLDER_ID],
+    };
+  },
+);
+
+export const selectFolderTree = createSelector(
+  selectFolderHierarchy,
+  ({ childrenByParentId }) => {
+    const tree: FolderTreeItem[] = [];
+
+    const traverse = (parentId: string, depth: number) => {
+      for (const folder of childrenByParentId[parentId] ?? []) {
+        tree.push({ depth, folder });
+        traverse(folder.id, depth + 1);
+      }
+    };
+
+    traverse("", 0);
+    return tree;
+  },
+);
+
+// Build the fully expanded list so deck order and ranges are independent of visibility.
+const selectOrderedDeckCollection = createSelector(
   selectDecksFiltered,
   selectDecksSortingFunc,
-  selectLocaleSortingCollator,
-  (state: StoreState) => state.data.folders,
+  selectFolderHierarchy,
   (state: StoreState) => state.data.deckFolders,
   selectDeckRootIdLookup,
-  (state: StoreState) => state.deckCollection.expandedFolders,
-  (
-    filteredDecks,
-    sorting,
-    collator,
-    folders,
-    deckFolders,
-    getRootId,
-    expandedFolders,
-  ) => {
-    const resolvedFolders: Record<string, Folder> = Object.values(
-      deckFolders,
-    ).includes(ARCHIVE_FOLDER_ID)
-      ? {
-          ...folders,
-          [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
-        }
-      : folders;
-    const folderHierarchy: Record<string, string[]> = {};
+  (filteredDecks, sorting, hierarchy, deckFolders, getRootId) => {
+    const { folders, childrenByParentId, hasStoredArchive } = hierarchy;
+    // Archive is always a move target, but only shown in the collection when in use.
+    const showArchive =
+      hasStoredArchive ||
+      !!childrenByParentId[ARCHIVE_FOLDER_ID] ||
+      Object.values(deckFolders).includes(ARCHIVE_FOLDER_ID);
     const decksByFolderId: Record<string, DeckSummary[]> = {};
     const uncategorizedDecks: DeckSummary[] = [];
 
-    for (const folder of Object.values(resolvedFolders)) {
-      const parentId = folder.parent_id;
-
-      if (parentId && resolvedFolders[parentId]) {
-        folderHierarchy[parentId] ??= [];
-        folderHierarchy[parentId].push(folder.id);
-      }
-    }
-
     for (const deck of filteredDecks.decks) {
       const folderId = deckFolders[getRootId(deck.id)];
-      const folder = folderId ? resolvedFolders[folderId] : undefined;
+      const folder = folderId ? folders[folderId] : undefined;
 
       if (folder) {
         decksByFolderId[folder.id] ??= [];
@@ -496,79 +523,87 @@ export const selectDecksDisplayList = createSelector(
       }
     }
 
-    const sorted: DecklistEntry[] = [];
+    const entries: DecklistEntry[] = [];
     const deckOrder: DeckSummary["id"][] = [];
 
-    const rootFolders = Object.values(resolvedFolders)
-      .filter(
-        (folder) => !folder.parent_id || !resolvedFolders[folder.parent_id],
-      )
-      .sort((a, b) => collator.compare(a.name, b.name));
-
-    const makeDeckEntry = (
-      deck: DeckSummary,
-      depth: number,
-      folder?: Folder,
-    ): DeckEntry => {
+    const appendDeck = (deck: DeckSummary, depth: number, folder?: Folder) => {
       deckOrder.push(deck.id);
-
-      return {
+      entries.push({
         deck,
         deckRange: [deckOrder.length - 1, deckOrder.length],
         depth,
         folder,
         key: `deck:${deck.id}`,
         type: "deck",
-      };
+      });
     };
 
-    const traverse = (folder: Folder, depth: number, visible: boolean) => {
-      const expanded = expandedFolders[folder.id] ?? false;
-      const decksInFolder = decksByFolderId[folder.id] ?? [];
-      const childFolders = (folderHierarchy[folder.id] ?? [])
-        .map((id) => resolvedFolders[id])
-        .filter((childFolder): childFolder is Folder => childFolder != null)
-        .sort((a, b) => collator.compare(a.name, b.name));
-
-      const folderEntry: FolderEntry = {
+    const appendFolder = (folder: Folder, depth: number) => {
+      const entry: FolderEntry = {
         count: 0,
         deckRange: [deckOrder.length, deckOrder.length],
-        expanded,
+        expanded: true,
         folder,
         depth,
         key: `folder:${folder.id}`,
         type: "folder",
       };
+      entries.push(entry);
 
-      if (visible) sorted.push(folderEntry);
-
-      for (const childFolder of childFolders) {
-        traverse(childFolder, depth + 1, visible && expanded);
+      for (const child of childrenByParentId[folder.id] ?? []) {
+        appendFolder(child, depth + 1);
       }
 
-      for (const deck of [...decksInFolder].sort(sorting)) {
-        const deckEntry = makeDeckEntry(deck, depth + 1, folder);
-        if (visible && expanded) sorted.push(deckEntry);
+      const decks = decksByFolderId[folder.id] ?? [];
+      for (const deck of decks.sort(sorting)) {
+        appendDeck(deck, depth + 1, folder);
       }
 
-      folderEntry.deckRange[1] = deckOrder.length;
-      folderEntry.count = deckOrder.length - folderEntry.deckRange[0];
+      entry.deckRange[1] = deckOrder.length;
+      entry.count = deckOrder.length - entry.deckRange[0];
     };
 
-    for (const folder of rootFolders) {
-      traverse(folder, 0, true);
+    for (const folder of childrenByParentId[""] ?? []) {
+      if (folder.id === ARCHIVE_FOLDER_ID && !showArchive) continue;
+      appendFolder(folder, 0);
     }
 
     for (const deck of uncategorizedDecks.sort(sorting)) {
-      sorted.push(makeDeckEntry(deck, 0));
+      appendDeck(deck, 0);
     }
 
     return {
       deckOrder,
-      entries: sorted,
+      entries,
       total: filteredDecks.total,
       deckCount: filteredDecks.decks.length,
     };
+  },
+);
+
+export const selectDeckOrder = (state: StoreState) =>
+  selectOrderedDeckCollection(state).deckOrder;
+
+export const selectDecksDisplayList = createSelector(
+  selectOrderedDeckCollection,
+  (state: StoreState) => state.deckCollection.expandedFolders,
+  (ordered, expandedFolders) => {
+    const entries: DecklistEntry[] = [];
+    let collapsedDepth = Infinity;
+
+    for (const entry of ordered.entries) {
+      if (entry.depth > collapsedDepth) continue;
+
+      if (entry.type === "folder" && !expandedFolders[entry.folder.id]) {
+        entries.push({ ...entry, expanded: false });
+        collapsedDepth = entry.depth;
+      } else {
+        entries.push(entry);
+        collapsedDepth = Infinity;
+      }
+    }
+
+    return { ...ordered, entries };
   },
 );
 
@@ -607,7 +642,7 @@ export function selectDeckRangeSelectionState(
   state: StoreState,
   range?: DeckOrderRange,
 ) {
-  const { deckOrder } = selectDecksDisplayList(state);
+  const deckOrder = selectDeckOrder(state);
   const { deckIds } = state.deckCollection.selection;
 
   const ids = range ? deckOrder.slice(range[0], range[1]) : deckOrder;
@@ -618,10 +653,10 @@ export function selectDeckRangeSelectionState(
 }
 
 export const selectDeckSelection = createSelector(
-  selectDecksDisplayList,
+  selectDeckOrder,
   selectLocalDeckSummaries,
   (state: StoreState) => state.deckCollection.selection.deckIds,
-  ({ deckOrder }, decks, deckIds) => {
+  (deckOrder, decks, deckIds) => {
     const visible = deckOrder.filter((id) => deckIds[id]);
     const visibleIds = new Set(visible);
 
@@ -636,41 +671,4 @@ export const selectDeckSelection = createSelector(
 export const selectSelectedDeckIds = createSelector(
   selectDeckSelection,
   ({ visible, hidden }) => [...visible, ...hidden],
-);
-
-export type FolderTreeItem = { depth: number; folder: Folder };
-
-export const selectFolderTree = createSelector(
-  (state: StoreState) => state.data.folders,
-  selectLocaleSortingCollator,
-  (storedFolders, collator) => {
-    const folders: Record<string, Folder> = {
-      ...storedFolders,
-      [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
-    };
-
-    const childrenByParentId: Record<string, Folder[]> = {};
-    for (const folder of Object.values(folders)) {
-      const parentId =
-        folder.parent_id && folders[folder.parent_id] ? folder.parent_id : "";
-      childrenByParentId[parentId] ??= [];
-      childrenByParentId[parentId].push(folder);
-    }
-
-    const tree: FolderTreeItem[] = [];
-
-    const traverse = (parentId: string, depth: number) => {
-      const children = (childrenByParentId[parentId] ?? []).sort((a, b) =>
-        collator.compare(a.name, b.name),
-      );
-
-      for (const folder of children) {
-        tree.push({ depth, folder });
-        traverse(folder.id, depth + 1);
-      }
-    };
-
-    traverse("", 0);
-    return tree;
-  },
 );

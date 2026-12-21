@@ -125,7 +125,7 @@ export function DeckSelectionActions() {
           variant="bare"
         >
           <Trash2Icon />
-          {t("deck_collection.selection.delete")}
+          {t("common.delete")}
         </Button>
         <Button
           data-testid="collection-selection-move"
@@ -135,7 +135,7 @@ export function DeckSelectionActions() {
           variant="bare"
         >
           <FolderInputIcon />
-          {t("deck_collection.selection.move")}
+          {t("deck_collection.move.action")}
         </Button>
       </div>
       <MoveDecksDialog

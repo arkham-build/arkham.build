@@ -86,7 +86,7 @@ function MoveDecksModal(props: Props) {
       onMoved?.();
     } catch (err) {
       toast.show({
-        children: t("deck_collection.selection.move_error", {
+        children: t("deck_collection.move.error", {
           error: (err as Error).message,
         }),
         variant: "error",
@@ -98,7 +98,7 @@ function MoveDecksModal(props: Props) {
     {
       depth: 0,
       icon: <FolderXIcon />,
-      label: t("deck_collection.selection.move_no_folder"),
+      label: t("deck_collection.folder.none"),
       value: null,
     },
     ...folderTree.map(({ depth, folder }) => ({
@@ -111,7 +111,7 @@ function MoveDecksModal(props: Props) {
     {
       depth: 0,
       icon: <FolderPlusIcon />,
-      label: t("deck_collection.selection.move_new_folder"),
+      label: t("deck_collection.move.new_folder"),
       value: NEW_FOLDER,
     },
   ];
@@ -121,7 +121,7 @@ function MoveDecksModal(props: Props) {
       <ModalInner size="28rem">
         <ModalActions />
         <DefaultModalContent
-          title={t("deck_collection.selection.move_title", {
+          title={t("deck_collection.move.title", {
             count: deckIds.length,
           })}
         >
@@ -175,8 +175,8 @@ function MoveDecksModal(props: Props) {
             >
               {t(
                 target === NEW_FOLDER
-                  ? "deck_collection.selection.move_create"
-                  : "deck_collection.selection.move",
+                  ? "deck_collection.move.create"
+                  : "deck_collection.move.action",
               )}
             </Button>
           </form>
