@@ -64,7 +64,10 @@ export function useDialog({
   const data = useFloating({
     open,
     onOpenChange: (value, event, reason) => {
-      if (reason === "escape-key") event?.preventDefault();
+      if (reason === "escape-key") {
+        if (event?.defaultPrevented) return;
+        event?.preventDefault();
+      }
       setOpen(value);
     },
   });
