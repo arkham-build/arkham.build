@@ -23,18 +23,38 @@
 }
 
 .collection-entry {
+  padding-top: 0.625rem;
   margin-left: calc(1px * var(--depth) / max(var(--depth), 1));
   padding-left: calc(var(--depth) * 1rem);
   border-left: calc(1px * var(--depth) / max(var(--depth), 1)) dashed
     var(--folder-color);
+
+  @media (pointer: coarse) {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+.selecting {
+  user-select: none;
+
+  & .deck {
+    cursor: pointer;
+  }
+}
+
+.deck-select {
+  margin-left: 0.3125rem;
+  margin-right: auto;
+}
+
+.selected {
+  outline: 1px solid var(--color-focus);
+  outline-offset: -1px;
 }
 
 .deck {
   text-decoration: none;
-}
-
-.deck {
-  padding-top: 0.625rem;
 }
 
 .header {

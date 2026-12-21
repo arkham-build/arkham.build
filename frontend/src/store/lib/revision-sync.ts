@@ -1,3 +1,4 @@
+import type { StoreState } from "../slices";
 import type { RevisionSyncState } from "../slices/sync.types";
 
 export function getInitialRevisionSyncState<
@@ -61,4 +62,33 @@ export function getExpectedRevision(
     : state.accountId === accountId
       ? state.revision
       : null;
+}
+
+export function isCurrentAccount(state: StoreState, accountId: string) {
+  return getCurrentAccountId(state) === accountId;
+}
+
+export function createAccountSyncQueue(getState: () => StoreState) {
+  let tail: Promise<unknown> = Promise.resolve();
+
+  return function enqueue(
+    task: (accountId: string | undefined) => Promise<void>,
+  ): Promise<void> {
+    const accountId = getCurrentAccountId(getState());
+
+    const run = async () => {
+      if (getCurrentAccountId(getState()) !== accountId) return;
+      await task(accountId);
+    };
+
+    const result = tail.then(run, run);
+    tail = result.catch(() => {});
+    return result;
+  };
+}
+
+export function getCurrentAccountId(state: StoreState) {
+  return state.auth.status === "authenticated"
+    ? state.auth.session?.account.id
+    : undefined;
 }

@@ -46,7 +46,7 @@
     }
   }
 
-  .input:checked + .box {
+  .input:is(:checked, :indeterminate) + .box {
     background: var(--palette-2);
     border: 1px solid var(--palette-3);
 
@@ -56,7 +56,9 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .checkbox:hover .input:not(:disabled):not(:checked) + .box {
+    .checkbox:hover
+      .input:not(:disabled):not(:checked):not(:indeterminate)
+      + .box {
       background-color: var(--palette-2);
     }
   }

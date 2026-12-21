@@ -1,5 +1,6 @@
 import type { Id } from "@arkham-build/shared";
 import { useStore } from "@/store";
+import { selectDeckFolderId } from "@/store/selectors/decks";
 import { Tag } from "../ui/tag";
 import { FolderIcon } from "./folder-icon";
 
@@ -9,7 +10,7 @@ type Props = {
 
 export function FolderTag({ deckId }: Props) {
   const folder = useStore((state) => {
-    const deckFolder = state.data.deckFolders[deckId];
+    const deckFolder = selectDeckFolderId(state, deckId);
     if (!deckFolder) return null;
     return state.data.folders[deckFolder] || null;
   });

@@ -304,6 +304,7 @@
         "sideSlots_short": "Side",
         "slots": "Deck"
       },
+      "delete": "Delete",
       "doom": "Doom",
       "encounter_cards": "Campaign cards",
       "encounter_cards_short": "Campaign",
@@ -894,6 +895,7 @@
         "edit_short": "Edit",
         "export_json": "Export JSON",
         "export_text": "Export text",
+        "move": "Move to folder",
         "unarchive": "Unarchive deck",
         "upgrade": "Upgrade deck",
         "upgrade_short": "Upgrade"
@@ -1006,6 +1008,19 @@
       "delete_all_confirm": "Are you sure you want to delete all local decks in your collection?",
       "delete_all_error": "Failed to delete local decks: {{error}}",
       "delete_all_loading": "Deleting local decks...",
+      "folder": {
+        "color": "Color",
+        "color_default": "Default",
+        "delete": "Delete folder",
+        "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move up one level.",
+        "delete_error": "Failed to delete folder: {{error}}",
+        "edit": "Edit folder",
+        "edit_error": "Failed to update folder: {{error}}",
+        "name": "Folder name",
+        "none": "No folder",
+        "parent": "Parent folder",
+        "save": "Save folder"
+      },
       "import": "Import",
       "import_arkhamdb": "Import from ArkhamDB",
       "import_arkhamdb_help": "Enter a public ArkhamDB deck id, deck url or deck guide url. Decks will be <strong>copied</strong> over and deck history and upgrade state will not be imported. If you are meaning to sync your ArkhamDB decks with this app, <settings_link>connect your arkhamdb account.</settings_link>",
@@ -1013,7 +1028,28 @@
       "import_json": "Import from JSON files",
       "import_loading": "Importing deck...",
       "more_filters": "More filters",
+      "move": {
+        "action": "Move",
+        "create": "Create folder and move",
+        "error": "Failed to move decks: {{error}}",
+        "new_folder": "New folder",
+        "title_one": "Move {{count}} deck",
+        "title_other": "Move {{count}} decks"
+      },
       "search_placeholder": "Search decks...",
+      "selection": {
+        "clear": "Clear selection",
+        "count": "{{count}} selected",
+        "count_hidden": "{{count}} selected ({{hidden}} hidden)",
+        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
+        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
+        "delete_confirm_hidden_one": "{{count}} of them is hidden by the current filters.",
+        "delete_confirm_hidden_other": "{{count}} of them are hidden by the current filters.",
+        "delete_error": "Failed to delete decks: {{error}}",
+        "delete_loading_one": "Deleting {{count}} deck...",
+        "delete_loading_other": "Deleting {{count}} decks...",
+        "select_all": "Select all"
+      },
       "sorting": {
         "alphabetical_asc": "Alphabetical (A -> Z)",
         "alphabetical_desc": "Alphabetical (Z -> A)",

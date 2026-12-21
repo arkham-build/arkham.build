@@ -7,7 +7,7 @@ import {
   importDeck,
   importDeckFromFile,
   upgradeDeck,
-} from "./actions";
+} from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

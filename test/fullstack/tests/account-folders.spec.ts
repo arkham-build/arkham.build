@@ -1,5 +1,13 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
-import { importDeckFromFile } from "../../e2e/tests/actions.ts";
+import { importDeckFromFile } from "../../shared/actions.ts";
+import {
+  deleteFolder,
+  expandFolder,
+  expectDecksInFolder,
+  moveSelectedDecks,
+  openEditFolder,
+  selectDecks,
+} from "../../shared/deck-folders.ts";
 import {
   reloadAndSyncAccount,
   waitForAccountSync,
@@ -155,6 +163,125 @@ test.describe("account folders", () => {
 
     await context.close();
   });
+
+  test("bulk move to new nested folder syncs across sessions", async ({
+    baseURL,
+    browser,
+    page,
+  }) => {
+    const account = await createAuthenticatedAccount(page);
+    const deckNames = ["Le Diamond", "test_tony"];
+
+    await importAccountDeck(page, "hunch_deck.json");
+    await importAccountDeck(page, "faction_select.json");
+    await page.goto("/");
+
+    await selectDecks(page, deckNames);
+    let saved = waitForFoldersSaved(page);
+    await moveSelectedDecks(page, "New folder", { folderName: "Campaign" });
+    await saved;
+
+    await expandFolder(page, "Campaign");
+    await selectDecks(page, deckNames);
+    saved = waitForFoldersSaved(page);
+    await moveSelectedDecks(page, "New folder", {
+      folderName: "Scenario",
+      parentName: "Campaign",
+    });
+    await saved;
+    await waitForAccountSync(page);
+
+    const { context, page2 } = await openLoggedInPage(
+      browser,
+      baseURL,
+      account,
+    );
+    await waitForAccountSync(page2);
+
+    await expect(page2.getByTestId("collection-folder-Campaign")).toContainText(
+      "2 deck",
+    );
+    await expandFolder(page2, "Campaign");
+    await expectDecksInFolder(page2, "Scenario", deckNames);
+
+    await context.close();
+  });
+
+  test("folder edit and delete sync across sessions", async ({
+    baseURL,
+    browser,
+    page,
+  }) => {
+    const account = await createAuthenticatedAccount(page);
+
+    await importAccountDeck(page, "hunch_deck.json");
+    await page.goto("/");
+
+    await selectDecks(page, ["Le Diamond"]);
+    let saved = waitForFoldersSaved(page);
+    await moveSelectedDecks(page, "New folder", { folderName: "Campaign" });
+    await saved;
+
+    const modal = await openEditFolder(page, "Campaign");
+    await modal.locator('input[name="name"]').fill("Renamed");
+    saved = waitForFoldersSaved(page);
+    await modal.getByTestId("edit-folder-submit").click();
+    await saved;
+    await waitForAccountSync(page);
+
+    const { context, page2 } = await openLoggedInPage(
+      browser,
+      baseURL,
+      account,
+    );
+    await waitForAccountSync(page2);
+    await expect(page2.getByTestId("collection-folder-Campaign")).toBeHidden();
+    await expectDecksInFolder(page2, "Renamed", ["Le Diamond"]);
+
+    await page.bringToFront();
+    saved = waitForFoldersSaved(page);
+    await deleteFolder(page, "Renamed");
+    await saved;
+    await waitForAccountSync(page);
+
+    await page2.bringToFront();
+    await reloadAndSyncAccount(page2);
+    await expect(page2.getByTestId("collection-folder-Renamed")).toBeHidden();
+    await expect(page2.getByTestId("collection-deck-Le Diamond")).toBeVisible();
+
+    await context.close();
+  });
+
+  test("bulk delete of account decks syncs across sessions", async ({
+    baseURL,
+    browser,
+    page,
+  }) => {
+    const account = await createAuthenticatedAccount(page);
+    const deckNames = ["Le Diamond", "test_tony"];
+
+    await importAccountDeck(page, "hunch_deck.json");
+    await importAccountDeck(page, "faction_select.json");
+    await page.goto("/");
+
+    await selectDecks(page, deckNames);
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByTestId("collection-selection-delete").click();
+    for (const name of deckNames) {
+      await expect(page.getByTestId(`collection-deck-${name}`)).toBeHidden();
+    }
+    await waitForAccountSync(page);
+
+    const { context, page2 } = await openLoggedInPage(
+      browser,
+      baseURL,
+      account,
+    );
+    await waitForAccountSync(page2);
+    await expect(page2.getByText("Collection empty")).toBeVisible();
+
+    await context.close();
+  });
 });
 
 async function toggleArchiveStatus(page: Page) {
@@ -172,6 +299,19 @@ async function clickArchiveToggle(page: Page) {
   await page.getByTestId("view-more-actions").click();
   await page.getByTestId("view-archive").click();
   await page.getByTestId("view-more-actions").press("Escape");
+}
+
+function waitForFoldersSaved(page: Page) {
+  return page.waitForResponse(
+    (response) =>
+      response.url() === `${apiUrl}/v2/account/folders` &&
+      response.request().method() === "PUT",
+  );
+}
+
+async function importAccountDeck(page: Page, deckPath: string) {
+  await importDeckFromFile(page, deckPath, { navigate: "view" });
+  await uploadAccountDeck(page);
 }
 
 async function uploadAccountDeck(page: Page) {

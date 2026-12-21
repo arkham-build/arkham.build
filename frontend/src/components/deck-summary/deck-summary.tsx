@@ -5,9 +5,11 @@ import {
   CircleAlertIcon,
   CircleQuestionMarkIcon,
   CopyIcon,
+  FolderInputIcon,
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import type { DeckValidationResult } from "@/store/lib/deck-validation";
@@ -26,6 +28,7 @@ import {
   SealedDeckTag,
 } from "../deck-tags/deck-tags";
 import { FolderTag } from "../folders/folder-tag";
+import { MoveDecksDialog } from "../folders/move-decks-dialog";
 import { Button } from "../ui/button";
 import { CopyToClipboard } from "../ui/copy-to-clipboard";
 import { DefaultTooltip } from "../ui/tooltip";
@@ -36,6 +39,7 @@ type DeckSummaryProps = {
   deck: DeckSummaryType;
   elevation?: "normal" | "elevated";
   hasSyncConflict?: boolean;
+  inertLink?: boolean;
   interactive?: boolean;
   showThumbnail?: boolean;
   showShadow?: boolean;
@@ -52,6 +56,7 @@ export function DeckSummary(props: DeckSummaryProps) {
     deck,
     elevation,
     hasSyncConflict,
+    inertLink,
     interactive,
     showShadow,
     showThumbnail,
@@ -87,7 +92,7 @@ export function DeckSummary(props: DeckSummaryProps) {
         rest.className,
       )}
     >
-      <Link href={`/${type}/view/${deck.id}`}>
+      <Link href={`/${type}/view/${deck.id}`} inert={inertLink}>
         <header className={cx(css["header"], backgroundCls)}>
           {showThumbnail && (
             <div className={css["thumbnail"]}>
@@ -149,12 +154,15 @@ export function DeckSummary(props: DeckSummaryProps) {
 
 type DeckSummaryQuickActionsProps = {
   deck: DeckSummaryType;
+  selectControl?: React.ReactNode;
+  selecting?: boolean;
   onDeleteDeck?: (id: Id) => Promise<void>;
   onDuplicateDeck?: (id: Id) => void;
 };
 
 export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
-  const { deck, onDeleteDeck, onDuplicateDeck } = props;
+  const { deck, onDeleteDeck, onDuplicateDeck, selectControl, selecting } =
+    props;
 
   const { t } = useTranslation();
 
@@ -175,61 +183,89 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
     toggleArchived();
   };
 
+  const [moveOpen, setMoveOpen] = useState(false);
+
+  const onMove = (evt: React.MouseEvent) => {
+    cancelEvent(evt);
+    setMoveOpen(true);
+  };
+
   return (
-    <nav className={css["quick-actions"]}>
-      <Link href={`/deck/edit/${deck.id}`} asChild>
-        <Button
-          as="a"
-          aria-label={t("deck.actions.edit")}
-          className={css["quick-action"]}
-          iconOnly
-          tooltip={t("deck.actions.edit")}
-        >
-          <PencilIcon />
-        </Button>
-      </Link>
-      <Link href={`/deck/view/${deck.id}?upgrade`} asChild>
-        <Button
-          as="a"
-          aria-label={t("deck.actions.upgrade")}
-          className={css["quick-action"]}
-          iconOnly
-          tooltip={t("deck.actions.upgrade")}
-        >
-          <i className="icon-xp-bold" />
-        </Button>
-      </Link>
-      <Button
-        className={css["quick-action"]}
-        iconOnly
-        onClick={onArchive}
-        tooltip={
-          isArchived ? t("deck.actions.unarchive") : t("deck.actions.archive")
-        }
-      >
-        {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
-      </Button>
-      <Button
-        className={css["quick-action"]}
-        iconOnly
-        tooltip={t("deck.actions.duplicate")}
-        onClick={onDuplicate}
-      >
-        <CopyIcon />
-      </Button>
-      <CopyToClipboard
-        className={css["quick-action"]}
-        text={deck.id.toString()}
-        tooltip={t("deck.actions.copy_id")}
-      />
-      <Button
-        className={css["quick-action"]}
-        iconOnly
-        onClick={onDelete}
-        tooltip={t("deck.actions.delete")}
-      >
-        <Trash2Icon />
-      </Button>
+    <nav className={cx(css["quick-actions"], selecting && css["visible"])}>
+      {selectControl}
+      {!selecting && (
+        <>
+          <Link href={`/deck/edit/${deck.id}`} asChild>
+            <Button
+              as="a"
+              aria-label={t("deck.actions.edit")}
+              className={css["quick-action"]}
+              iconOnly
+              tooltip={t("deck.actions.edit")}
+            >
+              <PencilIcon />
+            </Button>
+          </Link>
+          <Link href={`/deck/view/${deck.id}?upgrade`} asChild>
+            <Button
+              as="a"
+              aria-label={t("deck.actions.upgrade")}
+              className={css["quick-action"]}
+              iconOnly
+              tooltip={t("deck.actions.upgrade")}
+            >
+              <i className="icon-xp-bold" />
+            </Button>
+          </Link>
+          <Button
+            className={css["quick-action"]}
+            iconOnly
+            onClick={onArchive}
+            tooltip={
+              isArchived
+                ? t("deck.actions.unarchive")
+                : t("deck.actions.archive")
+            }
+          >
+            {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
+          </Button>
+          <Button
+            aria-label={t("deck.actions.move")}
+            className={css["quick-action"]}
+            iconOnly
+            onClick={onMove}
+            tooltip={t("deck.actions.move")}
+          >
+            <FolderInputIcon />
+          </Button>
+          <MoveDecksDialog
+            deckIds={[deck.id]}
+            onOpenChange={setMoveOpen}
+            open={moveOpen}
+          />
+          <Button
+            className={css["quick-action"]}
+            iconOnly
+            tooltip={t("deck.actions.duplicate")}
+            onClick={onDuplicate}
+          >
+            <CopyIcon />
+          </Button>
+          <CopyToClipboard
+            className={css["quick-action"]}
+            text={deck.id.toString()}
+            tooltip={t("deck.actions.copy_id")}
+          />
+          <Button
+            className={css["quick-action"]}
+            iconOnly
+            onClick={onDelete}
+            tooltip={t("deck.actions.delete")}
+          >
+            <Trash2Icon />
+          </Button>
+        </>
+      )}
     </nav>
   );
 }

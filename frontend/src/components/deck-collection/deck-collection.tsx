@@ -30,19 +30,30 @@ import {
   useImportFromFilesMutation,
 } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
-import type { DeckSummary as DeckSummaryType } from "@/store/lib/types";
-import { selectDecksDisplayList } from "@/store/selectors/deck-collection";
-import { ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
+import {
+  type DecklistEntry,
+  selectDecksDisplayList,
+  selectSelectedDeckIds,
+} from "@/store/selectors/deck-collection";
+import { ARCHIVE_FOLDER_ID, ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
 import {
   createAuthRedirectPath,
   getCurrentLocalPath,
 } from "@/utils/navigation-returns";
+import { cx } from "@/utils/cx";
 import { useHotkey } from "@/utils/use-hotkey";
+import { useLongPress } from "@/utils/use-long-press";
+import { getFolderColor } from "../folders/folder-colors";
 import { Notice } from "../ui/notice";
 import css from "./deck-collection.module.css";
 import { DeckCollectionFilters } from "./deck-collection-filters";
 import { DeckCollectionFolder } from "./deck-collection-folder";
 import { DeckCollectionImport } from "./deck-collection-import";
+import {
+  DeckCollectionSelectionBar,
+  DeckSelectionActions,
+  EntrySelectCheckbox,
+} from "./deck-collection-selection";
 
 export function DeckCollection() {
   const { t } = useTranslation();
@@ -54,6 +65,10 @@ export function DeckCollection() {
   const toast = useToast();
 
   const deckCollection = useStore(selectDecksDisplayList);
+
+  const selecting = useStore(
+    (state) => selectSelectedDeckIds(state).length > 0,
+  );
 
   const importDecksMutation = useImportFromFilesMutation();
   const deleteAllDecksMutation = useDeleteAllDecksMutation();
@@ -129,7 +144,7 @@ export function DeckCollection() {
   useHotkey("n", onNewDeck);
 
   return (
-    <div className={css["container"]}>
+    <div className={cx(css["container"], selecting && css["selecting"])}>
       <input
         className="sr-only"
         accept="application/json"
@@ -192,7 +207,8 @@ export function DeckCollection() {
         </Link>
       </div>
 
-      {deckCollection.total > 1 && (
+      {(deckCollection.total > 1 ||
+        deckCollection.deckCount < deckCollection.total) && (
         <div className={css["filters"]}>
           <DeckCollectionFilters
             filteredCount={deckCollection.deckCount}
@@ -200,6 +216,7 @@ export function DeckCollection() {
           />
         </div>
       )}
+      {selecting && <DeckCollectionSelectionBar />}
       {deckCollection.total ? (
         <Scroller
           className={css["scroller"]}
@@ -210,6 +227,7 @@ export function DeckCollection() {
           type="hover"
         >
           <Virtuoso
+            computeItemKey={(_, entry) => entry.key}
             customScrollParent={scrollParent}
             data={deckCollection.entries}
             defaultItemHeight={97}
@@ -217,32 +235,12 @@ export function DeckCollection() {
             totalCount={deckCollection.total}
             skipAnimationFrameInResizeObserver
             itemContent={(_, entry) => (
-              <div
-                key={entry.type === "deck" ? entry.deck.id : entry.folder.id}
-                className={css["collection-entry"]}
-                style={
-                  {
-                    "--depth": entry.depth,
-                    "--folder-color": entry.folder?.color,
-                  } as React.CSSProperties
-                }
-              >
-                {entry.type === "folder" && (
-                  <DeckCollectionFolder
-                    count={entry.count}
-                    expanded={entry.expanded}
-                    folder={entry.folder}
-                  />
-                )}
-                {entry.type === "deck" && (
-                  <DeckCollectionDeckEntry
-                    deck={entry.deck}
-                    deleteDeck={deleteDeck}
-                    depth={entry.depth}
-                    duplicateDeck={duplicateDeck}
-                  />
-                )}
-              </div>
+              <DeckCollectionEntry
+                deleteDeck={deleteDeck}
+                duplicateDeck={duplicateDeck}
+                entry={entry}
+                selecting={selecting}
+              />
             )}
           />
         </Scroller>
@@ -273,35 +271,104 @@ export function DeckCollection() {
           </figure>
         </div>
       )}
+      {selecting && <DeckSelectionActions />}
     </div>
   );
 }
 
-function DeckCollectionDeckEntry({
-  deck,
-  deleteDeck,
-  depth,
-  duplicateDeck,
-}: {
-  deck: DeckSummaryType;
+type EntryProps = {
   deleteDeck: (id: DeckId) => Promise<void>;
-  depth: number;
   duplicateDeck: (id: DeckId) => void;
-}) {
-  const hasSyncConflict = useStore(
-    (state) => state.sync.decks.items[deck.id]?.status === "conflict",
+  selecting: boolean;
+};
+
+function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
+  const { entry, selecting } = props;
+
+  const setEntrySelected = useStore((state) => state.setEntrySelected);
+
+  const selectable = entry.deckRange[1] > entry.deckRange[0];
+
+  const longPress = useLongPress(
+    () => setEntrySelected(entry.key, true, false),
+    { enabled: selectable && !selecting },
+  );
+
+  const selectControl = selectable && (
+    <EntrySelectCheckbox
+      className={entry.type === "deck" ? css["deck-select"] : undefined}
+      deckRange={entry.deckRange}
+      entryKey={entry.key}
+      label={entry.type === "deck" ? entry.deck.name : entry.folder.name}
+    />
   );
 
   return (
     <div
+      {...longPress}
+      className={css["collection-entry"]}
+      style={
+        {
+          "--depth": entry.depth,
+          "--folder-color": entry.folder && getFolderColor(entry.folder),
+        } as React.CSSProperties
+      }
+    >
+      {entry.type === "folder" ? (
+        <DeckCollectionFolder
+          count={entry.count}
+          editable={entry.folder.id !== ARCHIVE_FOLDER_ID}
+          expanded={entry.expanded}
+          folder={entry.folder}
+          selectControl={selecting && selectControl}
+        />
+      ) : (
+        <DeckCollectionDeckEntry
+          {...props}
+          entry={entry}
+          selectControl={selectControl}
+        />
+      )}
+    </div>
+  );
+}
+
+function DeckCollectionDeckEntry(
+  props: EntryProps & {
+    entry: Extract<DecklistEntry, { type: "deck" }>;
+    selectControl: React.ReactNode;
+  },
+) {
+  const { deleteDeck, duplicateDeck, entry, selectControl, selecting } = props;
+  const { deck } = entry;
+
+  const hasSyncConflict = useStore(
+    (state) => state.sync.decks.items[deck.id]?.status === "conflict",
+  );
+  const selected = useStore(
+    (state) => !!state.deckCollection.selection.deckIds[deck.id],
+  );
+  const setEntrySelected = useStore((state) => state.setEntrySelected);
+
+  const onClick = (evt: React.MouseEvent) => {
+    if (!selecting) return;
+    evt.preventDefault();
+    setEntrySelected(entry.key, !selected, evt.shiftKey);
+  };
+
+  return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the select checkbox handles keyboard input.
+    <div
       className={css["deck"]}
       data-testid={`collection-deck-${deck.name}`}
-      style={{ "--depth": depth } as React.CSSProperties}
+      onClick={onClick}
     >
       <DeckSummary
+        className={cx(selected && css["selected"])}
         data-testid="collection-deck"
         deck={deck}
         hasSyncConflict={hasSyncConflict}
+        inertLink={selecting}
         interactive
         showThumbnail
         size="sm"
@@ -311,6 +378,8 @@ function DeckCollectionDeckEntry({
           deck={deck}
           onDeleteDeck={deleteDeck}
           onDuplicateDeck={duplicateDeck}
+          selectControl={selectControl}
+          selecting={selecting}
         />
       </DeckSummary>
     </div>

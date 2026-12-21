@@ -9,6 +9,7 @@ on:
       - "frontend/**"
       - "shared/**"
       - "test/fullstack/**"
+      - "test/shared/**"
       - ".github/workflows/fullstack-e2e-tests.yml"
 
 jobs:

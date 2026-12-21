@@ -113,7 +113,7 @@ describe("data slice", () => {
     it("auto-creates the archive folder", async () => {
       await store
         .getState()
-        .setDeckFolder(undefined, "deck-id", ARCHIVE_FOLDER_ID);
+        .setDecksFolder(undefined, ["deck-id"], ARCHIVE_FOLDER_ID);
 
       expect(store.getState().data.deckFolders["deck-id"]).toBe(
         ARCHIVE_FOLDER_ID,

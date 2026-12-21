@@ -6,7 +6,7 @@ import {
   fillSearch,
   importDeckFromFile,
   waitForImagesLoaded,
-} from "./actions";
+} from "../../shared/actions";
 import { assert } from "./assert";
 import { mockApiCalls } from "./mocks";
 
@@ -66,7 +66,12 @@ test.describe("deck edit", () => {
       "Scenario",
     );
 
-    await page.locator("body").press("Escape");
+    await page
+      .getByTestId("deck-card-tags-01016")
+      .getByTestId("combobox-input")
+      .press("Escape");
+    await expect(page.getByTestId("card-modal")).toBeVisible();
+    await page.keyboard.press("Escape");
     await page
       .getByTestId("editor-tabs-slots")
       .getByTestId("listcard-01016")
@@ -794,7 +799,8 @@ test.describe("deck edit", () => {
     await customizationInput.fill("monster");
     await page.getByTestId("combobox-menu-item-Monster").click();
     await customizationInput.press("Escape");
-    await page.locator("body").press("Escape");
+    await expect(page.getByTestId("card-modal")).toBeVisible();
+    await page.keyboard.press("Escape");
 
     await fillSearch(page, "friends in low places");
     await page

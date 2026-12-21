@@ -22,6 +22,7 @@ export function useHotkey(
     if (options?.disabled || !hotkey) return;
 
     function onKeyDown(evt: KeyboardEvent) {
+      if (evt.defaultPrevented) return;
       if (!options?.allowInputFocused && inputFocused()) return;
 
       if (hotkeyMatches(evt, hotkey)) {
@@ -30,10 +31,10 @@ export function useHotkey(
       }
     }
 
-    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [hotkey, callback, options?.disabled, options?.allowInputFocused]);
 }

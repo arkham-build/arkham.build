@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { fillSearch } from "./actions";
+import { fillSearch } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {

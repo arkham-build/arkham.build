@@ -63,6 +63,7 @@ export type AppSlice = {
 
   deleteAllDecks(): Promise<void>;
   deleteDeck(client: HttpClient, id: Id, callback?: () => void): Promise<void>;
+  deleteDecks(client: HttpClient, ids: Id[]): Promise<void>;
   deleteUpgrade(
     client: HttpClient,
     id: Id,

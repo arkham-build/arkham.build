@@ -42,6 +42,7 @@ import { makeDeck, makeDeckCopy } from "./deck-factory";
 import { mapValidationToProblem } from "./deck-io";
 import { decodeDeckMeta, encodeCardPool, encodeSealedDeck } from "./deck-meta";
 import { resolveDeck } from "./resolve-deck";
+import { getCurrentAccountId } from "./revision-sync";
 import { decodeExtraSlots, encodeExtraSlots } from "./slots";
 import {
   isStorageProviderAvailable,
@@ -384,6 +385,8 @@ export const deleteAdapter = {
 
     assert(expectedVersion, `Deck ${deck.id} does not have a sync version.`);
 
+    const accountId = getCurrentAccountId(get());
+
     set((prev) => ({
       sync: updateDeckSyncSaving(prev.sync, deck.id),
     }));
@@ -395,6 +398,8 @@ export const deleteAdapter = {
         provider: deck.source,
       });
     } catch (error) {
+      if (getCurrentAccountId(get()) !== accountId) throw error;
+
       set((prev) => ({
         sync: updateDeckSyncError(prev.sync, deck.id, error, "delete"),
       }));
@@ -407,60 +412,92 @@ export const deleteAdapter = {
     id: DeckId,
     previousId?: DeckId,
   ) {
-    return set((prev) => {
-      const history = { ...prev.data.history };
-      const undoHistory = prev.data.undoHistory
-        ? { ...prev.data.undoHistory }
-        : undefined;
-      const decks = { ...prev.data.decks };
-      const deckEdits = { ...prev.deckEdits };
-      const deckFolders = { ...prev.data.deckFolders };
-      const syncItems = { ...prev.sync.decks.items };
-      const historyEntries = history[id] ?? [];
-
-      delete deckEdits[id];
-      delete decks[id];
-      delete deckFolders[id];
-      delete undoHistory?.[id];
-      delete history[id];
-      delete syncItems[id];
-
-      if (previousId) {
-        if (decks[previousId]) {
-          decks[previousId] = {
-            ...decks[previousId],
-            next_deck: null,
-          };
-        }
-
-        history[previousId] =
-          historyEntries[0] === previousId
-            ? historyEntries.slice(1)
-            : (history[previousId] ?? []);
-      } else {
-        for (const prevId of historyEntries) {
-          delete decks[prevId];
-          delete deckEdits[prevId];
-          delete undoHistory?.[prevId];
-          delete deckFolders[prevId];
-          delete syncItems[prevId];
-        }
-      }
-
-      return {
-        data: {
-          ...prev.data,
-          decks,
-          deckFolders,
-          history,
-          undoHistory,
-        },
-        deckEdits,
-        sync: replaceDeckSyncItems(prev.sync, syncItems),
-      };
-    });
+    set((prev) => applyDeckDeletions(prev, [{ id, previousId }]));
+  },
+  transitionMany(set: StoreApi<StoreState>["setState"], ids: DeckId[]) {
+    if (!ids.length) return;
+    set((prev) =>
+      applyDeckDeletions(
+        prev,
+        ids.map((id) => ({ id })),
+      ),
+    );
   },
 };
+
+type DeckDeletion = {
+  id: DeckId;
+  previousId?: DeckId;
+};
+
+function applyDeckDeletions(
+  prev: StoreState,
+  deletions: DeckDeletion[],
+): Partial<StoreState> {
+  const history = { ...prev.data.history };
+  const undoHistory = prev.data.undoHistory
+    ? { ...prev.data.undoHistory }
+    : undefined;
+  const decks = { ...prev.data.decks };
+  const deckEdits = { ...prev.deckEdits };
+  const deckFolders = { ...prev.data.deckFolders };
+  const syncItems = { ...prev.sync.decks.items };
+  const selectedDeckIds = { ...prev.deckCollection.selection.deckIds };
+
+  for (const { id, previousId } of deletions) {
+    const historyEntries = history[id] ?? [];
+
+    delete deckEdits[id];
+    delete selectedDeckIds[id];
+    delete decks[id];
+    delete deckFolders[id];
+    delete undoHistory?.[id];
+    delete history[id];
+    delete syncItems[id];
+
+    if (previousId) {
+      if (decks[previousId]) {
+        decks[previousId] = {
+          ...decks[previousId],
+          next_deck: null,
+        };
+      }
+
+      history[previousId] =
+        historyEntries[0] === previousId
+          ? historyEntries.slice(1)
+          : (history[previousId] ?? []);
+    } else {
+      for (const prevId of historyEntries) {
+        delete decks[prevId];
+        delete deckEdits[prevId];
+        delete undoHistory?.[prevId];
+        delete deckFolders[prevId];
+        delete syncItems[prevId];
+        delete selectedDeckIds[prevId];
+      }
+    }
+  }
+
+  return {
+    data: {
+      ...prev.data,
+      decks,
+      deckFolders,
+      history,
+      undoHistory,
+    },
+    deckCollection: {
+      ...prev.deckCollection,
+      selection: {
+        ...prev.deckCollection.selection,
+        deckIds: selectedDeckIds,
+      },
+    },
+    deckEdits,
+    sync: replaceDeckSyncItems(prev.sync, syncItems),
+  };
+}
 
 export const uploadAdapter = {
   format(state: StoreState, deckId: DeckId, provider: StorageProvider) {

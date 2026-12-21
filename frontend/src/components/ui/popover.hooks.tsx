@@ -54,7 +54,13 @@ export function usePopover({
   const data = useFloating({
     placement,
     open,
-    onOpenChange: setOpen,
+    onOpenChange: (value, event, reason) => {
+      if (reason === "escape-key") {
+        if (event?.defaultPrevented) return;
+        event?.preventDefault();
+      }
+      setOpen(value);
+    },
     whileElementsMounted: autoUpdate,
     middleware: [
       offset(5),
@@ -83,7 +89,7 @@ export function usePopover({
     }),
   });
 
-  const dismiss = useDismiss(context);
+  const dismiss = useDismiss(context, { bubbles: { escapeKey: true } });
   const role = useRole(context);
 
   const interactions = useInteractions([click, dismiss, role, hover]);

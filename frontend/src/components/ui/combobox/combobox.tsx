@@ -348,7 +348,11 @@ export function Combobox<T extends Coded>(props: Props<T>) {
       </div>
       {!readonly && isOpen && (
         <ToggleableFloatingPortal enabled={!omitFloatingPortal}>
-          <FloatingFocusManager context={context} initialFocus={-1}>
+          <FloatingFocusManager
+            context={context}
+            initialFocus={-1}
+            returnFocus={false}
+          >
             <div
               className={css["menu"]}
               data-testid="combobox-menu"

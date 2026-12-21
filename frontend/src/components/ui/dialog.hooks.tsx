@@ -63,13 +63,19 @@ export function useDialog({
 
   const data = useFloating({
     open,
-    onOpenChange: setOpen,
+    onOpenChange: (value, event, reason) => {
+      if (reason === "escape-key") {
+        if (event?.defaultPrevented) return;
+        event?.preventDefault();
+      }
+      setOpen(value);
+    },
   });
 
   const context = data.context;
 
   const click = useClick(context);
-  const dismiss = useDismiss(context);
+  const dismiss = useDismiss(context, { bubbles: { escapeKey: true } });
   const role = useRole(context);
 
   const interactions = useInteractions([click, dismiss, role]);

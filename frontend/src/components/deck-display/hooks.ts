@@ -11,6 +11,7 @@ import {
 import { getStoreState, useStore } from "@/store";
 import { formatDeckAsText, formatDeckShare } from "@/store/lib/deck-io";
 import type { ResolvedDeck } from "@/store/lib/types";
+import { selectDeckFolderId } from "@/store/selectors/decks";
 import { useHttpClient } from "@/store/services/http-client.context";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { download } from "@/utils/download";
@@ -189,11 +190,11 @@ export function useExportText() {
 
 export function useChangeArchiveStatus(deckId: Id) {
   const client = useHttpClient();
-  const setDeckFolder = useStore((state) => state.setDeckFolder);
+  const setDecksFolder = useStore((state) => state.setDecksFolder);
   const removeDeckFromFolder = useStore((state) => state.removeDeckFromFolder);
 
   const isArchived = useStore(
-    (state) => state.data.deckFolders[deckId] === ARCHIVE_FOLDER_ID,
+    (state) => selectDeckFolderId(state, deckId) === ARCHIVE_FOLDER_ID,
   );
 
   return {
@@ -202,7 +203,7 @@ export function useChangeArchiveStatus(deckId: Id) {
       if (isArchived) {
         void removeDeckFromFolder(client, deckId).catch(console.error);
       } else {
-        void setDeckFolder(client, deckId, ARCHIVE_FOLDER_ID).catch(
+        void setDecksFolder(client, [deckId], ARCHIVE_FOLDER_ID).catch(
           console.error,
         );
       }

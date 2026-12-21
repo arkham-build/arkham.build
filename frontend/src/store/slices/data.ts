@@ -2,10 +2,12 @@ import type { Deck, Id } from "@arkham-build/shared";
 import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
+import { randomId } from "@/utils/crypto";
 import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";
 import { dehydrate } from "../persist";
+import { selectDeckHistoryIdsLookup } from "../selectors/decks";
 import type { HttpClient } from "../services/http-client";
 import { importDeck } from "../services/requests/public-decks";
 import type { StoreState } from ".";
@@ -108,43 +110,34 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
     return newDeck.id;
   },
 
-  async setDeckFolder(client, deckId, folderId) {
+  async moveDecksToNewFolder(client, deckIds, folder) {
+    const id = randomId();
+
+    set((state) =>
+      assignDecksToFolder(
+        state,
+        { ...state.data.folders, [id]: { ...folder, id } },
+        deckIds,
+        id,
+      ),
+    );
+
+    await persistFolderState(get, client);
+
+    return id;
+  },
+
+  async updateFolder(client, folderId, changes) {
     set((state) => {
-      if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {
-        assert(
-          state.data.folders[folderId],
-          `Folder ${folderId} does not exist.`,
-        );
-      }
-
-      const deckFolders = { ...state.data.deckFolders };
-
-      if (folderId == null) {
-        delete deckFolders[deckId];
-      } else {
-        deckFolders[deckId] = folderId;
-      }
-
-      if (
-        folderId !== ARCHIVE_FOLDER_ID ||
-        state.data.folders[ARCHIVE_FOLDER_ID]
-      ) {
-        return {
-          data: {
-            ...state.data,
-            deckFolders,
-          },
-        };
-      }
+      const folder = assertEditableFolder(state, folderId);
 
       return {
         data: {
           ...state.data,
           folders: {
             ...state.data.folders,
-            [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
+            [folderId]: { ...folder, ...changes },
           },
-          deckFolders,
         },
       };
     });
@@ -152,8 +145,42 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
     await persistFolderState(get, client);
   },
 
+  async deleteFolder(client, folderId) {
+    set((state) => {
+      const deleted = assertEditableFolder(state, folderId);
+
+      const folders = { ...state.data.folders };
+      delete folders[folderId];
+
+      for (const [id, folder] of Object.entries(folders)) {
+        if (folder.parent_id === folderId) {
+          folders[id] = { ...folder, parent_id: deleted.parent_id };
+        }
+      }
+
+      const deckFolders = { ...state.data.deckFolders };
+      for (const [deckId, id] of Object.entries(deckFolders)) {
+        if (id !== folderId) continue;
+        if (deleted.parent_id) deckFolders[deckId] = deleted.parent_id;
+        else delete deckFolders[deckId];
+      }
+
+      return { data: { ...state.data, folders, deckFolders } };
+    });
+
+    await persistFolderState(get, client);
+  },
+
+  async setDecksFolder(client, deckIds, folderId) {
+    set((state) =>
+      assignDecksToFolder(state, state.data.folders, deckIds, folderId),
+    );
+
+    await persistFolderState(get, client);
+  },
+
   async removeDeckFromFolder(client, deckId) {
-    await get().setDeckFolder(client, deckId, null);
+    await get().setDecksFolder(client, [deckId], null);
   },
 });
 
@@ -162,7 +189,48 @@ export function createArchiveFolder() {
     id: ARCHIVE_FOLDER_ID,
     name: i18n.t("deck_collection.archive"),
     icon: "lucide://archive",
-    color: "var(--palette-1)",
+  };
+}
+
+function assertEditableFolder(state: StoreState, folderId: string) {
+  assert(folderId !== ARCHIVE_FOLDER_ID, "Cannot change the archive folder.");
+
+  const folder = state.data.folders[folderId];
+  assert(folder, `Folder ${folderId} does not exist.`);
+
+  return folder;
+}
+
+function assignDecksToFolder(
+  state: StoreState,
+  folders: StoreState["data"]["folders"],
+  deckIds: Id[],
+  folderId: string | null,
+): Pick<StoreState, "data"> {
+  if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {
+    assert(folders[folderId], `Folder ${folderId} does not exist.`);
+  }
+
+  const deckFolders = { ...state.data.deckFolders };
+  const getHistoryIds = selectDeckHistoryIdsLookup(state);
+
+  for (const deckId of deckIds) {
+    const historyIds = getHistoryIds(deckId);
+    for (const id of historyIds) delete deckFolders[id];
+
+    const rootId = historyIds.at(-1);
+    if (folderId != null && rootId != null) deckFolders[rootId] = folderId;
+  }
+
+  return {
+    data: {
+      ...state.data,
+      folders:
+        folderId === ARCHIVE_FOLDER_ID && !folders[ARCHIVE_FOLDER_ID]
+          ? { ...folders, [ARCHIVE_FOLDER_ID]: createArchiveFolder() }
+          : folders,
+      deckFolders,
+    },
   };
 }
 
@@ -170,15 +238,15 @@ async function persistFolderState(
   get: () => StoreState,
   client: HttpClient | undefined,
 ) {
-  await dehydrate(get(), "app");
-
   const state = get();
   if (state.auth.status !== "authenticated") {
+    await dehydrate(state, "app");
     return;
   }
 
   assert(client, "Cannot sync folders without a client.");
-  await state.saveFolders(client);
+
+  await Promise.all([state.saveFolders(client), dehydrate(state, "app")]);
 }
 
 async function parseDeckFile(file: File): Promise<Deck> {

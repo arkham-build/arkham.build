@@ -19,6 +19,7 @@ import {
 import { formatDeckImport } from "../lib/deck-io";
 import { buildCacheFromDecks } from "../lib/fan-made-content";
 import { mappedByCode, mappedById } from "../lib/metadata-utils";
+import { getCurrentAccountId } from "../lib/revision-sync";
 import { isSyncedStorageProvider, settlePersistedSync } from "../lib/sync";
 import { dehydrate, hydrate } from "../persist";
 import type { StoreState } from ".";
@@ -276,11 +277,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     );
 
     uploadAdapter.transition(set, decks, canonicalDecks);
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
 
     return canonicalDeck.id;
   },
@@ -303,10 +300,55 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     deleteAdapter.transition(set, deck.id);
 
-    await dehydrate(get(), "app", "edits");
+    await persistDeckChange(get, client, shouldSyncFolders);
+  },
+  async deleteDecks(client, ids) {
+    const state = get();
+    const accountId = getCurrentAccountId(state);
+    const decks = ids.map((id) => deleteAdapter.format(state, id));
 
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
+    const deletedIds: Deck["id"][] = [];
+    let shouldSyncFolders = false;
+    let error: unknown;
+
+    for (const deck of decks) {
+      if (getCurrentAccountId(get()) !== accountId) break;
+
+      try {
+        await deleteAdapter.persist(
+          client,
+          get,
+          set,
+          deck,
+          state.sync.decks.items[deck.id]?.version,
+          true,
+        );
+      } catch (err) {
+        error = err;
+        break;
+      }
+
+      shouldSyncFolders ||= hasFolderAssignmentsForDelete(get(), deck.id);
+      deletedIds.push(deck.id);
+    }
+
+    const accountChanged = getCurrentAccountId(get()) !== accountId;
+
+    deleteAdapter.transitionMany(
+      set,
+      accountChanged
+        ? deletedIds.filter(
+            (id) => !isSyncedStorageProvider(state.data.decks[id]?.source),
+          )
+        : deletedIds,
+    );
+
+    await persistDeckChange(get, client, shouldSyncFolders && !accountChanged);
+
+    if (error) throw error;
+
+    if (accountChanged && deletedIds.length < decks.length) {
+      throw new Error("Account changed before all decks were deleted.");
     }
   },
   async deleteUpgrade(client, id, cb) {
@@ -338,11 +380,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     deleteAdapter.transition(set, deck.id, previousId);
 
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
 
     return previousId;
   },
@@ -455,6 +493,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       const history = { ...state.data.history };
       const edits = { ...state.deckEdits };
       const undoHistory = { ...state.data.undoHistory };
+      const selectedDeckIds = { ...state.deckCollection.selection.deckIds };
 
       for (const id of Object.keys(decks)) {
         if (!isSyncedStorageProvider(decks[id]?.source)) {
@@ -462,6 +501,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           delete history[id];
           delete edits[id];
           delete undoHistory[id];
+          delete selectedDeckIds[id];
         }
       }
 
@@ -472,6 +512,13 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           history,
           undoHistory,
         },
+        deckCollection: {
+          ...state.deckCollection,
+          selection: {
+            ...state.deckCollection.selection,
+            deckIds: selectedDeckIds,
+          },
+        },
         deckEdits: edits,
       };
     });
@@ -479,6 +526,21 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     await dehydrate(get(), "app", "edits");
   },
 });
+
+async function persistDeckChange(
+  get: () => StoreState,
+  client: Parameters<StoreState["saveFolders"]>[0],
+  shouldSyncFolders: boolean,
+) {
+  const state = get();
+
+  const folderSync =
+    shouldSyncFolders && state.auth.status === "authenticated"
+      ? state.saveFolders(client)
+      : undefined;
+
+  await Promise.all([folderSync, dehydrate(state, "app", "edits")]);
+}
 
 function cacheRevision(dataVersion: NonNullable<Metadata["dataVersion"]>) {
   return [

@@ -1,42 +1,148 @@
-import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  EllipsisIcon,
+  PencilIcon,
+  Trash2Icon,
+} from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
+import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
+import { cx } from "@/utils/cx";
+import { EditFolderDialog } from "../folders/edit-folder-dialog";
+import { getFolderColor } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
+import { Button } from "../ui/button";
+import { DropdownButton, DropdownMenu } from "../ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { useToast } from "../ui/toast.hooks";
 import css from "./deck-collection-folder.module.css";
 
 type Props = {
   count: number;
+  editable: boolean;
   expanded: boolean;
   folder: Folder;
+  selectControl?: React.ReactNode;
 };
 
 export function DeckCollectionFolder(props: Props) {
-  const { count, expanded, folder } = props;
+  const { count, editable, expanded, folder, selectControl } = props;
 
   const { t } = useTranslation();
+  const toast = useToast();
+  const client = useHttpClient();
+
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+
   const toggleFolderExpanded = useStore((state) => state.toggleFolderExpanded);
+  const deleteFolder = useStore((state) => state.deleteFolder);
+
+  const onDelete = async () => {
+    setActionsOpen(false);
+    const confirmed = confirm(
+      t("deck_collection.folder.delete_confirm", { name: folder.name }),
+    );
+    if (!confirmed) return;
+
+    try {
+      await deleteFolder(client, folder.id);
+    } catch (err) {
+      toast.show({
+        children: t("deck_collection.folder.delete_error", {
+          error: (err as Error).message,
+        }),
+        variant: "error",
+      });
+    }
+  };
 
   return (
-    <button
-      className={css["folder"]}
+    <div
+      className={cx(css["folder"], folder.color != null && css["colored"])}
       data-testid={`collection-folder-${folder.name}`}
-      onClick={() => toggleFolderExpanded(folder.id)}
       style={
-        {
-          "--folder-color": folder.color,
-        } as React.CSSProperties
+        { "--folder-color": getFolderColor(folder) } as React.CSSProperties
       }
-      type="button"
     >
+      <button
+        aria-expanded={expanded}
+        aria-label={folder.name}
+        className={css["toggle"]}
+        onClick={() => toggleFolderExpanded(folder.id)}
+        type="button"
+      />
       <span className={css["row"]}>
         <figure>{expanded ? <ChevronDownIcon /> : <ChevronRightIcon />}</figure>
-        <FolderIcon folder={folder} />
+        <span
+          className={cx(css["icon-slot"], !!selectControl && css["selectable"])}
+        >
+          {selectControl || <FolderIcon folder={folder} />}
+        </span>
         {folder.name}
       </span>
       <span className={css["count"]}>
         {t("deck_collection.count", { count })}
       </span>
-    </button>
+      {editable ? (
+        <>
+          <Popover
+            hoverDisabled
+            onOpenChange={setActionsOpen}
+            open={actionsOpen}
+            placement="bottom-end"
+          >
+            <PopoverTrigger asChild>
+              <Button
+                aria-label={`${t("common.more_actions")}: ${folder.name}`}
+                className={css["actions"]}
+                data-testid="folder-more-actions"
+                iconOnly
+                variant="bare"
+              >
+                <EllipsisIcon />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent>
+              <DropdownMenu>
+                <DropdownButton
+                  data-testid="folder-action-edit"
+                  onClick={() => {
+                    setActionsOpen(false);
+                    setEditOpen(true);
+                  }}
+                >
+                  <PencilIcon />
+                  {t("deck_collection.folder.edit")}
+                </DropdownButton>
+                <DropdownButton
+                  data-testid="folder-action-delete"
+                  onClick={onDelete}
+                >
+                  <Trash2Icon />
+                  {t("deck_collection.folder.delete")}
+                </DropdownButton>
+              </DropdownMenu>
+            </PopoverContent>
+          </Popover>
+          <EditFolderDialog
+            folder={folder}
+            onOpenChange={setEditOpen}
+            open={editOpen}
+          />
+        </>
+      ) : (
+        <Button
+          className={cx(css["actions"], css["placeholder"])}
+          iconOnly
+          variant="bare"
+        >
+          <EllipsisIcon />
+        </Button>
+      )}
+    </div>
   );
 }

@@ -82,6 +82,40 @@ describe("Folders routes", () => {
       expect(res.status).toBe(400);
     });
 
+    test("returns 400 when parent folder does not exist", async ({
+      dependencies,
+    }) => {
+      const { app, sessionCookie } = dependencies;
+
+      const res = await app.request("/v2/account/folders", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
+        body: JSON.stringify({
+          expectedRevision: null,
+          state: {
+            deckFolders: {},
+            folders: {
+              folder: { id: "folder", name: "Folder", parent_id: "missing" },
+            },
+          },
+        }),
+      });
+
+      expect(res.status).toBe(400);
+
+      const getRes = await app.request("/v2/account/folders", {
+        method: "GET",
+        headers: { Cookie: sessionCookie },
+      });
+      expect(FolderSyncResponseSchema.parse(await getRes.json())).toEqual({
+        revision: null,
+        state: null,
+      });
+    });
+
     test("updates folders when revision matches", async ({ dependencies }) => {
       const { app, sessionCookie } = dependencies;
 
