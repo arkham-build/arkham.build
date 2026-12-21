@@ -18,16 +18,41 @@ export const FolderSchema = z.object({
 
 export type Folder = z.infer<typeof FolderSchema>;
 
-export const FolderSyncStateSchema = z.object({
-  folders: z
-    .record(z.string().max(FOLDER_ID_MAX_LENGTH), FolderSchema)
-    .refine((value) => Object.keys(value).length <= FOLDER_SYNC_FOLDERS_LIMIT),
-  deckFolders: z
-    .record(z.string().max(255), z.string().max(FOLDER_ID_MAX_LENGTH))
-    .refine(
-      (value) => Object.keys(value).length <= FOLDER_SYNC_DECK_FOLDERS_LIMIT,
-    ),
-});
+export const FolderSyncStateSchema = z
+  .object({
+    folders: z
+      .record(z.string().max(FOLDER_ID_MAX_LENGTH), FolderSchema)
+      .refine(
+        (value) => Object.keys(value).length <= FOLDER_SYNC_FOLDERS_LIMIT,
+      ),
+    deckFolders: z
+      .record(z.string().max(255), z.string().max(FOLDER_ID_MAX_LENGTH))
+      .refine(
+        (value) => Object.keys(value).length <= FOLDER_SYNC_DECK_FOLDERS_LIMIT,
+      ),
+  })
+  .superRefine(({ folders }, ctx) => {
+    for (const [id, { parent_id }] of Object.entries(folders)) {
+      if (parent_id == null) continue;
+
+      const issue = (message: string) =>
+        ctx.addIssue({ code: "custom", message, path: ["folders", id] });
+
+      if (parent_id === "archive") issue("Parent must not be the archive");
+      else if (!folders[parent_id]) issue("Parent must exist");
+      else if (hasParentCycle(folders, id)) issue("Parents must not cycle");
+    }
+  });
+
+function hasParentCycle(folders: Record<string, Folder>, id: string) {
+  const seen = new Set<string>();
+  for (let current: string | undefined = id; current;) {
+    if (seen.has(current)) return true;
+    seen.add(current);
+    current = folders[current]?.parent_id;
+  }
+  return false;
+}
 
 export type FolderSyncState = z.infer<typeof FolderSyncStateSchema>;
 
