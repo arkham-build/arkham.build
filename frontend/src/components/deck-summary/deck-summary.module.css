@@ -14,7 +14,7 @@
   box-shadow: var(--shadow);
 }
 
-.summary a {
+.summary > a {
   text-decoration: none;
 
   &:focus {
@@ -191,10 +191,19 @@
   }
 }
 
+.summary.interactive:focus-within .quick-actions,
 .quick-actions.visible {
   opacity: 1;
   pointer-events: all;
   visibility: visible;
+  transition: none;
+
+  & .quick-action {
+    transform: translateX(0);
+  }
+}
+
+.quick-actions.visible {
   background: none;
 }
 

@@ -67,6 +67,11 @@
   display: inline-flex;
   align-items: center;
   height: 1em;
+}
+
+.icon-slot.selectable {
+  position: relative;
+  z-index: 1;
   pointer-events: auto;
 }
 

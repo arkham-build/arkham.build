@@ -81,7 +81,9 @@ export function DeckCollectionFolder(props: Props) {
       />
       <span className={css["row"]}>
         <figure>{expanded ? <ChevronDownIcon /> : <ChevronRightIcon />}</figure>
-        <span className={css["icon-slot"]}>
+        <span
+          className={cx(css["icon-slot"], !!selectControl && css["selectable"])}
+        >
           {selectControl || <FolderIcon folder={folder} />}
         </span>
         {folder.name}
