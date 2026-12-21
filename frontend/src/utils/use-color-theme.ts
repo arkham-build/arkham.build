@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import i18n from "@/utils/i18n";
 import { useMedia } from "./use-media";
 
@@ -26,16 +26,17 @@ function persistColorTheme(theme: string | null | undefined) {
   localStorage.setItem("color-scheme-preference", theme ?? DEFAULT_THEME);
 }
 
-export function applyColorTheme(theme: string, prefersDarkMode: boolean) {
-  const resolvedTheme =
-    theme === "system" ? (prefersDarkMode ? "dark" : "light") : theme;
+export function applyColorTheme(theme: string) {
+  document.documentElement.dataset.theme = theme;
 
-  document.documentElement.dataset.theme = resolvedTheme;
-
-  const themeColor = document.querySelector<HTMLMetaElement>(
+  const themeColors = document.querySelectorAll<HTMLMetaElement>(
     'meta[name="theme-color"]',
   );
-  if (themeColor && (resolvedTheme === "dark" || resolvedTheme === "light")) {
+
+  for (const themeColor of themeColors) {
+    const mediaTheme = themeColor.media.includes("dark") ? "dark" : "light";
+    const resolvedTheme =
+      theme === "dark" || theme === "light" ? theme : mediaTheme;
     themeColor.content = THEME_COLORS[resolvedTheme];
   }
 }
@@ -43,13 +44,11 @@ export function applyColorTheme(theme: string, prefersDarkMode: boolean) {
 export function useColorThemeManager() {
   const [currentTheme, setCurrentTheme] = useState(getColorThemePreference());
 
-  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)");
-
   const updateColorScheme = (value: string) => {
     const nextTheme = value || DEFAULT_THEME;
     setCurrentTheme(nextTheme);
     persistColorTheme(nextTheme);
-    applyColorTheme(nextTheme, prefersDarkMode);
+    applyColorTheme(nextTheme);
   };
 
   return [currentTheme, updateColorScheme] as const;
@@ -65,12 +64,4 @@ export function useResolvedColorTheme() {
   }
 
   return currentTheme;
-}
-
-export function useColorThemeListener() {
-  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)");
-  useEffect(() => {
-    const current = getColorThemePreference();
-    applyColorTheme(current, prefersDarkMode);
-  }, [prefersDarkMode]);
 }

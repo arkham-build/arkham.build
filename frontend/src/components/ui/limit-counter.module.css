@@ -1,6 +1,6 @@
 @layer ui-base {
   .counter {
-    --counter-bg: rgba(0, 0, 0, 0.1);
+    --counter-bg: light-dark(rgba(0, 0, 0, 0.125), rgba(0, 0, 0, 0.1));
 
     display: inline-flex;
     align-items: center;
@@ -12,10 +12,6 @@
     font-size: var(--text-xs);
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
-  }
-
-  :where(:root[data-theme="light"]) .counter {
-    --counter-bg: rgba(0, 0, 0, 0.125);
   }
 
   .success {

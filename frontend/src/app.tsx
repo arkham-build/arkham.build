@@ -31,7 +31,6 @@ import {
   getCurrentLocalPath,
   getLocalReturnPath,
 } from "./utils/navigation-returns";
-import { useColorThemeListener } from "./utils/use-color-theme";
 
 const browserLocationHook = useBrowserLocation;
 
@@ -147,7 +146,6 @@ function AppInner() {
   const { t } = useTranslation();
   const storeInitialized = useStore(selectIsInitialized);
   const fontSize = useStore((state) => state.settings.fontSize);
-  useColorThemeListener();
 
   useEffect(() => {
     if (storeInitialized) {

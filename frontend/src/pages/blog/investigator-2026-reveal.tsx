@@ -9,7 +9,6 @@ import {
   applyColorTheme,
   getColorThemePreference,
 } from "@/utils/use-color-theme";
-import { useMedia } from "@/utils/use-media";
 import css from "./investigator-2026-reveal.module.css";
 
 function Investigator2026Reveal() {
@@ -48,16 +47,14 @@ function Investigator2026Reveal() {
     },
   ];
 
-  const prefersDarkMode = useMedia("(prefers-color-scheme: dark)");
-
   useLayoutEffect(() => {
     document.documentElement.style.background = "#000";
-    applyColorTheme("dark", false);
+    applyColorTheme("dark");
     return () => {
       document.documentElement.style.background = "";
-      applyColorTheme(getColorThemePreference(), prefersDarkMode);
+      applyColorTheme(getColorThemePreference());
     };
-  }, [prefersDarkMode]);
+  }, []);
 
   return (
     <main className={css["layout"]}>

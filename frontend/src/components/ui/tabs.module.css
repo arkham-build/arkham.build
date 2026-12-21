@@ -1,6 +1,6 @@
 @layer ui-components {
   .list {
-    --background-active: var(--palette-1);
+    --background-active: light-dark(transparent, var(--palette-1));
     --background-inactive: transparent;
     --color-border: var(--palette-1);
 
@@ -92,11 +92,5 @@
     &[data-state="active"] {
       display: block;
     }
-  }
-
-  :root[data-theme="light"] .list {
-    --background-active: transparent;
-    --background-inactive: transparent;
-    --color-border: var(--palette-1);
   }
 }

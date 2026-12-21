@@ -20,7 +20,8 @@
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2e3440" />
   <meta name="application-name" content="Arkham.build" />
   <meta name="msapplication-TileColor" content="#2e3440" />
-  <meta name="theme-color" content="#2e3440" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2e3440" />
 
   <meta name="apple-mobile-web-app-title" content="Arkham.build" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -46,15 +47,13 @@
         if (["dark", "light", "system"].includes(preference)) theme = preference;
       } catch {}
 
-      if (theme === "system") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      }
-
       document.documentElement.dataset.theme = theme;
-      const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = theme === "dark" ? "#2e3440" : "#fafafa";
+
+      if (theme !== "system") {
+        for (const themeColor of document.querySelectorAll('meta[name="theme-color"]')) {
+          themeColor.content = theme === "dark" ? "#2e3440" : "#fafafa";
+        }
+      }
     })();
 
     // https://vite.dev/guide/build.html#load-error-handling

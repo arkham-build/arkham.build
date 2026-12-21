@@ -135,17 +135,13 @@
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  background: rgba(0, 0, 0, 0.2);
+  background: light-dark(rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.2));
   text-align: right;
   transition:
     150ms ease-in-out opacity,
     150ms visibility;
   transition-behavior: allow-discrete;
   z-index: 2;
-}
-
-:root[data-theme="light"] .quick-actions:not(.visible) {
-  background: rgba(255, 255, 255, 0.2);
 }
 
 .quick-action {

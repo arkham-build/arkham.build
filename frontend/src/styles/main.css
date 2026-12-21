@@ -9,7 +9,6 @@
       Times, serif;
 
     /** Nord palette: used for dark mode */
-    --white: #f3f6f6;
     --nord-0: #2e3440;
     --nord-point-two-five: color-mix(
       in srgb,
@@ -130,32 +129,161 @@
     }
   }
 
-  html[data-theme="dark"] {
-    --palette-0: var(--nord-0);
-    --palette-point-two-five: var(--nord-point-two-five);
-    --palette-point-five: var(--nord-point-five);
-    --palette-1: var(--nord-1);
-    --palette-2: var(--nord-2);
-    --palette-3: var(--nord-3);
-    --palette-4: var(--nord-three-point-five);
-    --palette-5: var(--nord-5);
-    --palette-6: var(--nord-6);
+  :root {
+    --white: light-dark(var(--one-light-canvas), #f3f6f6);
 
-    --mythos: var(--nord-4);
-    --mythos-dark: #4e5668;
-    --neutral: var(--nord-4);
-    --neutral-dark: #4e5668;
+    --palette-0: light-dark(var(--one-light-canvas), var(--nord-0));
+    --palette-point-two-five: light-dark(
+      var(--one-light-surface-faint),
+      var(--nord-point-two-five)
+    );
+    --palette-point-five: light-dark(
+      var(--one-light-surface-subtle),
+      var(--nord-point-five)
+    );
+    --palette-1: light-dark(var(--one-light-surface), var(--nord-1));
+    --palette-2: light-dark(var(--one-light-border-subtle), var(--nord-2));
+    --palette-3: light-dark(var(--one-light-border), var(--nord-3));
+    --palette-4: light-dark(
+      var(--one-light-placeholder),
+      var(--nord-three-point-five)
+    );
+    --palette-5: light-dark(var(--one-light-muted), var(--nord-5));
+    --palette-6: light-dark(var(--one-light-strong), var(--nord-6));
 
-    --color-guardian: var(--guardian);
-    --color-mystic: var(--mystic);
-    --color-rogue: var(--rogue);
-    --color-seeker: var(--seeker);
-    --color-survivor: var(--survivor);
-    --color-multiclass: var(--multiclass);
-    --color-neutral: var(--neutral);
+    --mythos: light-dark(var(--palette-5), var(--nord-4));
+    --mythos-dark: light-dark(var(--palette-5), #4e5668);
+    --neutral: light-dark(var(--palette-5), var(--nord-4));
+    --neutral-dark: light-dark(var(--palette-5), #4e5668);
 
-    --accent-interaction-target: var(--color-inverted);
+    --color-guardian: light-dark(var(--guardian-dark), var(--guardian));
+    --color-mystic: light-dark(var(--mystic-dark), var(--mystic));
+    --color-rogue: light-dark(var(--rogue-dark), var(--rogue));
+    --color-seeker: light-dark(var(--seeker-dark), var(--seeker));
+    --color-survivor: light-dark(var(--survivor-dark), var(--survivor));
+    --color-multiclass: light-dark(var(--multiclass-dark), var(--multiclass));
+    --color-neutral: light-dark(var(--neutral-dark), var(--neutral));
 
+    --accent-interaction-target: light-dark(
+      var(--one-light-foreground),
+      var(--color-inverted)
+    );
+
+    --text: light-dark(var(--one-light-strong), var(--palette-5));
+    --text-mythos: light-dark(var(--mythos-dark), var(--mythos));
+    --text-neutral: light-dark(var(--neutral-dark), var(--neutral));
+
+    --willpower: light-dark(
+      color-mix(
+        in srgb,
+        var(--skill-willpower) 70%,
+        var(--one-light-foreground) 30%
+      ),
+      var(--skill-willpower)
+    );
+    --intellect: light-dark(
+      color-mix(
+        in srgb,
+        var(--skill-intellect) 75%,
+        var(--one-light-foreground) 25%
+      ),
+      var(--skill-intellect)
+    );
+    --combat: light-dark(
+      color-mix(
+        in srgb,
+        var(--skill-combat) 80%,
+        var(--one-light-foreground) 20%
+      ),
+      var(--skill-combat)
+    );
+    --agility: light-dark(
+      color-mix(
+        in srgb,
+        var(--skill-agility) 80%,
+        var(--one-light-foreground) 20%
+      ),
+      var(--skill-agility)
+    );
+    --wild: light-dark(
+      color-mix(
+        in srgb,
+        var(--skill-wild) 80%,
+        var(--one-light-foreground) 20%
+      ),
+      var(--skill-wild)
+    );
+
+    --health: light-dark(var(--one-light-red), #ae4236);
+    --sanity: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-blue) 80%,
+        var(--one-light-foreground) 20%
+      ),
+      #2c7fc0
+    );
+    --taboo: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-purple) 70%,
+        var(--one-light-foreground) 30%
+      ),
+      #9869f5
+    );
+
+    --color-error: light-dark(var(--one-light-red), var(--nord-11));
+    --color-warning: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-yellow) 80%,
+        var(--one-light-foreground) 20%
+      ),
+      var(--nord-13)
+    );
+    --color-warning-contrast: light-dark(
+      var(--one-light-canvas),
+      var(--nord-0)
+    );
+    --color-focus: light-dark(var(--one-light-focus), var(--text));
+    --color-inverted: light-dark(var(--white), var(--nord-6));
+    --color-link: light-dark(var(--one-light-accent), var(--nord-9));
+    --color-primary: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-accent) 85%,
+        var(--one-light-foreground) 15%
+      ),
+      var(--nord-9)
+    );
+    --color-primary-hover: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-accent) 75%,
+        var(--one-light-foreground) 25%
+      ),
+      var(--nord-8)
+    );
+    --color-primary-active: light-dark(
+      color-mix(
+        in srgb,
+        var(--one-light-accent) 65%,
+        var(--one-light-foreground) 35%
+      ),
+      color-mix(in srgb, var(--nord-8) 80%, var(--nord-6) 20%)
+    );
+    --color-primary-contrast: light-dark(
+      var(--one-light-canvas),
+      var(--nord-0)
+    );
+    --color-scrollbar-thumb: light-dark(
+      color-mix(in srgb, var(--one-light-shadow) 30%, transparent),
+      #969ba5
+    );
+    --color-scrollbar: light-dark(transparent, rgba(0, 0, 0, 0.05));
+    --color-success: light-dark(var(--one-light-success), var(--nord-14));
+
+    /* light-dark() only takes colors. The light values of these tokens are set below. */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow: 0 2px 3px 0 rgb(0 0 0 / 0.125), 0 1px 2px -1px rgb(0 0 0 / 0.125);
     --shadow-md:
@@ -164,167 +292,52 @@
       0 10px 15px -3px rgb(0 0 0 / 0.2), 0 4px 6px -4px rgb(0 0 0 / 0.2);
     --shadow-xl:
       0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
-
-    --text: var(--palette-5);
-    --text-mythos: var(--mythos);
-    --text-neutral: var(--neutral);
-
-    --willpower: var(--skill-willpower);
-    --intellect: var(--skill-intellect);
-    --combat: var(--skill-combat);
-    --agility: var(--skill-agility);
-    --wild: var(--skill-wild);
-
-    --health: #ae4236;
-    --sanity: #2c7fc0;
-    --taboo: #9869f5;
-
-    --color-error: var(--nord-11);
-    --color-warning: var(--nord-13);
-    --color-warning-contrast: var(--nord-0);
-    --color-focus: var(--text);
-    --color-inverted: var(--nord-6);
-    --color-link: var(--nord-9);
-    --color-primary: var(--nord-9);
-    --color-primary-hover: var(--nord-8);
-    --color-primary-active: color-mix(
-      in srgb,
-      var(--nord-8) 80%,
-      var(--nord-6) 20%
-    );
-    --color-primary-contrast: var(--nord-0);
-    --color-scrollbar-thumb: #969ba5;
-    --color-scrollbar: rgba(0, 0, 0, 0.05);
-    --color-success: var(--nord-14);
-
     --background-select: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0LjkgMTAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQuOSAxMDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiNkOGRlZTk7fQo8L3N0eWxlPgo8dGl0bGU+YXJyb3dzPC90aXRsZT4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxLjQsNC43IDIuNSwzLjIgMy41LDQuNyAiLz4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIzLjUsNS4zIDIuNSw2LjggMS40LDUuMyAiLz4KPC9zdmc+);
-  }
+    --external-icon-filter: invert(0.925);
 
-  html[data-theme="light"] {
-    --white: var(--one-light-canvas);
-    --palette-0: var(--one-light-canvas);
-    --palette-point-two-five: var(--one-light-surface-faint);
-    --palette-point-five: var(--one-light-surface-subtle);
-    --palette-1: var(--one-light-surface);
-    --palette-2: var(--one-light-border-subtle);
-    --palette-3: var(--one-light-border);
-    --palette-4: var(--one-light-placeholder);
-    --palette-5: var(--one-light-muted);
-    --palette-6: var(--one-light-strong);
-
-    --shadow-sm: 0 1px 2px
+    --light-shadow-sm: 0 1px 2px
       color-mix(in srgb, var(--one-light-shadow) 6%, transparent);
-    --shadow:
+    --light-shadow:
       0 2px 3px color-mix(in srgb, var(--one-light-shadow) 10%, transparent),
       0 1px 2px -1px color-mix(in srgb, var(--one-light-shadow) 8%, transparent);
-    --shadow-md:
+    --light-shadow-md:
       0 4px 10px -2px
         color-mix(in srgb, var(--one-light-shadow) 14%, transparent),
       0 2px 4px -2px
         color-mix(in srgb, var(--one-light-shadow) 10%, transparent);
-    --shadow-lg:
+    --light-shadow-lg:
       0 12px 24px -6px
         color-mix(in srgb, var(--one-light-shadow) 16%, transparent),
       0 4px 8px -4px
         color-mix(in srgb, var(--one-light-shadow) 12%, transparent);
-    --shadow-xl:
+    --light-shadow-xl:
       0 24px 40px -10px
         color-mix(in srgb, var(--one-light-shadow) 20%, transparent),
       0 8px 16px -8px
         color-mix(in srgb, var(--one-light-shadow) 14%, transparent);
+    --light-background-select: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0LjkgMTAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQuOSAxMDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMyZTM0NDA7fQo8L3N0eWxlPgo8dGl0bGU+YXJyb3dzPC90aXRsZT4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxLjQsNC43IDIuNSwzLjIgMy41LDQuNyAiLz4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIzLjUsNS4zIDIuNSw2LjggMS40LDUuMyAiLz4KPC9zdmc+);
+  }
 
-    --mythos: var(--palette-5);
-    --mythos-dark: var(--palette-5);
-    --neutral: var(--palette-5);
-    --neutral-dark: var(--palette-5);
+  :root[data-theme="light"] {
+    --shadow-sm: var(--light-shadow-sm);
+    --shadow: var(--light-shadow);
+    --shadow-md: var(--light-shadow-md);
+    --shadow-lg: var(--light-shadow-lg);
+    --shadow-xl: var(--light-shadow-xl);
+    --background-select: var(--light-background-select);
+    --external-icon-filter: invert(0.25);
+  }
 
-    --color-guardian: var(--guardian-dark);
-    --color-mystic: var(--mystic-dark);
-    --color-rogue: var(--rogue-dark);
-    --color-seeker: var(--seeker-dark);
-    --color-survivor: var(--survivor-dark);
-    --color-multiclass: var(--multiclass-dark);
-    --color-neutral: var(--neutral-dark);
-
-    --accent-interaction-target: var(--one-light-foreground);
-
-    --text: var(--one-light-strong);
-    --text-mythos: var(--mythos-dark);
-    --text-neutral: var(--neutral-dark);
-
-    --color-error: var(--one-light-red);
-    --color-warning: color-mix(
-      in srgb,
-      var(--one-light-yellow) 80%,
-      var(--one-light-foreground) 20%
-    );
-    --color-warning-contrast: var(--one-light-canvas);
-    --color-focus: var(--one-light-focus);
-    --color-inverted: var(--white);
-    --color-link: var(--one-light-accent);
-    --color-primary: color-mix(
-      in srgb,
-      var(--one-light-accent) 85%,
-      var(--one-light-foreground) 15%
-    );
-    --color-primary-hover: color-mix(
-      in srgb,
-      var(--one-light-accent) 75%,
-      var(--one-light-foreground) 25%
-    );
-    --color-primary-active: color-mix(
-      in srgb,
-      var(--one-light-accent) 65%,
-      var(--one-light-foreground) 35%
-    );
-    --color-primary-contrast: var(--one-light-canvas);
-    --color-scrollbar-thumb: color-mix(
-      in srgb,
-      var(--one-light-shadow) 30%,
-      transparent
-    );
-    --color-scrollbar: transparent;
-    --color-success: var(--one-light-success);
-
-    --willpower: color-mix(
-      in srgb,
-      var(--skill-willpower) 70%,
-      var(--one-light-foreground) 30%
-    );
-    --intellect: color-mix(
-      in srgb,
-      var(--skill-intellect) 75%,
-      var(--one-light-foreground) 25%
-    );
-    --combat: color-mix(
-      in srgb,
-      var(--skill-combat) 80%,
-      var(--one-light-foreground) 20%
-    );
-    --agility: color-mix(
-      in srgb,
-      var(--skill-agility) 80%,
-      var(--one-light-foreground) 20%
-    );
-    --wild: color-mix(
-      in srgb,
-      var(--skill-wild) 80%,
-      var(--one-light-foreground) 20%
-    );
-
-    --health: var(--one-light-red);
-    --sanity: color-mix(
-      in srgb,
-      var(--one-light-blue) 80%,
-      var(--one-light-foreground) 20%
-    );
-    --taboo: color-mix(
-      in srgb,
-      var(--one-light-purple) 70%,
-      var(--one-light-foreground) 30%
-    );
-
-    --background-select: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0LjkgMTAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQuOSAxMDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMyZTM0NDA7fQo8L3N0eWxlPgo8dGl0bGU+YXJyb3dzPC90aXRsZT4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxLjQsNC43IDIuNSwzLjIgMy41LDQuNyAiLz4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIzLjUsNS4zIDIuNSw2LjggMS40LDUuMyAiLz4KPC9zdmc+);
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+      --shadow-sm: var(--light-shadow-sm);
+      --shadow: var(--light-shadow);
+      --shadow-md: var(--light-shadow-md);
+      --shadow-lg: var(--light-shadow-lg);
+      --shadow-xl: var(--light-shadow-xl);
+      --background-select: var(--light-background-select);
+      --external-icon-filter: invert(0.25);
+    }
   }
 
   *,
@@ -757,55 +770,31 @@
 
   .fg-guardian,
   .longform .icon-guardian {
-    color: var(--guardian);
-  }
-
-  :root[data-theme="light"] :where(.fg-guardian, .longform .icon-guardian) {
-    color: var(--guardian-dark);
+    color: var(--color-guardian);
   }
 
   .fg-mystic,
   .longform .icon-mystic {
-    color: var(--mystic);
-  }
-
-  :root[data-theme="light"] :where(.fg-mystic, .longform .icon-mystic) {
-    color: var(--mystic-dark);
+    color: var(--color-mystic);
   }
 
   .fg-rogue,
   .longform .icon-rogue {
-    color: var(--rogue);
-  }
-
-  :root[data-theme="light"] :where(.fg-rogue, .longform .icon-rogue) {
-    color: var(--rogue-dark);
+    color: var(--color-rogue);
   }
 
   .fg-seeker,
   .longform .icon-seeker {
-    color: var(--seeker);
-  }
-
-  :root[data-theme="light"] :where(.fg-seeker, .longform .icon-seeker) {
-    color: var(--seeker-dark);
+    color: var(--color-seeker);
   }
 
   .fg-survivor,
   .longform .icon-survivor {
-    color: var(--survivor);
-  }
-
-  :root[data-theme="light"] :where(.fg-survivor, .longform .icon-survivor) {
-    color: var(--survivor-dark);
+    color: var(--color-survivor);
   }
 
   :where(.fg-dual, .fg-multiclass) {
-    color: var(--multiclass);
-  }
-
-  :root[data-theme="light"] :where(.fg-dual, .fg-multiclass) {
-    color: var(--multiclass-dark);
+    color: var(--color-multiclass);
   }
 
   .fg-mythos {
@@ -921,23 +910,23 @@
     text-decoration-style: solid;
 
     &:has(.fg-rogue) {
-      text-decoration-color: var(--rogue);
+      text-decoration-color: var(--color-rogue);
     }
 
     &:has(.fg-guardian) {
-      text-decoration-color: var(--guardian);
+      text-decoration-color: var(--color-guardian);
     }
 
     &:has(.fg-seeker) {
-      text-decoration-color: var(--seeker);
+      text-decoration-color: var(--color-seeker);
     }
 
     &:has(.fg-mystic) {
-      text-decoration-color: var(--mystic);
+      text-decoration-color: var(--color-mystic);
     }
 
     &:has(.fg-survivor) {
-      text-decoration-color: var(--survivor);
+      text-decoration-color: var(--color-survivor);
     }
 
     &:has(.fg-neutral) {
@@ -945,41 +934,11 @@
     }
 
     &:has(.fg-multiclass, .fg-dual) {
-      text-decoration-color: var(--multiclass);
+      text-decoration-color: var(--color-multiclass);
     }
 
     &:has(.fg-mythos) {
       text-decoration-color: var(--mythos);
-    }
-  }
-
-  :root[data-theme="light"] .longform a {
-    &:has(.fg-rogue) {
-      text-decoration-color: var(--rogue-dark);
-    }
-
-    &:has(.fg-guardian) {
-      text-decoration-color: var(--guardian-dark);
-    }
-
-    &:has(.fg-seeker) {
-      text-decoration-color: var(--seeker-dark);
-    }
-
-    &:has(.fg-mystic) {
-      text-decoration-color: var(--mystic-dark);
-    }
-
-    &:has(.fg-survivor) {
-      text-decoration-color: var(--survivor-dark);
-    }
-
-    &:has(.fg-neutral) {
-      text-decoration-color: var(--text-dark);
-    }
-
-    &:has(.fg-multiclass, .fg-dual) {
-      text-decoration-color: var(--multiclass-dark);
     }
   }
 
@@ -1051,8 +1010,8 @@
     overflow: hidden;
   }
 
-  :root[data-theme="light"] .external-icon:not(.invert) {
-    filter: invert(0.25);
+  .external-icon:not(.invert) {
+    filter: var(--external-icon-filter);
   }
 
   .external-svg-icon {

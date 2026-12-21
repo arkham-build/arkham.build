@@ -111,10 +111,6 @@
   text-decoration: none;
 }
 
-html[data-theme="light"] .toc a {
-  color: var(--color-link);
-}
-
 .rules-container {
   padding-block: 1rem;
 }
