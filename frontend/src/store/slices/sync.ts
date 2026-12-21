@@ -1,4 +1,5 @@
 import {
+  type CardTagsSyncResponse,
   DECK_BATCH_TARGET_LIMIT,
   type DeckSyncTarget,
   type FolderSyncResponse,
@@ -16,7 +17,7 @@ import {
 } from "../lib/card-tags";
 import { deleteAdapter } from "../lib/deck-crud";
 import {
-  createAccountSaveQueue,
+  createAccountSyncQueue,
   getExpectedRevision,
   getInitialRevisionSyncState,
   revisionSyncFailed,
@@ -43,6 +44,7 @@ import {
   isCardTagsConflictError,
   putCardTags,
 } from "../services/requests/card-tags";
+import type { HttpClient } from "../services/http-client";
 import { fetchDeckBatch, fetchDeckManifest } from "../services/requests/decks";
 import {
   fetchFolders,
@@ -96,8 +98,84 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
   set,
   get,
 ) => {
-  const enqueueFolderSave = createAccountSaveQueue(get);
-  const enqueueCardTagsSave = createAccountSaveQueue(get);
+  const enqueueFolderSync = createAccountSyncQueue(get);
+  const enqueueCardTagsSync = createAccountSyncQueue(get);
+
+  async function putLocalFolders(
+    client: HttpClient,
+    accountId: string,
+    expectedRevisionOverride: string | null | undefined,
+  ) {
+    const expectedRevision = getExpectedRevision(
+      get().sync.folders,
+      accountId,
+      expectedRevisionOverride,
+    );
+
+    get().setRevisionSync("folders", revisionSyncStarted(accountId, "saving"));
+
+    try {
+      const response = await putFolders(client, {
+        expectedRevision,
+        state: getLocalFolderSyncState(get().data),
+      });
+
+      if (!isCurrentAccount(get(), accountId)) return;
+
+      get().setRevisionSync(
+        "folders",
+        revisionSyncSucceeded(accountId, response.revision),
+      );
+      await dehydrate(get(), "app");
+    } catch (error) {
+      if (!isCurrentAccount(get(), accountId)) return;
+
+      get().setRevisionSync(
+        "folders",
+        revisionSyncFailed(accountId, error, isFoldersConflictError),
+      );
+      await dehydrate(get(), "app");
+      throw error;
+    }
+  }
+
+  async function putLocalCardTags(
+    client: HttpClient,
+    accountId: string,
+    expectedRevisionOverride: string | null | undefined,
+  ) {
+    const expectedRevision = getExpectedRevision(
+      get().sync.cardTags,
+      accountId,
+      expectedRevisionOverride,
+    );
+
+    get().setRevisionSync("cardTags", revisionSyncStarted(accountId, "saving"));
+
+    try {
+      const response = await putCardTags(client, {
+        expectedRevision,
+        state: getLocalCardTagsSyncState(get()),
+      });
+
+      if (!isCurrentAccount(get(), accountId)) return;
+
+      get().setRevisionSync(
+        "cardTags",
+        revisionSyncSucceeded(accountId, response.revision),
+      );
+      await dehydrate(get(), "app");
+    } catch (error) {
+      if (!isCurrentAccount(get(), accountId)) return;
+
+      get().setRevisionSync(
+        "cardTags",
+        revisionSyncFailed(accountId, error, isCardTagsConflictError),
+      );
+      await dehydrate(get(), "app");
+      throw error;
+    }
+  }
 
   return {
     ...getInitialSyncState(),
@@ -200,36 +278,48 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
       });
     },
 
-    async loadRemoteFolders(client) {
-      const state = get();
-      const accountId = state.auth.session?.account.id;
+    loadRemoteFolders(client) {
+      const localBefore = get().data;
 
-      assert(accountId, "Cannot load remote folders without an account.");
+      return enqueueFolderSync(async (accountId) => {
+        assert(accountId, "Cannot load remote folders without an account.");
 
-      state.setRevisionSync(
-        "folders",
-        revisionSyncStarted(accountId, "loading"),
-      );
+        get().setRevisionSync(
+          "folders",
+          revisionSyncStarted(accountId, "loading"),
+        );
 
-      try {
-        const response = await fetchFolders(client);
+        let response: FolderSyncResponse;
+
+        try {
+          response = await fetchFolders(client);
+        } catch (error) {
+          if (!isCurrentAccount(get(), accountId)) return;
+
+          get().setRevisionSync(
+            "folders",
+            revisionSyncFailed(accountId, error),
+          );
+          await dehydrate(get(), "app");
+          throw error;
+        }
 
         if (!isCurrentAccount(get(), accountId)) return;
+
+        const localAfter = get().data;
+        const localChanged =
+          localAfter.folders !== localBefore.folders ||
+          localAfter.deckFolders !== localBefore.deckFolders;
+
+        if (localChanged) return;
 
         if (response.revision != null && response.state != null) {
           await get().applyRemoteFolders(response);
           return;
         }
-      } catch (error) {
-        if (!isCurrentAccount(get(), accountId)) return;
 
-        get().setRevisionSync("folders", revisionSyncFailed(accountId, error));
-        await dehydrate(get(), "app");
-        throw error;
-      }
-
-      // Outside the try: a failed seed records its own conflict/error state.
-      await get().saveFolders(client, { expectedRevision: null });
+        await putLocalFolders(client, accountId, null);
+      });
     },
 
     async applyRemoteFolders(payload) {
@@ -257,79 +347,49 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     saveFolders(client, opts) {
-      return enqueueFolderSave(async (accountId) => {
-        const state = get();
-
+      return enqueueFolderSync(async (accountId) => {
         assert(accountId, "Cannot save folders without an account.");
+        await putLocalFolders(client, accountId, opts?.expectedRevision);
+      });
+    },
 
-        const expectedRevision = getExpectedRevision(
-          state.sync.folders,
-          accountId,
-          opts?.expectedRevision,
+    loadRemoteCardTags(client) {
+      const localBefore = get().cardTags;
+
+      return enqueueCardTagsSync(async (accountId) => {
+        assert(accountId, "Cannot load remote card tags without an account.");
+
+        get().setRevisionSync(
+          "cardTags",
+          revisionSyncStarted(accountId, "loading"),
         );
 
-        state.setRevisionSync(
-          "folders",
-          revisionSyncStarted(accountId, "saving"),
-        );
+        let response: CardTagsSyncResponse;
 
         try {
-          const response = await putFolders(client, {
-            expectedRevision,
-            state: getLocalFolderSyncState(get().data),
-          });
-
-          if (!isCurrentAccount(get(), accountId)) return;
-
-          get().setRevisionSync(
-            "folders",
-            revisionSyncSucceeded(accountId, response.revision),
-          );
-          await dehydrate(get(), "app");
+          response = await fetchCardTags(client);
         } catch (error) {
           if (!isCurrentAccount(get(), accountId)) return;
 
           get().setRevisionSync(
-            "folders",
-            revisionSyncFailed(accountId, error, isFoldersConflictError),
+            "cardTags",
+            revisionSyncFailed(accountId, error),
           );
-
           await dehydrate(get(), "app");
           throw error;
         }
-      });
-    },
-
-    async loadRemoteCardTags(client) {
-      const state = get();
-      const accountId = state.auth.session?.account.id;
-
-      assert(accountId, "Cannot load remote card tags without an account.");
-
-      state.setRevisionSync(
-        "cardTags",
-        revisionSyncStarted(accountId, "loading"),
-      );
-
-      try {
-        const response = await fetchCardTags(client);
 
         if (!isCurrentAccount(get(), accountId)) return;
+
+        if (get().cardTags !== localBefore) return;
 
         if (response.revision != null && response.state != null) {
           await get().applyRemoteCardTags(response);
           return;
         }
-      } catch (error) {
-        if (!isCurrentAccount(get(), accountId)) return;
 
-        get().setRevisionSync("cardTags", revisionSyncFailed(accountId, error));
-        await dehydrate(get(), "app");
-        throw error;
-      }
-
-      // Outside the try: a failed seed records its own conflict/error state.
-      await get().saveCardTags(client, { expectedRevision: null });
+        await putLocalCardTags(client, accountId, null);
+      });
     },
 
     async applyRemoteCardTags(payload) {
@@ -358,46 +418,9 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     saveCardTags(client, opts) {
-      return enqueueCardTagsSave(async (accountId) => {
-        const state = get();
-
+      return enqueueCardTagsSync(async (accountId) => {
         assert(accountId, "Cannot save card tags without an account.");
-
-        const expectedRevision = getExpectedRevision(
-          state.sync.cardTags,
-          accountId,
-          opts?.expectedRevision,
-        );
-
-        state.setRevisionSync(
-          "cardTags",
-          revisionSyncStarted(accountId, "saving"),
-        );
-
-        try {
-          const response = await putCardTags(client, {
-            expectedRevision,
-            state: getLocalCardTagsSyncState(get()),
-          });
-
-          if (!isCurrentAccount(get(), accountId)) return;
-
-          get().setRevisionSync(
-            "cardTags",
-            revisionSyncSucceeded(accountId, response.revision),
-          );
-          await dehydrate(get(), "app");
-        } catch (error) {
-          if (!isCurrentAccount(get(), accountId)) return;
-
-          get().setRevisionSync(
-            "cardTags",
-            revisionSyncFailed(accountId, error, isCardTagsConflictError),
-          );
-
-          await dehydrate(get(), "app");
-          throw error;
-        }
+        await putLocalCardTags(client, accountId, opts?.expectedRevision);
       });
     },
 

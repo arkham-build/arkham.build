@@ -238,15 +238,15 @@ async function persistFolderState(
   get: () => StoreState,
   client: HttpClient | undefined,
 ) {
-  await dehydrate(get(), "app");
-
   const state = get();
   if (state.auth.status !== "authenticated") {
+    await dehydrate(state, "app");
     return;
   }
 
   assert(client, "Cannot sync folders without a client.");
-  await state.saveFolders(client);
+
+  await Promise.all([state.saveFolders(client), dehydrate(state, "app")]);
 }
 
 async function parseDeckFile(file: File): Promise<Deck> {

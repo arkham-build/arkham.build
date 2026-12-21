@@ -68,8 +68,7 @@ export function isCurrentAccount(state: StoreState, accountId: string) {
   return getCurrentAccountId(state) === accountId;
 }
 
-// Tasks run in order. A task is discarded when the account changed after it was queued.
-export function createAccountSaveQueue(getState: () => StoreState) {
+export function createAccountSyncQueue(getState: () => StoreState) {
   let tail: Promise<unknown> = Promise.resolve();
 
   return function enqueue(

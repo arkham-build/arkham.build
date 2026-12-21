@@ -9,7 +9,7 @@ import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import { changeLanguage } from "@/utils/i18n";
 import {
-  createAccountSaveQueue,
+  createAccountSyncQueue,
   getExpectedRevision,
   isCurrentAccount,
   revisionSyncFailed,
@@ -140,7 +140,7 @@ export const createSettingsSlice: StateCreator<
   [],
   SettingsSlice
 > = (set, get) => {
-  const enqueueSettingsSave = createAccountSaveQueue(get);
+  const enqueueSettingsSync = createAccountSyncQueue(get);
 
   return {
     settings: getInitialSettings(),
@@ -211,43 +211,49 @@ export const createSettingsSlice: StateCreator<
 
       await dehydrate(get(), "app");
     },
-    async loadRemoteSettings(client) {
-      const state = get();
+    loadRemoteSettings(client) {
+      return enqueueSettingsSync(async (accountId) => {
+        assert(accountId, "Cannot load remote settings without an account.");
 
-      const accountId = state.auth.session?.account.id;
-      assert(accountId, "Cannot load remote settings without an account.");
+        get().setRevisionSync(
+          "settings",
+          revisionSyncStarted(accountId, "loading"),
+        );
 
-      get().setRevisionSync(
-        "settings",
-        revisionSyncStarted(accountId, "loading"),
-      );
+        try {
+          const response = await fetchSettings(client);
 
-      try {
-        const response = await fetchSettings(client);
+          if (!isCurrentAccount(get(), accountId)) {
+            return;
+          }
 
-        if (!isCurrentAccount(get(), accountId)) {
-          return;
+          await get().applyRemoteSettings(client, response);
+        } catch (error) {
+          if (!isCurrentAccount(get(), accountId)) {
+            return;
+          }
+
+          get().setRevisionSync(
+            "settings",
+            revisionSyncFailed(accountId, error),
+          );
+          await dehydrate(get(), "app");
+          throw error;
         }
-
-        await get().applyRemoteSettings(client, response);
-      } catch (error) {
-        if (!isCurrentAccount(get(), accountId)) {
-          return;
-        }
-
-        get().setRevisionSync("settings", revisionSyncFailed(accountId, error));
-        await dehydrate(get(), "app");
-        throw error;
-      }
+      });
     },
     saveSettings(client, settings, opts) {
-      return enqueueSettingsSave(async (accountId) => {
+      return enqueueSettingsSync(async (accountId) => {
         await get().applySettings(client, settings, opts);
 
         const state = get();
 
         if (!accountId) {
           await dehydrate(get(), "app");
+          return;
+        }
+
+        if (!isCurrentAccount(state, accountId)) {
           return;
         }
 

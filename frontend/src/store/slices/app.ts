@@ -276,11 +276,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     );
 
     uploadAdapter.transition(set, decks, canonicalDecks);
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
 
     return canonicalDeck.id;
   },
@@ -303,11 +299,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     deleteAdapter.transition(set, deck.id);
 
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
   },
   async deleteDecks(client, ids) {
     const state = get();
@@ -338,11 +330,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     deleteAdapter.transitionMany(set, deletedIds);
 
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
 
     if (error) throw error;
   },
@@ -375,11 +363,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     deleteAdapter.transition(set, deck.id, previousId);
 
-    await dehydrate(get(), "app", "edits");
-
-    if (shouldSyncFolders && get().auth.status === "authenticated") {
-      await get().saveFolders(client);
-    }
+    await persistDeckChange(get, client, shouldSyncFolders);
 
     return previousId;
   },
@@ -525,6 +509,21 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     await dehydrate(get(), "app", "edits");
   },
 });
+
+async function persistDeckChange(
+  get: () => StoreState,
+  client: Parameters<StoreState["saveFolders"]>[0],
+  shouldSyncFolders: boolean,
+) {
+  const state = get();
+
+  const folderSync =
+    shouldSyncFolders && state.auth.status === "authenticated"
+      ? state.saveFolders(client)
+      : undefined;
+
+  await Promise.all([folderSync, dehydrate(state, "app", "edits")]);
+}
 
 function cacheRevision(dataVersion: NonNullable<Metadata["dataVersion"]>) {
   return [

@@ -81,7 +81,6 @@ export function DeckSelectionActions() {
 
     try {
       await deleteDecksMutation.mutateAsync(selectedDeckIds);
-      clearDeckSelection();
     } catch (err) {
       toast.show({
         children: t("deck_collection.selection.delete_error", {
