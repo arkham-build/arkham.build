@@ -7,6 +7,7 @@ import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";
 import { dehydrate } from "../persist";
+import { selectDeckRootIdLookup } from "../selectors/decks";
 import type { HttpClient } from "../services/http-client";
 import { importDeck } from "../services/requests/public-decks";
 import type { StoreState } from ".";
@@ -168,12 +169,14 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       }
 
       const deckFolders = { ...state.data.deckFolders };
+      const getRootId = selectDeckRootIdLookup(state);
 
       for (const deckId of deckIds) {
+        const rootId = getRootId(deckId);
         if (folderId == null) {
-          delete deckFolders[deckId];
+          delete deckFolders[rootId];
         } else {
-          deckFolders[deckId] = folderId;
+          deckFolders[rootId] = folderId;
         }
       }
 

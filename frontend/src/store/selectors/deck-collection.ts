@@ -22,7 +22,7 @@ import type {
   SortOrder,
 } from "../slices/deck-collection.types";
 import type { MultiselectFilter } from "../slices/lists.types";
-import { selectLocalDeckSummaries } from "./decks";
+import { selectDeckRootIdLookup, selectLocalDeckSummaries } from "./decks";
 import {
   selectLocaleSortingCollator,
   selectLookupTables,
@@ -452,8 +452,17 @@ export const selectDecksDisplayList = createSelector(
   selectLocaleSortingCollator,
   (state: StoreState) => state.data.folders,
   (state: StoreState) => state.data.deckFolders,
+  selectDeckRootIdLookup,
   (state: StoreState) => state.deckCollection.expandedFolders,
-  (filteredDecks, sorting, collator, folders, deckFolders, expandedFolders) => {
+  (
+    filteredDecks,
+    sorting,
+    collator,
+    folders,
+    deckFolders,
+    getRootId,
+    expandedFolders,
+  ) => {
     const resolvedFolders: Record<string, Folder> = Object.values(
       deckFolders,
     ).includes(ARCHIVE_FOLDER_ID)
@@ -476,7 +485,7 @@ export const selectDecksDisplayList = createSelector(
     }
 
     for (const deck of filteredDecks.decks) {
-      const folderId = deckFolders[deck.id];
+      const folderId = deckFolders[getRootId(deck.id)];
       const folder = folderId ? resolvedFolders[folderId] : undefined;
 
       if (folder) {

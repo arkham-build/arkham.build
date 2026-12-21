@@ -54,6 +54,28 @@ export const selectResolvedDeckById = createSelector(
   },
 );
 
+export const selectDeckRootIdLookup = createSelector(
+  (state: StoreState) => state.data.history,
+  (history) => {
+    const roots: Partial<Record<Id, Id>> = {};
+
+    for (const [latestId, previousIds] of Object.entries(history)) {
+      const rootId = previousIds.at(-1);
+      if (rootId == null) continue;
+
+      roots[latestId] = rootId;
+      for (const id of previousIds) roots[id] = rootId;
+    }
+
+    return (id: Id) => roots[id] ?? id;
+  },
+);
+
+export function selectDeckFolderId(state: StoreState, deckId: Id) {
+  const getRootId = selectDeckRootIdLookup(state);
+  return state.data.deckFolders[getRootId(deckId)];
+}
+
 export const selectLocalDeckSummaries = createSelector(
   (state: StoreState) => state.data.decks,
   (state: StoreState) => state.data.history,
