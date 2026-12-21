@@ -81,10 +81,6 @@ function customizationSheetUrl(
 }
 
 function base64(str: string) {
-  let encoded = btoa(str);
-  // the sheet api uses php and expects base64 without padding, remove trailing `=`
-  while (encoded.endsWith("=")) {
-    encoded = encoded.slice(0, -1);
-  }
-  return encoded;
+  // The sheet API uses PHP and expects base64 without padding.
+  return new TextEncoder().encode(str).toBase64({ omitPadding: true });
 }
