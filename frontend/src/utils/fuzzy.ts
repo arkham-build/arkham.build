@@ -37,10 +37,6 @@ export function prepareSearchText(str: string) {
   return normalizeDiacritics(str).trim();
 }
 
-function escapeRegex(str: string) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 /**
  * When searching, the maximum distance between two parts of the search to be considered a match.
  * This makes search like `+1 [willpower]` work (for the most part).
@@ -50,9 +46,7 @@ export function prepareNeedle(str: string, tokenDistance = 20) {
   const parts = prepareSearchText(str).split(/\s+/);
   if (isEmpty(parts)) return null;
 
-  const expression = parts
-    .map((part) => escapeRegex(part))
-    .join(`.{0,${tokenDistance}}`);
+  const expression = parts.map(RegExp.escape).join(`.{0,${tokenDistance}}`);
 
   return new RegExp(expression, "iu");
 }
