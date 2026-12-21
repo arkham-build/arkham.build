@@ -44,9 +44,10 @@ export function DeckSelectionActions() {
   const selectedDeckIds = useStore(selectSelectedDeckIds);
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
   const deleteDecksMutation = useDeleteDecksMutation();
+  const deleting = deleteDecksMutation.isPending;
 
   useHotkey("escape", () => setAllDecksSelected(false), {
-    disabled: moveOpen,
+    disabled: moveOpen || deleting,
   });
 
   const onDelete = async () => {
@@ -87,6 +88,7 @@ export function DeckSelectionActions() {
           <Button
             aria-label={t("deck_collection.selection.clear")}
             data-testid="collection-selection-actions-clear"
+            disabled={deleting}
             iconOnly
             onClick={() => setAllDecksSelected(false)}
             size="sm"
@@ -98,7 +100,7 @@ export function DeckSelectionActions() {
         </div>
         <Button
           data-testid="collection-selection-delete"
-          disabled={deleteDecksMutation.isPending}
+          disabled={deleting}
           onClick={onDelete}
           size="sm"
           variant="bare"
@@ -108,6 +110,7 @@ export function DeckSelectionActions() {
         </Button>
         <Button
           data-testid="collection-selection-move"
+          disabled={deleting}
           onClick={() => setMoveOpen(true)}
           size="sm"
           variant="bare"

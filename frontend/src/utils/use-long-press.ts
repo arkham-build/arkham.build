@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const LONG_PRESS_MS = 500;
 const LONG_PRESS_MOVE_TOLERANCE_PX = 10;
@@ -13,8 +13,11 @@ export function useLongPress(onLongPress: () => void) {
     timer.current = undefined;
   };
 
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   return {
     onPointerDown(evt: React.PointerEvent) {
+      cancel();
       fired.current = false;
       if (evt.pointerType !== "touch") return;
 
