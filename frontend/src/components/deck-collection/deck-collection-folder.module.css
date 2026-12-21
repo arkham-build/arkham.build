@@ -20,18 +20,14 @@
 
   color: contrast-color(var(--folder-background));
 
-  &.muted {
-    --folder-background: oklch(
-      from var(--folder-color) calc(l * 0.85) calc(c * 0.85) h
-    );
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      --folder-background: var(--folder-color);
+    &.colored:hover {
+      --folder-background: oklch(
+        from var(--folder-color) calc(l * 0.9) calc(c * 0.9) h
+      );
     }
 
-    &:not(.muted):hover {
+    &:not(.colored):hover {
       --folder-background: var(--palette-2);
     }
   }
@@ -93,6 +89,10 @@
   &[data-state="open"] {
     background: color-mix(in srgb, currentColor 20%, transparent);
   }
+}
+
+.placeholder {
+  visibility: hidden;
 }
 
 .count {

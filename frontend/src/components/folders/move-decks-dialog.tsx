@@ -71,6 +71,7 @@ function MoveDecksModal(props: Props) {
 
     const formData = new FormData(evt.currentTarget);
     onOpenChange(false);
+    onMoved?.();
 
     try {
       if (target === NEW_FOLDER) {
@@ -82,8 +83,6 @@ function MoveDecksModal(props: Props) {
       } else {
         await setDecksFolder(client, deckIds, target);
       }
-
-      onMoved?.();
     } catch (err) {
       toast.show({
         children: t("deck_collection.move.error", {

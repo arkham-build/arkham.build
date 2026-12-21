@@ -62,3 +62,13 @@ export function getExpectedRevision(
       ? state.revision
       : null;
 }
+
+export function createSaveQueue() {
+  let tail: Promise<unknown> = Promise.resolve();
+
+  return function enqueue<T>(task: () => Promise<T>): Promise<T> {
+    const run = tail.then(task, task);
+    tail = run.catch(() => {});
+    return run;
+  };
+}

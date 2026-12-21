@@ -62,7 +62,7 @@ export function DeckCollectionFolder(props: Props) {
 
   return (
     <div
-      className={cx(css["folder"], folder.color != null && css["muted"])}
+      className={cx(css["folder"], folder.color != null && css["colored"])}
       data-testid={`collection-folder-${folder.name}`}
       style={
         { "--folder-color": getFolderColor(folder) } as React.CSSProperties
@@ -87,7 +87,7 @@ export function DeckCollectionFolder(props: Props) {
       <span className={css["count"]}>
         {t("deck_collection.count", { count })}
       </span>
-      {editable && (
+      {editable ? (
         <>
           <Popover
             hoverDisabled
@@ -134,6 +134,14 @@ export function DeckCollectionFolder(props: Props) {
             open={editOpen}
           />
         </>
+      ) : (
+        <Button
+          className={cx(css["actions"], css["placeholder"])}
+          iconOnly
+          variant="bare"
+        >
+          <EllipsisIcon />
+        </Button>
       )}
     </div>
   );

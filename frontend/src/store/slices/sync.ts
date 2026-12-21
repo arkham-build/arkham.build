@@ -16,6 +16,7 @@ import {
 } from "../lib/card-tags";
 import { deleteAdapter } from "../lib/deck-crud";
 import {
+  createSaveQueue,
   getExpectedRevision,
   getInitialRevisionSyncState,
   revisionSyncFailed,
@@ -93,468 +94,483 @@ function getInitialSyncState(): SyncState {
 export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
   set,
   get,
-) => ({
-  ...getInitialSyncState(),
+) => {
+  const enqueueFolderSave = createSaveQueue();
 
-  async bootstrapAuthenticatedState(client, opts) {
-    const state = get();
-    const accountId = state.auth.session?.account.id;
+  return {
+    ...getInitialSyncState(),
 
-    if (state.auth.status !== "authenticated" || !accountId) {
-      get().clearAccountState();
-      return;
-    }
+    async bootstrapAuthenticatedState(client, opts) {
+      const state = get();
+      const accountId = state.auth.session?.account.id;
 
-    if (shouldResetSyncForAccount(state.sync, accountId)) {
-      get().clearAccountState();
-    }
-
-    const settingsResults = await Promise.allSettled([
-      get().loadRemoteSettings(client),
-    ]);
-
-    if (!isCurrentAccount(get(), accountId)) {
-      throwRejectedSyncResults(settingsResults);
-      return;
-    }
-
-    const remoteStateTasks = [
-      get().loadRemoteFolders(client),
-      get().loadRemoteCardTags(client),
-    ];
-
-    startBootstrapTask(get().syncDecks(client, opts));
-
-    const results = await Promise.allSettled(remoteStateTasks);
-    throwRejectedSyncResults([...settingsResults, ...results]);
-  },
-
-  clearAccountState(auth?: AuthState) {
-    set((state) => ({
-      ...removeRemoteAccountDecks(state),
-      ...getInitialCardTagsState(),
-      ...(auth ? { auth } : {}),
-      sync: getInitialSyncState().sync,
-    }));
-  },
-
-  setRevisionSync(key, payload) {
-    set((state) => ({
-      sync: {
-        ...state.sync,
-        [key]: {
-          ...state.sync[key],
-          ...payload,
-        },
-      },
-    }));
-  },
-
-  setDecksSync(payload) {
-    set((state) => ({
-      sync: {
-        ...state.sync,
-        decks: {
-          ...state.sync.decks,
-          ...payload,
-        },
-      },
-    }));
-  },
-
-  setDeckSyncItem(id, payload) {
-    set((state) => {
-      const items = { ...state.sync.decks.items };
-      const key = String(id);
-
-      if (payload == null) {
-        delete items[key];
-      } else {
-        items[key] = {
-          ...getInitialDeckSyncItemState(),
-          ...items[key],
-          ...payload,
-        };
+      if (state.auth.status !== "authenticated" || !accountId) {
+        get().clearAccountState();
+        return;
       }
 
-      return {
+      if (shouldResetSyncForAccount(state.sync, accountId)) {
+        get().clearAccountState();
+      }
+
+      const settingsResults = await Promise.allSettled([
+        get().loadRemoteSettings(client),
+      ]);
+
+      if (!isCurrentAccount(get(), accountId)) {
+        throwRejectedSyncResults(settingsResults);
+        return;
+      }
+
+      const remoteStateTasks = [
+        get().loadRemoteFolders(client),
+        get().loadRemoteCardTags(client),
+      ];
+
+      startBootstrapTask(get().syncDecks(client, opts));
+
+      const results = await Promise.allSettled(remoteStateTasks);
+      throwRejectedSyncResults([...settingsResults, ...results]);
+    },
+
+    clearAccountState(auth?: AuthState) {
+      set((state) => ({
+        ...removeRemoteAccountDecks(state),
+        ...getInitialCardTagsState(),
+        ...(auth ? { auth } : {}),
+        sync: getInitialSyncState().sync,
+      }));
+    },
+
+    setRevisionSync(key, payload) {
+      set((state) => ({
+        sync: {
+          ...state.sync,
+          [key]: {
+            ...state.sync[key],
+            ...payload,
+          },
+        },
+      }));
+    },
+
+    setDecksSync(payload) {
+      set((state) => ({
         sync: {
           ...state.sync,
           decks: {
             ...state.sync.decks,
-            items,
+            ...payload,
           },
         },
-      };
-    });
-  },
+      }));
+    },
 
-  async loadRemoteFolders(client) {
-    const state = get();
-    const accountId = state.auth.session?.account.id;
+    setDeckSyncItem(id, payload) {
+      set((state) => {
+        const items = { ...state.sync.decks.items };
+        const key = String(id);
 
-    assert(accountId, "Cannot load remote folders without an account.");
+        if (payload == null) {
+          delete items[key];
+        } else {
+          items[key] = {
+            ...getInitialDeckSyncItemState(),
+            ...items[key],
+            ...payload,
+          };
+        }
 
-    state.setRevisionSync("folders", revisionSyncStarted(accountId, "loading"));
+        return {
+          sync: {
+            ...state.sync,
+            decks: {
+              ...state.sync.decks,
+              items,
+            },
+          },
+        };
+      });
+    },
 
-    try {
-      const response = await fetchFolders(client);
+    async loadRemoteFolders(client) {
+      const state = get();
+      const accountId = state.auth.session?.account.id;
 
-      if (!isCurrentAccount(get(), accountId)) return;
+      assert(accountId, "Cannot load remote folders without an account.");
 
-      if (response.revision != null && response.state != null) {
-        await get().applyRemoteFolders(response);
-        return;
+      state.setRevisionSync(
+        "folders",
+        revisionSyncStarted(accountId, "loading"),
+      );
+
+      try {
+        const response = await fetchFolders(client);
+
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        if (response.revision != null && response.state != null) {
+          await get().applyRemoteFolders(response);
+          return;
+        }
+      } catch (error) {
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        get().setRevisionSync("folders", revisionSyncFailed(accountId, error));
+        await dehydrate(get(), "app");
+        throw error;
       }
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) return;
 
-      get().setRevisionSync("folders", revisionSyncFailed(accountId, error));
-      await dehydrate(get(), "app");
-      throw error;
-    }
+      // Outside the try: a failed seed records its own conflict/error state.
+      await get().saveFolders(client, { expectedRevision: null });
+    },
 
-    // Outside the try: a failed seed records its own conflict/error state.
-    await get().saveFolders(client, { expectedRevision: null });
-  },
+    async applyRemoteFolders(payload) {
+      const accountId = get().auth.session?.account.id;
+      assert(accountId, "Cannot apply remote folders without an account.");
 
-  async applyRemoteFolders(payload) {
-    const accountId = get().auth.session?.account.id;
-    assert(accountId, "Cannot apply remote folders without an account.");
+      const folderState = toLocalFolderState(payload.state);
 
-    const folderState = toLocalFolderState(payload.state);
-
-    set((state) => ({
-      data: {
-        ...state.data,
-        folders: folderState.folders,
-        deckFolders: folderState.deckFolders,
-      },
-      sync: {
-        ...state.sync,
-        folders: {
-          ...state.sync.folders,
-          ...revisionSyncSucceeded(accountId, payload.revision),
+      set((state) => ({
+        data: {
+          ...state.data,
+          folders: folderState.folders,
+          deckFolders: folderState.deckFolders,
         },
-      },
-    }));
+        sync: {
+          ...state.sync,
+          folders: {
+            ...state.sync.folders,
+            ...revisionSyncSucceeded(accountId, payload.revision),
+          },
+        },
+      }));
 
-    await dehydrate(get(), "app");
-  },
+      await dehydrate(get(), "app");
+    },
 
-  async saveFolders(client, opts) {
-    const state = get();
-    const accountId = state.auth.session?.account.id;
+    saveFolders(client, opts) {
+      return enqueueFolderSave(async () => {
+        const state = get();
+        const accountId = state.auth.session?.account.id;
 
-    assert(accountId, "Cannot save folders without an account.");
+        assert(accountId, "Cannot save folders without an account.");
 
-    const expectedRevision = getExpectedRevision(
-      state.sync.folders,
-      accountId,
-      opts?.expectedRevision,
-    );
+        const expectedRevision = getExpectedRevision(
+          state.sync.folders,
+          accountId,
+          opts?.expectedRevision,
+        );
 
-    state.setRevisionSync("folders", revisionSyncStarted(accountId, "saving"));
+        state.setRevisionSync(
+          "folders",
+          revisionSyncStarted(accountId, "saving"),
+        );
 
-    try {
-      const response = await putFolders(client, {
-        expectedRevision,
-        state: getLocalFolderSyncState(get().data),
+        try {
+          const response = await putFolders(client, {
+            expectedRevision,
+            state: getLocalFolderSyncState(get().data),
+          });
+
+          if (!isCurrentAccount(get(), accountId)) return;
+
+          get().setRevisionSync(
+            "folders",
+            revisionSyncSucceeded(accountId, response.revision),
+          );
+          await dehydrate(get(), "app");
+        } catch (error) {
+          if (!isCurrentAccount(get(), accountId)) return;
+
+          get().setRevisionSync(
+            "folders",
+            revisionSyncFailed(accountId, error, isFoldersConflictError),
+          );
+
+          await dehydrate(get(), "app");
+          throw error;
+        }
+      });
+    },
+
+    async loadRemoteCardTags(client) {
+      const state = get();
+      const accountId = state.auth.session?.account.id;
+
+      assert(accountId, "Cannot load remote card tags without an account.");
+
+      state.setRevisionSync(
+        "cardTags",
+        revisionSyncStarted(accountId, "loading"),
+      );
+
+      try {
+        const response = await fetchCardTags(client);
+
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        if (response.revision != null && response.state != null) {
+          await get().applyRemoteCardTags(response);
+          return;
+        }
+      } catch (error) {
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        get().setRevisionSync("cardTags", revisionSyncFailed(accountId, error));
+        await dehydrate(get(), "app");
+        throw error;
+      }
+
+      // Outside the try: a failed seed records its own conflict/error state.
+      await get().saveCardTags(client, { expectedRevision: null });
+    },
+
+    async applyRemoteCardTags(payload) {
+      const accountId = get().auth.session?.account.id;
+      assert(accountId, "Cannot apply remote card tags without an account.");
+
+      const state = get();
+      const cardTags = canonicalizeCardTagsState(
+        payload.state ?? getEmptyCardTagsState(),
+        state.metadata,
+        selectLookupTables(state).relations.fronts,
+      );
+
+      set((state) => ({
+        cardTags,
+        sync: {
+          ...state.sync,
+          cardTags: {
+            ...state.sync.cardTags,
+            ...revisionSyncSucceeded(accountId, payload.revision),
+          },
+        },
+      }));
+
+      await dehydrate(get(), "app");
+    },
+
+    async saveCardTags(client, opts) {
+      const state = get();
+      const accountId = state.auth.session?.account.id;
+
+      assert(accountId, "Cannot save card tags without an account.");
+
+      const expectedRevision = getExpectedRevision(
+        state.sync.cardTags,
+        accountId,
+        opts?.expectedRevision,
+      );
+
+      state.setRevisionSync(
+        "cardTags",
+        revisionSyncStarted(accountId, "saving"),
+      );
+
+      try {
+        const response = await putCardTags(client, {
+          expectedRevision,
+          state: getLocalCardTagsSyncState(get()),
+        });
+
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        get().setRevisionSync(
+          "cardTags",
+          revisionSyncSucceeded(accountId, response.revision),
+        );
+        await dehydrate(get(), "app");
+      } catch (error) {
+        if (!isCurrentAccount(get(), accountId)) return;
+
+        get().setRevisionSync(
+          "cardTags",
+          revisionSyncFailed(accountId, error, isCardTagsConflictError),
+        );
+
+        await dehydrate(get(), "app");
+        throw error;
+      }
+    },
+
+    async syncDecks(client, opts) {
+      const state = get();
+
+      const accountId = state.auth.session?.account.id;
+      assert(accountId, "Cannot sync decks without an account.");
+
+      state.setDecksSync({
+        accountId,
+        status: "loading",
+        error: null,
       });
 
-      if (!isCurrentAccount(get(), accountId)) return;
+      try {
+        const manifest = await fetchDeckManifest(client, opts);
 
-      get().setRevisionSync(
-        "folders",
-        revisionSyncSucceeded(accountId, response.revision),
-      );
-      await dehydrate(get(), "app");
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) return;
+        if (!isCurrentAccount(get(), accountId)) return;
 
-      get().setRevisionSync(
-        "folders",
-        revisionSyncFailed(accountId, error, isFoldersConflictError),
-      );
+        const syncDecks = get().sync.decks;
 
-      await dehydrate(get(), "app");
-      throw error;
-    }
-  },
+        if (
+          syncDecks.manifestVersion === manifest.version &&
+          !hasUnsettledDeckSyncItems(syncDecks)
+        ) {
+          get().setDecksSync({
+            accountId,
+            lastSyncedAt: Date.now(),
+            status: "synced",
+            error: null,
+          });
+          await dehydrate(get(), "app");
+          return;
+        }
 
-  async loadRemoteCardTags(client) {
-    const state = get();
-    const accountId = state.auth.session?.account.id;
+        const plan = getDeckReconciliationPlan({
+          data: get().data,
+          manifest,
+          syncDecks,
+        });
 
-    assert(accountId, "Cannot load remote card tags without an account.");
+        const fetchedDecks = await fetchDecksInBatches(
+          client,
+          plan.fetchTargets,
+          manifest.arkhamdbSyncToken,
+        );
 
-    state.setRevisionSync(
-      "cardTags",
-      revisionSyncStarted(accountId, "loading"),
-    );
+        const remoteDeckTargets = new Set(
+          fetchedDecks.map((deck) =>
+            getDeckTargetKey({
+              provider: getSyncedDeckProvider(deck.source),
+              id: deck.id,
+            }),
+          ),
+        );
 
-    try {
-      const response = await fetchCardTags(client);
+        const missingFetchIds = plan.fetchTargets.filter(
+          (target) => !remoteDeckTargets.has(getDeckTargetKey(target)),
+        );
 
-      if (!isCurrentAccount(get(), accountId)) return;
+        if (!isEmpty(missingFetchIds)) {
+          throw new Error(
+            "Deck batch response did not include all requested decks.",
+          );
+        }
 
-      if (response.revision != null && response.state != null) {
-        await get().applyRemoteCardTags(response);
-        return;
-      }
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) return;
+        if (!isCurrentAccount(get(), accountId)) return;
 
-      get().setRevisionSync("cardTags", revisionSyncFailed(accountId, error));
-      await dehydrate(get(), "app");
-      throw error;
-    }
+        if (fetchedDecks.length) {
+          get().cacheFanMadeContent(fetchedDecks);
+        }
 
-    // Outside the try: a failed seed records its own conflict/error state.
-    await get().saveCardTags(client, { expectedRevision: null });
-  },
+        const current = get();
+        const remoteDecks = normalizeSyncedArkhamDbDecks(current, fetchedDecks);
 
-  async applyRemoteCardTags(payload) {
-    const accountId = get().auth.session?.account.id;
-    assert(accountId, "Cannot apply remote card tags without an account.");
+        const result = applyRemoteDeckReconciliation({
+          accountId,
+          data: current.data,
+          deckEdits: current.deckEdits,
+          manifest,
+          plan,
+          remoteDecks,
+          syncDecks: current.sync.decks,
+        });
 
-    const state = get();
-    const cardTags = canonicalizeCardTagsState(
-      payload.state ?? getEmptyCardTagsState(),
-      state.metadata,
-      selectLookupTables(state).relations.fronts,
-    );
+        set((prev) => ({
+          data: result.data,
+          deckEdits: result.deckEdits,
+          sync: {
+            ...prev.sync,
+            decks: result.syncDecks,
+          },
+        }));
 
-    set((state) => ({
-      cardTags,
-      sync: {
-        ...state.sync,
-        cardTags: {
-          ...state.sync.cardTags,
-          ...revisionSyncSucceeded(accountId, payload.revision),
-        },
-      },
-    }));
+        await dehydrate(get(), "app", "edits");
+      } catch (error) {
+        if (!isCurrentAccount(get(), accountId)) return;
 
-    await dehydrate(get(), "app");
-  },
-
-  async saveCardTags(client, opts) {
-    const state = get();
-    const accountId = state.auth.session?.account.id;
-
-    assert(accountId, "Cannot save card tags without an account.");
-
-    const expectedRevision = getExpectedRevision(
-      state.sync.cardTags,
-      accountId,
-      opts?.expectedRevision,
-    );
-
-    state.setRevisionSync("cardTags", revisionSyncStarted(accountId, "saving"));
-
-    try {
-      const response = await putCardTags(client, {
-        expectedRevision,
-        state: getLocalCardTagsSyncState(get()),
-      });
-
-      if (!isCurrentAccount(get(), accountId)) return;
-
-      get().setRevisionSync(
-        "cardTags",
-        revisionSyncSucceeded(accountId, response.revision),
-      );
-      await dehydrate(get(), "app");
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) return;
-
-      get().setRevisionSync(
-        "cardTags",
-        revisionSyncFailed(accountId, error, isCardTagsConflictError),
-      );
-
-      await dehydrate(get(), "app");
-      throw error;
-    }
-  },
-
-  async syncDecks(client, opts) {
-    const state = get();
-
-    const accountId = state.auth.session?.account.id;
-    assert(accountId, "Cannot sync decks without an account.");
-
-    state.setDecksSync({
-      accountId,
-      status: "loading",
-      error: null,
-    });
-
-    try {
-      const manifest = await fetchDeckManifest(client, opts);
-
-      if (!isCurrentAccount(get(), accountId)) return;
-
-      const syncDecks = get().sync.decks;
-
-      if (
-        syncDecks.manifestVersion === manifest.version &&
-        !hasUnsettledDeckSyncItems(syncDecks)
-      ) {
         get().setDecksSync({
           accountId,
-          lastSyncedAt: Date.now(),
-          status: "synced",
-          error: null,
+          status: "error",
+          error: getErrorMessage(error),
         });
         await dehydrate(get(), "app");
-        return;
+        throw error;
+      } finally {
+        if (isCurrentAccount(get(), accountId)) {
+          await get().refreshSession(client);
+        }
       }
+    },
 
-      const plan = getDeckReconciliationPlan({
-        data: get().data,
-        manifest,
-        syncDecks,
-      });
+    async resolveDeckConflictWithRefresh(client, id) {
+      const conflict = getDeckConflict(get(), id);
 
-      const fetchedDecks = await fetchDecksInBatches(
-        client,
-        plan.fetchTargets,
-        manifest.arkhamdbSyncToken,
-      );
-
-      const remoteDeckTargets = new Set(
-        fetchedDecks.map((deck) =>
-          getDeckTargetKey({
-            provider: getSyncedDeckProvider(deck.source),
-            id: deck.id,
-          }),
-        ),
-      );
-
-      const missingFetchIds = plan.fetchTargets.filter(
-        (target) => !remoteDeckTargets.has(getDeckTargetKey(target)),
-      );
-
-      if (!isEmpty(missingFetchIds)) {
-        throw new Error(
-          "Deck batch response did not include all requested decks.",
-        );
-      }
-
-      if (!isCurrentAccount(get(), accountId)) return;
-
-      if (fetchedDecks.length) {
-        get().cacheFanMadeContent(fetchedDecks);
-      }
-
-      const current = get();
-      const remoteDecks = normalizeSyncedArkhamDbDecks(current, fetchedDecks);
-
-      const result = applyRemoteDeckReconciliation({
-        accountId,
-        data: current.data,
-        deckEdits: current.deckEdits,
-        manifest,
-        plan,
-        remoteDecks,
-        syncDecks: current.sync.decks,
-      });
-
-      set((prev) => ({
-        data: result.data,
-        deckEdits: result.deckEdits,
-        sync: {
-          ...prev.sync,
-          decks: result.syncDecks,
-        },
-      }));
-
-      await dehydrate(get(), "app", "edits");
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) return;
-
-      get().setDecksSync({
-        accountId,
-        status: "error",
-        error: getErrorMessage(error),
-      });
-      await dehydrate(get(), "app");
-      throw error;
-    } finally {
-      if (isCurrentAccount(get(), accountId)) {
-        await get().refreshSession(client);
-      }
-    }
-  },
-
-  async resolveDeckConflictWithRefresh(client, id) {
-    const conflict = getDeckConflict(get(), id);
-
-    assert(
-      conflict.remoteVersion != null,
-      `Deck ${id} does not have a remote copy to refresh.`,
-    );
-
-    set((prev) => ({
-      sync: updateDeckSyncSaving(prev.sync, id),
-    }));
-
-    try {
-      const deck = get().data.decks[id];
       assert(
-        deck && isSyncedDeckSource(deck.source),
-        `Deck ${id} is not a synced deck.`,
+        conflict.remoteVersion != null,
+        `Deck ${id} does not have a remote copy to refresh.`,
       );
 
-      const [remoteDeck] = await fetchDeckBatch(client, {
-        targets: [{ provider: deck.source, id }],
-      });
-      assert(remoteDeck, `Remote deck ${id} could not be loaded.`);
-
-      get().cacheFanMadeContent([remoteDeck]);
-      applyRemoteDeck(set, remoteDeck);
-      await dehydrate(get(), "app", "edits");
-
-      return { kind: conflict.kind };
-    } catch (error) {
       set((prev) => ({
-        sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
+        sync: updateDeckSyncSaving(prev.sync, id),
       }));
-      await dehydrate(get(), "app", "edits");
-      throw error;
-    }
-  },
 
-  async resolveDeckConflictWithDiscard(id) {
-    const conflict = getDeckConflict(get(), id);
-    assert(
-      conflict.remoteVersion == null,
-      `Deck ${id} still has a remote copy to refresh.`,
-    );
+      try {
+        const deck = get().data.decks[id];
+        assert(
+          deck && isSyncedDeckSource(deck.source),
+          `Deck ${id} is not a synced deck.`,
+        );
 
-    set((prev) => ({
-      sync: updateDeckSyncSaving(prev.sync, id),
-    }));
+        const [remoteDeck] = await fetchDeckBatch(client, {
+          targets: [{ provider: deck.source, id }],
+        });
+        assert(remoteDeck, `Remote deck ${id} could not be loaded.`);
 
-    try {
-      const state = get();
-      const deck = deleteAdapter.format(state, id);
+        get().cacheFanMadeContent([remoteDeck]);
+        applyRemoteDeck(set, remoteDeck);
+        await dehydrate(get(), "app", "edits");
 
-      deleteAdapter.transition(set, deck.id, deck.previous_deck ?? undefined);
-      await dehydrate(get(), "app", "edits");
+        return { kind: conflict.kind };
+      } catch (error) {
+        set((prev) => ({
+          sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
+        }));
+        await dehydrate(get(), "app", "edits");
+        throw error;
+      }
+    },
 
-      return { kind: conflict.kind };
-    } catch (error) {
+    async resolveDeckConflictWithDiscard(id) {
+      const conflict = getDeckConflict(get(), id);
+      assert(
+        conflict.remoteVersion == null,
+        `Deck ${id} still has a remote copy to refresh.`,
+      );
+
       set((prev) => ({
-        sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
+        sync: updateDeckSyncSaving(prev.sync, id),
       }));
-      await dehydrate(get(), "app", "edits");
-      throw error;
-    }
-  },
-});
+
+      try {
+        const state = get();
+        const deck = deleteAdapter.format(state, id);
+
+        deleteAdapter.transition(set, deck.id, deck.previous_deck ?? undefined);
+        await dehydrate(get(), "app", "edits");
+
+        return { kind: conflict.kind };
+      } catch (error) {
+        set((prev) => ({
+          sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
+        }));
+        await dehydrate(get(), "app", "edits");
+        throw error;
+      }
+    },
+  };
+};
 
 function isCurrentAccount(state: StoreState, accountId: string) {
   return (
