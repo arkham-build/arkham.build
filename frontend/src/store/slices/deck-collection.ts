@@ -92,13 +92,23 @@ export const createDeckCollectionSlice: StateCreator<
     });
   },
 
+  clearDeckSelection() {
+    set((state) => ({
+      deckCollection: {
+        ...state.deckCollection,
+        selection: { anchor: undefined, deckIds: {} },
+      },
+    }));
+  },
+
   setAllDecksSelected(selected) {
     set((state) => {
       const { deckOrder } = selectDecksDisplayList(state);
 
-      const deckIds: Record<string, true> = {};
-      if (selected) {
-        for (const id of deckOrder) deckIds[id] = true;
+      const deckIds = { ...state.deckCollection.selection.deckIds };
+      for (const id of deckOrder) {
+        if (selected) deckIds[id] = true;
+        else delete deckIds[id];
       }
 
       return {

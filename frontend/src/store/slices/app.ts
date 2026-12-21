@@ -489,6 +489,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       const history = { ...state.data.history };
       const edits = { ...state.deckEdits };
       const undoHistory = { ...state.data.undoHistory };
+      const selectedDeckIds = { ...state.deckCollection.selection.deckIds };
 
       for (const id of Object.keys(decks)) {
         if (!isSyncedStorageProvider(decks[id]?.source)) {
@@ -496,6 +497,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           delete history[id];
           delete edits[id];
           delete undoHistory[id];
+          delete selectedDeckIds[id];
         }
       }
 
@@ -505,6 +507,13 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           decks,
           history,
           undoHistory,
+        },
+        deckCollection: {
+          ...state.deckCollection,
+          selection: {
+            ...state.deckCollection.selection,
+            deckIds: selectedDeckIds,
+          },
         },
         deckEdits: edits,
       };

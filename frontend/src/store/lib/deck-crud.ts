@@ -416,9 +416,11 @@ export const deleteAdapter = {
       const deckEdits = { ...prev.deckEdits };
       const deckFolders = { ...prev.data.deckFolders };
       const syncItems = { ...prev.sync.decks.items };
+      const selectedDeckIds = { ...prev.deckCollection.selection.deckIds };
       const historyEntries = history[id] ?? [];
 
       delete deckEdits[id];
+      delete selectedDeckIds[id];
       delete decks[id];
       delete deckFolders[id];
       delete undoHistory?.[id];
@@ -444,6 +446,7 @@ export const deleteAdapter = {
           delete undoHistory?.[prevId];
           delete deckFolders[prevId];
           delete syncItems[prevId];
+          delete selectedDeckIds[prevId];
         }
       }
 
@@ -454,6 +457,13 @@ export const deleteAdapter = {
           deckFolders,
           history,
           undoHistory,
+        },
+        deckCollection: {
+          ...prev.deckCollection,
+          selection: {
+            ...prev.deckCollection.selection,
+            deckIds: selectedDeckIds,
+          },
         },
         deckEdits,
         sync: replaceDeckSyncItems(prev.sync, syncItems),

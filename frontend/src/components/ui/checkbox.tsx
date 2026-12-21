@@ -1,4 +1,5 @@
 import { CheckIcon, MinusIcon } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
 import { cx } from "@/utils/cx";
 import css from "./checkbox.module.css";
 
@@ -35,9 +36,11 @@ export function Checkbox(props: Props) {
     onCheckedChange?.(evt.target.checked);
   };
 
-  const syncIndeterminate = (input: HTMLInputElement | null) => {
-    if (input) input.indeterminate = indeterminate;
-  };
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+  }, [indeterminate]);
 
   return (
     <label className={cx(css["checkbox"], className)} ref={ref}>
@@ -45,7 +48,7 @@ export function Checkbox(props: Props) {
         <input
           {...rest}
           id={id}
-          ref={syncIndeterminate}
+          ref={inputRef}
           type="checkbox"
           className={cx(css["input"], "sr-only")}
           onChange={handleChange}

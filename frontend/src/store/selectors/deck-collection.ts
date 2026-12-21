@@ -617,10 +617,25 @@ export function selectDeckRangeSelectionState(
   return selectedCount === ids.length ? "checked" : "indeterminate";
 }
 
-export const selectSelectedDeckIds = createSelector(
+export const selectDeckSelection = createSelector(
   selectDecksDisplayList,
+  selectLocalDeckSummaries,
   (state: StoreState) => state.deckCollection.selection.deckIds,
-  ({ deckOrder }, deckIds) => deckOrder.filter((id) => deckIds[id]),
+  ({ deckOrder }, decks, deckIds) => {
+    const visible = deckOrder.filter((id) => deckIds[id]);
+    const visibleIds = new Set(visible);
+
+    const hidden = decks
+      .filter((deck) => deckIds[deck.id] && !visibleIds.has(deck.id))
+      .map((deck) => deck.id);
+
+    return { visible, hidden };
+  },
+);
+
+export const selectSelectedDeckIds = createSelector(
+  selectDeckSelection,
+  ({ visible, hidden }) => [...visible, ...hidden],
 );
 
 export type FolderTreeItem = { depth: number; folder: Folder };

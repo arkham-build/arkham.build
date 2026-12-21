@@ -11,6 +11,7 @@ import { useStore } from "@/store";
 import { FLOATING_PORTAL_ID } from "@/utils/constants";
 import {
   selectDeckRangeSelectionState,
+  selectDeckSelection,
   selectSelectedDeckIds,
 } from "@/store/selectors/deck-collection";
 import { useHotkey } from "@/utils/use-hotkey";
@@ -42,19 +43,31 @@ export function DeckSelectionActions() {
   const [moveOpen, setMoveOpen] = useState(false);
 
   const selectedDeckIds = useStore(selectSelectedDeckIds);
-  const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
+  const hiddenCount = useStore(
+    (state) => selectDeckSelection(state).hidden.length,
+  );
+  const clearDeckSelection = useStore((state) => state.clearDeckSelection);
   const deleteDecksMutation = useDeleteDecksMutation();
   const deleting = deleteDecksMutation.isPending;
 
-  useHotkey("escape", () => setAllDecksSelected(false), {
+  useHotkey("escape", clearDeckSelection, {
     disabled: moveOpen || deleting,
   });
 
   const onDelete = async () => {
     const count = selectedDeckIds.length;
-    if (!confirm(t("deck_collection.selection.delete_confirm", { count }))) {
-      return;
-    }
+
+    const message = [
+      t("deck_collection.selection.delete_confirm", { count }),
+      hiddenCount &&
+        t("deck_collection.selection.delete_confirm_hidden", {
+          count: hiddenCount,
+        }),
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    if (!confirm(message)) return;
 
     const toastId = toast.show({
       children: t("deck_collection.selection.delete_loading", { count }),
@@ -63,6 +76,7 @@ export function DeckSelectionActions() {
 
     try {
       await deleteDecksMutation.mutateAsync(selectedDeckIds);
+      clearDeckSelection();
     } catch (err) {
       toast.show({
         children: t("deck_collection.selection.delete_error", {
@@ -82,15 +96,20 @@ export function DeckSelectionActions() {
         data-testid="collection-selection-actions"
       >
         <div className={css["actions-count"]}>
-          {t("deck_collection.selection.count", {
-            count: selectedDeckIds.length,
-          })}
+          {hiddenCount
+            ? t("deck_collection.selection.count_hidden", {
+                count: selectedDeckIds.length,
+                hidden: hiddenCount,
+              })
+            : t("deck_collection.selection.count", {
+                count: selectedDeckIds.length,
+              })}
           <Button
             aria-label={t("deck_collection.selection.clear")}
             data-testid="collection-selection-actions-clear"
             disabled={deleting}
             iconOnly
-            onClick={() => setAllDecksSelected(false)}
+            onClick={clearDeckSelection}
             size="sm"
             tooltip={t("deck_collection.selection.clear")}
             variant="bare"
@@ -121,7 +140,7 @@ export function DeckSelectionActions() {
       </div>
       <MoveDecksDialog
         deckIds={selectedDeckIds}
-        onMoved={() => setAllDecksSelected(false)}
+        onMoved={clearDeckSelection}
         onOpenChange={setMoveOpen}
         open={moveOpen}
       />
