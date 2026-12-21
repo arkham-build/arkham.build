@@ -12,7 +12,6 @@ import { useStore } from "@/store";
 import { selectFolderTree } from "@/store/selectors/deck-collection";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
-import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import css from "./edit-folder-dialog.module.css";
 import { FolderFields } from "./folder-fields";
 
@@ -50,9 +49,7 @@ function EditFolderModal(props: Props) {
   for (const item of folderTree) {
     if (skipDepth != null && item.depth > skipDepth) continue;
     skipDepth = item.folder.id === folder.id ? item.depth : undefined;
-    if (skipDepth == null && item.folder.id !== ARCHIVE_FOLDER_ID) {
-      parentOptions.push(item);
-    }
+    if (skipDepth == null) parentOptions.push(item);
   }
 
   const onSubmit = async (evt: React.FormEvent<HTMLFormElement>) => {

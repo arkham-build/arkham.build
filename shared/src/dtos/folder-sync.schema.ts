@@ -44,11 +44,9 @@ export const FolderSyncStateSchema = z
       }
 
       const { parent_id } = folder;
-      if (parent_id == null) continue;
+      if (parent_id == null || parent_id === ARCHIVE_FOLDER_ID) continue;
 
-      if (parent_id === ARCHIVE_FOLDER_ID) {
-        issue("Parent must not be the archive");
-      } else if (!folders[parent_id]) {
+      if (!folders[parent_id]) {
         issue("Parent must exist");
       } else if (hasParentCycle(folders, id)) {
         issue("Parents must not cycle");

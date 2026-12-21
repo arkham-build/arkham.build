@@ -116,6 +116,33 @@ describe("Folders routes", () => {
       });
     });
 
+    test("accepts folders nested under the archive", async ({
+      dependencies,
+    }) => {
+      const { app, sessionCookie } = dependencies;
+
+      const state = {
+        deckFolders: { deck: "folder" },
+        folders: {
+          folder: { id: "folder", name: "Folder", parent_id: "archive" },
+        },
+      };
+
+      const res = await app.request("/v2/account/folders", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: sessionCookie,
+        },
+        body: JSON.stringify({ expectedRevision: null, state }),
+      });
+
+      expect(res.status).toBe(200);
+      expect(FolderSyncResponseSchema.parse(await res.json())).toMatchObject({
+        state,
+      });
+    });
+
     test("updates folders when revision matches", async ({ dependencies }) => {
       const { app, sessionCookie } = dependencies;
 

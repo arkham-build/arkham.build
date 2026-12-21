@@ -84,9 +84,6 @@ export function DeckCollectionFolder(props: Props) {
         </span>
         {folder.name}
       </span>
-      <span className={css["count"]}>
-        {t("deck_collection.count", { count })}
-      </span>
       {editable ? (
         <>
           <Popover
@@ -143,6 +140,9 @@ export function DeckCollectionFolder(props: Props) {
           <EllipsisIcon />
         </Button>
       )}
+      <span className={css["count"]}>
+        {t("deck_collection.count", { count })}
+      </span>
     </div>
   );
 }

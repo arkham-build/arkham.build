@@ -130,7 +130,7 @@ test.describe("deck folders", () => {
     await expectDecksInFolder(page, "Standalone", ["test_tony"]);
   });
 
-  test("edit folder excludes itself, its subfolders and archive as parent", async ({
+  test("edit folder excludes itself and its subfolders as parent", async ({
     page,
   }) => {
     await createNestedFolders(page);
@@ -138,7 +138,46 @@ test.describe("deck folders", () => {
     const modal = await openEditFolder(page, "Campaign");
     await expect(modal.locator('select[name="parent"] option')).toHaveText([
       "No folder",
+      "Archive",
     ]);
+  });
+
+  test("move selected decks to new folder in archive", async ({ page }) => {
+    await selectDecks(page, deckNames);
+    await moveSelectedDecks(page, "New folder", {
+      folderName: "Season",
+      parentName: "Archive",
+    });
+
+    await expect(page.getByTestId("collection-folder-Archive")).toContainText(
+      "2 decks",
+    );
+    await expandFolder(page, "Archive");
+    await expectDecksInFolder(page, "Season", deckNames);
+  });
+
+  test("deck in archive subfolder can be unarchived", async ({ page }) => {
+    await selectDecks(page, ["Le Diamond"]);
+    await moveSelectedDecks(page, "New folder", {
+      folderName: "Season",
+      parentName: "Archive",
+    });
+
+    await expandFolder(page, "Archive");
+    await expandFolder(page, "Season");
+    await page
+      .getByTestId("collection-deck-Le Diamond")
+      .getByTestId("deck-summary-title")
+      .click({ force: true });
+    await expect(page).toHaveURL(/\/deck\/view/);
+
+    const archiveAction = page.getByTestId("view-archive");
+    await page.getByTestId("view-more-actions").click();
+    await expect(archiveAction).toHaveText("Unarchive");
+    await archiveAction.click();
+
+    await page.getByTestId("view-more-actions").click();
+    await expect(archiveAction).toHaveText("Archive");
   });
 
   test("select all selects every visible deck", async ({ page }) => {

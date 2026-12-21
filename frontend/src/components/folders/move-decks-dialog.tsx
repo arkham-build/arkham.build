@@ -14,7 +14,6 @@ import { useToast } from "@/components/ui/toast.hooks";
 import { useStore } from "@/store";
 import { selectFolderTree } from "@/store/selectors/deck-collection";
 import { useHttpClient } from "@/store/services/http-client.context";
-import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
 import css from "./move-decks-dialog.module.css";
 import { getFolderColor } from "./folder-colors";
@@ -158,11 +157,7 @@ function MoveDecksModal(props: Props) {
 
             {target === NEW_FOLDER && (
               <div className={css["new-folder"]}>
-                <FolderFields
-                  parentOptions={folderTree.filter(
-                    ({ folder }) => folder.id !== ARCHIVE_FOLDER_ID,
-                  )}
-                />
+                <FolderFields parentOptions={folderTree} />
               </div>
             )}
 

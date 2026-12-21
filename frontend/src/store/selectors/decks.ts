@@ -1,6 +1,7 @@
 import type { Card, Deck, DecklistConfig, Id } from "@arkham-build/shared";
 import { createSelector } from "reselect";
 import { resolveDeck, resolveDeckSummary } from "@/store/lib/resolve-deck";
+import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { time, timeEnd } from "@/utils/time";
 import { applyCardChanges } from "../lib/card-edits";
 import {
@@ -79,6 +80,21 @@ export const selectDeckFolderLookup = createSelector(
 
 export function selectDeckFolderId(state: StoreState, deckId: Id) {
   return selectDeckFolderLookup(state)(deckId);
+}
+
+export function selectIsDeckArchived(state: StoreState, deckId: Id) {
+  const visited = new Set<string>();
+
+  for (
+    let folderId = selectDeckFolderId(state, deckId);
+    folderId != null && !visited.has(folderId);
+    folderId = state.data.folders[folderId]?.parent_id
+  ) {
+    if (folderId === ARCHIVE_FOLDER_ID) return true;
+    visited.add(folderId);
+  }
+
+  return false;
 }
 
 export const selectLocalDeckSummaries = createSelector(

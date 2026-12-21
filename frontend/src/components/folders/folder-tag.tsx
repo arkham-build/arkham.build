@@ -1,6 +1,11 @@
 import type { Id } from "@arkham-build/shared";
 import { useStore } from "@/store";
-import { selectDeckFolderId } from "@/store/selectors/decks";
+import {
+  selectDeckFolderId,
+  selectIsDeckArchived,
+} from "@/store/selectors/decks";
+import type { Folder } from "@/store/slices/data.types";
+import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { Tag } from "../ui/tag";
 import { FolderIcon } from "./folder-icon";
 
@@ -15,8 +20,23 @@ export function FolderTag({ deckId }: Props) {
     return state.data.folders[deckFolder] || null;
   });
 
-  if (!folder) return null;
+  const archiveFolder = useStore((state) =>
+    selectIsDeckArchived(state, deckId)
+      ? state.data.folders[ARCHIVE_FOLDER_ID]
+      : undefined,
+  );
 
+  return (
+    <>
+      {archiveFolder && archiveFolder.id !== folder?.id && (
+        <FolderTagItem folder={archiveFolder} />
+      )}
+      {folder && <FolderTagItem folder={folder} />}
+    </>
+  );
+}
+
+function FolderTagItem({ folder }: { folder: Folder }) {
   return (
     <Tag as="li" size="xs">
       <FolderIcon folder={folder} />

@@ -14,10 +14,6 @@
   width: 100%;
   transition: background-color 150ms ease-out;
 
-  &:has(.actions) {
-    padding-right: 0.25rem;
-  }
-
   color: contrast-color(var(--folder-background));
 
   @media (hover: hover) and (pointer: fine) {
@@ -77,6 +73,7 @@
 .actions {
   position: relative;
   flex: none;
+  margin-left: auto;
   border-color: transparent;
 
   @media (hover: hover) and (pointer: fine) {
@@ -97,6 +94,5 @@
 
 .count {
   flex: none;
-  margin-left: auto;
   font-size: var(--text-xs);
 }
