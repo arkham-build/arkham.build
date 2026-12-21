@@ -87,7 +87,7 @@ export function createAccountSyncQueue(getState: () => StoreState) {
   };
 }
 
-function getCurrentAccountId(state: StoreState) {
+export function getCurrentAccountId(state: StoreState) {
   return state.auth.status === "authenticated"
     ? state.auth.session?.account.id
     : undefined;

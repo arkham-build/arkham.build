@@ -101,6 +101,9 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
   const enqueueFolderSync = createAccountSyncQueue(get);
   const enqueueCardTagsSync = createAccountSyncQueue(get);
 
+  let queuedFolderSaves = 0;
+  let queuedCardTagsSaves = 0;
+
   async function putLocalFolders(
     client: HttpClient,
     accountId: string,
@@ -279,7 +282,7 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     loadRemoteFolders(client) {
-      const localBefore = get().data;
+      const queuedFolderSavesBefore = queuedFolderSaves;
 
       return enqueueFolderSync(async (accountId) => {
         assert(accountId, "Cannot load remote folders without an account.");
@@ -306,12 +309,7 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
 
         if (!isCurrentAccount(get(), accountId)) return;
 
-        const localAfter = get().data;
-        const localChanged =
-          localAfter.folders !== localBefore.folders ||
-          localAfter.deckFolders !== localBefore.deckFolders;
-
-        if (localChanged) return;
+        if (queuedFolderSaves !== queuedFolderSavesBefore) return;
 
         if (response.revision != null && response.state != null) {
           await get().applyRemoteFolders(response);
@@ -347,6 +345,8 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     saveFolders(client, opts) {
+      queuedFolderSaves += 1;
+
       return enqueueFolderSync(async (accountId) => {
         assert(accountId, "Cannot save folders without an account.");
         await putLocalFolders(client, accountId, opts?.expectedRevision);
@@ -354,10 +354,12 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     loadRemoteCardTags(client) {
-      const localBefore = get().cardTags;
+      const queuedCardTagsSavesBefore = queuedCardTagsSaves;
 
       return enqueueCardTagsSync(async (accountId) => {
         assert(accountId, "Cannot load remote card tags without an account.");
+
+        const localBefore = get().cardTags;
 
         get().setRevisionSync(
           "cardTags",
@@ -381,7 +383,12 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
 
         if (!isCurrentAccount(get(), accountId)) return;
 
-        if (get().cardTags !== localBefore) return;
+        if (
+          queuedCardTagsSaves !== queuedCardTagsSavesBefore ||
+          get().cardTags !== localBefore
+        ) {
+          return;
+        }
 
         if (response.revision != null && response.state != null) {
           await get().applyRemoteCardTags(response);
@@ -418,6 +425,8 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     saveCardTags(client, opts) {
+      queuedCardTagsSaves += 1;
+
       return enqueueCardTagsSync(async (accountId) => {
         assert(accountId, "Cannot save card tags without an account.");
         await putLocalCardTags(client, accountId, opts?.expectedRevision);

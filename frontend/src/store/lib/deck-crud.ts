@@ -42,6 +42,7 @@ import { makeDeck, makeDeckCopy } from "./deck-factory";
 import { mapValidationToProblem } from "./deck-io";
 import { decodeDeckMeta, encodeCardPool, encodeSealedDeck } from "./deck-meta";
 import { resolveDeck } from "./resolve-deck";
+import { getCurrentAccountId } from "./revision-sync";
 import { decodeExtraSlots, encodeExtraSlots } from "./slots";
 import {
   isStorageProviderAvailable,
@@ -384,6 +385,8 @@ export const deleteAdapter = {
 
     assert(expectedVersion, `Deck ${deck.id} does not have a sync version.`);
 
+    const accountId = getCurrentAccountId(get());
+
     set((prev) => ({
       sync: updateDeckSyncSaving(prev.sync, deck.id),
     }));
@@ -395,6 +398,8 @@ export const deleteAdapter = {
         provider: deck.source,
       });
     } catch (error) {
+      if (getCurrentAccountId(get()) !== accountId) throw error;
+
       set((prev) => ({
         sync: updateDeckSyncError(prev.sync, deck.id, error, "delete"),
       }));

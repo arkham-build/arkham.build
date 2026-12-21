@@ -142,6 +142,8 @@ export const createSettingsSlice: StateCreator<
 > = (set, get) => {
   const enqueueSettingsSync = createAccountSyncQueue(get);
 
+  let appliedRemoteRevisions = 0;
+
   return {
     settings: getInitialSettings(),
     async applySettings(client, settings, { keepListState } = {}) {
@@ -191,6 +193,7 @@ export const createSettingsSlice: StateCreator<
       assert(accountId, "Cannot apply remote settings without an account.");
 
       const localSettings = get().settings;
+      const isNewRevision = response.revision !== state.sync.settings.revision;
 
       await get().applySettings(
         client,
@@ -208,6 +211,8 @@ export const createSettingsSlice: StateCreator<
         "settings",
         revisionSyncSucceeded(accountId, response.revision),
       );
+
+      if (isNewRevision) appliedRemoteRevisions += 1;
 
       await dehydrate(get(), "app");
     },
@@ -243,6 +248,9 @@ export const createSettingsSlice: StateCreator<
       });
     },
     saveSettings(client, settings, opts) {
+      const syncAtSubmit = get().sync.settings;
+      const appliedRemoteRevisionsAtSubmit = appliedRemoteRevisions;
+
       return enqueueSettingsSync(async (accountId) => {
         await get().applySettings(client, settings, opts);
 
@@ -257,8 +265,13 @@ export const createSettingsSlice: StateCreator<
           return;
         }
 
+        // A remote revision applied after submit is not the base of the
+        // submitted settings. Send the submit revision to detect the conflict.
+        const remoteChangedSinceSubmit =
+          appliedRemoteRevisions !== appliedRemoteRevisionsAtSubmit;
+
         const expectedRevision = getExpectedRevision(
-          state.sync.settings,
+          remoteChangedSinceSubmit ? syncAtSubmit : state.sync.settings,
           accountId,
           opts?.expectedRevision,
         );
