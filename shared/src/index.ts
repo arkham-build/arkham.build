@@ -18,7 +18,6 @@ export {
   isArkhamDBIdentity,
   type LoginRequest,
   LoginRequestSchema,
-  type OAuthIdentity,
   OAuthIdentitySchema,
   PATTERN_VALID_PASSWORD,
   PATTERN_VALID_USERNAME,

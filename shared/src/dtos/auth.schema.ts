@@ -109,7 +109,6 @@ export const IdentitySchema = z.union([
 ]);
 
 export type EmailIdentity = z.infer<typeof EmailIdentitySchema>;
-export type OAuthIdentity = z.infer<typeof OAuthIdentitySchema>;
 export type Identity = z.infer<typeof IdentitySchema>;
 export type ArkhamDbIdentityState = z.infer<typeof ArkhamDbIdentityStateSchema>;
 export type ArkhamDBIdentity = z.infer<typeof ArkhamDBIdentitySchema>;
