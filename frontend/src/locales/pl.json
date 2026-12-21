@@ -231,8 +231,8 @@
       "cancel": "Anuluj",
       "card_back": "{{name}} - rewers",
       "card_few": "karty",
-      "card_one": "karta",
       "card_many": "kart",
+      "card_one": "karta",
       "card_other": "karty",
       "clear": "Wyczyść",
       "clue_few": "Wskazówki",
@@ -1697,7 +1697,6 @@
     },
     "settings": {
       "account": {
-        "danger_zone": "Strefa zagrożenia",
         "connected_apps": {
           "error": "Nie udało się wczytać połączonych aplikacji.",
           "granted_at": "Dostęp przyznano",
@@ -1712,6 +1711,7 @@
             "disabled": "Wyłączona"
           }
         },
+        "danger_zone": "Strefa zagrożenia",
         "delete": {
           "confirm_help": "Wpisz {{username}}, aby potwierdzić usunięcie konta.",
           "confirm_label": "Potwierdzenie",

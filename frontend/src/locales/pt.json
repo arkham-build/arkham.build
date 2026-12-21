@@ -1670,7 +1670,6 @@
     },
     "settings": {
       "account": {
-        "danger_zone": "Zona de perigo",
         "connected_apps": {
           "error": "Não foi possível carregar os aplicativos conectados.",
           "granted_at": "Acesso concedido",
@@ -1685,6 +1684,7 @@
             "disabled": "Desativado"
           }
         },
+        "danger_zone": "Zona de perigo",
         "delete": {
           "confirm_help": "Digite {{username}} para confirmar a exclusão da conta.",
           "confirm_label": "Confirmação",

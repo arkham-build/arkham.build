@@ -851,6 +851,23 @@
       "victory": "승점",
       "xp": "경험치"
     },
+    "content": {
+      "empty": {
+        "campaigns": "사용 가능한 캠페인이 없습니다.",
+        "standalone_scenarios": "사용 가능한 독립 시나리오가 없습니다."
+      },
+      "guide": {
+        "campaign_pdf": "캠페인 안내서",
+        "return_to_pdf": "돌아온",
+        "rules_insert_pdf": "규칙 안내서"
+      },
+      "tabs": {
+        "campaigns": "캠페인",
+        "standalone_scenarios": "독립 시나리오"
+      },
+      "title": "콘텐츠",
+      "unknown_release_year": "연도 미상"
+    },
     "deck": {
       "actions": {
         "archive": "덱 보관",
@@ -930,11 +947,6 @@
         "factions_tooltip": "{{faction}} {{cards}} {{count}}장",
         "loading": "덱 도구를 불러오는 중...",
         "median_cost": "자원 비용 중앙값: {{cost}}",
-        "resource_cost": "자원 비용",
-        "resource_cost_tooltip": "비용 {{cost}}인 {{cards}} {{count}}장",
-        "resource_costs": "자원 비용",
-        "skill_icons": "능력 아이콘",
-        "skill_icons_tooltip": "{{skill}} {{icons}} 도합 {{count}}개",
         "random_basic_weakness": {
           "add": "무작위 기본 약점 추가",
           "draft": "무작위 기본 약점 드래프트",
@@ -944,7 +956,12 @@
           "require_trait": "특성 조건 적용",
           "title": "무작위 기본 약점 추가",
           "trait_placeholder": "특성 선택"
-        }
+        },
+        "resource_cost": "자원 비용",
+        "resource_cost_tooltip": "비용 {{cost}}인 {{cards}} {{count}}장",
+        "resource_costs": "자원 비용",
+        "skill_icons": "능력 아이콘",
+        "skill_icons_tooltip": "{{skill}} {{icons}} 도합 {{count}}개"
       },
       "validation": {
         "card_not_in_limited_pool": "다음 카드는 이 덱의 카드 구성 환경에서는 포함될 수 없습니다:",
@@ -1575,6 +1592,36 @@
       "navigation": "주요 탐색 메뉴",
       "rules": "규칙"
     },
+    "oauth_consent": {
+      "allow": "허용",
+      "authorize": "{{clientName}} 승인",
+      "deny": "거부",
+      "description": "{{clientName}}에서 arkham.build 계정에 대한 접근 권한을 요청하고 있습니다.",
+      "error": "승인 요청을 불러오지 못했습니다. 애플리케이션으로 돌아가 다시 시도하세요.",
+      "expired": "승인 요청이 유효하지 않거나 만료되었습니다. 애플리케이션으로 돌아가 다시 시작하세요.",
+      "loading": "승인 요청 불러오는 중...",
+      "permissions": "요청한 권한",
+      "redirecting_to_login": "로그인 페이지로 이동 중...",
+      "scopes": {
+        "decks_delete": {
+          "description": "덱을 삭제합니다.",
+          "title": "덱 삭제"
+        },
+        "decks_read": {
+          "description": "덱을 조회합니다.",
+          "title": "덱 조회"
+        },
+        "decks_write": {
+          "description": "덱을 생성하고 수정합니다.",
+          "title": "덱 작성"
+        },
+        "profile_read": {
+          "description": "계정 ID와 사용자 이름을 조회합니다.",
+          "title": "프로필 조회"
+        }
+      },
+      "title": "애플리케이션 승인"
+    },
     "popular_decks": {
       "decklists_link": "모든 덱 가이드 살펴보기",
       "error": "인기 있는 덱을 불러올 수 없었음: {{error}}",
@@ -1605,11 +1652,30 @@
       "title": "참조 안내서",
       "toc": "목차"
     },
+    "sealed_deck": {
+      "empty": "이 봉인된 카드 풀에는 카드가 없습니다.",
+      "loading": "봉인된 카드 풀 불러오는 중...",
+      "title": "봉인된 카드 풀: {{name}}"
+    },
     "search": {
       "title": "검색 결과"
     },
     "settings": {
       "account": {
+        "connected_apps": {
+          "error": "연결된 애플리케이션을 불러오지 못했습니다.",
+          "granted_at": "접근 허용 일자",
+          "last_authorized_at": "마지막 승인 일자",
+          "loading": "연결된 애플리케이션 불러오는 중...",
+          "permissions": "권한",
+          "revoke_confirm": "{{clientName}}의 계정 접근 권한을 취소할까요?",
+          "revoke_error": "{{clientName}}의 접근 권한 취소 실패: {{error}}",
+          "revoking_app": "{{clientName}}의 접근 권한 취소 중...",
+          "status": {
+            "active": "연결됨",
+            "disabled": "비활성화됨"
+          }
+        },
         "danger_zone": "위험 구역",
         "delete": {
           "confirm_help": "계정 삭제를 확인하려면 {{username}}을 입력하세요.",
@@ -1673,21 +1739,7 @@
           "username": "계정명",
           "username_help": "영문자, 숫자, 밑줄, 하이픈만 허용됨"
         },
-        "title": "계정",
-        "connected_apps": {
-          "error": "연결된 애플리케이션을 불러오지 못했습니다.",
-          "granted_at": "접근 허용 일자",
-          "last_authorized_at": "마지막 승인 일자",
-          "loading": "연결된 애플리케이션 불러오는 중...",
-          "permissions": "권한",
-          "revoke_confirm": "{{clientName}}의 계정 접근 권한을 취소할까요?",
-          "revoke_error": "{{clientName}}의 접근 권한 취소 실패: {{error}}",
-          "revoking_app": "{{clientName}}의 접근 권한 취소 중...",
-          "status": {
-            "active": "연결됨",
-            "disabled": "비활성화됨"
-          }
-        }
+        "title": "계정"
       },
       "card_data": {
         "card_count": "카드 수량",
@@ -1820,58 +1872,6 @@
         "hide_password": "암호 숨기기",
         "show_password": "암호 보이기"
       }
-    },
-    "content": {
-      "empty": {
-        "campaigns": "사용 가능한 캠페인이 없습니다.",
-        "standalone_scenarios": "사용 가능한 독립 시나리오가 없습니다."
-      },
-      "guide": {
-        "campaign_pdf": "캠페인 안내서",
-        "return_to_pdf": "돌아온",
-        "rules_insert_pdf": "규칙 안내서"
-      },
-      "tabs": {
-        "campaigns": "캠페인",
-        "standalone_scenarios": "독립 시나리오"
-      },
-      "title": "콘텐츠",
-      "unknown_release_year": "연도 미상"
-    },
-    "oauth_consent": {
-      "allow": "허용",
-      "authorize": "{{clientName}} 승인",
-      "deny": "거부",
-      "description": "{{clientName}}에서 arkham.build 계정에 대한 접근 권한을 요청하고 있습니다.",
-      "error": "승인 요청을 불러오지 못했습니다. 애플리케이션으로 돌아가 다시 시도하세요.",
-      "expired": "승인 요청이 유효하지 않거나 만료되었습니다. 애플리케이션으로 돌아가 다시 시작하세요.",
-      "loading": "승인 요청 불러오는 중...",
-      "permissions": "요청한 권한",
-      "redirecting_to_login": "로그인 페이지로 이동 중...",
-      "scopes": {
-        "decks_delete": {
-          "description": "덱을 삭제합니다.",
-          "title": "덱 삭제"
-        },
-        "decks_read": {
-          "description": "덱을 조회합니다.",
-          "title": "덱 조회"
-        },
-        "decks_write": {
-          "description": "덱을 생성하고 수정합니다.",
-          "title": "덱 작성"
-        },
-        "profile_read": {
-          "description": "계정 ID와 사용자 이름을 조회합니다.",
-          "title": "프로필 조회"
-        }
-      },
-      "title": "애플리케이션 승인"
-    },
-    "sealed_deck": {
-      "empty": "이 봉인된 카드 풀에는 카드가 없습니다.",
-      "loading": "봉인된 카드 풀 불러오는 중...",
-      "title": "봉인된 카드 풀: {{name}}"
     }
   }
 }

@@ -1034,10 +1034,10 @@
         "clear": "Clear selection",
         "count": "{{count}} selected",
         "count_hidden": "{{count}} selected ({{hidden}} hidden)",
-        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
-        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
         "delete_confirm_hidden_one": "{{count}} of them is hidden by the current filters.",
         "delete_confirm_hidden_other": "{{count}} of them are hidden by the current filters.",
+        "delete_confirm_one": "Are you sure you want to delete {{count}} deck?",
+        "delete_confirm_other": "Are you sure you want to delete {{count}} decks?",
         "delete_error": "Failed to delete decks: {{error}}",
         "delete_loading_one": "Deleting {{count}} deck...",
         "delete_loading_other": "Deleting {{count}} decks...",
@@ -1729,7 +1729,6 @@
     },
     "settings": {
       "account": {
-        "danger_zone": "Danger zone",
         "connected_apps": {
           "error": "Connected applications could not be loaded.",
           "granted_at": "Access granted",
@@ -1744,6 +1743,7 @@
             "disabled": "Disabled"
           }
         },
+        "danger_zone": "Danger zone",
         "delete": {
           "confirm_help": "Type {{username}} to confirm account deletion.",
           "confirm_label": "Confirmation",
