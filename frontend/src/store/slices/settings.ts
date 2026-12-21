@@ -9,7 +9,9 @@ import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import { changeLanguage } from "@/utils/i18n";
 import {
+  createAccountSaveQueue,
   getExpectedRevision,
+  isCurrentAccount,
   revisionSyncFailed,
   revisionSyncStarted,
   revisionSyncSucceeded,
@@ -137,129 +139,66 @@ export const createSettingsSlice: StateCreator<
   [],
   [],
   SettingsSlice
-> = (set, get) => ({
-  settings: getInitialSettings(),
-  async applySettings(client, settings, { keepListState } = {}) {
-    const state = get();
-    const resetLists =
-      !keepListState && shouldResetLists(state.settings, settings);
+> = (set, get) => {
+  const enqueueSettingsSave = createAccountSaveQueue(get);
 
-    if (settings.locale !== state.settings.locale) {
-      // This has to happen first, since the constructed metadata in `init` depends on the locale in some places.
-      // TODO: once reprint packs are returned localized by the API, remove this.
-      await changeLanguage(settings.locale);
+  return {
+    settings: getInitialSettings(),
+    async applySettings(client, settings, { keepListState } = {}) {
+      const state = get();
+      const resetLists =
+        !keepListState && shouldResetLists(state.settings, settings);
 
-      try {
-        await get().init(
-          (locale, revision) => queryMetadata(client, locale, revision),
-          (locale) => queryDataVersion(client, locale),
-          (locale, revision) => queryCards(client, locale, revision),
-          {
-            refresh: true,
-            locale: settings.locale,
-            overrides: {
-              lists: resetLists ? makeLists(settings) : state.lists,
-              settings: {
-                ...state.settings,
-                ...settings,
+      if (settings.locale !== state.settings.locale) {
+        // This has to happen first, since the constructed metadata in `init` depends on the locale in some places.
+        // TODO: once reprint packs are returned localized by the API, remove this.
+        await changeLanguage(settings.locale);
+
+        try {
+          await get().init(
+            (locale, revision) => queryMetadata(client, locale, revision),
+            (locale) => queryDataVersion(client, locale),
+            (locale, revision) => queryCards(client, locale, revision),
+            {
+              refresh: true,
+              locale: settings.locale,
+              overrides: {
+                lists: resetLists ? makeLists(settings) : state.lists,
+                settings: {
+                  ...state.settings,
+                  ...settings,
+                },
+                sync: state.sync,
               },
-              sync: state.sync,
             },
-          },
-        );
-      } finally {
-        await changeLanguage(get().settings.locale);
+          );
+        } finally {
+          await changeLanguage(get().settings.locale);
+        }
+      } else {
+        set({
+          settings,
+          ...(resetLists ? { lists: makeLists(settings) } : {}),
+        });
+
+        await dehydrate(get(), "app");
       }
-    } else {
-      set({
-        settings,
-        ...(resetLists ? { lists: makeLists(settings) } : {}),
-      });
+    },
+    async applyRemoteSettings(client, response) {
+      const state = get();
 
-      await dehydrate(get(), "app");
-    }
-  },
-  async applyRemoteSettings(client, response) {
-    const state = get();
+      const accountId = state.auth.session?.account.id;
+      assert(accountId, "Cannot apply remote settings without an account.");
 
-    const accountId = state.auth.session?.account.id;
-    assert(accountId, "Cannot apply remote settings without an account.");
+      const localSettings = get().settings;
 
-    const localSettings = get().settings;
-
-    await get().applySettings(
-      client,
-      SettingsSchema.parse({
-        ...fromRemoteSettings(response.settings, localSettings),
-        collection: response.collection ?? localSettings.collection,
-      }),
-    );
-
-    if (!isCurrentAccount(get(), accountId)) {
-      return;
-    }
-
-    get().setRevisionSync(
-      "settings",
-      revisionSyncSucceeded(accountId, response.revision),
-    );
-
-    await dehydrate(get(), "app");
-  },
-  async loadRemoteSettings(client) {
-    const state = get();
-
-    const accountId = state.auth.session?.account.id;
-    assert(accountId, "Cannot load remote settings without an account.");
-
-    get().setRevisionSync(
-      "settings",
-      revisionSyncStarted(accountId, "loading"),
-    );
-
-    try {
-      const response = await fetchSettings(client);
-
-      if (!isCurrentAccount(get(), accountId)) {
-        return;
-      }
-
-      await get().applyRemoteSettings(client, response);
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) {
-        return;
-      }
-
-      get().setRevisionSync("settings", revisionSyncFailed(accountId, error));
-      await dehydrate(get(), "app");
-      throw error;
-    }
-  },
-  async saveSettings(client, settings, opts) {
-    await get().applySettings(client, settings, opts);
-
-    const state = get();
-    const accountId = state.auth.session?.account.id;
-
-    if (!accountId) {
-      await dehydrate(get(), "app");
-      return;
-    }
-
-    const expectedRevision = getExpectedRevision(
-      state.sync.settings,
-      accountId,
-      opts?.expectedRevision,
-    );
-
-    get().setRevisionSync("settings", revisionSyncStarted(accountId, "saving"));
-
-    try {
-      const response = await putSettings(client, {
-        settings: toRemoteSettings(settings),
-        collection: settings.collection,
-        expectedRevision,
-      });
+      await get().applySettings(
+        client,
+        SettingsSchema.parse({
+          ...fromRemoteSettings(response.settings, localSettings),
+          collection: response.collection ?? localSettings.collection,
+        }),
+      );
 
       if (!isCurrentAccount(get(), accountId)) {
         return;
@@ -269,58 +208,129 @@ export const createSettingsSlice: StateCreator<
         "settings",
         revisionSyncSucceeded(accountId, response.revision),
       );
+
       await dehydrate(get(), "app");
-    } catch (error) {
-      if (!isCurrentAccount(get(), accountId)) {
-        return;
-      }
+    },
+    async loadRemoteSettings(client) {
+      const state = get();
+
+      const accountId = state.auth.session?.account.id;
+      assert(accountId, "Cannot load remote settings without an account.");
 
       get().setRevisionSync(
         "settings",
-        revisionSyncFailed(accountId, error, isSettingsConflictError),
+        revisionSyncStarted(accountId, "loading"),
       );
 
+      try {
+        const response = await fetchSettings(client);
+
+        if (!isCurrentAccount(get(), accountId)) {
+          return;
+        }
+
+        await get().applyRemoteSettings(client, response);
+      } catch (error) {
+        if (!isCurrentAccount(get(), accountId)) {
+          return;
+        }
+
+        get().setRevisionSync("settings", revisionSyncFailed(accountId, error));
+        await dehydrate(get(), "app");
+        throw error;
+      }
+    },
+    saveSettings(client, settings, opts) {
+      return enqueueSettingsSave(async (accountId) => {
+        await get().applySettings(client, settings, opts);
+
+        const state = get();
+
+        if (!accountId) {
+          await dehydrate(get(), "app");
+          return;
+        }
+
+        const expectedRevision = getExpectedRevision(
+          state.sync.settings,
+          accountId,
+          opts?.expectedRevision,
+        );
+
+        get().setRevisionSync(
+          "settings",
+          revisionSyncStarted(accountId, "saving"),
+        );
+
+        try {
+          const response = await putSettings(client, {
+            settings: toRemoteSettings(settings),
+            collection: settings.collection,
+            expectedRevision,
+          });
+
+          if (!isCurrentAccount(get(), accountId)) {
+            return;
+          }
+
+          get().setRevisionSync(
+            "settings",
+            revisionSyncSucceeded(accountId, response.revision),
+          );
+          await dehydrate(get(), "app");
+        } catch (error) {
+          if (!isCurrentAccount(get(), accountId)) {
+            return;
+          }
+
+          get().setRevisionSync(
+            "settings",
+            revisionSyncFailed(accountId, error, isSettingsConflictError),
+          );
+
+          await dehydrate(get(), "app");
+          throw error;
+        }
+      });
+    },
+    async setSettings(payload) {
+      set((state) => ({
+        settings: {
+          ...state.settings,
+          ...payload,
+        },
+      }));
+
       await dehydrate(get(), "app");
-      throw error;
-    }
-  },
-  async setSettings(payload) {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        ...payload,
-      },
-    }));
-
-    await dehydrate(get(), "app");
-  },
-  async setFlag(key, value) {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        flags: {
-          ...state.settings.flags,
-          [key]: value,
+    },
+    async setFlag(key, value) {
+      set((state) => ({
+        settings: {
+          ...state.settings,
+          flags: {
+            ...state.settings.flags,
+            [key]: value,
+          },
         },
-      },
-    }));
+      }));
 
-    await dehydrate(get(), "app");
-  },
-  async toggleFlag(key) {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        flags: {
-          ...state.settings.flags,
-          [key]: !state.settings.flags?.[key],
+      await dehydrate(get(), "app");
+    },
+    async toggleFlag(key) {
+      set((state) => ({
+        settings: {
+          ...state.settings,
+          flags: {
+            ...state.settings.flags,
+            [key]: !state.settings.flags?.[key],
+          },
         },
-      },
-    }));
+      }));
 
-    await dehydrate(get(), "app");
-  },
-});
+      await dehydrate(get(), "app");
+    },
+  };
+};
 
 function shouldResetLists(prev: Settings, next: Settings) {
   return (
@@ -328,12 +338,5 @@ function shouldResetLists(prev: Settings, next: Settings) {
     prev.showAllCards !== next.showAllCards ||
     prev.showPreviews !== next.showPreviews ||
     JSON.stringify(prev.lists) !== JSON.stringify(next.lists)
-  );
-}
-
-function isCurrentAccount(state: StoreState, accountId: string) {
-  return (
-    state.auth.status === "authenticated" &&
-    state.auth.session?.account.id === accountId
   );
 }

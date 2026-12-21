@@ -16,11 +16,12 @@ import {
 } from "../lib/card-tags";
 import { deleteAdapter } from "../lib/deck-crud";
 import {
-  createSaveQueue,
+  createAccountSaveQueue,
   getExpectedRevision,
   getInitialRevisionSyncState,
   revisionSyncFailed,
   revisionSyncStarted,
+  isCurrentAccount,
   revisionSyncSucceeded,
 } from "../lib/revision-sync";
 import {
@@ -95,7 +96,8 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
   set,
   get,
 ) => {
-  const enqueueFolderSave = createSaveQueue();
+  const enqueueFolderSave = createAccountSaveQueue(get);
+  const enqueueCardTagsSave = createAccountSaveQueue(get);
 
   return {
     ...getInitialSyncState(),
@@ -250,9 +252,8 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     saveFolders(client, opts) {
-      return enqueueFolderSave(async () => {
+      return enqueueFolderSave(async (accountId) => {
         const state = get();
-        const accountId = state.auth.session?.account.id;
 
         assert(accountId, "Cannot save folders without an account.");
 
@@ -351,47 +352,48 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
       await dehydrate(get(), "app");
     },
 
-    async saveCardTags(client, opts) {
-      const state = get();
-      const accountId = state.auth.session?.account.id;
+    saveCardTags(client, opts) {
+      return enqueueCardTagsSave(async (accountId) => {
+        const state = get();
 
-      assert(accountId, "Cannot save card tags without an account.");
+        assert(accountId, "Cannot save card tags without an account.");
 
-      const expectedRevision = getExpectedRevision(
-        state.sync.cardTags,
-        accountId,
-        opts?.expectedRevision,
-      );
-
-      state.setRevisionSync(
-        "cardTags",
-        revisionSyncStarted(accountId, "saving"),
-      );
-
-      try {
-        const response = await putCardTags(client, {
-          expectedRevision,
-          state: getLocalCardTagsSyncState(get()),
-        });
-
-        if (!isCurrentAccount(get(), accountId)) return;
-
-        get().setRevisionSync(
-          "cardTags",
-          revisionSyncSucceeded(accountId, response.revision),
-        );
-        await dehydrate(get(), "app");
-      } catch (error) {
-        if (!isCurrentAccount(get(), accountId)) return;
-
-        get().setRevisionSync(
-          "cardTags",
-          revisionSyncFailed(accountId, error, isCardTagsConflictError),
+        const expectedRevision = getExpectedRevision(
+          state.sync.cardTags,
+          accountId,
+          opts?.expectedRevision,
         );
 
-        await dehydrate(get(), "app");
-        throw error;
-      }
+        state.setRevisionSync(
+          "cardTags",
+          revisionSyncStarted(accountId, "saving"),
+        );
+
+        try {
+          const response = await putCardTags(client, {
+            expectedRevision,
+            state: getLocalCardTagsSyncState(get()),
+          });
+
+          if (!isCurrentAccount(get(), accountId)) return;
+
+          get().setRevisionSync(
+            "cardTags",
+            revisionSyncSucceeded(accountId, response.revision),
+          );
+          await dehydrate(get(), "app");
+        } catch (error) {
+          if (!isCurrentAccount(get(), accountId)) return;
+
+          get().setRevisionSync(
+            "cardTags",
+            revisionSyncFailed(accountId, error, isCardTagsConflictError),
+          );
+
+          await dehydrate(get(), "app");
+          throw error;
+        }
+      });
     },
 
     async syncDecks(client, opts) {
@@ -571,13 +573,6 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
   };
 };
-
-function isCurrentAccount(state: StoreState, accountId: string) {
-  return (
-    state.auth.status === "authenticated" &&
-    state.auth.session?.account.id === accountId
-  );
-}
 
 function getDeckConflict(state: StoreState, id: string | number) {
   const conflict = state.sync.decks.items[id]?.conflict;

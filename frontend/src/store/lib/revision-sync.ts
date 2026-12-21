@@ -1,3 +1,4 @@
+import type { StoreState } from "../slices";
 import type { RevisionSyncState } from "../slices/sync.types";
 
 export function getInitialRevisionSyncState<
@@ -63,12 +64,32 @@ export function getExpectedRevision(
       : null;
 }
 
-export function createSaveQueue() {
+export function isCurrentAccount(state: StoreState, accountId: string) {
+  return getCurrentAccountId(state) === accountId;
+}
+
+// Tasks run in order. A task is discarded when the account changed after it was queued.
+export function createAccountSaveQueue(getState: () => StoreState) {
   let tail: Promise<unknown> = Promise.resolve();
 
-  return function enqueue<T>(task: () => Promise<T>): Promise<T> {
-    const run = tail.then(task, task);
-    tail = run.catch(() => {});
-    return run;
+  return function enqueue(
+    task: (accountId: string | undefined) => Promise<void>,
+  ): Promise<void> {
+    const accountId = getCurrentAccountId(getState());
+
+    const run = async () => {
+      if (getCurrentAccountId(getState()) !== accountId) return;
+      await task(accountId);
+    };
+
+    const result = tail.then(run, run);
+    tail = result.catch(() => {});
+    return result;
   };
+}
+
+function getCurrentAccountId(state: StoreState) {
+  return state.auth.status === "authenticated"
+    ? state.auth.session?.account.id
+    : undefined;
 }

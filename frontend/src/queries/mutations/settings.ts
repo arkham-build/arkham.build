@@ -43,7 +43,6 @@ export function useSaveSettingsMutation() {
 
   return useMutation({
     mutationKey: ["settings", "save"],
-    scope: { id: "settings-save" },
     mutationFn: (payload: {
       settings: Settings;
       opts?: { expectedRevision?: string | null; keepListState?: boolean };
