@@ -110,15 +110,19 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
     return newDeck.id;
   },
 
-  createFolder(folder) {
+  async moveDecksToNewFolder(client, deckIds, folder) {
     const id = randomId();
 
-    set((state) => ({
-      data: {
-        ...state.data,
-        folders: { ...state.data.folders, [id]: { ...folder, id } },
-      },
-    }));
+    set((state) =>
+      assignDecksToFolder(
+        state,
+        { ...state.data.folders, [id]: { ...folder, id } },
+        deckIds,
+        id,
+      ),
+    );
+
+    await persistFolderState(get, client);
 
     return id;
   },
@@ -160,49 +164,9 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
   },
 
   async setDecksFolder(client, deckIds, folderId) {
-    set((state) => {
-      if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {
-        assert(
-          state.data.folders[folderId],
-          `Folder ${folderId} does not exist.`,
-        );
-      }
-
-      const deckFolders = { ...state.data.deckFolders };
-      const getRootId = selectDeckRootIdLookup(state);
-
-      for (const deckId of deckIds) {
-        const rootId = getRootId(deckId);
-        if (folderId == null) {
-          delete deckFolders[rootId];
-        } else {
-          deckFolders[rootId] = folderId;
-        }
-      }
-
-      if (
-        folderId !== ARCHIVE_FOLDER_ID ||
-        state.data.folders[ARCHIVE_FOLDER_ID]
-      ) {
-        return {
-          data: {
-            ...state.data,
-            deckFolders,
-          },
-        };
-      }
-
-      return {
-        data: {
-          ...state.data,
-          folders: {
-            ...state.data.folders,
-            [ARCHIVE_FOLDER_ID]: createArchiveFolder(),
-          },
-          deckFolders,
-        },
-      };
-    });
+    set((state) =>
+      assignDecksToFolder(state, state.data.folders, deckIds, folderId),
+    );
 
     await persistFolderState(get, client);
   },
@@ -218,6 +182,40 @@ export function createArchiveFolder() {
     name: i18n.t("deck_collection.archive"),
     icon: "lucide://archive",
     color: "var(--palette-1)",
+  };
+}
+
+function assignDecksToFolder(
+  state: StoreState,
+  folders: StoreState["data"]["folders"],
+  deckIds: Id[],
+  folderId: string | null,
+): Pick<StoreState, "data"> {
+  if (folderId != null && folderId !== ARCHIVE_FOLDER_ID) {
+    assert(folders[folderId], `Folder ${folderId} does not exist.`);
+  }
+
+  const deckFolders = { ...state.data.deckFolders };
+  const getRootId = selectDeckRootIdLookup(state);
+
+  for (const deckId of deckIds) {
+    const rootId = getRootId(deckId);
+    if (folderId == null) {
+      delete deckFolders[rootId];
+    } else {
+      deckFolders[rootId] = folderId;
+    }
+  }
+
+  return {
+    data: {
+      ...state.data,
+      folders:
+        folderId === ARCHIVE_FOLDER_ID && !folders[ARCHIVE_FOLDER_ID]
+          ? { ...folders, [ARCHIVE_FOLDER_ID]: createArchiveFolder() }
+          : folders,
+      deckFolders,
+    },
   };
 }
 

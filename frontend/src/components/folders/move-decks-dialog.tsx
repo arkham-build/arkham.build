@@ -61,27 +61,27 @@ function MoveDecksModal(props: Props) {
   const [target, setTarget] = useState<MoveTarget>();
 
   const folderTree = useStore(selectFolderTree);
-  const createFolder = useStore((state) => state.createFolder);
+  const moveDecksToNewFolder = useStore((state) => state.moveDecksToNewFolder);
   const setDecksFolder = useStore((state) => state.setDecksFolder);
 
   const onSubmit = async (evt: React.FormEvent<HTMLFormElement>) => {
     evt.preventDefault();
     if (target === undefined) return;
 
-    let folderId = target;
-    if (folderId === NEW_FOLDER) {
-      const formData = new FormData(evt.currentTarget);
-      folderId = createFolder({
-        name: (formData.get("name") as string).trim(),
-        color: formData.get("color") as string,
-        parent_id: (formData.get("parent") as string) || undefined,
-      });
-    }
-
+    const formData = new FormData(evt.currentTarget);
     onOpenChange(false);
 
     try {
-      await setDecksFolder(client, deckIds, folderId);
+      if (target === NEW_FOLDER) {
+        await moveDecksToNewFolder(client, deckIds, {
+          name: (formData.get("name") as string).trim(),
+          color: formData.get("color") as string,
+          parent_id: (formData.get("parent") as string) || undefined,
+        });
+      } else {
+        await setDecksFolder(client, deckIds, target);
+      }
+
       onMoved?.();
     } catch (err) {
       toast.show({

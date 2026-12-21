@@ -309,6 +309,40 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       await get().saveFolders(client);
     }
   },
+  async deleteDecks(client, ids) {
+    const state = get();
+    const decks = ids.map((id) => deleteAdapter.format(state, id));
+
+    let shouldSyncFolders = false;
+    let error: unknown;
+
+    for (const deck of decks) {
+      try {
+        await deleteAdapter.persist(
+          client,
+          get,
+          set,
+          deck,
+          get().sync.decks.items[deck.id]?.version,
+          true,
+        );
+      } catch (err) {
+        error = err;
+        break;
+      }
+
+      shouldSyncFolders ||= hasFolderAssignmentsForDelete(get(), deck.id);
+      deleteAdapter.transition(set, deck.id);
+    }
+
+    await dehydrate(get(), "app", "edits");
+
+    if (shouldSyncFolders && get().auth.status === "authenticated") {
+      await get().saveFolders(client);
+    }
+
+    if (error) throw error;
+  },
   async deleteUpgrade(client, id, cb) {
     const state = get();
 
