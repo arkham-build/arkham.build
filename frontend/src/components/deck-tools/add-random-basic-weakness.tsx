@@ -160,7 +160,6 @@ export function AddRandomBasicWeakness(props: Props) {
             items={traitOptions}
             itemToString={(trait) => trait.label}
             label={t("deck.tools.random_basic_weakness.require_trait")}
-            locale={deps.settings.locale}
             onValueChange={(traits) => {
               setRequiredTraits(traits.map((trait) => trait.code));
             }}

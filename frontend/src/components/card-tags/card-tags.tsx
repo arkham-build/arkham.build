@@ -136,7 +136,7 @@ function CardTagCombobox({
   showLabel: boolean;
   tagOptions: TagItem[];
 }) {
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
 
   const creatable = {
     label: (name: string) => (
@@ -156,7 +156,6 @@ function CardTagCombobox({
       itemToString={tagItemToString}
       items={tagOptions}
       label={label}
-      locale={i18n.language}
       onValueChange={onTagsChange}
       placeholder={placeholder}
       readonly={readonly}

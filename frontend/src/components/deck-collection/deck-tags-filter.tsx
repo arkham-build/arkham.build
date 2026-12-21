@@ -24,8 +24,6 @@ export function DeckTagsFilter({ containerClass }: Props) {
     selectDeckFilterValue(state, "tags"),
   ) as string[];
 
-  const locale = useStore((state) => state.settings.locale);
-
   const setFilterValue = useStore((state) => state.addDecksFilter);
   const setFilterOpen = useStore((state) => state.setDeckFilterOpen);
   const resetFilter = useStore((state) => state.resetDeckFilter);
@@ -69,7 +67,6 @@ export function DeckTagsFilter({ containerClass }: Props) {
           id="tag-deck-filter"
           items={options}
           label={t("deck_collection.tags_filter.title")}
-          locale={locale}
           onValueChange={onChange}
           placeholder={t("deck_collection.tags_filter.placeholder")}
           selectedItems={value.map((code) => ({ code }))}

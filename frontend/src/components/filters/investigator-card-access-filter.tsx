@@ -16,8 +16,6 @@ export function InvestigatorCardAccessFilter(props: FilterProps) {
 
   const { filter, changes } = useActiveFilter(id, "investigator_card_access");
 
-  const locale = useStore((state) => state.settings.locale);
-
   const cards = useStore(selectCardOptions);
   const cardMapper = useStore(selectCardMapper);
 
@@ -41,7 +39,6 @@ export function InvestigatorCardAccessFilter(props: FilterProps) {
         autoFocus
         id={`${id}-choose-cards`}
         items={cards}
-        locale={locale}
         onValueChange={onValueChange}
         selectedItems={value.map(cardMapper)}
         label={t("common.card", { count: 2 })}

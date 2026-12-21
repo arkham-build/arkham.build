@@ -42,7 +42,6 @@ type Props = {
 };
 
 type TabProps = Omit<Props, "investigator"> & {
-  locale: string;
   dialogCtx: ReturnType<typeof useDialogContextChecked>;
 };
 
@@ -70,11 +69,8 @@ export function ConfigureEnvironmentModal(props: Props) {
   const dialogCtx = useDialogContextChecked();
   const [tab, setTab] = useState("legacy");
 
-  const locale = useStore((state) => state.settings.locale);
-
   const tabProps = {
     dialogCtx,
-    locale,
     onValueChange,
   };
 
@@ -217,7 +213,7 @@ function CollectionTab({ dialogCtx, onValueChange }: TabProps) {
 }
 
 function LimitedTab(props: TabProps) {
-  const { dialogCtx, locale, onValueChange } = props;
+  const { dialogCtx, onValueChange } = props;
 
   const { t } = useTranslation();
 
@@ -253,7 +249,6 @@ function LimitedTab(props: TabProps) {
         <Combobox
           id="cycle-select-combobox"
           limit={3}
-          locale={locale}
           placeholder={t("deck_edit.config.card_pool.placeholder")}
           renderItem={packRenderer}
           renderResult={packResultRenderer}
@@ -277,7 +272,7 @@ function LimitedTab(props: TabProps) {
 }
 
 function CampaignPlayalongTab(props: TabProps) {
-  const { dialogCtx, locale, onValueChange } = props;
+  const { dialogCtx, onValueChange } = props;
 
   const { t } = useTranslation();
 
@@ -317,7 +312,6 @@ function CampaignPlayalongTab(props: TabProps) {
         <Combobox
           id="cycle-select-combobox"
           limit={1}
-          locale={locale}
           placeholder={t("deck_edit.config.card_pool.choose_cycle_placeholder")}
           renderItem={packRenderer}
           renderResult={packResultRenderer}
@@ -370,7 +364,7 @@ const progressionTargetToString = (target: ProgressionTarget) =>
   target.name.toLowerCase();
 
 function ProgressionTab(props: TabProps) {
-  const { dialogCtx, locale, onValueChange } = props;
+  const { dialogCtx, onValueChange } = props;
 
   const { t } = useTranslation();
 
@@ -402,7 +396,6 @@ function ProgressionTab(props: TabProps) {
         <Combobox
           id="progression-target-combobox"
           limit={1}
-          locale={locale}
           placeholder={t(
             "deck_edit.config.card_pool.choose_progression_target_placeholder",
           )}
@@ -440,7 +433,7 @@ function CurrentFaq25Tab({ dialogCtx, onValueChange }: TabProps) {
 }
 
 function Limited25Tab(props: TabProps) {
-  const { dialogCtx, locale, onValueChange } = props;
+  const { dialogCtx, onValueChange } = props;
 
   const { t } = useTranslation();
 
@@ -470,7 +463,6 @@ function Limited25Tab(props: TabProps) {
         <Combobox
           id="cycle-select-combobox"
           limit={3}
-          locale={locale}
           placeholder={t("deck_edit.config.card_pool.choose_cycle_placeholder")}
           renderItem={packRenderer}
           renderResult={packResultRenderer}

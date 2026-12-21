@@ -56,8 +56,6 @@ export function CardsPopover(props: Props) {
   const lookupTables = useStore(selectLookupTables);
   const settings = useStore((state) => state.settings);
 
-  const locale = settings.locale;
-
   const { isPending: isSavingSettings, saveSettings } = useSaveSettings({
     settings: {
       ...settings,
@@ -155,7 +153,6 @@ export function CardsPopover(props: Props) {
           items={cards}
           label={t("deck_edit.notes.toolbar.card")}
           limit={1}
-          locale={locale}
           omitFloatingPortal
           onEscapeBlur={onEscapePress}
           selectedItems={emptySelection}

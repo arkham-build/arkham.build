@@ -28,8 +28,6 @@ export function CardPoolExtension(props: Props) {
   const items = useStore(selectCardOptions);
   const cardMapper = useStore(selectCardMapper);
 
-  const locale = useStore((state) => state.settings.locale);
-
   const updateMetaProperty = useStore((state) => state.updateMetaProperty);
 
   const onCardPoolChange = (selectedItems: Card[]) => {
@@ -57,7 +55,6 @@ export function CardPoolExtension(props: Props) {
           {t("deck_edit.config.card_pool.selected_cards")}
         </span>
       }
-      locale={locale}
       onValueChange={onCardPoolChange}
       readonly={!canEdit}
       showLabel={showLabel}

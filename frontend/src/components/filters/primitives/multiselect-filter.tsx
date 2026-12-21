@@ -1,6 +1,5 @@
 import { Combobox } from "@/components/ui/combobox/combobox";
 import { ResultTag } from "@/components/ui/combobox/combobox-results";
-import { useStore } from "@/store";
 import type { Coded } from "@/store/lib/types";
 import { FilterContainer } from "./filter-container";
 import { useFilter } from "./filter-hooks";
@@ -36,8 +35,6 @@ export function MultiselectFilter<T extends Coded>(props: Props<T>) {
 
   const { onReset, onOpenChange, onChange, locked } = useFilter<string[]>(id);
 
-  const locale = useStore((state) => state.settings.locale);
-
   const onValueChange = (selected: T[]) => {
     onChange(selected.map((s) => s.code));
   };
@@ -66,7 +63,6 @@ export function MultiselectFilter<T extends Coded>(props: Props<T>) {
         itemToString={itemToString}
         items={options}
         label={title}
-        locale={locale}
         onValueChange={onValueChange}
         placeholder={placeholder}
         renderItem={nameRenderer}
