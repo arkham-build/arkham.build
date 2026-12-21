@@ -31,10 +31,10 @@ export function useHotkey(
       }
     }
 
-    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [hotkey, callback, options?.disabled, options?.allowInputFocused]);
 }

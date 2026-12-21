@@ -75,10 +75,7 @@ export function useDialog({
   const context = data.context;
 
   const click = useClick(context);
-  const dismiss = useDismiss(context, {
-    bubbles: { escapeKey: true },
-    capture: { escapeKey: true },
-  });
+  const dismiss = useDismiss(context, { bubbles: { escapeKey: true } });
   const role = useRole(context);
 
   const interactions = useInteractions([click, dismiss, role]);

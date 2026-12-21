@@ -145,6 +145,7 @@ test.describe("limited card pool", () => {
     await combobox.getByTestId("combobox-input").fill("strong-armed");
     await page.getByTestId("combobox-menu-item-10031").click();
     await combobox.getByTestId("combobox-input").press("Escape");
+    await expect(page.getByTestId("card-modal")).toBeVisible();
     await combobox.getByTestId("combobox-input").press("Escape");
 
     // check that card pool is configurable from the config

@@ -89,10 +89,7 @@ export function usePopover({
     }),
   });
 
-  const dismiss = useDismiss(context, {
-    bubbles: { escapeKey: true },
-    capture: { escapeKey: true },
-  });
+  const dismiss = useDismiss(context, { bubbles: { escapeKey: true } });
   const role = useRole(context);
 
   const interactions = useInteractions([click, dismiss, role, hover]);
