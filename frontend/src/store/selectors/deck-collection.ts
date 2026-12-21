@@ -581,8 +581,9 @@ const selectOrderedDeckCollection = createSelector(
   },
 );
 
-export const selectDeckOrder = (state: StoreState) =>
-  selectOrderedDeckCollection(state).deckOrder;
+export function selectDeckOrder(state: StoreState) {
+  return selectOrderedDeckCollection(state).deckOrder;
+}
 
 export const selectDecksDisplayList = createSelector(
   selectOrderedDeckCollection,

@@ -313,6 +313,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     const state = get();
     const decks = ids.map((id) => deleteAdapter.format(state, id));
 
+    const deletedIds: Deck["id"][] = [];
     let shouldSyncFolders = false;
     let error: unknown;
 
@@ -323,7 +324,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           get,
           set,
           deck,
-          get().sync.decks.items[deck.id]?.version,
+          state.sync.decks.items[deck.id]?.version,
           true,
         );
       } catch (err) {
@@ -332,8 +333,10 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       }
 
       shouldSyncFolders ||= hasFolderAssignmentsForDelete(get(), deck.id);
-      deleteAdapter.transition(set, deck.id);
+      deletedIds.push(deck.id);
     }
+
+    deleteAdapter.transitionMany(set, deletedIds);
 
     await dehydrate(get(), "app", "edits");
 
