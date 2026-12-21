@@ -2,14 +2,6 @@ import { type Selectable, sql } from "kysely";
 import type { Database } from "../../db/db.ts";
 import type { AccountIdentity } from "../../db/schema.types.ts";
 
-export function getAccountIdentity(db: Database, id: string) {
-  return db
-    .selectFrom("account_identity")
-    .selectAll()
-    .where("id", "=", id)
-    .executeTakeFirst();
-}
-
 export async function getAccountIdentityByUsername(
   db: Database,
   provider: string,
