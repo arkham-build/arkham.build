@@ -59,7 +59,7 @@ describe("auth slice", () => {
     expect(store.getState().sync.folders.accountId).toBeNull();
   });
 
-  it("preserves local folder membership on logout", async () => {
+  it("removes folders on logout", async () => {
     const store = await getMockStore();
 
     store.setState({
@@ -88,12 +88,9 @@ describe("auth slice", () => {
 
     await store.getState().logout(getMockHttpClient());
 
-    expect(store.getState().data.folders.folder).toEqual({
-      id: "folder",
-      name: "Folder",
-    });
-    expect(store.getState().data.deckFolders.local).toBe("folder");
-    expect(store.getState().data.deckFolders.remote).toBeUndefined();
+    expect(store.getState().data.decks.local).toBeDefined();
+    expect(store.getState().data.folders).toEqual({});
+    expect(store.getState().data.deckFolders).toEqual({});
   });
 
   it("clears the stored session after an unauthorized session refresh", async () => {

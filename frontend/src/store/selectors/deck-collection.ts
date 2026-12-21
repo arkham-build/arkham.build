@@ -477,9 +477,13 @@ export const selectFolderTree = createSelector(
   selectFolderHierarchy,
   ({ childrenByParentId }) => {
     const tree: FolderTreeItem[] = [];
+    const visitedFolderIds = new Set<string>();
 
     const traverse = (parentId: string, depth: number) => {
       for (const folder of childrenByParentId[parentId] ?? []) {
+        if (visitedFolderIds.has(folder.id)) continue;
+        visitedFolderIds.add(folder.id);
+
         tree.push({ depth, folder });
         traverse(folder.id, depth + 1);
       }
@@ -520,6 +524,7 @@ const selectOrderedDeckCollection = createSelector(
 
     const entries: DecklistEntry[] = [];
     const deckOrder: DeckSummary["id"][] = [];
+    const visitedFolderIds = new Set<string>();
 
     const appendDeck = (deck: DeckSummary, depth: number, folder?: Folder) => {
       deckOrder.push(deck.id);
@@ -534,6 +539,9 @@ const selectOrderedDeckCollection = createSelector(
     };
 
     const appendFolder = (folder: Folder, depth: number) => {
+      if (visitedFolderIds.has(folder.id)) return;
+      visitedFolderIds.add(folder.id);
+
       const entry: FolderEntry = {
         count: 0,
         deckRange: [deckOrder.length, deckOrder.length],

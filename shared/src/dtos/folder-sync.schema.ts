@@ -5,8 +5,10 @@ export const FOLDER_NAME_MAX_LENGTH = 255;
 export const FOLDER_SYNC_DECK_FOLDERS_LIMIT = 10000;
 export const FOLDER_SYNC_FOLDERS_LIMIT = 1000;
 
+const ARCHIVE_FOLDER_ID = "archive";
+
 export const FolderSchema = z.object({
-  id: z.string().max(FOLDER_ID_MAX_LENGTH),
+  id: z.string().min(1).max(FOLDER_ID_MAX_LENGTH),
   name: z.string().trim().min(1).max(FOLDER_NAME_MAX_LENGTH),
   icon: z.string().max(255).optional(),
   color: z
@@ -32,15 +34,25 @@ export const FolderSyncStateSchema = z
       ),
   })
   .superRefine(({ folders }, ctx) => {
-    for (const [id, { parent_id }] of Object.entries(folders)) {
-      if (parent_id == null) continue;
-
+    for (const [id, folder] of Object.entries(folders)) {
       const issue = (message: string) =>
         ctx.addIssue({ code: "custom", message, path: ["folders", id] });
 
-      if (parent_id === "archive") issue("Parent must not be the archive");
-      else if (!folders[parent_id]) issue("Parent must exist");
-      else if (hasParentCycle(folders, id)) issue("Parents must not cycle");
+      if (folder.id !== id) issue("ID must match record key");
+      if (id === ARCHIVE_FOLDER_ID) {
+        issue("Archive must not be a custom folder");
+      }
+
+      const { parent_id } = folder;
+      if (parent_id == null) continue;
+
+      if (parent_id === ARCHIVE_FOLDER_ID) {
+        issue("Parent must not be the archive");
+      } else if (!folders[parent_id]) {
+        issue("Parent must exist");
+      } else if (hasParentCycle(folders, id)) {
+        issue("Parents must not cycle");
+      }
     }
   });
 

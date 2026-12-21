@@ -136,12 +136,17 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
     },
 
     clearAccountState(auth?: AuthState) {
-      set((state) => ({
-        ...removeRemoteAccountDecks(state),
-        ...getInitialCardTagsState(),
-        ...(auth ? { auth } : {}),
-        sync: getInitialSyncState().sync,
-      }));
+      set((state) => {
+        const { data, deckEdits } = removeRemoteAccountDecks(state);
+
+        return {
+          data: { ...data, folders: {}, deckFolders: {} },
+          deckEdits,
+          ...getInitialCardTagsState(),
+          ...(auth ? { auth } : {}),
+          sync: getInitialSyncState().sync,
+        };
+      });
     },
 
     setRevisionSync(key, payload) {
