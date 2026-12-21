@@ -173,11 +173,11 @@ test.describe("deck folders", () => {
 
     const archiveAction = page.getByTestId("view-archive");
     await page.getByTestId("view-more-actions").click();
-    await expect(archiveAction).toHaveText("Unarchive");
+    await expect(archiveAction).toContainText("Unarchive deck");
     await archiveAction.click();
 
     await page.getByTestId("view-more-actions").click();
-    await expect(archiveAction).toHaveText("Archive");
+    await expect(archiveAction).toContainText("Archive deck");
   });
 
   test("select all selects every visible deck", async ({ page }) => {

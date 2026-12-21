@@ -662,6 +662,7 @@ test.describe("quick edit title and tags", () => {
         .getByText("The Key of Solomon"),
     ).toBeVisible();
 
+    await page.mouse.move(0, 0);
     await page.getByTestId("modal-close").click();
 
     await page

@@ -1,10 +1,7 @@
 import type { Id } from "@arkham-build/shared";
 import {
-  ArchiveIcon,
-  ArchiveRestoreIcon,
   CircleAlertIcon,
   CircleQuestionMarkIcon,
-  CopyIcon,
   FolderInputIcon,
   PencilIcon,
   Trash2Icon,
@@ -18,7 +15,6 @@ import type { DeckSummary as DeckSummaryType } from "@/store/lib/types";
 import { displayAttribute, getCardColor } from "@/utils/card-utils";
 import { cx } from "@/utils/cx";
 import { CardThumbnail } from "../card-thumbnail";
-import { useChangeArchiveStatus } from "../deck-display/hooks";
 import { DeckStats } from "../deck-stats";
 import {
   DeckTags,
@@ -156,30 +152,16 @@ type DeckSummaryQuickActionsProps = {
   selectControl?: React.ReactNode;
   selecting?: boolean;
   onDeleteDeck?: (id: Id) => Promise<void>;
-  onDuplicateDeck?: (id: Id) => void;
 };
 
 export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
-  const { deck, onDeleteDeck, onDuplicateDeck, selectControl, selecting } =
-    props;
+  const { deck, onDeleteDeck, selectControl, selecting } = props;
 
   const { t } = useTranslation();
-
-  const onDuplicate = (evt: React.MouseEvent) => {
-    cancelEvent(evt);
-    onDuplicateDeck?.(deck.id);
-  };
 
   const onDelete = (evt: React.MouseEvent) => {
     cancelEvent(evt);
     void onDeleteDeck?.(deck.id)?.catch(console.error);
-  };
-
-  const { isArchived, toggleArchived } = useChangeArchiveStatus(deck.id);
-
-  const onArchive = (evt: React.MouseEvent) => {
-    cancelEvent(evt);
-    toggleArchived();
   };
 
   const [moveOpen, setMoveOpen] = useState(false);
@@ -217,18 +199,6 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
             </Button>
           </Link>
           <Button
-            className={css["quick-action"]}
-            iconOnly
-            onClick={onArchive}
-            tooltip={
-              isArchived
-                ? t("deck.actions.unarchive")
-                : t("deck.actions.archive")
-            }
-          >
-            {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
-          </Button>
-          <Button
             aria-label={t("deck.actions.move")}
             className={css["quick-action"]}
             iconOnly
@@ -242,14 +212,6 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
             onOpenChange={setMoveOpen}
             open={moveOpen}
           />
-          <Button
-            className={css["quick-action"]}
-            iconOnly
-            tooltip={t("deck.actions.duplicate")}
-            onClick={onDuplicate}
-          >
-            <CopyIcon />
-          </Button>
           <CopyToClipboard
             className={css["quick-action"]}
             text={deck.id.toString()}

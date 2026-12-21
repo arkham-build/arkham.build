@@ -4,10 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso } from "react-virtuoso";
 import { Link, useLocation } from "wouter";
-import {
-  useDeleteDeck,
-  useDuplicateDeck,
-} from "@/components/deck-display/hooks";
+import { useDeleteDeck } from "@/components/deck-display/hooks";
 import {
   DeckSummary,
   DeckSummaryQuickActions,
@@ -135,7 +132,6 @@ export function DeckCollection() {
   };
 
   const deleteDeck = useDeleteDeck();
-  const duplicateDeck = useDuplicateDeck();
 
   const onNewDeck = () => {
     navigate("/deck/create");
@@ -237,7 +233,6 @@ export function DeckCollection() {
             itemContent={(_, entry) => (
               <DeckCollectionEntry
                 deleteDeck={deleteDeck}
-                duplicateDeck={duplicateDeck}
                 entry={entry}
                 selecting={selecting}
               />
@@ -278,7 +273,6 @@ export function DeckCollection() {
 
 type EntryProps = {
   deleteDeck: (id: DeckId) => Promise<void>;
-  duplicateDeck: (id: DeckId) => void;
   selecting: boolean;
 };
 
@@ -339,7 +333,7 @@ function DeckCollectionDeckEntry(
     selectControl: React.ReactNode;
   },
 ) {
-  const { deleteDeck, duplicateDeck, entry, selectControl, selecting } = props;
+  const { deleteDeck, entry, selectControl, selecting } = props;
   const { deck } = entry;
 
   const hasSyncConflict = useStore(
@@ -377,7 +371,6 @@ function DeckCollectionDeckEntry(
         <DeckSummaryQuickActions
           deck={deck}
           onDeleteDeck={deleteDeck}
-          onDuplicateDeck={duplicateDeck}
           selectControl={selectControl}
           selecting={selecting}
         />
