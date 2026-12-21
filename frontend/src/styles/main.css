@@ -583,11 +583,9 @@
     font-size: var(--text-xs);
   }
 
-  @supports (scrollbar-color: auto) {
-    * {
-      scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
-      scrollbar-width: thin;
-    }
+  * {
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
+    scrollbar-width: thin;
   }
 
   .color-health {

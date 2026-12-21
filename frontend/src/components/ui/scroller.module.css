@@ -10,58 +10,25 @@
   height: 100%;
   border-radius: inherit;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
+  scrollbar-gutter: stable;
 }
 
-@supports selector(::-webkit-scrollbar-thumb) {
-  .viewport {
-    padding-right: calc(var(--scrollbar-padding) - 6px);
-  }
-
-  .viewport-always {
-    overflow-y: scroll;
-  }
-
-  .viewport::-webkit-scrollbar {
-    background: var(--color-scrollbar);
-    width: 6px;
-  }
-
-  .viewport::-webkit-scrollbar-thumb {
-    background: var(--color-scrollbar-thumb);
-    border-radius: var(--rounded);
-    z-index: 9999;
-  }
-
-  .viewport-hover {
-    mask-image: linear-gradient(to left, transparent 6px, black 6px);
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        mask-image: linear-gradient(to left, black 6px, black 6px);
-      }
-    }
-  }
+.viewport-always {
+  overflow-y: scroll;
 }
 
-@supports (scrollbar-color: auto) {
-  .viewport {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
-    scrollbar-gutter: stable;
-    padding-right: 0;
-  }
+.scroller.padded .viewport {
+  padding-inline: var(--scrollbar-padding);
+}
 
-  .scroller.padded .viewport {
-    padding-inline: var(--scrollbar-padding);
-  }
+.viewport-hover {
+  scrollbar-color: transparent transparent;
 
-  .viewport-hover {
-    scrollbar-color: transparent transparent;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
-      }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar);
     }
   }
 }
