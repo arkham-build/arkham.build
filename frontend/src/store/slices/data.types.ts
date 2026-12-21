@@ -33,7 +33,6 @@ export type DataSlice = {
   importDeck(client: HttpClient, code: string): Promise<void>;
   importDecks(decks: Deck[]): Promise<void>;
   importFromFiles(files: readonly File[]): Promise<void>;
-  createFolder(folder: Omit<Folder, "id">): Folder["id"];
   deleteFolder(
     client: HttpClient | undefined,
     folderId: Folder["id"],
@@ -43,6 +42,11 @@ export type DataSlice = {
     folderId: Folder["id"],
     changes: Partial<Omit<Folder, "id">>,
   ): Promise<void>;
+  moveDecksToNewFolder(
+    client: HttpClient | undefined,
+    deckIds: Id[],
+    folder: Omit<Folder, "id">,
+  ): Promise<Folder["id"]>;
   removeDeckFromFolder(client: HttpClient, deckId: Id): Promise<void>;
   setDecksFolder(
     client: HttpClient | undefined,

@@ -128,21 +128,27 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
   },
 
   async updateFolder(client, folderId, changes) {
-    set((state) => ({
-      data: {
-        ...state.data,
-        folders: {
-          ...state.data.folders,
-          [folderId]: { ...state.data.folders[folderId], ...changes },
+    set((state) => {
+      const folder = assertEditableFolder(state, folderId);
+
+      return {
+        data: {
+          ...state.data,
+          folders: {
+            ...state.data.folders,
+            [folderId]: { ...folder, ...changes },
+          },
         },
-      },
-    }));
+      };
+    });
 
     await persistFolderState(get, client);
   },
 
   async deleteFolder(client, folderId) {
     set((state) => {
+      assertEditableFolder(state, folderId);
+
       const folders = { ...state.data.folders };
       delete folders[folderId];
 
@@ -183,6 +189,15 @@ export function createArchiveFolder() {
     icon: "lucide://archive",
     color: "var(--palette-1)",
   };
+}
+
+function assertEditableFolder(state: StoreState, folderId: string) {
+  assert(folderId !== ARCHIVE_FOLDER_ID, "Cannot change the archive folder.");
+
+  const folder = state.data.folders[folderId];
+  assert(folder, `Folder ${folderId} does not exist.`);
+
+  return folder;
 }
 
 function assignDecksToFolder(
