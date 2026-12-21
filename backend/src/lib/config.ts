@@ -18,7 +18,6 @@ export const configSchema = z.object({
   FROM_NAME: z.string().min(1).default("arkham.build"),
   FRONTEND_URL: z.url(),
   LEGACY_API_BASE_URL: z.url(),
-  HOSTNAME: z.string().default("localhost"),
   METADATA_LOCALES: z
     .preprocess(
       (s: string | undefined) => (s ?? "").split(",").map((s) => s.trim()),
