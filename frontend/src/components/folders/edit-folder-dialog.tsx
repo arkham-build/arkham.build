@@ -23,7 +23,19 @@ type Props = {
 };
 
 export function EditFolderDialog(props: Props) {
-  const { folder, onOpenChange, open } = props;
+  const { onOpenChange, open } = props;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <EditFolderModal {...props} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function EditFolderModal(props: Props) {
+  const { folder, onOpenChange } = props;
 
   const { t } = useTranslation();
   const toast = useToast();
@@ -51,7 +63,7 @@ export function EditFolderDialog(props: Props) {
 
     try {
       await updateFolder(client, folder.id, {
-        name: formData.get("name") as string,
+        name: (formData.get("name") as string).trim(),
         color: (formData.get("color") as string | null) ?? folder.color,
         parent_id: (formData.get("parent") as string) || undefined,
       });
@@ -66,30 +78,26 @@ export function EditFolderDialog(props: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <Modal data-testid="edit-folder-modal">
-          <ModalInner size="28rem">
-            <ModalActions />
-            <DefaultModalContent title={t("deck_collection.folder.edit")}>
-              <form className={css["form"]} onSubmit={onSubmit}>
-                <FolderFields
-                  defaultParentId={folder.parent_id}
-                  folder={folder}
-                  parentOptions={parentOptions}
-                />
-                <Button
-                  data-testid="edit-folder-submit"
-                  type="submit"
-                  variant="primary"
-                >
-                  {t("deck_collection.folder.save")}
-                </Button>
-              </form>
-            </DefaultModalContent>
-          </ModalInner>
-        </Modal>
-      </DialogContent>
-    </Dialog>
+    <Modal data-testid="edit-folder-modal">
+      <ModalInner size="28rem">
+        <ModalActions />
+        <DefaultModalContent title={t("deck_collection.folder.edit")}>
+          <form className={css["form"]} onSubmit={onSubmit}>
+            <FolderFields
+              defaultParentId={folder.parent_id}
+              folder={folder}
+              parentOptions={parentOptions}
+            />
+            <Button
+              data-testid="edit-folder-submit"
+              type="submit"
+              variant="primary"
+            >
+              {t("deck_collection.folder.save")}
+            </Button>
+          </form>
+        </DefaultModalContent>
+      </ModalInner>
+    </Modal>
   );
 }

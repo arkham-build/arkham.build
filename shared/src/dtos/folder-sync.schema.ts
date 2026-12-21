@@ -7,7 +7,7 @@ export const FOLDER_SYNC_FOLDERS_LIMIT = 1000;
 
 export const FolderSchema = z.object({
   id: z.string().max(FOLDER_ID_MAX_LENGTH),
-  name: z.string().max(FOLDER_NAME_MAX_LENGTH),
+  name: z.string().trim().min(1).max(FOLDER_NAME_MAX_LENGTH),
   icon: z.string().max(255).optional(),
   color: z.string().max(255).optional(),
   parent_id: z.string().max(FOLDER_ID_MAX_LENGTH).optional(),

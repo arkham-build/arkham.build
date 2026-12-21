@@ -72,7 +72,7 @@ function MoveDecksModal(props: Props) {
     if (folderId === NEW_FOLDER) {
       const formData = new FormData(evt.currentTarget);
       folderId = createFolder({
-        name: formData.get("name") as string,
+        name: (formData.get("name") as string).trim(),
         color: formData.get("color") as string,
         parent_id: (formData.get("parent") as string) || undefined,
       });

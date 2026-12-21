@@ -33,6 +33,7 @@ export function FolderFields(props: Props) {
           id={`${fieldId}-name`}
           maxLength={FOLDER_NAME_MAX_LENGTH}
           name="name"
+          pattern=".*\S.*"
           required
         />
       </Field>
