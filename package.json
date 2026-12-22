@@ -15,7 +15,6 @@
     "@reduxjs/toolkit": "2.10.1"
   },
   "scripts": {
-    "check:functions": "tsc -p functions",
     "dev:functions": "wrangler pages dev",
     "dev:oauth-client": "npm --prefix oauth-test-client run dev",
     "fmt": "oxlint --fix . && oxfmt --write .",

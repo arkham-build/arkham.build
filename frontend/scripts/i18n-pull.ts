@@ -15,20 +15,29 @@ const traits = listTraits(cards);
 
 const deckOptions = listDeckOptions(cards);
 
-en.translation.common.uses = uses.reduce((acc, curr) => {
-  acc[curr] = capitalize(curr);
-  return acc;
-}, {});
+en.translation.common.uses = uses.reduce<Record<string, string>>(
+  (acc, curr) => {
+    acc[curr] = capitalize(curr);
+    return acc;
+  },
+  {},
+);
 
-en.translation.common.traits = traits.reduce((acc, curr) => {
-  acc[curr] = curr;
-  return acc;
-}, {});
+en.translation.common.traits = traits.reduce<Record<string, string>>(
+  (acc, curr) => {
+    acc[curr] = curr;
+    return acc;
+  },
+  {},
+);
 
-en.translation.common.deck_options = deckOptions.reduce((acc, curr) => {
-  acc[curr] = curr;
-  return acc;
-}, {});
+en.translation.common.deck_options = deckOptions.reduce<Record<string, string>>(
+  (acc, curr) => {
+    acc[curr] = curr;
+    return acc;
+  },
+  {},
+);
 
 await writeLocale("en", en);
 

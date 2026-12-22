@@ -26,7 +26,7 @@ function syncLocales(primary: string) {
 }
 
 function sync(primary: JsonObject, locale: JsonObject) {
-  const newLocale = {};
+  const newLocale: JsonObject = {};
 
   for (const key in primary) {
     if (Array.isArray(primary[key])) {
@@ -89,14 +89,14 @@ function getPlurals(key: string) {
   return keys;
 }
 
-function sortJSON(obj: JsonValue) {
+function sortJSON(obj: JsonValue): JsonValue {
   if (typeof obj !== "object" || obj === null) return obj;
 
   if (Array.isArray(obj)) return obj.map(sortJSON);
 
   return Object.keys(obj)
     .sort()
-    .reduce((acc, key) => {
+    .reduce<JsonObject>((acc, key) => {
       acc[key] = sortJSON(obj[key]);
       return acc;
     }, {});

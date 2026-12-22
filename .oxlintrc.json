@@ -15,7 +15,7 @@
   },
   "options": {
     "typeAware": true,
-    "maxWarnings": 10
+    "typeCheck": true
   },
   "rules": {
     "default-param-last": "error",
