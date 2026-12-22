@@ -2,7 +2,12 @@ import { createTransport, type Transporter } from "nodemailer";
 import type { Config } from "../config.ts";
 
 export interface Mailer {
-  send(to: string, subject: string, body: string): Promise<void>;
+  send(
+    to: string,
+    subject: string,
+    body: string,
+    signal?: AbortSignal,
+  ): Promise<void>;
 }
 
 export class SMTPMailer implements Mailer {
@@ -24,7 +29,12 @@ export class SMTPMailer implements Mailer {
     this.fromName = config.FROM_NAME;
   }
 
-  async send(to: string, subject: string, body: string): Promise<void> {
+  async send(
+    to: string,
+    subject: string,
+    body: string,
+    signal?: AbortSignal,
+  ): Promise<void> {
     await this.transporter.sendMail({
       from: {
         address: this.fromEmail,
@@ -33,6 +43,7 @@ export class SMTPMailer implements Mailer {
       to,
       subject,
       text: body,
+      signal,
     });
   }
 }

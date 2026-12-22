@@ -32,7 +32,7 @@
     "dbmate": "2.39.0",
     "hono": "5.0.5",
     "kysely": "0.29.10",
-    "nodemailer": "10.2.1",
+    "nodemailer": "10.6.10",
     "pg": "8.23.1",
     "pg-boss": "12.43.0",
     "tar": "8.1.12"
@@ -42,7 +42,6 @@
     "@tsconfig/node-ts": "23.6.5",
     "@tsconfig/node26": "26.0.2",
     "@tsconfig/strictest": "2.0.9",
-    "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",
     "kysely-codegen": "0.20.0"
   }
