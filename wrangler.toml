@@ -1,6 +1,6 @@
 name = "arkham-build"
 pages_build_output_dir = "frontend/dist"
-compatibility_date = "2024-06-14"
+compatibility_date = "2026-12-17"
 dev.port = 3000
 
 [vars]

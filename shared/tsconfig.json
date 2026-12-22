@@ -1,10 +1,10 @@
 {
   "extends": ["@tsconfig/strictest/tsconfig.json"],
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2026",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022"],
+    "lib": ["ES2026"],
     "types": ["node"],
     "noEmit": true,
     "resolveJsonModule": true,
