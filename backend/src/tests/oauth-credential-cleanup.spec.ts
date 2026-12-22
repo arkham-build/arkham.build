@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { describe, expect } from "vitest";
 import type { Database } from "../db/db.ts";
 import { cleanupExpiredOAuthCredentials } from "../features/oauth/lib/credential-cleanup.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 const NOW = new Date("2026-07-30T12:00:00.000Z");
 const CUTOFF = new Date("2026-06-30T12:00:00.000Z");

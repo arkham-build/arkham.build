@@ -10,7 +10,8 @@ import { describe, expect, vi } from "vitest";
 import type { Database } from "../db/db.ts";
 import { ArkhamDbRemoteDecksSchema } from "../lib/arkhamdb/api-client/core/dtos.ts";
 import type { HonoEnv } from "../lib/hono-env.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 function getManifest(
   app: Hono<HonoEnv>,

@@ -1,47 +1,18 @@
 import assert from "node:assert";
-import type { Kysely } from "kysely";
 import { test as base } from "vitest";
 import { appFactory } from "../app.ts";
-import { type Database, getDatabase } from "../db/db.ts";
-import type { DB } from "../db/schema.types.ts";
-import { hashPassword } from "../features/auth/lib/crypto.ts";
+import type { Database } from "../db/db.ts";
 import type { EnqueueOptions, JobDispatcher } from "../jobs/dispatcher.ts";
 import type { DeliverEmailJobData } from "../jobs/job-types.ts";
 import { createSession } from "../lib/auth/sessions.ts";
 import { type Config, configFromEnv } from "../lib/config.ts";
 import { MockMailer } from "./mocks/email.ts";
-
-export const TEST_ACCOUNT = {
-  email: "test-account@example.com",
-  name: "test-account",
-  password: "SecurePassword123!",
-};
-
-export async function seedTestAccount(tx: Kysely<DB>) {
-  const account = await tx
-    .insertInto("account")
-    .values({ name: TEST_ACCOUNT.name })
-    .returning(["id"])
-    .executeTakeFirstOrThrow();
-
-  await tx
-    .insertInto("account_identity")
-    .values({
-      account_id: account.id,
-      email: TEST_ACCOUNT.email,
-      password_hash: await hashPassword(TEST_ACCOUNT.password),
-      provider: "email",
-      provider_user_id: TEST_ACCOUNT.email,
-      verified_at: new Date(),
-    })
-    .executeTakeFirstOrThrow();
-}
-
-export function getTestDatabase() {
-  const container = globalThis.postgresContainer;
-  assert(container, "PostgreSQL container not started.");
-  return getDatabase(container.getConnectionUri());
-}
+import { TEST_ACCOUNT } from "./test-account.ts";
+import {
+  getFileDatabase,
+  getFileDatabaseConfig,
+  resetFileDatabase,
+} from "./test-database.ts";
 
 async function createAuthenticatedSessionCookie(db: Database, config: Config) {
   const account = await db
@@ -81,8 +52,7 @@ class TestJobDispatcher implements JobDispatcher {
 }
 
 async function getDependencies() {
-  const container = globalThis.postgresContainer;
-  assert(container, "PostgreSQL container not started.");
+  const { server, database } = getFileDatabaseConfig();
 
   const config = configFromEnv({
     ARKHAMDB_BASE_URL: "https://arkhamdb.com",
@@ -91,11 +61,11 @@ async function getDependencies() {
     ARKHAMDB_OAUTH_REDIRECT_URI: "http://localhost:3001/auth/callback",
     FRONTEND_URL: "http://localhost:3000",
     LEGACY_API_BASE_URL: "http://localhost:8787",
-    POSTGRES_DB: container.getDatabase(),
-    POSTGRES_HOST: container.getHost(),
-    POSTGRES_PASSWORD: container.getPassword(),
-    POSTGRES_PORT: container.getPort(),
-    POSTGRES_USER: container.getUsername(),
+    POSTGRES_DB: database,
+    POSTGRES_HOST: server.host,
+    POSTGRES_PASSWORD: server.password,
+    POSTGRES_PORT: server.port,
+    POSTGRES_USER: server.user,
     FROM_EMAIL: "test@example.com",
     SESSION_SECRET: "test-session-secret-at-least-32-characters-long",
     SMTP_HOST: "localhost",
@@ -104,7 +74,7 @@ async function getDependencies() {
     SMTP_PASS: "",
   });
 
-  const db = getTestDatabase();
+  const db = getFileDatabase();
 
   const mailer = new MockMailer();
   const dispatcher = new TestJobDispatcher(mailer);
@@ -122,6 +92,6 @@ export const test = base.extend<{
     const dependencies = await getDependencies();
     await use(dependencies);
     await dependencies.db.destroy();
-    await globalThis.postgresContainer?.restoreSnapshot();
+    await resetFileDatabase();
   },
 });

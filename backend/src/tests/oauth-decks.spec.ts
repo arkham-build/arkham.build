@@ -14,7 +14,8 @@ import {
   generateOAuthRefreshToken,
   hashOAuthCredential,
 } from "../lib/oauth/crypto.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 describe("OAuth user deck routes", () => {
   test("reads account manifests, batches, and individual decks", async ({

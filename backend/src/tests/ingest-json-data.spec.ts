@@ -1,5 +1,6 @@
 import { expect } from "vitest";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 const TABOO_SET_ID = 999;
 

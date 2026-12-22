@@ -6,7 +6,8 @@ import {
   generateOAuthAccessToken,
   hashOAuthCredential,
 } from "../lib/oauth/crypto.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 const REDIRECT_URI = "https://connected-app.example/callback";
 const SCOPES = ["profile:read", "decks:read"] as const;

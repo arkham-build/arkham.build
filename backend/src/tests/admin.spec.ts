@@ -1,5 +1,6 @@
 import { describe, expect } from "vitest";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 describe("Admin routes", () => {
   describe("POST /admin/account_backup/restore", () => {

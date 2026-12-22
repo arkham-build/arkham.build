@@ -7,7 +7,8 @@ import { appFactory } from "../app.ts";
 import type { Database } from "../db/db.ts";
 import { createSession } from "../lib/auth/sessions.ts";
 import type { HonoEnv } from "../lib/hono-env.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 describe("Auth routes", () => {
   describe("OAuth start routes", () => {

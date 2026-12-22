@@ -15,7 +15,8 @@ import {
   OAUTH_ACCESS_TOKEN_EXPIRES_IN_SECONDS,
   OAUTH_REFRESH_TOKEN_LIFETIME_MS,
 } from "../features/oauth/lib/token-exchange.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 const REDIRECT_URI = "https://example.com/oauth/callback";
 const PKCE_CODE_VERIFIER = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";

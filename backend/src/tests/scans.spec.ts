@@ -2,7 +2,8 @@ import { ACCOUNT_PERMISSIONS } from "@arkham-build/shared";
 import { S3Client, S3ServiceException } from "@aws-sdk/client-s3";
 import { afterEach, describe, expect, vi } from "vitest";
 import type { Database } from "../db/db.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 const DOWNLOAD_PATH = "/v2/account/scans/01001/download";
 

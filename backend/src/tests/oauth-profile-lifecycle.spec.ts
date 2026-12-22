@@ -15,7 +15,8 @@ import {
   hashOAuthClientSecret,
   hashOAuthCredential,
 } from "../lib/oauth/crypto.ts";
-import { TEST_ACCOUNT, test } from "./test-utils.ts";
+import { TEST_ACCOUNT } from "./test-account.ts";
+import { test } from "./test-utils.ts";
 
 describe("authenticated OAuth profile lifecycle", () => {
   test("returns the minimal profile DTO", async ({ dependencies }) => {
