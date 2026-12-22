@@ -16,6 +16,7 @@
           "fr": "Französisch",
           "ko": "Koreanisch",
           "pl": "Polnisch",
+          "pt": "Portugiesisch",
           "ru": "Russisch",
           "title": "Die folgenden Personen haben zu den Übersetzungen dieser Seite beigetragen",
           "zh": "Chinesisch (vereinfacht)"
@@ -299,6 +300,7 @@
         "sideSlots_short": "Nebendeck",
         "slots": "Deck"
       },
+      "delete": "Löschen",
       "doom": "Verderben",
       "encounter_cards": "Szenariokarten",
       "encounter_cards_short": "Szenariokarten",
@@ -456,6 +458,7 @@
         "Attack": "Angriff",
         "Augury": "Weissagung",
         "Avatar": "Avatar",
+        "Bane": "Bane",
         "Basement": "Untergeschoss",
         "Bayou": "Bayou",
         "Bazaar": "Basar",
@@ -486,6 +489,7 @@
         "Circle": "Kreis",
         "City": "Stadt",
         "Civic": "Staatsdiener",
+        "Civilian": "Civilian",
         "Clairvoyant": "Hellsichtig",
         "Clothing": "Kleidung",
         "Clover Club": "Clover Club",
@@ -511,6 +515,8 @@
         "Cursed": "Verflucht",
         "Dark": "Dunkel",
         "Dark Young": "Dunkles Junges",
+        "Dawn": "Dawn",
+        "Day": "Day",
         "Deep One": "Tiefes Wesen",
         "Depths": "Tiefe",
         "Desert": "Wüste",
@@ -527,6 +533,7 @@
         "Dreamlands": "Traumlande",
         "Drifter": "Herumtreiber",
         "Dunwich": "Dunwich",
+        "Dusk": "Dusk",
         "Eidolon": "Eidolon",
         "Elder Thing": "Altes Wesen",
         "Eldritch": "Eldritch",
@@ -606,6 +613,7 @@
         "Key": "Schlüssel",
         "Kingsport": "Kingsport",
         "Kuala Lumpur": "Kuala Lumpur",
+        "Lab": "Lab",
         "Lair": "Unterschlupf",
         "Lantern Club": "Lantern Club",
         "Lead": "Spur",
@@ -637,10 +645,12 @@
         "Mountain": "Berg",
         "Mountains": "Gebirge",
         "Mutated": "Mutiert",
+        "Mutation": "Mutation",
         "Mystery": "Mysterium",
         "Nest": "Nest",
         "New Orleans": "New Orleans",
         "New York City": "New York City",
+        "Night": "Night",
         "Nightgaunt": "Dunkeldürrer",
         "Obstacle": "Hindernis",
         "Occult": "Okkult",
@@ -717,6 +727,7 @@
         "Service": "Dienstleistung",
         "Servitor": "Diener",
         "Set": "Set",
+        "Sewer": "Sewer",
         "Shantak": "Shantak",
         "Shattered": "Zerstört",
         "Ship": "Schiff",
@@ -777,12 +788,14 @@
         "Void": "Leere",
         "Walkway": "Walkway",
         "Warden": "Wärter",
+        "Warehouse": "Warehouse",
         "Wastes": "Ödlande",
         "Wayfarer": "Wanderer",
         "Weapon": "Waffe",
         "Wilderness": "Wildnis",
         "Witch": "Hexe",
         "Witch House": "Hexenhaus",
+        "Witness": "Witness",
         "Woods": "Wälder",
         "Worker": "Worker",
         "Y'ha-nthlei": "Y-ha'nthlei",
@@ -878,6 +891,7 @@
         "edit_short": "Bearbeiten",
         "export_json": "Deck als JSON exportieren",
         "export_text": "Deck als Text exportieren",
+        "move": "Verschieben",
         "unarchive": "Deck wiederherstellen",
         "upgrade": "Deck verbessern",
         "upgrade_short": "Verbessern"
@@ -939,6 +953,7 @@
       "tools": {
         "average_cost": "Durchschnitt: {{cost}}",
         "cards": "Karten",
+        "costed": "Mit Kosten: {{count}} / {{total}}",
         "count": "Anzahl",
         "factions": "Klassen",
         "factions_tooltip": "{{count}} {{faction}} {{cards}}",
@@ -948,6 +963,8 @@
           "add": "Zufällige Grundschwäche hinzufügen",
           "draft": "Zufällige Grundschwäche draften",
           "equal_probability": "Gleiche Wahrscheinlichkeit für jede Schwäche verwenden",
+          "exclude_campaign_only": "Kampagnenmodus-Schwächen ausschließen",
+          "exclude_multiplayer_only": "Multiplayer-Schwächen ausschließen",
           "ignore_deck_card_pool": "Kartenpool des Decks ignorieren",
           "replace_random_basic_weakness": "Platzhalter für zufällige Grundschwäche ersetzen",
           "require_trait": "Merkmal voraussetzen",
@@ -958,7 +975,9 @@
         "resource_cost_tooltip": "{{count}} {{cards}}, die {{cost}} kosten",
         "resource_costs": "Ressourcenkosten",
         "skill_icons": "Fertigkeitssymbole",
-        "skill_icons_tooltip": "{{count}} \"{{skill}}\" {{icons}}"
+        "skill_icons_tooltip": "{{count}} \"{{skill}}\" {{icons}}",
+        "trait_modal_title_one": "{{trait}}: {{count}} Karte",
+        "trait_modal_title_other": "{{trait}}: {{count}} Karten"
       },
       "validation": {
         "card_not_in_limited_pool": "Die folgenden Karten sind nicht Teil des Kartenpools für dieses Deck:",
@@ -982,6 +1001,19 @@
       "delete_all_confirm": "Bist du sicher, dass du alle lokalen Decks löschen möchtest?",
       "delete_all_error": "Löschen der privaten Decks fehlgeschlagen: {{error}}",
       "delete_all_loading": "Lokale Decks werden gelöscht...",
+      "folder": {
+        "color": "Farbe",
+        "color_default": "Standard",
+        "delete": "Ordner löschen",
+        "delete_confirm": "Ordner \"{{name}}\" wirklich löschen? Alle Inhalte werden in den übergeordneten Ordner verschoben.",
+        "delete_error": "Ordner konnte nicht gelöscht werden: {{error}}",
+        "edit": "Ordner bearbeiten",
+        "edit_error": "Ordner konnte nicht gespeichert werden: {{error}}",
+        "name": "Ordnername",
+        "none": "Kein Ordner",
+        "parent": "Übergeordneter Ordner",
+        "save": "Ordner speichern"
+      },
       "import": "Importieren",
       "import_arkhamdb": "ArkhamDB Deck importieren",
       "import_arkhamdb_help": "Gib die ID oder URL eines öffentlichen ArkhamDB Decks oder Deck Guides ein, um es zu importieren. Das Deck wird als <strong>separate Kopie</strong> ohne vorherige Versionen importiert.",
@@ -989,7 +1021,28 @@
       "import_json": "JSON-Dateien importieren",
       "import_loading": "Deck wird importiert...",
       "more_filters": "Mehr Filter",
+      "move": {
+        "action": "Verschieben",
+        "create": "Ordner anlegen und verschieben",
+        "error": "Decks konnten nicht verschoben werden: {{error}}",
+        "new_folder": "Neuer Ordner",
+        "title_one": "{{count}} Deck verschieben",
+        "title_other": "{{count}} Decks verschieben"
+      },
       "search_placeholder": "Decks durchsuchen...",
+      "selection": {
+        "clear": "Auswahl aufheben",
+        "count": "{{count}} ausgewählt",
+        "count_hidden": "{{count}} ausgewählt ({{hidden}} ausgeblendet)",
+        "delete_confirm_hidden_one": "Davon ist {{count}} durch Filter ausgeblendet.",
+        "delete_confirm_hidden_other": "Davon sind {{count}} durch Filter ausgeblendet.",
+        "delete_confirm_one": "{{count}} Deck wirklich löschen?",
+        "delete_confirm_other": "{{count}} Decks wirklich löschen?",
+        "delete_error": "Decks konnten nicht gelöscht werden: {{error}}",
+        "delete_loading_one": "{{count}} Deck wird gelöscht...",
+        "delete_loading_other": "{{count}} Decks werden gelöscht...",
+        "select_all": "Alle auswählen"
+      },
       "sorting": {
         "alphabetical_asc": "Alphabetisch (A -> Z)",
         "alphabetical_desc": "Alphabetisch (Z -> A)",
@@ -1023,7 +1076,8 @@
         "loading": "Versiegeltes Deck wird geladen..."
       },
       "title": "{{name}} Deck erstellen",
-      "use_starter_deck": "Offizielles Einsteigerdeck verwenden"
+      "use_starter_deck": "Offizielles Einsteigerdeck verwenden",
+      "use_ultimatum_of_chaos": "Ultimatum des Chaos verwenden"
     },
     "deck_edit": {
       "actions": {
@@ -1284,6 +1338,7 @@
         "title": "Deck-Guides"
       },
       "filters": {
+        "allowed_packs": "Ausgewählte Packs",
         "author": "Autor",
         "author_placeholder": "Namen des Autors eingeben (z.B. Valentin1331)...",
         "description_length": "Min. Länge der Deck-Guides",
@@ -1297,6 +1352,7 @@
         "required_cards": "Benötigte Karten",
         "submit": "Anwenden",
         "title": "Suchkriterien",
+        "use_collection": "Meine Sammlung verwenden",
         "xp_range": "Erforderliche EP"
       },
       "sorting": {
@@ -1414,6 +1470,9 @@
         "placeholder": "Begegnungsset auswählen...",
         "title": "Begegnungsset"
       },
+      "faction": {
+        "title": "Klasse"
+      },
       "fan_made_content": {
         "all": "Alles anzeigen",
         "fan_made": "Nur inoffizielle Inhalte",
@@ -1442,6 +1501,12 @@
       "level": {
         "no_level": "Keine Stufe",
         "title": "Stufe"
+      },
+      "limited_access": {
+        "hidden": "Versteckt: {{options}}",
+        "title": "Kartenzugang",
+        "unlimited": "Unbegrenzt",
+        "unusable": "Illegale Karten"
       },
       "ownership": {
         "owned": "In Besitz",
@@ -1532,6 +1597,7 @@
         "show_unusable_cards": "Illegale Karten anzeigen",
         "toggle_filter_menu": "Filtermenü umschalten",
         "toggle_filters": "Filter umschalten",
+        "toggle_limited_access": "Begrenzten Kartenzugang umschalten",
         "toggle_sidebar": "Sidebar umschalten"
       },
       "all_cards": "Alle Karten",
@@ -1548,6 +1614,10 @@
         "slot": "Slot",
         "subtype": "Untertyp",
         "type": "Kartentyp"
+      },
+      "empty_previews": {
+        "description": "Die Kartenvorschau ist in den Sammlungseinstellungen deaktiviert. Aktiviere sie, um diese Inhalte anzusehen.",
+        "enable": "Kartenvorschau aktivieren"
       },
       "group_by": "Gruppierung",
       "nav": {
