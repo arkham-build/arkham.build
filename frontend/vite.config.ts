@@ -1,7 +1,6 @@
 /// <reference types="vitest/config" />
 import path from "node:path";
 import react from "@vitejs/plugin-react";
-import autoprefixer from "autoprefixer";
 import { defineConfig } from "vite";
 
 // https://vitejs.dev/config/
@@ -17,7 +16,7 @@ export default defineConfig({
   },
   css: {
     postcss: {
-      plugins: [autoprefixer()],
+      plugins: [],
     },
   },
   plugins: [

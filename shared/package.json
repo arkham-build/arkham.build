@@ -16,6 +16,6 @@
     "test": "vitest run --pass-with-no-tests"
   },
   "devDependencies": {
-    "@tsconfig/strictest": "2.0.8"
+    "@tsconfig/strictest": "2.0.9"
   }
 }
