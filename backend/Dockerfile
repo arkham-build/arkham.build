@@ -1,5 +1,5 @@
 # Migrations
-FROM amacneil/dbmate:2 AS dbmate
+FROM amacneil/dbmate:2.39.0 AS dbmate
 
 # Base image
 FROM node:26.15.1-alpine AS base

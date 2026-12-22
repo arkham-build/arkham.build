@@ -229,7 +229,6 @@ type ContentProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
   asChild?: boolean;
   children: ReactNode;
   className?: string;
-  forceMount?: true;
   ref?: Ref<HTMLDivElement>;
   value: string;
 };
@@ -243,38 +242,32 @@ export function TabsContent({
   asChild,
   children,
   className,
-  forceMount,
   ref,
   value,
   ...rest
 }: ContentProps) {
   const context = useTabsContext("TabsContent");
   const selected = value === context.value;
-  const mounted = selected || forceMount === true;
   const contentProps = {
     ...rest,
     "aria-labelledby": makeTriggerId(context.baseId, value),
-    className: cx(
-      css["content"],
-      className,
-      forceMount != null && css["mounted"],
-    ),
+    className,
     "data-orientation": "horizontal",
     "data-state": selected ? "active" : "inactive",
-    hidden: !mounted,
+    hidden: !selected,
     id: makeContentId(context.baseId, value),
     role: "tabpanel",
     tabIndex: -1,
   } satisfies ContentElementProps;
 
   if (asChild) {
-    if (!mounted) return null;
+    if (!selected) return null;
     return renderAsChild(children, contentProps);
   }
 
   return (
     <div {...contentProps} ref={ref}>
-      {mounted && children}
+      {selected && children}
     </div>
   );
 }

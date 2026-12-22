@@ -30,7 +30,7 @@
     "update-snapshots:docker": "docker run -it --rm --ipc=host -v .:/work/ -v /work/node_modules -v /work/backend/node_modules -v /work/frontend/node_modules -v /work/shared/node_modules mcr.microsoft.com/playwright:v1.66.1 /bin/bash -c 'cd /work && npm ci && PW_TEST_HTML_REPORT_OPEN=never npx playwright test --config test/e2e/playwright.config.ts --update-snapshots'"
   },
   "dependencies": {
-    "marked": "18.1.1",
+    "marked": "18.4.4",
     "zod": "4.6.7"
   },
   "devDependencies": {

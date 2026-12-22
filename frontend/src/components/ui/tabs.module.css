@@ -85,12 +85,4 @@
       z-index: 1;
     }
   }
-
-  .content.mounted {
-    display: none;
-
-    &[data-state="active"] {
-      display: block;
-    }
-  }
 }

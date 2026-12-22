@@ -26,16 +26,16 @@
   "dependencies": {
     "@aws-sdk/client-s3": "3.1156.0",
     "@aws-sdk/s3-request-presigner": "3.1156.0",
-    "@fast-csv/parse": "5.0.8",
-    "@hono/node-server": "2.1.6",
+    "@fast-csv/parse": "6.2.3",
+    "@hono/node-server": "2.1.13",
     "async-mutex": "0.5.0",
-    "dbmate": "2.37.0",
-    "hono": "4.13.16",
-    "kysely": "0.29.7",
+    "dbmate": "2.39.0",
+    "hono": "5.0.5",
+    "kysely": "0.29.10",
     "nodemailer": "10.2.1",
     "pg": "8.23.1",
-    "pg-boss": "12.38.0",
-    "tar": "8.1.2"
+    "pg-boss": "12.43.0",
+    "tar": "8.1.12"
   },
   "devDependencies": {
     "@testcontainers/postgresql": "12.2.3",

@@ -409,13 +409,12 @@ function OAuthErrorToastTask() {
     window.history.replaceState(window.history.state, "", nextUrl);
 
     const translationKey = `auth.oauth_errors.${oauthError}`;
+    const messageKey: string = i18n.exists(translationKey)
+      ? translationKey
+      : "auth.oauth_errors.oauth_failed";
 
     toast.show({
-      children: t(
-        i18n.exists(translationKey)
-          ? translationKey
-          : "auth.oauth_errors.oauth_failed",
-      ),
+      children: t(messageKey),
       variant: "error",
     });
   }, [i18n, t, toast]);
