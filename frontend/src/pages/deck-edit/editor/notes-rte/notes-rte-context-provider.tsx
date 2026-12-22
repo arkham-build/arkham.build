@@ -32,6 +32,7 @@ export function NotesRichTextEditorContextProvider({
       textarea.focus();
     }
 
+    // oxlint-disable-next-line typescript/no-deprecated -- only API that keeps the native undo stack.
     document.execCommand("insertText", false, text);
 
     textarea.dispatchEvent(

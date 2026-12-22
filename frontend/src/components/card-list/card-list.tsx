@@ -34,6 +34,12 @@ export function CardList(props: CardListImplementationProps) {
   const showAltHead = listDisplay.viewMode === "card-text";
 
   const [currentTop, setCurrentTop] = useState<number>(-1);
+  const [prevSearch, setPrevSearch] = useState(search);
+
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setCurrentTop(-1);
+  }
   const [scrollParent, setScrollParent] = useState<HTMLElement | undefined>();
 
   const paddedScroller = useMedia("screen and (min-width: 45rem)");
@@ -125,7 +131,6 @@ export function CardList(props: CardListImplementationProps) {
   };
 
   useEffect(() => {
-    setCurrentTop(-1);
     activeGroup.current = undefined;
     activeRange.current = undefined;
     virtuosoRef.current?.scrollToIndex(0);

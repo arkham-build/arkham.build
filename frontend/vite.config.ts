@@ -23,7 +23,7 @@ export default defineConfig({
     react({
       compiler: {
         target: "19",
-        logDiagnostics: true,
+        reportDiagnostics: true,
       },
     }),
   ],

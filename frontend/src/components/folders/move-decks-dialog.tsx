@@ -64,7 +64,7 @@ function MoveDecksModal(props: Props) {
   const moveDecksToNewFolder = useStore((state) => state.moveDecksToNewFolder);
   const setDecksFolder = useStore((state) => state.setDecksFolder);
 
-  const onSubmit = async (evt: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (evt: React.SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
     if (target === undefined) return;
 

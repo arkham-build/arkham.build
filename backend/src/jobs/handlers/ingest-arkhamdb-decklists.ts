@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { type Card, countExperience } from "@arkham-build/shared";
-import { parse } from "@fast-csv/parse";
+import { parse, parseFile, type Row } from "@fast-csv/parse";
 import type { Insertable, Transaction } from "kysely";
 import { connectionString, type Database, getDatabase } from "../../db/db.ts";
 import type { ArkhamdbDecklist, DB } from "../../db/schema.types.ts";
@@ -328,49 +328,38 @@ async function downloadCsvFile(
   return tempFilePath;
 }
 
-function streamCsvAndInsert<T, U>(
+async function streamCsvAndInsert<T extends Row, U>(
   filePath: string,
   transform: (row: T) => U,
   tx: Transaction<DB>,
   tableName: string,
   batchSize: number,
 ): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const batch: U[] = [];
+  let batch: U[] = [];
 
-    createReadStream(filePath)
-      .pipe(parse({ headers: true }))
-      .on("data", async (row: T) => {
-        const transformed = transform(row);
-        batch.push(transformed);
+  for await (const row of parseFile<T, T>(filePath, { headers: true })) {
+    batch.push(transform(row));
 
-        if (batch.length >= batchSize) {
-          try {
-            await tx
-              .insertInto(tableName as keyof DB)
-              .values(batch.splice(0, batchSize))
-              .execute();
-          } catch (error) {
-            reject(error);
-            return;
-          }
-        }
-      })
-      .on("end", async () => {
-        try {
-          if (batch.length > 0) {
-            await tx
-              .insertInto(tableName as keyof DB)
-              .values(batch)
-              .execute();
-          }
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
-      })
-      .on("error", reject);
-  });
+    if (batch.length >= batchSize) {
+      await insertBatch(tx, tableName, batch);
+      batch = [];
+    }
+  }
+
+  if (batch.length > 0) {
+    await insertBatch(tx, tableName, batch);
+  }
+}
+
+async function insertBatch<U>(
+  tx: Transaction<DB>,
+  tableName: string,
+  batch: U[],
+) {
+  await tx
+    .insertInto(tableName as keyof DB)
+    .values(batch)
+    .execute();
 }
 
 function loadCsvIntoMemory<T>(filePath: string): Promise<T[]> {

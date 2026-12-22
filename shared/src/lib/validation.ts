@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export function maxUtf8Bytes(maxBytes: number) {
   return z.string().refine((value) => utf8ByteLength(value) <= maxBytes, {
-    message: `String must contain at most ${maxBytes} UTF-8 bytes`,
+    error: `String must contain at most ${maxBytes} UTF-8 bytes`,
   });
 }
 

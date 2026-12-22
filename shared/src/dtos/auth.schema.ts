@@ -57,7 +57,7 @@ export const UpdateCredentialsRequestSchema = z
     newPassword: z.string().min(8).max(PASSWORD_MAX_LENGTH).nullish(),
   })
   .refine((value) => value.newEmail != null || value.newPassword != null, {
-    message: "At least one credential change is required",
+    error: "At least one credential change is required",
   });
 
 export type UpdateCredentialsRequest = z.infer<

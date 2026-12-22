@@ -309,7 +309,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     const deletedIds: Deck["id"][] = [];
     let shouldSyncFolders = false;
-    let error: unknown;
+    let error: Error | undefined;
 
     for (const deck of decks) {
       if (getCurrentAccountId(get()) !== accountId) break;
@@ -324,7 +324,8 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
           true,
         );
       } catch (err) {
-        error = err;
+        error =
+          err instanceof Error ? err : new Error(String(err), { cause: err });
         break;
       }
 

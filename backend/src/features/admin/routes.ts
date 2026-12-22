@@ -170,7 +170,7 @@ const CreateAccountModerationActionRequestSchema = z
       (value.endsAt == null && value.endReason == null) ||
       (value.endsAt != null && value.endReason != null),
     {
-      message: "endsAt and endReason must be provided together",
+      error: "endsAt and endReason must be provided together",
     },
   );
 

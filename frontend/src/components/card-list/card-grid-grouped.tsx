@@ -29,6 +29,12 @@ export function CardGridGrouped(
 
   const [scrollParent, setScrollParent] = useState<HTMLElement | undefined>();
   const [currentTop, setCurrentTop] = useState<number>(-1);
+  const [prevSearch, setPrevSearch] = useState(search);
+
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setCurrentTop(-1);
+  }
 
   const onScrollChange = useEffectEvent(() => {
     setCurrentTop(-1);
@@ -84,7 +90,6 @@ export function CardGridGrouped(
   };
 
   useEffect(() => {
-    setCurrentTop(-1);
     activeGroup.current = undefined;
     virtuosoRef.current?.scrollToIndex(0);
   }, [search]);

@@ -52,7 +52,7 @@ function EditFolderModal(props: Props) {
     if (skipDepth == null) parentOptions.push(item);
   }
 
-  const onSubmit = async (evt: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (evt: React.SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
 
     const formData = new FormData(evt.currentTarget);

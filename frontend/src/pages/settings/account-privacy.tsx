@@ -25,7 +25,7 @@ export function AccountPrivacy() {
   const canSubmit =
     confirmation === username && !deleteAccountMutation.isPending;
 
-  const onSubmit = async (evt: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (evt: React.SubmitEvent<HTMLFormElement>) => {
     evt.preventDefault();
 
     const toastId = toast.show({
