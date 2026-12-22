@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { RechartsThemeProvider } from "recharts";
 import { toChartableData } from "@/store/lib/deck-charts";
 import type { ResolvedDeck } from "@/store/lib/types";
 import { Plane } from "../ui/plane";
 import type { ChartSelection } from "./chart-cards";
 import { ChartCardsModal } from "./chart-cards-modal";
+import { chartTheme } from "./chart-theme";
 import { CostCurveChart } from "./cost-curve-chart";
 import css from "./deck-tools.module.css";
 import { FactionsChart } from "./factions-chart";
@@ -15,7 +17,7 @@ export default function ChartContainer(props: { deck: ResolvedDeck }) {
   const [selection, setSelection] = useState<ChartSelection | null>(null);
 
   return (
-    <>
+    <RechartsThemeProvider value={chartTheme}>
       <Plane className={css["charts-wrap"]}>
         <SkillIconsChart
           data={toChartableData(deck.stats.charts.skillIcons)}
@@ -41,6 +43,6 @@ export default function ChartContainer(props: { deck: ResolvedDeck }) {
         selection={selection}
         onClose={() => setSelection(null)}
       />
-    </>
+    </RechartsThemeProvider>
   );
 }

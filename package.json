@@ -11,9 +11,6 @@
     "frontend",
     "shared"
   ],
-  "overrides": {
-    "@reduxjs/toolkit": "2.10.1"
-  },
   "scripts": {
     "dev:functions": "wrangler pages dev",
     "dev:oauth-client": "npm --prefix oauth-test-client run dev",

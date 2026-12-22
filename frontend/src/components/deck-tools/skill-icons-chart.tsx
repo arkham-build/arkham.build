@@ -13,7 +13,7 @@ import {
 import type { ChartableData } from "@/store/lib/deck-charts";
 import { SkillIconFancy } from "../icons/skill-icon-fancy";
 import type { ChartSelection } from "./chart-cards";
-import { chartTheme } from "./chart-theme";
+import { CHART_HEIGHT, chartColors } from "./chart-theme";
 import { ChartTooltip } from "./chart-tooltip";
 import css from "./deck-tools.module.css";
 
@@ -48,21 +48,16 @@ export function SkillIconsChart({ data, onSelect }: Props) {
           }
         }}
         width="100%"
-        height={chartTheme.height}
+        height={CHART_HEIGHT}
         cx="50%"
         cy="50%"
         outerRadius="90%"
         responsive
       >
-        <PolarGrid
-          stroke={chartTheme.colors.grid}
-          strokeDasharray={chartTheme.gridDasharray}
-        />
+        <PolarGrid />
         <PolarAngleAxis<SkillPoint, SkillIcon>
           dataKey="x"
           tick={<SkillIconTick />}
-          stroke={chartTheme.colors.axis}
-          strokeWidth={chartTheme.strokeWidth.axis}
         />
         <PolarRadiusAxis<SkillPoint, number>
           tick={false}
@@ -71,18 +66,16 @@ export function SkillIconsChart({ data, onSelect }: Props) {
         />
         <Radar<SkillPoint, number>
           dataKey="y"
-          stroke={chartTheme.colors.primary}
-          strokeWidth={chartTheme.strokeWidth.line}
-          fill={chartTheme.colors.primary}
+          stroke={chartColors.primary}
+          strokeWidth={2}
+          fill={chartColors.primary}
           fillOpacity={0.15}
-          dot={{
-            r: chartTheme.scatter.r,
-            fill: chartTheme.scatter.fill,
-          }}
+          dot={{ r: 2, fill: chartColors.primary }}
           isAnimationActive={false}
         />
         <Tooltip
           isAnimationActive={false}
+          cursor={false}
           content={
             <ChartTooltip<SkillPoint> formatter={(d) => formatTooltip(t, d)} />
           }

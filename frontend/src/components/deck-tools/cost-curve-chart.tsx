@@ -1,19 +1,11 @@
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import type { MouseHandlerDataParam } from "recharts";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 import type { ChartableData } from "@/store/lib/deck-charts";
 import { range } from "@/utils/range";
 import type { ChartSelection } from "./chart-cards";
-import { axisLabelStyle, axisTickStyle, chartTheme } from "./chart-theme";
+import { axisTick, CHART_HEIGHT, chartColors } from "./chart-theme";
 import { ChartTooltip } from "./chart-tooltip";
 import css from "./deck-tools.module.css";
 
@@ -57,75 +49,61 @@ export function CostCurveChart({ costs, data, total, onSelect }: Props) {
           </span>
         </div>
       ) : null}
-      <ResponsiveContainer width="100%" height={chartTheme.height}>
-        <BarChart<CostPoint>
-          data={normalizedData}
-          className={css["interactive-chart"]}
-          onClick={({
-            activeTooltipIndex,
-            isTooltipActive,
-          }: MouseHandlerDataParam) => {
-            if (!isTooltipActive || activeTooltipIndex == null) return;
-            const point = normalizedData[Number(activeTooltipIndex)];
-            if (point) {
-              onSelect?.({
-                type: "cost",
-                value: point.x,
-                title: formatTooltip(t, point),
-              });
-            }
+      <BarChart<CostPoint>
+        data={normalizedData}
+        width="100%"
+        height={CHART_HEIGHT}
+        responsive
+        className={css["interactive-chart"]}
+        onClick={({
+          activeTooltipIndex,
+          isTooltipActive,
+        }: MouseHandlerDataParam) => {
+          if (!isTooltipActive || activeTooltipIndex == null) return;
+          const point = normalizedData[Number(activeTooltipIndex)];
+          if (point) {
+            onSelect?.({
+              type: "cost",
+              value: point.x,
+              title: formatTooltip(t, point),
+            });
+          }
+        }}
+        margin={{ left: 5, bottom: 5, right: 5, top: 5 }}
+      >
+        <CartesianGrid vertical={false} />
+        <XAxis<CostPoint, number>
+          dataKey="x"
+          height="auto"
+          tickFormatter={formatDomainTickLabels}
+          tick={axisTick}
+          label={{
+            value: t("deck.tools.resource_cost"),
+            position: "insideBottom",
           }}
-          margin={{ left: 5, bottom: 5, right: 5, top: 5 }}
-        >
-          <CartesianGrid
-            stroke={chartTheme.colors.grid}
-            strokeDasharray={chartTheme.gridDasharray}
-            strokeWidth={chartTheme.strokeWidth.grid}
-            vertical={false}
-          />
-          <XAxis<CostPoint, number>
-            dataKey="x"
-            height="auto"
-            tickFormatter={formatDomainTickLabels}
-            stroke={chartTheme.colors.axis}
-            strokeWidth={chartTheme.strokeWidth.axis}
-            tick={axisTickStyle}
-            label={{
-              value: t("deck.tools.resource_cost"),
-              position: "insideBottom",
-              style: axisLabelStyle,
-            }}
-          />
-          <YAxis<CostPoint, number>
-            allowDecimals={false}
-            stroke={chartTheme.colors.axis}
-            strokeWidth={chartTheme.strokeWidth.axis}
-            tick={axisTickStyle}
-            label={{
-              value: t("deck.tools.cards"),
-              angle: -90,
-              position: "insideLeft",
-              style: axisLabelStyle,
-            }}
-          />
-          <Tooltip
-            content={
-              <ChartTooltip<CostPoint> formatter={(d) => formatTooltip(t, d)} />
-            }
-            isAnimationActive={false}
-            cursor={{
-              fill: chartTheme.colors.cursorFill,
-              opacity: chartTheme.cursorOpacity,
-            }}
-          />
-          <Bar<CostPoint, number>
-            dataKey="y"
-            fill={chartTheme.colors.primary}
-            activeBar={{ fill: chartTheme.colors.primaryHover }}
-            isAnimationActive={false}
-          />
-        </BarChart>
-      </ResponsiveContainer>
+        />
+        <YAxis<CostPoint, number>
+          allowDecimals={false}
+          tick={axisTick}
+          label={{
+            value: t("deck.tools.cards"),
+            angle: -90,
+            position: "insideLeft",
+          }}
+        />
+        <Tooltip
+          content={
+            <ChartTooltip<CostPoint> formatter={(d) => formatTooltip(t, d)} />
+          }
+          isAnimationActive={false}
+        />
+        <Bar<CostPoint, number>
+          dataKey="y"
+          fill={chartColors.primary}
+          activeBar={{ fill: chartColors.primaryHover }}
+          isAnimationActive={false}
+        />
+      </BarChart>
     </div>
   );
 }

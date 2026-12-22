@@ -5,7 +5,7 @@ import type { PieSectorShapeProps } from "recharts";
 import { Pie, PieChart, Sector, Tooltip } from "recharts";
 import type { ChartableData } from "@/store/lib/deck-charts";
 import type { ChartSelection } from "./chart-cards";
-import { chartTheme } from "./chart-theme";
+import { CHART_HEIGHT, chartColors } from "./chart-theme";
 import { ChartTooltip } from "./chart-tooltip";
 import css from "./deck-tools.module.css";
 
@@ -24,11 +24,7 @@ export function FactionsChart({ data, onSelect }: Props) {
   return (
     <div className={css["chart-container"]}>
       <h4 className={css["chart-title"]}>{t("deck.tools.factions")}</h4>
-      <PieChart<FactionPoint>
-        width="100%"
-        height={chartTheme.height}
-        responsive
-      >
+      <PieChart<FactionPoint> width="100%" height={CHART_HEIGHT} responsive>
         <Pie<FactionPoint, FactionName | number>
           data={normalizedData}
           className={css["interactive-chart"]}
@@ -47,8 +43,8 @@ export function FactionsChart({ data, onSelect }: Props) {
           cx="50%"
           cy="50%"
           outerRadius="90%"
-          stroke={chartTheme.colors.pieStroke}
-          strokeWidth={chartTheme.strokeWidth.pie}
+          stroke={chartColors.pieStroke}
+          strokeWidth={3}
           label={renderFactionLabel}
           labelLine={false}
           isAnimationActive={false}
