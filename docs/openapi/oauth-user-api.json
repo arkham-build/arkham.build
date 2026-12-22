@@ -1191,7 +1191,6 @@
   "components": {
     "schemas": {
       "OAuthAuthorizationCodeTokenRequest": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "grant_type": {
@@ -1241,7 +1240,6 @@
         "additionalProperties": false
       },
       "OAuthAuthorizationQuery": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "response_type": {
@@ -1282,7 +1280,6 @@
         "additionalProperties": false
       },
       "OAuthDeck": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "date_creation": {
@@ -1474,7 +1471,6 @@
         "description": "Full external deck representation."
       },
       "OAuthDeckBatchRequest": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "arkhamdbSyncToken": {
@@ -1494,40 +1490,7 @@
             "maxItems": 250,
             "type": "array",
             "items": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string",
-                      "const": "account"
-                    },
-                    "id": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 255
-                    }
-                  },
-                  "required": ["source", "id"],
-                  "additionalProperties": false
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string",
-                      "const": "arkhamdb"
-                    },
-                    "id": {
-                      "type": "integer",
-                      "exclusiveMinimum": 0,
-                      "maximum": 9007199254740991
-                    }
-                  },
-                  "required": ["source", "id"],
-                  "additionalProperties": false
-                }
-              ]
+              "$ref": "#/components/schemas/OAuthDeckTarget"
             },
             "description": "At most 250 source-and-ID targets"
           }
@@ -1536,201 +1499,12 @@
         "additionalProperties": false
       },
       "OAuthDeckBatchResponse": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "decks": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "date_creation": {
-                  "type": "string"
-                },
-                "date_update": {
-                  "type": "string"
-                },
-                "description_md": {
-                  "type": "string"
-                },
-                "exile_string": {
-                  "type": ["string", "null"]
-                },
-                "ignoreDeckLimitSlots": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "propertyNames": {
-                        "type": "string"
-                      },
-                      "additionalProperties": {
-                        "type": "number"
-                      }
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "id": {
-                  "anyOf": [
-                    {
-                      "type": "number"
-                    },
-                    {
-                      "type": "string",
-                      "maxLength": 255
-                    }
-                  ]
-                },
-                "investigator_code": {
-                  "type": "string"
-                },
-                "investigator_name": {
-                  "type": ["string", "null"]
-                },
-                "meta": {
-                  "type": "string"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "next_deck": {
-                  "anyOf": [
-                    {
-                      "anyOf": [
-                        {
-                          "type": "number"
-                        },
-                        {
-                          "type": "string",
-                          "maxLength": 255
-                        }
-                      ]
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "previous_deck": {
-                  "anyOf": [
-                    {
-                      "anyOf": [
-                        {
-                          "type": "number"
-                        },
-                        {
-                          "type": "string",
-                          "maxLength": 255
-                        }
-                      ]
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "problem": {
-                  "anyOf": [
-                    {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "enum": [
-                            "too_few_cards",
-                            "too_many_cards",
-                            "too_many_copies",
-                            "invalid_cards",
-                            "deck_options_limit",
-                            "investigator"
-                          ]
-                        },
-                        {
-                          "type": "string",
-                          "maxLength": 255
-                        }
-                      ]
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "sideSlots": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "propertyNames": {
-                        "type": "string"
-                      },
-                      "additionalProperties": {
-                        "type": "number"
-                      }
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "slots": {
-                  "type": "object",
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "additionalProperties": {
-                    "type": "number"
-                  }
-                },
-                "source": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "enum": ["local", "account", "shared", "arkhamdb"]
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "taboo_id": {
-                  "type": ["number", "null"]
-                },
-                "tags": {
-                  "type": "string"
-                },
-                "user_id": {
-                  "type": ["number", "null"]
-                },
-                "version": {
-                  "type": "string",
-                  "maxLength": 8,
-                  "pattern": "^\\d+\\.\\d+$"
-                },
-                "xp_adjustment": {
-                  "type": ["number", "null"]
-                },
-                "xp_spent": {
-                  "type": ["number", "null"]
-                },
-                "xp": {
-                  "type": ["number", "null"]
-                }
-              },
-              "required": [
-                "date_creation",
-                "date_update",
-                "description_md",
-                "id",
-                "investigator_code",
-                "meta",
-                "name",
-                "slots",
-                "tags",
-                "version"
-              ],
-              "additionalProperties": false,
-              "description": "Full external deck representation."
+              "$ref": "#/components/schemas/OAuthDeck"
             }
           }
         },
@@ -1738,7 +1512,6 @@
         "additionalProperties": false
       },
       "OAuthDeckDeleteQuery": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "all": {
@@ -1750,7 +1523,6 @@
         "additionalProperties": false
       },
       "OAuthDeckWrite": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "description_md": {
@@ -1866,7 +1638,6 @@
         "description": "Mutable deck content. Additional properties, including server-owned fields, are ignored."
       },
       "OAuthDeckManifestItem": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "oneOf": [
           {
             "type": "object",
@@ -1915,19 +1686,15 @@
         ]
       },
       "OAuthDeckManifestQuery": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "source": {
-            "type": "string",
-            "enum": ["account", "arkhamdb"],
-            "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies."
+            "$ref": "#/components/schemas/OAuthDeckSource"
           }
         },
         "additionalProperties": false
       },
       "OAuthDeckManifestResponse": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "version": {
@@ -1977,52 +1744,7 @@
           "decks": {
             "type": "array",
             "items": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string",
-                      "const": "account"
-                    },
-                    "id": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 255
-                    },
-                    "updatedAt": {
-                      "type": "string"
-                    },
-                    "version": {
-                      "type": "string"
-                    }
-                  },
-                  "required": ["source", "id", "updatedAt", "version"],
-                  "additionalProperties": false
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "source": {
-                      "type": "string",
-                      "const": "arkhamdb"
-                    },
-                    "id": {
-                      "type": "integer",
-                      "exclusiveMinimum": 0,
-                      "maximum": 9007199254740991
-                    },
-                    "updatedAt": {
-                      "type": "string"
-                    },
-                    "version": {
-                      "type": "string"
-                    }
-                  },
-                  "required": ["source", "id", "updatedAt", "version"],
-                  "additionalProperties": false
-                }
-              ]
+              "$ref": "#/components/schemas/OAuthDeckManifestItem"
             }
           }
         },
@@ -2030,19 +1752,16 @@
         "additionalProperties": false
       },
       "OAuthDeckRouteId": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "string",
         "description": "Provider-specific deck ID encoded as a path segment: an account string ID or an ArkhamDB positive integer.",
         "examples": ["a148f775-4eeb-4c13-9340-60f6b8527512", "12345"]
       },
       "OAuthDeckSource": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "string",
         "enum": ["account", "arkhamdb"],
         "description": "Deck provider. Account IDs are strings; ArkhamDB IDs are positive integers in JSON request bodies."
       },
       "OAuthDeckTarget": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "oneOf": [
           {
             "type": "object",
@@ -2079,7 +1798,6 @@
         ]
       },
       "OAuthError": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "error": {
@@ -2102,7 +1820,6 @@
         "additionalProperties": false
       },
       "OAuthProfileResponse": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "id": {
@@ -2119,7 +1836,6 @@
         "additionalProperties": false
       },
       "OAuthRefreshTokenRequest": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "grant_type": {
@@ -2154,7 +1870,6 @@
         "additionalProperties": false
       },
       "OAuthRevocationRequest": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "client_id": {
@@ -2187,12 +1902,10 @@
         "additionalProperties": false
       },
       "OAuthScope": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "string",
         "enum": ["profile:read", "decks:read", "decks:write", "decks:delete"]
       },
       "OAuthTokenResponse": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "token_type": {
@@ -2227,7 +1940,6 @@
         "additionalProperties": false
       },
       "OAuthUserError": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "error": {

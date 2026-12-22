@@ -1,5 +1,5 @@
 import { OAuthScopeSchema } from "@arkham-build/shared";
-import { z, type ZodType } from "zod";
+import { z } from "zod";
 import {
   OAuthAuthorizationCodeTokenRequestSchema,
   OAuthAuthorizationQuerySchema,
@@ -28,6 +28,32 @@ const JSON_CONTENT_TYPE = "application/json";
 const FORM_CONTENT_TYPE = "application/x-www-form-urlencoded";
 const INTEGRATION_GUIDE_URL =
   "https://github.com/arkham-build/arkham.build/blob/main/docs/oauth-integration.md";
+
+const componentSchemas = {
+  OAuthAuthorizationCodeTokenRequest: OAuthAuthorizationCodeTokenRequestSchema,
+  OAuthAuthorizationQuery: OAuthAuthorizationQuerySchema,
+  OAuthDeck: OAuthDeckSchema,
+  OAuthDeckBatchRequest: OAuthDeckBatchRequestSchema,
+  OAuthDeckBatchResponse: OAuthDeckBatchResponseSchema,
+  OAuthDeckDeleteQuery: OAuthDeckDeleteQuerySchema,
+  OAuthDeckWrite: OAuthDeckWriteSchema,
+  OAuthDeckManifestItem: OAuthDeckManifestItemSchema,
+  OAuthDeckManifestQuery: OAuthDeckManifestQuerySchema,
+  OAuthDeckManifestResponse: OAuthDeckManifestResponseSchema,
+  OAuthDeckRouteId: OAuthDeckRouteIdSchema,
+  OAuthDeckSource: OAuthDeckSourceSchema,
+  OAuthDeckTarget: OAuthDeckTargetSchema,
+  OAuthError: OAuthErrorResponseSchema,
+  OAuthProfileResponse: OAuthProfileResponseSchema,
+  OAuthRefreshTokenRequest: OAuthRefreshTokenRequestSchema,
+  OAuthRevocationRequest: OAuthRevocationRequestSchema,
+  OAuthScope: OAuthScopeSchema,
+  OAuthTokenResponse: OAuthTokenResponseSchema,
+  OAuthUserError: OAuthUserErrorSchema,
+};
+
+type ComponentSchemas = typeof componentSchemas;
+type ComponentName = keyof ComponentSchemas;
 
 function createOAuthUserOpenApiDocument() {
   return {
@@ -170,8 +196,8 @@ function createOAuthUserOpenApiDocument() {
           security: oauthSecurity("decks:read"),
           parameters: [
             queryParameter(
+              "OAuthDeckManifestQuery",
               "source",
-              "#/components/schemas/OAuthDeckManifestQuery/properties/source",
               "Optionally include only one provider",
             ),
           ],
@@ -281,8 +307,8 @@ function createOAuthUserOpenApiDocument() {
           parameters: [
             ...deckTargetParameters(),
             queryParameter(
+              "OAuthDeckDeleteQuery",
               "all",
-              "#/components/schemas/OAuthDeckDeleteQuery/properties/all",
               "Delete the selected deck's previous history chain",
             ),
           ],
@@ -331,33 +357,7 @@ function createOAuthUserOpenApiDocument() {
       },
     },
     components: {
-      schemas: {
-        OAuthAuthorizationCodeTokenRequest: jsonSchema(
-          OAuthAuthorizationCodeTokenRequestSchema,
-        ),
-        OAuthAuthorizationQuery: jsonSchema(OAuthAuthorizationQuerySchema),
-        OAuthDeck: jsonSchema(OAuthDeckSchema),
-        OAuthDeckBatchRequest: jsonSchema(OAuthDeckBatchRequestSchema),
-        OAuthDeckBatchResponse: jsonSchema(OAuthDeckBatchResponseSchema),
-        OAuthDeckDeleteQuery: jsonSchema(OAuthDeckDeleteQuerySchema),
-        OAuthDeckWrite: {
-          ...jsonSchema(OAuthDeckWriteSchema),
-          additionalProperties: true,
-        },
-        OAuthDeckManifestItem: jsonSchema(OAuthDeckManifestItemSchema),
-        OAuthDeckManifestQuery: jsonSchema(OAuthDeckManifestQuerySchema),
-        OAuthDeckManifestResponse: jsonSchema(OAuthDeckManifestResponseSchema),
-        OAuthDeckRouteId: jsonSchema(OAuthDeckRouteIdSchema),
-        OAuthDeckSource: jsonSchema(OAuthDeckSourceSchema),
-        OAuthDeckTarget: jsonSchema(OAuthDeckTargetSchema),
-        OAuthError: jsonSchema(OAuthErrorResponseSchema),
-        OAuthProfileResponse: jsonSchema(OAuthProfileResponseSchema),
-        OAuthRefreshTokenRequest: jsonSchema(OAuthRefreshTokenRequestSchema),
-        OAuthRevocationRequest: jsonSchema(OAuthRevocationRequestSchema),
-        OAuthScope: jsonSchema(OAuthScopeSchema),
-        OAuthTokenResponse: jsonSchema(OAuthTokenResponseSchema),
-        OAuthUserError: jsonSchema(OAuthUserErrorSchema),
-      },
+      schemas: componentJsonSchemas(),
       securitySchemes: {
         OAuthBearer: {
           type: "oauth2",
@@ -517,7 +517,11 @@ function deckIdParameter() {
   );
 }
 
-function pathParameter(name: string, schemaName: string, description: string) {
+function pathParameter(
+  name: string,
+  schemaName: ComponentName,
+  description: string,
+) {
   return {
     name,
     in: "path",
@@ -527,13 +531,19 @@ function pathParameter(name: string, schemaName: string, description: string) {
   } as const;
 }
 
-function queryParameter(name: string, schemaPath: string, description: string) {
+function queryParameter<Name extends ComponentName>(
+  schemaName: Name,
+  property: keyof z.input<ComponentSchemas[Name]> & string,
+  description: string,
+) {
   return {
-    name,
+    name: property,
     in: "query",
     required: false,
     description,
-    schema: { $ref: schemaPath },
+    schema: {
+      $ref: `${schemaReference(schemaName).$ref}/properties/${property}`,
+    },
   } as const;
 }
 
@@ -541,7 +551,7 @@ function oauthSecurity(scope: string) {
   return [{ OAuthBearer: [scope] }];
 }
 
-function jsonRequestBody(schemaName: string) {
+function jsonRequestBody(schemaName: ComponentName) {
   return {
     required: true,
     content: {
@@ -552,7 +562,7 @@ function jsonRequestBody(schemaName: string) {
   };
 }
 
-function formRequestBody(schemaName: string) {
+function formRequestBody(schemaName: ComponentName) {
   return {
     required: true,
     content: {
@@ -571,7 +581,7 @@ function emptyResponse(
 }
 
 function jsonResponse(
-  schemaName: string,
+  schemaName: ComponentName,
   description: string,
   headers?: ReturnType<typeof noStoreHeaders>,
 ) {
@@ -627,10 +637,29 @@ function noStoreHeaders() {
   } as const;
 }
 
-function schemaReference(schemaName: string) {
+function schemaReference(schemaName: ComponentName) {
   return { $ref: `#/components/schemas/${schemaName}` } as const;
 }
 
-function jsonSchema(schema: ZodType) {
-  return z.toJSONSchema(schema);
+function componentJsonSchemas() {
+  const registry = z.registry<{ id: ComponentName }>();
+  for (const [id, schema] of Object.entries(componentSchemas)) {
+    registry.add(schema, { id: id as ComponentName });
+  }
+
+  const { schemas } = z.toJSONSchema(registry, {
+    uri: (id) => schemaReference(id as ComponentName).$ref,
+    override: ({ zodSchema, jsonSchema }) => {
+      if (zodSchema === OAuthDeckWriteSchema) {
+        jsonSchema.additionalProperties = true;
+      }
+    },
+  });
+
+  return Object.fromEntries(
+    Object.entries(schemas).map(([id, { $id, $schema, ...schema }]) => [
+      id,
+      schema,
+    ]),
+  );
 }

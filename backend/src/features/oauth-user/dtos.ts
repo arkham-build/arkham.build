@@ -98,7 +98,10 @@ const OAuthArkhamDbSyncTokenSchema = z.uuid().nullable().meta({
 
 export const OAuthDeckManifestResponseSchema = z
   .object({
-    version: z.string(),
+    version: z.string().meta({
+      description:
+        "Content hash of the current manifest entries, not a monotonic revision. Clear any cached value after local writes, or compare decks directly.",
+    }),
     arkhamdbSyncToken: OAuthArkhamDbSyncTokenSchema,
     providers: z
       .object({
