@@ -299,6 +299,7 @@
         "sideSlots_short": "副卡组",
         "slots": "卡组"
       },
+      "delete": "删除",
       "doom": "毁灭",
       "encounter_cards": "战役卡牌",
       "encounter_cards_short": "战役卡",
@@ -889,6 +890,7 @@
         "edit_short": "编辑",
         "export_json": "导出JSON",
         "export_text": "导出文本",
+        "move": "移动到文件夹",
         "unarchive": "取消归档卡组",
         "upgrade": "升级卡组",
         "upgrade_short": "升级"
@@ -918,7 +920,7 @@
         "Secondary Class": "副职阶",
         "Versatile": "多才多艺"
       },
-      "limited_slots": "受构筑限制的卡牌",
+      "limited_slots": "有构筑限额",
       "stats": {
         "deck_size": "卡组大小",
         "ignored_one": "{{count}}张不计入卡组容量。",
@@ -1000,6 +1002,19 @@
       "delete_all_confirm": "确定要删除收藏中的所有本地卡组吗？",
       "delete_all_error": "删除本地卡组失败：{{error}}",
       "delete_all_loading": "正在删除本地卡组...",
+      "folder": {
+        "color": "颜色",
+        "color_default": "默认",
+        "delete": "删除文件夹",
+        "delete_confirm": "删除文件夹“{{name}}”？其中的卡组和子文件夹将上移一级。",
+        "delete_error": "删除文件夹失败：{{error}}",
+        "edit": "编辑文件夹",
+        "edit_error": "更新文件夹失败：{{error}}",
+        "name": "文件夹名称",
+        "none": "无文件夹",
+        "parent": "上级文件夹",
+        "save": "保存文件夹"
+      },
       "import": "导入",
       "import_arkhamdb": "从ArkhamDB导入",
       "import_arkhamdb_help": "输入公开的ArkhamDB卡组ID、卡组网址或卡组指南网址。卡组将被<strong>复制</strong>过来，但不会导入卡组历史记录和升级状态。若需同步ArkhamDB卡组与本应用，请<settings_link>关联你的ArkhamDB账户</settings_link>。",
@@ -1007,7 +1022,28 @@
       "import_json": "从JSON文件导入",
       "import_loading": "正在导入卡组...",
       "more_filters": "更多筛选条件",
+      "move": {
+        "action": "移动",
+        "create": "创建文件夹并移动",
+        "error": "移动卡组失败：{{error}}",
+        "new_folder": "新建文件夹",
+        "title_one": "移动 {{count}} 个卡组",
+        "title_other": "移动 {{count}} 个卡组"
+      },
       "search_placeholder": "搜索卡组...",
+      "selection": {
+        "clear": "清除选择",
+        "count": "已选择 {{count}} 个",
+        "count_hidden": "已选择 {{count}} 个（{{hidden}} 个已隐藏）",
+        "delete_confirm_hidden_one": "其中 {{count}} 个被当前筛选条件隐藏。",
+        "delete_confirm_hidden_other": "其中 {{count}} 个被当前筛选条件隐藏。",
+        "delete_confirm_one": "确定要删除 {{count}} 个卡组吗？",
+        "delete_confirm_other": "确定要删除 {{count}} 个卡组吗？",
+        "delete_error": "删除卡组失败：{{error}}",
+        "delete_loading_one": "正在删除 {{count}} 个卡组...",
+        "delete_loading_other": "正在删除 {{count}} 个卡组...",
+        "select_all": "全选"
+      },
       "sorting": {
         "alphabetical_asc": "按字母顺序 (A -> Z)",
         "alphabetical_desc": "按字母顺序 (Z -> A)",
@@ -1435,6 +1471,9 @@
         "placeholder": "选择遭遇组...",
         "title": "遭遇组"
       },
+      "faction": {
+        "title": "职阶"
+      },
       "fan_made_content": {
         "all": "显示全部",
         "fan_made": "仅限玩家自制内容",
@@ -1463,6 +1502,12 @@
       "level": {
         "no_level": "无等级",
         "title": "等级"
+      },
+      "limited_access": {
+        "hidden": "已隐藏：{{options}}",
+        "title": "卡牌限制",
+        "unlimited": "无构筑限额",
+        "unusable": "不可用卡牌"
       },
       "ownership": {
         "owned": "已拥有",
@@ -1553,6 +1598,7 @@
         "show_unusable_cards": "显示不可用卡牌",
         "toggle_filter_menu": "切换筛选菜单",
         "toggle_filters": "切换筛选器",
+        "toggle_limited_access": "切换卡牌限制",
         "toggle_sidebar": "切换侧边栏"
       },
       "all_cards": "所有卡牌",
