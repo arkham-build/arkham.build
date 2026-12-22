@@ -1,15 +1,21 @@
 {
+  "excludePattern": "pgboss.*",
   "overrides": {
     "columns": {
       "cycle.translations": "{ locale: string; name: string }[]",
       "pack.translations": "{ locale: string; name: string }[]",
       "encounter_set.translations": "{ locale: string; name: string }[]",
+      "faction.translations": "{ locale: string; name: string }[]",
+      "subtype.translations": "{ locale: string; name: string }[]",
+      "type.translations": "{ locale: string; name: string }[]",
       "campaign.translations": "{ locale: string; name?: string; campaign_guide_url?: string }[]",
       "scenario.translations": "{ locale: string; name?: string; rules_insert_url?: string; campaign_guide_location?: number | null }[]",
       "grimoire_entry.translations": "{ locale: string; title?: string; text?: string }[]",
       "grimoire_section.translations": "{ locale: string; title?: string; text?: string }[]",
       "card.translations": "{ locale: string; [key: string]: string }[]",
       "pack.reprint_packs": "string[] | null",
+      "deck.slots": "Record<string, number>",
+      "deck.side_slots": "Record<string, number> | null",
       "arkhamdb_decklist.slots": "Record<string, number>",
       "arkhamdb_decklist.side_slots": "Record<string, number> | null",
       "arkhamdb_decklist.ignore_deck_limit_slots": "Record<string, number> | null"
