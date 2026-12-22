@@ -48,7 +48,6 @@
     "zustand": "5.0.16"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261023.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",

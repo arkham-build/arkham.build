@@ -49,7 +49,8 @@ const OPEN_GRAPH_USER_AGENTS = [
   /ZoomBot/i,
 ];
 
-export function isOpenGraphUserAgent(userAgent: string) {
+export function isOpenGraphUserAgent(userAgent: string | null) {
+  if (userAgent == null) return false;
   return OPEN_GRAPH_USER_AGENTS.some((regex) => regex.test(userAgent));
 }
 

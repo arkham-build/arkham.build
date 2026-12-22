@@ -15,6 +15,7 @@
     "@reduxjs/toolkit": "2.10.1"
   },
   "scripts": {
+    "check:functions": "tsc -p functions",
     "dev:functions": "wrangler pages dev",
     "dev:oauth-client": "npm --prefix oauth-test-client run dev",
     "fmt": "oxlint --fix . && oxfmt --write .",
@@ -34,6 +35,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261023.1",
     "@playwright/test": "1.60.0",
     "@types/node": "24.19.5",
     "@typescript/native": "npm:typescript@7.0.2",
