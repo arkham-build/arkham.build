@@ -3,7 +3,7 @@
   "main": "src/main.ts",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "check": "tsc --noEmit",

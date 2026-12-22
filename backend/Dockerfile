@@ -2,7 +2,7 @@
 FROM amacneil/dbmate:2 AS dbmate
 
 # Base image
-FROM node:24-alpine AS base
+FROM node:26.15.1-alpine AS base
 
 COPY --from=dbmate /usr/local/bin/dbmate /usr/local/bin/dbmate
 
