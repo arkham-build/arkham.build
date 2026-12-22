@@ -1,5 +1,6 @@
 import { DeckSchema } from "@arkham-build/shared";
 import { type Context, Hono } from "hono";
+import { proxy } from "hono/proxy";
 import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
 import {
@@ -7,7 +8,6 @@ import {
   fetchDeckHistory,
 } from "../../lib/arkhamdb/api-client/api-public.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
-import { proxyLegacyApiRequest } from "../../lib/legacy-api-proxy.ts";
 import {
   resolveLocalPublicDeck,
   resolveLocalPublicDeckHistory,
@@ -35,7 +35,7 @@ routes.get("/share/:id", async (c) => {
   );
   if (deck) return c.json(deck);
 
-  return proxyLegacyApiRequest(c);
+  return proxy(legacyApiUrl(c), { raw: c.req.raw, redirect: "manual" });
 });
 
 routes.get("/share_history/:id", async (c) => {
@@ -77,14 +77,16 @@ routes.get("/arkhamdb/:type/:id", async (c) => {
   return c.json(data);
 });
 
-async function fetchLegacyShareHistory(c: Context<HonoEnv>) {
+function legacyApiUrl(c: Context<HonoEnv>) {
   const incomingUrl = new URL(c.req.url);
-  const upstreamUrl = new URL(
+  return new URL(
     `${incomingUrl.pathname}${incomingUrl.search}`,
     c.get("config").LEGACY_API_BASE_URL,
   );
+}
 
-  const response = await fetch(upstreamUrl, {
+async function fetchLegacyShareHistory(c: Context<HonoEnv>) {
+  const response = await fetch(legacyApiUrl(c), {
     headers: c.req.raw.headers,
     method: c.req.method,
     redirect: "manual",
