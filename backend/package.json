@@ -40,7 +40,7 @@
   "devDependencies": {
     "@testcontainers/postgresql": "12.2.3",
     "@tsconfig/node-ts": "23.6.5",
-    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/node26": "26.0.2",
     "@tsconfig/strictest": "2.0.9",
     "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",
