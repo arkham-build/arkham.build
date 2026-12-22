@@ -1,10 +1,7 @@
 import path from "node:path";
 import { loadEnvFile } from "node:process";
-import {
-  defineConfig,
-  devices,
-  type PlaywrightTestConfig,
-} from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
+import { ciRetries } from "../shared/retries.ts";
 
 const rootDir = path.resolve(import.meta.dirname, "../..");
 
@@ -17,25 +14,27 @@ try {
  * See https://playwright.dev/docs/test-configuration.
  */
 
-const config: PlaywrightTestConfig = {
+export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  /* Retry crashes and timeouts on CI only */
+  retries: ciRetries,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: process.env.CI
+    ? [["failures"], ["html", { open: "never", onlyFailures: true }]]
+    : "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: process.env.E2E_BASE_URL || "http://localhost:3000",
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "on-first-retry",
+    /* Keep the trace of failed tests. See https://playwright.dev/docs/trace-viewer */
+    trace: "retain-on-failure",
 
     // launchOptions: {
     //   slowMo: 300,
@@ -53,35 +52,22 @@ const config: PlaywrightTestConfig = {
       },
     },
 
-    // {
-    //   name: "firefox",
-    //   use: { ...devices["Desktop Firefox"] },
-    // },
-
-    // {
-    //   name: "webkit",
-    //   use: { ...devices["Desktop Safari"] },
-    // },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+    {
+      name: "firefox",
+      default: false,
+      use: {
+        ...devices["Desktop Firefox"],
+        locale: "en-GB",
+      },
+    },
+    {
+      name: "webkit",
+      default: false,
+      use: {
+        ...devices["Desktop Safari"],
+        locale: "en-GB",
+      },
+    },
   ],
 
   /* Run your local dev server before starting the tests */
@@ -92,25 +78,4 @@ const config: PlaywrightTestConfig = {
         url: "http://localhost:3000",
         reuseExistingServer: !process.env.CI,
       },
-};
-
-if (process.env.ALL_BROWSERS) {
-  config.projects?.push(
-    {
-      name: "firefox",
-      use: {
-        ...devices["Desktop Firefox"],
-        locale: "en-GB",
-      },
-    },
-    {
-      name: "webkit",
-      use: {
-        ...devices["Desktop Safari"],
-        locale: "en-GB",
-      },
-    },
-  );
-}
-
-export default defineConfig(config);
+});

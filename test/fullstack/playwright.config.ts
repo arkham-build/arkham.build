@@ -1,5 +1,6 @@
 import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+import { ciRetries } from "../shared/retries.ts";
 import { applyFullstackEnv, createStackEnv, frontendUrl } from "./lib/env.ts";
 
 applyFullstackEnv();
@@ -12,13 +13,13 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  retries: ciRetries,
   workers: process.env.CI ? 2 : undefined,
   grep,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "html",
   use: {
     baseURL: frontendUrl,
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
   projects: [
     {

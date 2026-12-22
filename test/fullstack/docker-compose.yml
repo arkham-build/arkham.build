@@ -70,7 +70,7 @@ services:
       retries: 60
 
   runner:
-    image: mcr.microsoft.com/playwright:v1.60.0
+    image: mcr.microsoft.com/playwright:v1.66.1
     depends_on:
       arkhamdb:
         condition: service_healthy

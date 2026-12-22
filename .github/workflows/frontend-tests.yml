@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.60.0
+      image: mcr.microsoft.com/playwright:v1.66.1
     env:
       VITE_PAGE_NAME: ${{ vars.VITE_PAGE_NAME }}
       VITE_ARKHAMDB_BASE_URL: ${{ vars.VITE_ARKHAMDB_BASE_URL }}
