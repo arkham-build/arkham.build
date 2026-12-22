@@ -60,6 +60,12 @@ export const DecklistConfigSchema = z.object({
 });
 export type DecklistConfig = z.infer<typeof DecklistConfigSchema>;
 
+export const DeckSortSchema = z.object({
+  criteria: z.enum(["date_updated", "date_created", "alphabetical", "xp"]),
+  order: z.enum(["asc", "desc"]),
+});
+export type DeckSort = z.infer<typeof DeckSortSchema>;
+
 export const STORAGE_PROVIDERS = ["local", "account", "arkhamdb"] as const;
 export const StorageProviderSchema = z
   .enum(["local", "account", "shared", "arkhamdb"])
@@ -79,6 +85,10 @@ export const SettingsSchema = z.object({
   cardSize: z.enum(["sm", "standard"]),
   cardSkillIconsDisplay: z.enum(["simple", "as_printed"]),
   collection: CollectionSchema,
+  deckCollectionSort: DeckSortSchema.default({
+    criteria: "date_updated",
+    order: "desc",
+  }),
   defaultEnvironment: z.enum(["current", "legacy"]),
   defaultStorageProvider: StorageProviderSchema,
   devModeEnabled: z.boolean(),

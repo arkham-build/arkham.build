@@ -322,6 +322,8 @@ export {
   COLLECTION_KEY_LIMIT,
   type Collection,
   CollectionSchema,
+  type DeckSort,
+  DeckSortSchema,
   type DecklistConfig,
   DecklistConfigSchema,
   type ListConfig,

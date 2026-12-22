@@ -1,4 +1,4 @@
-import type { StorageProvider } from "@arkham-build/shared";
+import type { DeckSort, StorageProvider } from "@arkham-build/shared";
 import { FACTION_ORDER, type FactionName } from "@arkham-build/shared";
 import { createSelector } from "reselect";
 import { displayAttribute } from "@/utils/card-utils";
@@ -19,7 +19,6 @@ import type {
   DeckPropertyName,
   DeckValidity,
   RangeMinMax,
-  SortOrder,
 } from "../slices/deck-collection.types";
 import type { MultiselectFilter } from "../slices/lists.types";
 import { selectDeckFolderLookup, selectLocalDeckSummaries } from "./decks";
@@ -356,7 +355,10 @@ const selectDecksFiltered = createSelector(
   },
 );
 
-const selectDecksSorting = (state: StoreState) => state.deckCollection.sort;
+type SortOrder = DeckSort["order"];
+
+const selectDecksSorting = (state: StoreState) =>
+  state.settings.deckCollectionSort;
 
 function genericSort(a: string | number, b: string | number, order: SortOrder) {
   const mod = order === "desc" ? -1 : 1;

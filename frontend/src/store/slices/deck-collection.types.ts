@@ -21,8 +21,6 @@ type DeckFiltersValue<P extends DeckFiltersKey> = DeckFiltersType[P];
 
 type CollapsibleFilter = Exclude<DeckFiltersKey, "faction" | "search">;
 
-export type SortOrder = "asc" | "desc";
-
 type DeckSelection = {
   anchor: string | undefined;
   deckIds: Record<string, true>;
@@ -33,15 +31,6 @@ export type DeckCollectionState = {
   filters: DeckFiltersType;
   open: Record<CollapsibleFilter, boolean>;
   selection: DeckSelection;
-  sort: {
-    order: SortOrder;
-    criteria: SortCriteria;
-  };
-};
-
-export type DeckSortPayload = {
-  order: SortOrder;
-  criteria: SortCriteria;
 };
 
 export type DeckCollectionSlice = {
@@ -55,7 +44,6 @@ export type DeckCollectionSlice = {
   resetDeckFilter(filter: DeckFiltersKey): void;
   setAllDecksSelected(selected: boolean): void;
   setDeckFilterOpen(filter: CollapsibleFilter, status: boolean): void;
-  setDeckSort(payload: Partial<DeckSortPayload>): void;
   setEntrySelected(
     entryKey: string,
     selected: boolean,
@@ -65,9 +53,3 @@ export type DeckCollectionSlice = {
 };
 
 export type DeckPropertyName = "parallel";
-
-export type SortCriteria =
-  | "date_updated"
-  | "date_created"
-  | "alphabetical"
-  | "xp";

@@ -33,10 +33,6 @@ function getInitialUIState(): DeckCollectionState {
       xpCost: false,
     },
     selection: { anchor: undefined, deckIds: {} },
-    sort: {
-      criteria: "date_updated",
-      order: "desc",
-    },
   };
 }
 
@@ -66,18 +62,6 @@ export const createDeckCollectionSlice: StateCreator<
       deckCollection: {
         ...state.deckCollection,
         open: { ...state.deckCollection.open, [filter]: value },
-      },
-    }));
-  },
-
-  setDeckSort(payload) {
-    set((state) => ({
-      deckCollection: {
-        ...state.deckCollection,
-        sort: {
-          ...state.deckCollection.sort,
-          ...payload,
-        },
       },
     }));
   },

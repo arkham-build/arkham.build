@@ -115,6 +115,7 @@ export function getInitialSettings(): Settings {
     cardSize: "standard",
     cardShowThumbnail: true,
     collection: {},
+    deckCollectionSort: { criteria: "date_updated", order: "desc" },
     flags: {},
     fontSize: 100,
     hideWeaknessesByDefault: false,

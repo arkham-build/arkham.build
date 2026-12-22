@@ -1,6 +1,6 @@
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { importDeck } from "../../shared/actions";
+import { importDeck, importDeckFromFile } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {
@@ -61,6 +61,20 @@ test.describe("deck collection", () => {
     ]);
 
     await expect(page.getByTestId("collection-deck")).toHaveCount(3);
+  });
+
+  test("persist deck sorting", async ({ page }) => {
+    await importDeckFromFile(page, "extra_slots.json");
+
+    const sortingOptions = page.getByTestId("deck-sorting-options");
+
+    await sortingOptions.selectOption("alphabetical|asc");
+    await expect(sortingOptions).toHaveValue("alphabetical|asc");
+
+    await page.reload();
+
+    await expect(page.getByTestId("collection-deck")).toHaveCount(2);
+    await expect(sortingOptions).toHaveValue("alphabetical|asc");
   });
 
   test("delete all local decks", async ({ page }) => {

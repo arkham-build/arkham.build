@@ -1,11 +1,8 @@
+import type { DeckSort } from "@arkham-build/shared";
 import { ArrowDownNarrowWideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSaveSettingsMutation } from "@/queries/mutations/settings";
 import { useStore } from "@/store";
-import type {
-  DeckSortPayload,
-  SortCriteria,
-  SortOrder,
-} from "@/store/slices/deck-collection.types";
 import { Select } from "../ui/select";
 import css from "./deck-sorting-options.module.css";
 
@@ -18,12 +15,12 @@ export function DeckSortingOptions(props: Props) {
   const { filteredCount, totalCount } = props;
   const { t } = useTranslation();
 
-  const setSort = useStore((state) => state.setDeckSort);
-  const sort = useStore((state) => state.deckCollection.sort);
+  const settings = useStore((state) => state.settings);
+  const saveSettingsMutation = useSaveSettingsMutation();
 
   const sortingOptions: {
     label: string;
-    sorting: DeckSortPayload;
+    sorting: DeckSort;
   }[] = [
     {
       label: t("deck_collection.sorting.date_updated"),
@@ -52,13 +49,18 @@ export function DeckSortingOptions(props: Props) {
   ];
 
   const handleValueChange = (evt: React.ChangeEvent<HTMLSelectElement>) => {
-    const [criteria, order] = evt.target.value.split("|");
-    if (criteria && order) {
-      setSort({
-        criteria: criteria as SortCriteria,
-        order: order as SortOrder,
-      });
-    }
+    const option = sortingOptions.find(
+      ({ sorting }) => formatDeckSortOption(sorting) === evt.target.value,
+    );
+
+    if (!option) return;
+
+    saveSettingsMutation
+      .mutateAsync({
+        settings: { ...settings, deckCollectionSort: option.sorting },
+        opts: { keepListState: true },
+      })
+      .catch(console.error);
   };
 
   const diff = totalCount - filteredCount;
@@ -80,7 +82,7 @@ export function DeckSortingOptions(props: Props) {
           name="sorting-options"
           onChange={handleValueChange}
           required
-          value={formatDeckSortOption(sort)}
+          value={formatDeckSortOption(settings.deckCollectionSort)}
           options={sortingOptions.map((option) => {
             return {
               value: formatDeckSortOption(option.sorting),
@@ -93,6 +95,6 @@ export function DeckSortingOptions(props: Props) {
   );
 }
 
-function formatDeckSortOption(option: DeckSortPayload) {
+function formatDeckSortOption(option: DeckSort) {
   return `${option.criteria}|${option.order}`;
 }
