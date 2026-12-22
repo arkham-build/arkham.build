@@ -21,6 +21,8 @@
   bottom: 1.5rem;
   left: 50%;
   translate: -50% 0;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -45,6 +47,10 @@
   border-right: 1px solid var(--palette-2);
   font-size: var(--text-sm);
   white-space: nowrap;
+}
+
+.actions-clear {
+  flex-shrink: 0;
 }
 
 @keyframes actions-enter {

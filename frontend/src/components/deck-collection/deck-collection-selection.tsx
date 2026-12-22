@@ -110,6 +110,7 @@ export function DeckSelectionActions() {
               })}
           <Button
             aria-label={t("deck_collection.selection.clear")}
+            className={css["actions-clear"]}
             data-testid="collection-selection-actions-clear"
             disabled={deleting}
             iconOnly
