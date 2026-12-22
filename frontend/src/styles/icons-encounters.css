@@ -1,3 +1,6 @@
+.encounters-potd:before {
+  content: "\eac1";
+}
 .encounters-dimensional_madness:before {
   content: "\eabe";
 }
