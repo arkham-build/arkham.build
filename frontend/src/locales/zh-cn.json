@@ -247,6 +247,7 @@
       "cycle_one": "循环",
       "cycle_other": "循环",
       "deck_options": {
+        "A deck cannot include more than one reward card with the permanent keyword.": "你的卡组中不能包含超过一张带有永久关键字的奖励卡。",
         "Atleast constraint violated.": "违反了约束条件",
         "Blessed": "祝福",
         "Blessed and Cursed": "祝福和诅咒",
