@@ -38,6 +38,16 @@ interface FieldDefinition {
   type: FieldType;
 }
 
+// Labels repeat across thousands of cards. Scope them to the interpreter's
+// lookup context and include the language since i18next changes it in place.
+const cachedLabel = weakMapMemoize(
+  (ctx: FieldLookupContext, _language: string, key: string) => ctx.i18n.t(key),
+);
+
+function fieldLabel(ctx: FieldLookupContext, key: string) {
+  return cachedLabel(ctx, ctx.i18n.language, key);
+}
+
 // Only the investigator and lookup tables determine these rules, not the
 // candidate card. Weak keys let old metadata and taboo tables be collected.
 const getInvestigatorAccessFilter = weakMapMemoize(
@@ -192,7 +202,7 @@ const fieldDefinitions: FieldDefinition[] = [
   {
     aliases: ["cls", "class"],
     legacyAlias: "f",
-    lookup: backResolver((card, { i18n }) => {
+    lookup: backResolver((card, ctx) => {
       const factions: string[] = [];
 
       [card.faction_code, card.faction2_code, card.faction3_code].forEach(
@@ -200,8 +210,8 @@ const fieldDefinitions: FieldDefinition[] = [
           if (faction_code) {
             factions.push(faction_code);
 
-            if (i18n.language !== "en") {
-              factions.push(i18n.t(`common.factions.${faction_code}`));
+            if (ctx.i18n.language !== "en") {
+              factions.push(fieldLabel(ctx, `common.factions.${faction_code}`));
             }
           }
         },
@@ -476,17 +486,17 @@ const fieldDefinitions: FieldDefinition[] = [
   {
     aliases: ["sl"],
     legacyAlias: "z",
-    lookup: backResolver((card, { i18n }) => {
+    lookup: backResolver((card, ctx) => {
       const value = card.real_slot;
       if (value == null) return null;
 
       const slots = splitMultiValue(value);
 
-      if (i18n.language === "en") return slots;
+      if (ctx.i18n.language === "en") return slots;
 
       return [
         ...slots,
-        ...slots.map((s) => i18n.t(`common.slot.${s.toLowerCase()}`)),
+        ...slots.map((s) => fieldLabel(ctx, `common.slot.${s.toLowerCase()}`)),
       ];
     }),
     name: "slot",
@@ -515,10 +525,13 @@ const fieldDefinitions: FieldDefinition[] = [
   {
     aliases: ["st"],
     legacyAlias: "b",
-    lookup: backResolver((card, { i18n }) => {
+    lookup: backResolver((card, ctx) => {
       if (!card.subtype_code) return null;
-      if (i18n.language === "en") return card.subtype_code;
-      return [card.subtype_code, i18n.t(`common.subtype.${card.subtype_code}`)];
+      if (ctx.i18n.language === "en") return card.subtype_code;
+      return [
+        card.subtype_code,
+        fieldLabel(ctx, `common.subtype.${card.subtype_code}`),
+      ];
     }),
     name: "subtype",
     type: "string",
@@ -571,17 +584,17 @@ const fieldDefinitions: FieldDefinition[] = [
   {
     aliases: ["tr"],
     legacyAlias: "k",
-    lookup: backResolver((card, { i18n }) => {
+    lookup: backResolver((card, ctx) => {
       const value = displayAttribute(card, "traits");
       if (value == null) return null;
 
       const traits = splitMultiValue(value);
-      if (i18n.language === "en") return traits;
+      if (ctx.i18n.language === "en") return traits;
 
       return [
         ...traits,
         ...splitMultiValue(card.real_traits),
-        ...traits.map((trait) => i18n.t(`common.traits.${trait}`)),
+        ...traits.map((trait) => fieldLabel(ctx, `common.traits.${trait}`)),
       ];
     }),
     name: "trait",
@@ -590,9 +603,9 @@ const fieldDefinitions: FieldDefinition[] = [
   {
     aliases: ["ty"],
     legacyAlias: "t",
-    lookup: backResolver((card, { i18n }) => {
-      if (i18n.language === "en") return card.type_code;
-      return [card.type_code, i18n.t(`common.type.${card.type_code}`)];
+    lookup: backResolver((card, ctx) => {
+      if (ctx.i18n.language === "en") return card.type_code;
+      return [card.type_code, fieldLabel(ctx, `common.type.${card.type_code}`)];
     }),
     name: "type",
     type: "string",
