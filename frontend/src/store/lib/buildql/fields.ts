@@ -1,4 +1,5 @@
 import { type Card, countExperience } from "@arkham-build/shared";
+import { weakMapMemoize } from "reselect";
 import {
   mergeCardTagNames,
   resolveCardTagCardCode,
@@ -20,6 +21,7 @@ import {
   cardLimit,
 } from "@/utils/card-utils";
 import { displayPackName } from "@/utils/formatting";
+import type { LookupTables } from "../lookup-tables.types";
 import { lookupTaboo } from "../taboo-inheritance";
 import type {
   FieldDescriptor,
@@ -35,6 +37,28 @@ interface FieldDefinition {
   name: string;
   type: FieldType;
 }
+
+// Only the investigator and lookup tables determine these rules, not the
+// candidate card. Weak keys let old metadata and taboo tables be collected.
+const getInvestigatorAccessFilter = weakMapMemoize(
+  (investigator: Card, lookupTables: LookupTables) => {
+    const access = filterInvestigatorAccess(
+      investigator,
+      undefined,
+      lookupTables,
+      {
+        customizable: { properties: "all", level: "all" },
+      },
+    );
+    if (!access) return undefined;
+
+    const weakness = filterInvestigatorWeaknessAccess(
+      investigator,
+      lookupTables,
+    );
+    return (card: Card) => access(card) || weakness(card);
+  },
+);
 
 const fieldDefinitions: FieldDefinition[] = [
   {
@@ -298,30 +322,13 @@ const fieldDefinitions: FieldDefinition[] = [
       if (investigator?.type_code !== "investigator") return false;
       if (card.code === investigator.code) return fieldValue;
 
-      const accessFilter = filterInvestigatorAccess(
+      const accessFilter = getInvestigatorAccessFilter(
         investigator,
-        undefined,
         ctx.lookupTables,
-        {
-          customizable: {
-            properties: "all",
-            level: "all",
-          },
-        },
       );
-
       if (!accessFilter) return false;
 
-      const weaknessFilter = filterInvestigatorWeaknessAccess(
-        investigator,
-        ctx.lookupTables,
-      );
-
-      if (accessFilter(card) || weaknessFilter(card)) {
-        return fieldValue;
-      }
-
-      return null;
+      return accessFilter(card) ? fieldValue : null;
     },
     name: "investigator_access",
     type: "string",
