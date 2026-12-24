@@ -870,7 +870,7 @@
       },
       "vengeance": "Venganza",
       "victory": "Victoria",
-      "xp": "PX"
+      "xp": "XP"
     },
     "connect": {
       "error": "Error al conectar con {{provider}}: {{error}}",
@@ -1056,8 +1056,8 @@
       "search_placeholder": "Buscar mazos...",
       "selection": {
         "clear": "Limpiar selección",
-        "count": "{{count}} seleccionados",
-        "count_hidden": "{{count}} seleccionados ({{hidden}} ocultos)",
+        "count": "Seleccionados: {{count}}",
+        "count_hidden": "Seleccionados: {{count}} (ocultos: {{hidden}})",
         "delete_confirm_hidden_many": "{{count}} de ellos están ocultos por los filtros actuales.",
         "delete_confirm_hidden_one": "{{count}} de ellos está oculto por los filtros actuales.",
         "delete_confirm_hidden_other": "{{count}} de ellos están ocultos por los filtros actuales.",
@@ -1299,7 +1299,7 @@
     },
     "deck_view": {
       "actions": {
-        "check_card": "Marcar {{card}} como parte de la colección",
+        "check_card": "Marcar {{card}} como recogida",
         "display_as_list": "Mostrar como lista",
         "display_as_scans": "Mostrar como escaneos",
         "import": "Importar mazo",
@@ -1677,7 +1677,7 @@
         "export": "Exportar",
         "jump_to": "Ir a...",
         "list_settings": "Ajustes de lista",
-        "max_columns": "Máx. de imágenes por columna",
+        "max_columns": "Máx. de imágenes por fila",
         "sort": "Ordenar",
         "sort_default": "Por defecto del usuario",
         "taboo_filter_override": "Anulado por el filtro «Lista de Tabúes»"
