@@ -1,5 +1,5 @@
 import type { Card, Deck, DecklistConfig, Id } from "@arkham-build/shared";
-import { createSelector } from "reselect";
+import { createSelector, weakMapMemoize } from "reselect";
 import { resolveDeck, resolveDeckSummary } from "@/store/lib/resolve-deck";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { time, timeEnd } from "@/utils/time";
@@ -97,13 +97,21 @@ export function selectIsDeckArchived(state: StoreState, deckId: Id) {
   return false;
 }
 
-export const selectLocalDeckSummaries = createSelector(
-  (state: StoreState) => state.data.decks,
-  (state: StoreState) => state.data.history,
+const selectDeckSummaryResolver = createSelector(
   selectMetadata,
   selectLookupTables,
   selectLocaleSortingCollator,
-  (decks, history, metadata, lookupTables, collator) => {
+  (metadata, lookupTables, collator) =>
+    weakMapMemoize((deck: Deck) =>
+      resolveDeckSummary({ metadata, lookupTables }, collator, deck),
+    ),
+);
+
+export const selectLocalDeckSummaries = createSelector(
+  (state: StoreState) => state.data.decks,
+  (state: StoreState) => state.data.history,
+  selectDeckSummaryResolver,
+  (decks, history, resolveSummary) => {
     time("select_local_deck_summaries");
 
     const summaries = Object.keys(history).reduce<DeckSummary[]>((acc, id) => {
@@ -111,9 +119,7 @@ export const selectLocalDeckSummaries = createSelector(
 
       try {
         if (deck) {
-          acc.push(
-            resolveDeckSummary({ metadata, lookupTables }, collator, deck),
-          );
+          acc.push(resolveSummary(deck));
         } else {
           console.warn(`Could not find deck ${id} in local storage.`);
         }
