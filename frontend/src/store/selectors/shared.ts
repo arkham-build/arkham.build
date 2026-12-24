@@ -76,12 +76,16 @@ export const selectSearchTextCache = createSelector(
   () => new SearchTextCache(),
 );
 
+const selectResolvedTabooSetId = createSelector(
+  (state: StoreState) => state.settings,
+  selectMetadata,
+  selectSettingsTabooId,
+);
+
 export const selectLookupTables = createSelector(
   selectMetadata,
-  (state: StoreState) => state.settings,
-  (metadata, settings) => {
-    return createLookupTables(metadata, settings);
-  },
+  selectResolvedTabooSetId,
+  createLookupTables,
 );
 
 export const selectIsInitialized = (state: StoreState) => {
@@ -164,10 +168,11 @@ export const selectBackCard = createSelector(
 );
 
 export const selectLocaleSortingCollator = createSelector(
-  (state: StoreState) => state.settings,
-  (settings) => {
-    return new Intl.Collator(settings.locale, {
-      ignorePunctuation: settings.sortIgnorePunctuation,
+  (state: StoreState) => state.settings.locale,
+  (state: StoreState) => state.settings.sortIgnorePunctuation,
+  (locale, ignorePunctuation) => {
+    return new Intl.Collator(locale, {
+      ignorePunctuation,
       sensitivity: "base",
       usage: "sort",
     });

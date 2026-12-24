@@ -1,8 +1,4 @@
-import {
-  type Card,
-  countExperience,
-  type Settings,
-} from "@arkham-build/shared";
+import { type Card, countExperience } from "@arkham-build/shared";
 import { applyTaboo } from "@/store/lib/card-edits";
 import { cardLimit, cardUses, splitMultiValue } from "@/utils/card-utils";
 import {
@@ -12,7 +8,6 @@ import {
   REGEX_SUCCEED_BY,
 } from "@/utils/constants";
 import { time, timeEnd } from "@/utils/time";
-import { selectSettingsTabooId } from "../selectors/shared";
 import type { Metadata } from "../slices/metadata.types";
 import { filterPlayerCards } from "./filtering";
 import type { LookupTable, LookupTables } from "./lookup-tables.types";
@@ -55,17 +50,17 @@ function getInitialLookupTables(): LookupTables {
   };
 }
 
-export function createLookupTables(metadata: Metadata, settings: Settings) {
+export function createLookupTables(
+  metadata: Metadata,
+  tabooSetId: number | undefined,
+) {
   time("refresh_lookup_tables");
   const lookupTables = getInitialLookupTables();
 
   const cards = Object.values(metadata.cards);
 
   for (const card of cards) {
-    addCardToLookupTables(
-      lookupTables,
-      applyTaboo(card, metadata, selectSettingsTabooId(settings, metadata)),
-    );
+    addCardToLookupTables(lookupTables, applyTaboo(card, metadata, tabooSetId));
   }
 
   createRelations(metadata, lookupTables);
