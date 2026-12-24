@@ -1,9 +1,12 @@
+import type { Card } from "@arkham-build/shared";
 import fanMadeProject from "@test/fixtures/stubs/fan_made_investigator_project.json" with { type: "json" };
 import { beforeEach, describe, expect, it } from "vitest";
 import type { StoreApi } from "zustand";
 import { selectMetadata } from "@/store/selectors/shared";
+import { makeData, makeTestDeck } from "@/test/factories";
 import { getMockStore } from "@/test/get-mock-store";
 import type { StoreState } from "../slices";
+import { selectResolvedDeckById } from "./decks";
 import {
   selectCanonicalTabooSetId,
   selectListCards,
@@ -127,6 +130,83 @@ describe("selectListCards", () => {
 
     expect(selectCanonicalTabooSetId(store.getState(), undefined)).toBeNull();
     expect(findCard("02002")?.taboo_set_id).toBeUndefined();
+  });
+
+  describe("deck editor access", () => {
+    beforeEach(() => {
+      const deck = makeTestDeck();
+      store.setState({ data: makeData({ decks: { [deck.id]: deck } }) });
+      store.getState().setActiveList("editor");
+    });
+
+    function resolvedDeck() {
+      const deck = selectResolvedDeckById(store.getState(), "deck-id", true);
+      if (!deck) throw new Error("expected an editor deck");
+      return deck;
+    }
+
+    function editorCodes() {
+      return selectListCards(
+        store.getState(),
+        resolvedDeck(),
+        "slots",
+      )?.cards.map((card) => card.code);
+    }
+
+    function addCard(code: string) {
+      store.getState().updateCardQuantity("deck-id", code, 1, 2, "slots");
+    }
+
+    it("updates access when Versatile adds an off-class option", () => {
+      expect(editorCodes()).not.toContain("01044");
+      addCard("06167");
+      expect(editorCodes()).toContain("01044");
+    });
+
+    it.each([
+      ["card_pool", "card:01017"],
+      ["sealed_deck", "01017:1"],
+    ] as const)("keeps cards added outside the %s visible", (key, value) => {
+      store.getState().updateMetaProperty("deck-id", key, value);
+      expect(editorCodes()).not.toContain("01016");
+      addCard("01016");
+      expect(editorCodes()).toContain("01016");
+    });
+
+    function patchCard(code: string, changes: Partial<Card>) {
+      const { metadata } = store.getState();
+      store.setState({
+        metadata: {
+          ...metadata,
+          cards: {
+            ...metadata.cards,
+            [code]: { ...metadata.cards[code], ...changes },
+          },
+        },
+      });
+    }
+
+    it("updates access when the investigator gains a trait", () => {
+      patchCard("01016", {
+        custom_behavior: { type: "investigator_traits", values: ["Scholar"] },
+      });
+
+      expect(editorCodes()).not.toContain("11099"); // Library Pass
+      addCard("01016");
+      expect(editorCodes()).toContain("11099");
+    });
+
+    it("evaluates BuildQL access against the current deck", () => {
+      patchCard("01001", {
+        deck_options: [{ buildql_query: "in_deck == 1" }],
+      });
+
+      expect(editorCodes()).not.toContain("01016");
+      addCard("01016");
+      expect(editorCodes()).toContain("01016");
+      addCard("01016");
+      expect(editorCodes()).not.toContain("01016");
+    });
   });
 
   function findCard(code: string) {

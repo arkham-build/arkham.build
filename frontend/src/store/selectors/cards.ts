@@ -1,4 +1,8 @@
-import { type Card, SPECIAL_CARD_CODES } from "@arkham-build/shared";
+import {
+  type Card,
+  type DeckOption,
+  SPECIAL_CARD_CODES,
+} from "@arkham-build/shared";
 import { createSelector } from "reselect";
 import type { Filter } from "@/utils/fp";
 import { and, not, or } from "@/utils/fp";
@@ -49,41 +53,62 @@ export type CardConstraints = {
   customizable?: "actual" | "all";
 };
 
-// Compare only the deck fields that affect card access:
-// 1. Deck ID.
-// 2. Taboo set.
-// 3. Investigator sides.
-// 4. Additional deck options from cards such as Versatile.
-// 5. Customizations that can change card properties.
-// 6. Investigator selections.
-// 7. Card pool.
-// 8. Sealed pool.
-// 9. Stored deck update date.
-// 10. BuildQL deck option overrides.
+function usesBuildQl(option: DeckOption) {
+  return (
+    !!option.buildql_query ||
+    !!option.option_select?.some((choice) => choice.buildql_query)
+  );
+}
+
 const deckAccessEqual = (
   a: ResolvedDeck | undefined,
   b: ResolvedDeck | undefined,
 ) => {
-  if (isResolvedDeck(a) && isResolvedDeck(b)) {
-    return (
-      a.id === b.id && // 1
-      a.taboo_id === b.taboo_id && // 2
-      a.investigatorFront.card.code === b.investigatorFront.card.code && // 3
-      a.investigatorBack.card.code === b.investigatorBack.card.code && // 3
-      JSON.stringify(getAdditionalDeckOptions(a)) ===
-        JSON.stringify(getAdditionalDeckOptions(b)) && // 4
-      JSON.stringify(a.customizations) === JSON.stringify(b.customizations) && // 5
-      JSON.stringify(a.selections) === JSON.stringify(b.selections) && // 6
-      JSON.stringify(a.cardPool) === JSON.stringify(b.cardPool) && // 7
-      a.sealedDeck === b.sealedDeck && // 8
-      a.date_update === b.date_update && // 9
-      a.metaParsed.buildql_deck_options_override ===
-        b.metaParsed.buildql_deck_options_override // 10
-    );
+  if (a === b) return true;
+  if (!isResolvedDeck(a) || !isResolvedDeck(b)) {
+    // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
+    return a == b;
   }
 
-  // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
-  return a == b;
+  if (
+    a.id !== b.id ||
+    a.taboo_id !== b.taboo_id ||
+    a.date_update !== b.date_update ||
+    a.metaParsed.buildql_deck_options_override !==
+      b.metaParsed.buildql_deck_options_override
+  ) {
+    return false;
+  }
+
+  // Pool exceptions check whether a card is already in the deck.
+  if (
+    a.cardPool?.length ||
+    b.cardPool?.length ||
+    a.sealedDeck ||
+    b.sealedDeck
+  ) {
+    return false;
+  }
+
+  // Compare resolved cards, not just codes: investigators can gain traits.
+  const back = a.investigatorBack.card;
+  if (
+    a.investigatorFront.card !== b.investigatorFront.card ||
+    back !== b.investigatorBack.card
+  ) {
+    return false;
+  }
+
+  // BuildQL options can read live quantities (e.g. in_deck).
+  const options = getAdditionalDeckOptions(a);
+  return (
+    !back.deck_options?.some(usesBuildQl) &&
+    !back.side_deck_options?.some(usesBuildQl) &&
+    !options.some(usesBuildQl) &&
+    JSON.stringify(options) === JSON.stringify(getAdditionalDeckOptions(b)) &&
+    JSON.stringify(a.customizations) === JSON.stringify(b.customizations) &&
+    JSON.stringify(a.selections) === JSON.stringify(b.selections)
+  );
 };
 
 // Return the input so resultEqualityCheck can keep the previous deck reference
@@ -110,7 +135,7 @@ export const selectDeckInvestigatorFilter = createSelector(
   (state: StoreState, constraints: CardConstraints) =>
     selectBuildQlInterpreterWithOptions(
       state,
-      constraints.deck,
+      selectDeckCachedByCardAccess(state, constraints),
       constraints.matchBacks ?? false,
     ),
   (state: StoreState) => state.settings,
