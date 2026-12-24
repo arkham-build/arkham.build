@@ -88,7 +88,10 @@ import {
 } from "../lib/sorting";
 import type { ResolvedDeck } from "../lib/types";
 import type { StoreState } from "../slices";
-import { isFanMadeContentFilterObject } from "../slices/lists.type-guards";
+import {
+  isFanMadeContentFilterObject,
+  isMultiSelectFilter,
+} from "../slices/lists.type-guards";
 import type {
   AssetFilter,
   CardTypeFilter,
@@ -516,8 +519,59 @@ function selectBaseListCards(
   );
 }
 
-// Rebuild only cards, search options, language, or translated labels change.
-export const selectListSearchContent = createSelector(
+function selectPrintingFilter(state: StoreState, key: "pack" | "cycle") {
+  const list = selectActiveList(state);
+  if (!list?.filtersEnabled) return undefined;
+  const value = list.filterValues[list.filters.indexOf(key)]?.value;
+  return isMultiSelectFilter(value) ? value : undefined;
+}
+
+const selectListPrintings = createSelector(
+  selectBaseListCards,
+  selectMetadata,
+  selectLookupTables,
+  (_: StoreState, deck: ResolvedDeck | undefined) => deck,
+  (state: StoreState) => state.settings.collection,
+  (state: StoreState) => state.ui.showUnusableCards,
+  (state: StoreState) => selectPrintingFilter(state, "pack"),
+  (state: StoreState) => selectPrintingFilter(state, "cycle"),
+  (
+    base,
+    metadata,
+    lookupTables,
+    deck,
+    collection,
+    showUnusableCards,
+    pack,
+    cycle,
+  ) => {
+    if (!base) return undefined;
+
+    const { filteredCards } = base;
+    let totalCardCount = base.totalCardCount;
+
+    const duplicateFilter = showUnusableCards
+      ? undefined
+      : filterDuplicatesFromContext(
+          filteredCards,
+          { pack, cycle },
+          metadata,
+          lookupTables,
+          deck,
+          collection,
+        );
+
+    if (duplicateFilter) {
+      for (const card of filteredCards) {
+        if (!duplicateFilter(card)) totalCardCount -= 1;
+      }
+    }
+
+    return { filteredCards, totalCardCount, duplicateFilter };
+  },
+);
+
+const selectPreparedSearchContent = createSelector(
   selectBaseListCards,
   selectMetadata,
   (state: StoreState) => selectActiveList(state)?.search.includeName,
@@ -527,10 +581,6 @@ export const selectListSearchContent = createSelector(
   (state: StoreState) => state.settings.locale,
   () => i18n.t("common.victory"),
   () => i18n.t("common.vengeance"),
-  (state: StoreState) => {
-    const search = selectActiveList(state)?.search;
-    return !!search?.value && search.mode !== "buildql";
-  },
   (
     base,
     metadata,
@@ -541,9 +591,8 @@ export const selectListSearchContent = createSelector(
     language,
     victory,
     vengeance,
-    enabled,
   ) => {
-    if (!base || !enabled) return undefined;
+    if (!base) return undefined;
     return prepareSearchContent(
       base.filteredCards,
       metadata,
@@ -561,11 +610,30 @@ export const selectListSearchContent = createSelector(
   { memoize: lruMemoize, memoizeOptions: { maxSize: 1 } },
 );
 
+export function selectListSearchContent(
+  state: StoreState,
+  deck: ResolvedDeck | undefined,
+  targetDeck: TargetDeck | undefined,
+) {
+  // Bypass the cache without evicting it when the query needs no text matching.
+  const search = selectActiveList(state)?.search;
+
+  if (
+    !search?.value ||
+    search.mode === "buildql" ||
+    selectMetadata(state).cards[search.value]
+  ) {
+    return undefined;
+  }
+
+  return selectPreparedSearchContent(state, deck, targetDeck);
+}
+
 export const selectListCards = createSelector(
   selectMetadata,
   selectLookupTables,
   selectActiveList,
-  selectBaseListCards,
+  selectListPrintings,
   selectLocaleSortingCollator,
   selectBuildQlInterpreter,
   selectListSearchContent,
@@ -576,8 +644,6 @@ export const selectListCards = createSelector(
     __: ResolvedDeck | undefined,
     targetDeck: TargetDeck | undefined,
   ) => targetDeck,
-  (state: StoreState) => state.ui.showUnusableCards,
-  (state: StoreState) => state.settings.collection,
   (
     _: StoreState,
     __: ResolvedDeck | undefined,
@@ -595,36 +661,13 @@ export const selectListCards = createSelector(
     cardTags,
     deck,
     targetDeck,
-    showUnusableCards,
-    collection,
     includePackQuantities,
   ) => {
     if (!baseFilterResult || !activeList) return undefined;
 
     time("select_list_cards");
     let filteredCards = baseFilterResult.filteredCards;
-    let totalCardCount = baseFilterResult.totalCardCount;
-
-    const duplicateFilter = showUnusableCards
-      ? undefined
-      : filterDuplicatesFromContext(
-          filteredCards,
-          activeList,
-          metadata,
-          lookupTables,
-          deck,
-          collection,
-        );
-
-    if (duplicateFilter) {
-      let visibleCardCount = 0;
-
-      for (const card of filteredCards) {
-        if (duplicateFilter(card)) visibleCardCount += 1;
-      }
-
-      totalCardCount -= filteredCards.length - visibleCardCount;
-    }
+    const { totalCardCount, duplicateFilter } = baseFilterResult;
 
     const search = activeList.search;
 
@@ -641,9 +684,9 @@ export const selectListCards = createSelector(
             filteredCards = filteredCards.filter(buildQlSearch);
           } catch {}
         }
-      } else if (searchContent) {
+      } else {
         filteredCards = applySearch(
-          activeList.search,
+          search,
           filteredCards,
           metadata,
           searchContent,

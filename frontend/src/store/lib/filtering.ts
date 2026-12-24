@@ -38,7 +38,6 @@ import type {
   InvestigatorSkillsFilter,
   LevelFilter,
   LimitedAccessFilter,
-  List,
   MultiselectFilter,
   PropertiesFilter,
   SkillIconsFilter,
@@ -1437,7 +1436,7 @@ export function filterSealed(
 
 export function filterDuplicatesFromContext(
   filteredCards: Card[],
-  activeList: List,
+  filters: Partial<Pick<FilterMapping, "pack" | "cycle">>,
   metadata: Metadata,
   lookupTables: LookupTables,
   deck: ResolvedDeck | undefined,
@@ -1447,9 +1446,7 @@ export function filterDuplicatesFromContext(
     ? resolveLimitedPoolPacks(metadata, deck.cardPool).map((p) => p.code)
     : undefined;
 
-  const packFilterValue = currentFilterValue(activeList, "pack");
-  const cycleFilterValue = currentFilterValue(activeList, "cycle");
-
+  const { pack: packFilterValue, cycle: cycleFilterValue } = filters;
   const cardPoolEmpty = isEmpty(cardPool);
   const packFilterEmpty = isEmpty(packFilterValue);
   const cycleFilterEmpty = isEmpty(cycleFilterValue);
@@ -1587,19 +1584,4 @@ export function containsCard(
     deck.metaParsed.alternate_front === card.code ||
     deck.metaParsed.alternate_back === card.code
   );
-}
-
-function currentFilterValue<K extends keyof FilterMapping>(
-  activeList: List,
-  key: K,
-): FilterMapping[K] | undefined {
-  const filterIndex = activeList.filters.findIndex(
-    (f) => f === key && activeList.filtersEnabled,
-  );
-
-  const value = filterIndex
-    ? (activeList.filterValues[filterIndex]?.value as FilterMapping[K])
-    : undefined;
-
-  return value;
 }
