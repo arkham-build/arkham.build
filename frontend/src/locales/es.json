@@ -16,6 +16,7 @@
           "fr": "Francés",
           "ko": "Coreano",
           "pl": "Polaco",
+          "pt": "Portugués",
           "ru": "Ruso",
           "title": "Esta aplicación está disponible en múltiples idiomas gracias a los siguientes contribuidores",
           "zh": "Chino simplificado"
@@ -23,7 +24,7 @@
         "zzorba": "Acceso a la API e iconos de ArkhamCards, ayuda con preguntas e inspiración para el constructor de mazos. Sin ti, este proyecto no habría sido posible."
       },
       "image_credits": {
-        "404": "404 illustration (edit)",
+        "404": "Ilustración de la página 404 (edición)",
         "arkham_cards_icons": "Iconos reutilizados de ArkhamCards",
         "card_icons": "Iconos de cartas",
         "logo": "Diseño del logo",
@@ -46,7 +47,104 @@
       "attached": "Vinculada a {{name}}",
       "eligible": "Elegible para {{name}}"
     },
+    "auth": {
+      "arkhamdb_login_banner": "La API de ArkhamDB funciona lentamente. Si tienes problemas, inicia sesión con tu correo electrónico.",
+      "arkhamdb_signup_banner": "La API de ArkhamDB funciona lentamente. Si tienes problemas, regístrate con tu correo electrónico.",
+      "email": "Correo electrónico",
+      "email_or_username": "Correo electrónico o nombre de usuario",
+      "errors": {
+        "account_not_verified": "Tu cuenta aún no está verificada. <verifyLink>Verifica</verifyLink> tu correo electrónico antes de iniciar sesión.",
+        "captcha_load_failed": "No se pudo cargar el captcha de Turnstile.",
+        "forgot_password_failed": "No se pudo iniciar el restablecimiento de la contraseña: {{error}}",
+        "invalid_credentials": "Correo electrónico o contraseña incorrectos",
+        "login_failed": "No se pudo iniciar sesión: {{error}}",
+        "password_reset_failed": "No se pudo restablecer la contraseña: {{error}}",
+        "rate_limited": "Demasiadas solicitudes. Espera {{interval}} antes de volver a intentarlo",
+        "signup_failed": "No se pudo completar el registro: {{error}}",
+        "verify_email_failed": "No se pudo verificar el correo electrónico: {{error}}",
+        "verify_email_send_failed": "No se pudo reenviar el correo de verificación: {{error}}"
+      },
+      "forgot_password": {
+        "description": "Introduce tu correo electrónico o nombre de usuario y te enviaremos instrucciones para restablecer tu contraseña.",
+        "submit": "Enviar instrucciones para restablecer la contraseña",
+        "success": "Si existe una cuenta, recibirás pronto un enlace de restablecimiento.",
+        "title": "Contraseña olvidada"
+      },
+      "login": {
+        "action": "Iniciar sesión",
+        "forgot_password": "¿Has olvidado tu contraseña?",
+        "no_account": "¿No tienes cuenta?",
+        "title": "Iniciar sesión",
+        "with_arkhamdb": "Iniciar sesión con ArkhamDB"
+      },
+      "logout": "Cerrar sesión",
+      "menu": {
+        "logged_in_as": "Sesión iniciada como {{name}}",
+        "sync_account": "Sincronizar datos",
+        "sync_status": {
+          "conflict": "Conflicto de sincronización de la cuenta",
+          "error": "Error de sincronización de la cuenta",
+          "idle": "Sincronización de la cuenta inactiva",
+          "loading": "Cargando sincronización de la cuenta",
+          "partial": "La sincronización de la cuenta ha fallado parcialmente",
+          "saving": "Guardando sincronización de la cuenta",
+          "synced": "Sincronización de la cuenta completada"
+        }
+      },
+      "oauth_errors": {
+        "arkhamdb_invalid_response": "No se pudo iniciar sesión con ArkhamDB. Vuelve a intentarlo.",
+        "arkhamdb_no_decks": "Tu cuenta de ArkhamDB debe tener al menos un mazo para poder continuar.",
+        "identity_belongs_to_another_account": "Esta cuenta de ArkhamDB ya está vinculada a otra cuenta.",
+        "invalid_state": "El inicio de sesión con ArkhamDB ha caducado o no es válido. Vuelve a intentarlo.",
+        "oauth_failed": "No se pudo iniciar sesión con ArkhamDB. Vuelve a intentarlo.",
+        "oauth_missing_code": "El inicio de sesión con ArkhamDB se ha cancelado o no se ha completado. Vuelve a intentarlo."
+      },
+      "password": "Contraseña",
+      "password_validation": "Mínimo 8 caracteres",
+      "reset_password": {
+        "confirm_password": "Confirmar contraseña",
+        "password": "Nueva contraseña",
+        "success": "Contraseña restablecida. Ya puedes iniciar sesión.",
+        "title": "Restablecer contraseña"
+      },
+      "signup": {
+        "action": "Registrarse",
+        "complete_profile": {
+          "description": "Elige un nombre de usuario para tu cuenta. Se mostrará públicamente en tus mazos y contribuciones.",
+          "title": "Completa tu perfil",
+          "upload": {
+            "decks": {
+              "help": "Sube tu colección local de mazos a tu cuenta.",
+              "label": "Subir mazos locales"
+            },
+            "settings": {
+              "help": "Sube tus preferencias de colección y visualización.",
+              "label": "Subir ajustes"
+            },
+            "title": "Subir datos locales"
+          }
+        },
+        "has_account": "¿Ya tienes cuenta?",
+        "legal_acceptance": "Al crear una cuenta, aceptas las <terms>Condiciones del servicio</terms> y reconoces la <privacy>Política de privacidad</privacy>.",
+        "success": "¡Registro completado! Revisa tu correo electrónico para verificar tu cuenta. Elegirás un nombre de usuario tras iniciar sesión por primera vez.",
+        "title": "Registrarse",
+        "verifying": "Verificando...",
+        "with_arkhamdb": "Registrarse con ArkhamDB"
+      },
+      "username": "Nombre de usuario",
+      "username_validation": "Solo letras, números, guiones bajos y guiones",
+      "verify_email": {
+        "action": "Verificar correo electrónico",
+        "resend": "Reenviar correo de verificación",
+        "resend_action": "Reenviar correo de verificación",
+        "resend_success": "Correo de verificación enviado. Revisa tu bandeja de entrada.",
+        "success": "¡Correo electrónico verificado! Ya puedes iniciar sesión.",
+        "title": "Verificar correo electrónico",
+        "token": "Código de verificación"
+      }
+    },
     "browse": {
+      "sets": "Conjuntos",
       "title": "Buscar cartas"
     },
     "card_modal": {
@@ -62,6 +160,28 @@
         }
       }
     },
+    "card_scenarios": {
+      "standalone": "Independiente",
+      "title": "Escenarios que usan <em>{{name}}</em>",
+      "tooltip": "{{name}} <em>({{campaignName}})</em>"
+    },
+    "card_tags": {
+      "account_title": "Etiquetas globales",
+      "deck_placeholder": "Añadir etiqueta del mazo...",
+      "deck_title": "Etiquetas del mazo",
+      "favorite": "Favorita",
+      "manage": {
+        "action": "Gestionar etiquetas",
+        "delete": "Eliminar",
+        "error": "No se pudieron actualizar las etiquetas de las cartas: {{error}}",
+        "name": "Nombre de la etiqueta",
+        "save": "Actualizar etiqueta",
+        "title": "Gestionar etiquetas",
+        "unknown_error": "Error desconocido"
+      },
+      "placeholder": "Añadir etiqueta global...",
+      "title": "Etiquetas"
+    },
     "card_view": {
       "actions": {
         "faq": "Ver preguntas frecuentes (FAQ)",
@@ -69,17 +189,18 @@
         "reviews": "Ver reseñas",
         "show_original_image": "Mostrar imagen original de la carta",
         "show_taboo_image": "Mostrar imagen tabú de la carta",
+        "starter_deck": "Mazo inicial oficial",
         "usable_by": "Cartas permitidas de {{prefix}}{{name}}",
         "usable_by_interpolated": "Cartas permitidas de <tooltip>{{name}}</tooltip>",
         "view_backside": "Reverso",
         "who_can_take": "¿Quién puede llevar esta carta?"
       },
-      "errata_notice": "Errata ({{date}})",
+      "errata_notice": "Fe de erratas ({{date}})",
       "faq": {
         "empty": "No hay entradas del FAQ disponibles.",
         "error": "Error al cargar el FAQ.",
         "loading": "Cargando el FAQ...",
-        "title": "FAQ"
+        "title": "Preguntas frecuentes"
       },
       "scan": "Imagen de {{code}}",
       "section_actions": "Acciones",
@@ -113,9 +234,11 @@
       "back": "Atrás",
       "cancel": "Cancelar",
       "card_back": "{{name}} - Reverso",
+      "card_many": "cartas",
       "card_one": "carta",
       "card_other": "cartas",
       "clear": "Limpiar",
+      "clue_many": "Pistas",
       "clue_one": "Pista",
       "clue_other": "Pistas",
       "cost": {
@@ -123,26 +246,33 @@
         "value": "Coste {{cost}}",
         "x": "Coste X"
       },
+      "create_named": "Crear «{{name}}»",
       "customizable": "Personalizable",
       "customizations": "Personalizables",
+      "cycle_many": "ciclos",
       "cycle_one": "ciclo",
       "cycle_other": "ciclos",
       "deck_options": {
+        "A deck cannot include more than one reward card with the permanent keyword.": "Un mazo no puede incluir más de una carta de recompensa con la palabra clave Permanente.",
         "Atleast constraint violated.": "Restricción 'Al menos' incumplida.",
         "Blessed": "Bendecido",
         "Blessed and Cursed": "Bendecido y maldito",
         "Class Choice": "Elección de Clase",
+        "Collector": "Coleccionista",
         "Cursed": "Maldito",
         "Deck Size": "Tamaño del mazo",
         "Deck must have at least 10 skill cards.": "El mazo debe tener al menos 10 cartas de Habilidad.",
+        "Deck must have at least 11 Insights.": "El mazo debe tener al menos 11 cartas Inspiración.",
         "Fortune": "Fortuna",
         "Gambit": "Gambito",
         "Improvised": "Improvisado",
         "No permanents except story and signature permanents": "Sin cartas permanentes, excepto cartas de historia o características",
         "Secondary Class": "Clase secundaria",
+        "Too many off-class cards for Collector.": "Demasiadas cartas de otras clases para Coleccionista.",
         "Too many off-class cards for Versatile.": "Demasiadas cartas de otra clase para Versátil.",
         "Too many off-class cards.": "Demasiadas cartas de otra clase.",
         "Trait Choice": "Elección de rasgo",
+        "Versatile": "Versátil",
         "You cannot have assets that take up an ally slot.": "No puedes tener Apoyos que ocupen un espacio de Aliado.",
         "You cannot have more than 15 level 0-1 Guardian and/or Survivor cards": "No puedes tener más de 15 cartas de Guardián y/o Superviviente de nivel 0-1",
         "You cannot have more than 15 level 0-1 Seeker and/or Mystic cards": "No puedes tener más de 15 cartas de Buscador y/o Místico de nivel 0-1",
@@ -176,6 +306,7 @@
         "sideSlots_short": "Secundario",
         "slots": "Mazo"
       },
+      "delete": "Eliminar",
       "doom": "Perdición",
       "encounter_cards": "Cartas de encuentros",
       "encounter_cards_short": "Encuentros",
@@ -194,6 +325,7 @@
         "survivor": "Superviviente"
       },
       "fast": "Rápido",
+      "icon_many": "iconos de habilidad",
       "icon_one": "icono de habilidad",
       "icon_other": "iconos de habilidad",
       "level": {
@@ -205,11 +337,13 @@
       "more_actions": "Más acciones",
       "myriad": "Miríada",
       "no_entries": "No hay entradas",
+      "no_results": "Sin resultados",
       "non_collection_cards": "{{count}} cartas fuera de la colección",
       "none": "Ninguno",
       "nonexceptional": "No excepcional",
       "ok": "Aceptar",
       "or": "o",
+      "pack_many": "packs",
       "pack_one": "pack",
       "pack_other": "packs",
       "packs_new_format": {
@@ -305,6 +439,7 @@
       "taboo_original_text": "Texto original de la carta",
       "taboo_unchained": "Cuesta {{xp}} puntos de experiencia menos.",
       "total": "total",
+      "trait_many": "Rasgos",
       "trait_one": "Rasgo",
       "trait_other": "Rasgos",
       "traits": {
@@ -333,6 +468,7 @@
         "Attack": "Ataque",
         "Augury": "Presagio",
         "Avatar": "Avatar",
+        "Bane": "Desgracia",
         "Basement": "Sótano",
         "Bayou": "Bayou",
         "Bazaar": "Bazar",
@@ -363,6 +499,7 @@
         "Circle": "Círculo",
         "City": "Ciudad",
         "Civic": "Cívico",
+        "Civilian": "Civil",
         "Clairvoyant": "Clarividente",
         "Clothing": "Ropa",
         "Clover Club": "Clover Club",
@@ -388,6 +525,8 @@
         "Cursed": "Maldito",
         "Dark": "Oscuro",
         "Dark Young": "Retoño oscuro",
+        "Dawn": "Alba",
+        "Day": "Día",
         "Deep One": "Profundo",
         "Depths": "Profundidades",
         "Desert": "Desierto",
@@ -404,6 +543,7 @@
         "Dreamlands": "Tierras del Sueño",
         "Drifter": "Vagabundo",
         "Dunwich": "Dunwich",
+        "Dusk": "Anochecer",
         "Eidolon": "Eidolón",
         "Elder Thing": "Antiguo",
         "Eldritch": "Eldritch",
@@ -483,6 +623,7 @@
         "Key": "Llave",
         "Kingsport": "Kingsport",
         "Kuala Lumpur": "Kuala Lumpur",
+        "Lab": "Laboratorio",
         "Lair": "Guarida",
         "Lantern Club": "Club de la Lámpara",
         "Lead": "Indicio",
@@ -514,10 +655,12 @@
         "Mountain": "Montaña",
         "Mountains": "Montañas",
         "Mutated": "Mutado",
+        "Mutation": "Mutación",
         "Mystery": "Misterio",
         "Nest": "Nido",
         "New Orleans": "Nueva Orleans",
         "New York City": "Nueva York",
+        "Night": "Noche",
         "Nightgaunt": "Ángel descarnado",
         "Obstacle": "Obstáculo",
         "Occult": "Ocultismo",
@@ -594,6 +737,7 @@
         "Service": "Servicio",
         "Servitor": "Servidor",
         "Set": "Plató",
+        "Sewer": "Alcantarillas",
         "Shantak": "Shantak",
         "Shattered": "Destrozado",
         "Ship": "Barco",
@@ -654,12 +798,14 @@
         "Void": "Vacío",
         "Walkway": "Pasarela",
         "Warden": "Protector",
+        "Warehouse": "Almacén",
         "Wastes": "Páramos",
         "Wayfarer": "Viajero",
         "Weapon": "Arma",
         "Wilderness": "Naturaleza",
         "Witch": "Bruja",
         "Witch House": "Casa de la bruja",
+        "Witness": "Testigo",
         "Woods": "Bosque",
         "Worker": "Trabajador",
         "Y'ha-nthlei": "Y'ha-nthlei",
@@ -676,6 +822,7 @@
         "enemy_location": "Lugar-Enemigo",
         "event": "Evento",
         "investigator": "Investigador",
+        "investigator_many": "Investigadores",
         "investigator_one": "Investigador",
         "investigator_other": "Investigadores",
         "key": "Llave",
@@ -721,13 +868,31 @@
         "whistles": "Silbatos",
         "wishes": "Deseos"
       },
+      "vengeance": "Venganza",
       "victory": "Victoria",
-      "xp": "XP"
+      "xp": "PX"
     },
     "connect": {
       "error": "Error al conectar con {{provider}}: {{error}}",
       "syncing": "Sincronizando {{provider}}...",
       "title": "Conectando con {{provider}}..."
+    },
+    "content": {
+      "empty": {
+        "campaigns": "No hay campañas disponibles.",
+        "standalone_scenarios": "No hay escenarios independientes disponibles."
+      },
+      "guide": {
+        "campaign_pdf": "Guía de campaña",
+        "return_to_pdf": "Regreso a",
+        "rules_insert_pdf": "Hoja de reglas"
+      },
+      "tabs": {
+        "campaigns": "Campañas",
+        "standalone_scenarios": "Escenarios independientes"
+      },
+      "title": "Contenido",
+      "unknown_release_year": "Año desconocido"
     },
     "deck": {
       "actions": {
@@ -742,6 +907,7 @@
         "edit_short": "Editar",
         "export_json": "Exportar JSON",
         "export_text": "Exportar texto",
+        "move": "Mover a carpeta",
         "unarchive": "Desarchivar mazo",
         "upgrade": "Mejorar mazo (XP)",
         "upgrade_short": "Mejorar (XP)"
@@ -775,6 +941,7 @@
       "limited_slots": "Espacios limitados",
       "stats": {
         "deck_size": "Tam. del mazo",
+        "ignored_many": "{{count}} copias no cuentan para el tamaño del mazo.",
         "ignored_one": "{{count}} copia no cuenta para el tamaño del mazo.",
         "ignored_other": "{{count}} copias no cuentan para el tamaño del mazo.",
         "unowned": "No disponible: {{count}} de {{total}} cartas",
@@ -784,6 +951,7 @@
         "xp_required_help": "Cantidad de XP requerida para construir este mazo desde cero."
       },
       "tags": {
+        "account": "arkham.build",
         "limited_pool": "Conjunto limitado",
         "private": "Privado",
         "sealed": "Sellado"
@@ -798,20 +966,41 @@
         "duplicate_error": "Error al duplicar el mazo: {{error}}",
         "export_error": "Error al exportar el mazo: {{error}}",
         "upload_error": "Error al subir el mazo a {{provider}}: {{error}}",
-        "upload_loading": "Subiendo mazo a {{provider}}..."
+        "upload_loading": "Subiendo mazo a {{provider}}...",
+        "upload_requires_duplicate": "Debes duplicar este mazo antes de subirlo a ArkhamDB."
       },
       "tools": {
+        "average_cost": "Coste medio: {{cost}}",
         "cards": "Cartas",
+        "costed": "Con coste: {{count}} / {{total}}",
         "count": "Cantidad",
         "factions": "Clases",
         "factions_tooltip": "{{count}} {{faction}} {{cards}}",
         "loading": "Cargando herramientas de mazo...",
+        "median_cost": "Coste mediano: {{cost}}",
+        "random_basic_weakness": {
+          "add": "Añadir Debilidad básica aleatoria",
+          "draft": "Elegir Debilidad básica aleatoria mediante draft",
+          "equal_probability": "Usar la misma probabilidad para cada Debilidad",
+          "exclude_campaign_only": "Excluir debilidades solo de campaña",
+          "exclude_multiplayer_only": "Excluir debilidades solo multijugador",
+          "ignore_deck_card_pool": "Ignorar el conjunto de cartas del mazo",
+          "replace_random_basic_weakness": "Reemplazar el marcador de Debilidad básica aleatoria",
+          "require_trait": "Exigir rasgo (1 de n)",
+          "title": "Añadir Debilidad básica aleatoria",
+          "trait_placeholder": "Elige un rasgo"
+        },
         "resource_cost": "Coste de recursos",
-        "resource_cost_tooltip": "{{count}} {{cards}} de coste {{cost}}",
+        "resource_cost_tooltip_many": "{{count}} {{cards}} de coste {{cost}}",
+        "resource_cost_tooltip_one": "{{count}} {{cards}} de coste {{cost}}",
+        "resource_cost_tooltip_other": "{{count}} {{cards}} de coste {{cost}}",
         "resource_costs": "Costes de recursos",
         "skill_icons": "Iconos de habilidad",
         "skill_icons_tooltip": "{{count}} {{skill}} {{icons}}",
-        "title": "Herramientas de mazo"
+        "title": "Herramientas de mazo",
+        "trait_modal_title_many": "{{trait}}: {{count}} cartas",
+        "trait_modal_title_one": "{{trait}}: {{count}} carta",
+        "trait_modal_title_other": "{{trait}}: {{count}} cartas"
       },
       "validation": {
         "card_not_in_limited_pool": "Las siguientes cartas no forman parte del conjunto de cartas de este mazo:",
@@ -826,6 +1015,7 @@
     },
     "deck_collection": {
       "archive": "Archivo",
+      "arkhamdb_response_time_banner": "La API de ArkhamDB funciona lentamente. Si tienes problemas, sube los mazos directamente a arkham.build.",
       "collection_empty": "Colección vacía",
       "count": "{{count}} mazos",
       "count_hidden": " ({{count}} ocultos)",
@@ -834,12 +1024,52 @@
       "delete_all_confirm": "¿Seguro que quieres eliminar todos los mazos locales?",
       "delete_all_error": "Error al eliminar los mazos locales: {{error}}",
       "delete_all_loading": "Eliminando mazos locales...",
+      "folder": {
+        "color": "Color",
+        "color_default": "Por defecto",
+        "delete": "Eliminar carpeta",
+        "delete_confirm": "¿Eliminar la carpeta \"{{name}}\"? Sus mazos y subcarpetas subirán un nivel.",
+        "delete_error": "Error al eliminar la carpeta: {{error}}",
+        "edit": "Editar carpeta",
+        "edit_error": "Error al actualizar la carpeta: {{error}}",
+        "name": "Nombre de la carpeta",
+        "none": "Sin carpeta",
+        "parent": "Carpeta superior",
+        "save": "Guardar carpeta"
+      },
       "import": "Importar",
       "import_arkhamdb": "Importar desde ArkhamDB",
       "import_arkhamdb_help": "Introduce una ID de mazo público de ArkhamDB, URL del mazo o URL de la guía del mazo. El mazo se <strong>copiará</strong>, sin embargo el historial y las mejoras no se importarán. Si quieres sincronizar tus mazos de ArkhamDB con ArkhamBuild, <settings_link>conecta con tu cuenta de ArkhamDB.</settings_link>",
+      "import_error": "No se pudo importar el mazo: {{error}}",
       "import_json": "Importar desde un archivo JSON",
+      "import_loading": "Importando mazo...",
       "more_filters": "Más filtros",
+      "move": {
+        "action": "Mover",
+        "create": "Crear carpeta y mover",
+        "error": "Error al mover los mazos: {{error}}",
+        "new_folder": "Nueva carpeta",
+        "title_many": "Mover {{count}} mazos",
+        "title_one": "Mover {{count}} mazo",
+        "title_other": "Mover {{count}} mazos"
+      },
       "search_placeholder": "Buscar mazos...",
+      "selection": {
+        "clear": "Limpiar selección",
+        "count": "{{count}} seleccionados",
+        "count_hidden": "{{count}} seleccionados ({{hidden}} ocultos)",
+        "delete_confirm_hidden_many": "{{count}} de ellos están ocultos por los filtros actuales.",
+        "delete_confirm_hidden_one": "{{count}} de ellos está oculto por los filtros actuales.",
+        "delete_confirm_hidden_other": "{{count}} de ellos están ocultos por los filtros actuales.",
+        "delete_confirm_many": "¿Seguro que quieres eliminar {{count}} mazos?",
+        "delete_confirm_one": "¿Seguro que quieres eliminar {{count}} mazo?",
+        "delete_confirm_other": "¿Seguro que quieres eliminar {{count}} mazos?",
+        "delete_error": "Error al eliminar los mazos: {{error}}",
+        "delete_loading_many": "Eliminando {{count}} mazos...",
+        "delete_loading_one": "Eliminando {{count}} mazo...",
+        "delete_loading_other": "Eliminando {{count}} mazos...",
+        "select_all": "Seleccionar todo"
+      },
       "sorting": {
         "alphabetical_asc": "Alfabético (A -> Z)",
         "alphabetical_desc": "Alfabético (Z -> A)",
@@ -872,7 +1102,9 @@
         "error": "Error al obtener el mazo Sealed: {{error}}",
         "loading": "Obteniendo mazo Sealed..."
       },
-      "title": "Crear mazo {{name}}"
+      "title": "Crear mazo {{name}}",
+      "use_starter_deck": "Aplicar mazo inicial oficial",
+      "use_ultimatum_of_chaos": "Aplicar Ultimátum de caos"
     },
     "deck_edit": {
       "actions": {
@@ -902,7 +1134,12 @@
           "apply_environment": "Aplicar entorno {{environment}}",
           "campaign_playalong": "Campaña Colaborativa",
           "campaign_playalong_help": "La Campaña Colaborativa (Campaign Play-Along) es un evento continuo organizado en el servidor de Discord de Mythos Busters. Está diseñado para jugar campañas de Arkham juntos, compartir historias y, en general, crear un sentido de comunidad.",
+          "chapter_1": "Capítulo 1",
+          "chapter_1_help": "Incluir en el conjunto de cartas todos los packs del capítulo 1.",
+          "chapter_2": "Capítulo 2",
+          "chapter_2_help": "Incluir en el conjunto de cartas todos los packs del capítulo 2.",
           "choose_cycle_placeholder": "Seleccionar ciclos...",
+          "choose_progression_target_placeholder": "Selecciona una campaña o un escenario independiente...",
           "collection": "Colección",
           "collection_help": "Establece tu <settings_link>colección</settings_link> actual como el conjunto de cartas de este mazo. Esto puede ser útil para congelar el conjunto de cartas del mazo, o para compartir un \"ajuste predefinido\" con personas que compartan una colección física.",
           "configure_environment": "Configurar entorno",
@@ -920,6 +1157,9 @@
           "limited_faq25_help": "En el entorno Limitado, los jugadores solo pueden construir sus mazos con cartas del set básico, los cinco mazos iniciales y tres expansiones de investigador diferentes a su elección.",
           "limited_help": "Al construir mazos en el entorno Limitado, los jugadores pueden usar los siguientes productos: La caja básica de 2026, los cinco mazos de investigador y tres expansiones de cartas de jugador diferentes a su elección.",
           "placeholder": "Seleccionar packs...",
+          "progression": "Progresión",
+          "progression_help": "Limitar el conjunto de cartas a los productos disponibles cuando se publicó la campaña o el escenario independiente seleccionado.",
+          "progression_target": "Campaña o escenario independiente",
           "section_title": "Ajustes del conjunto de cartas",
           "selected_cards": "Cartas seleccionadas",
           "substitute_chapter_2_with_chapter_1": "Sustituir la caja básica y los mazos de investigador del capítulo 2 por sus equivalentes del capítulo 1",
@@ -940,6 +1180,8 @@
           "parallel_front": "Anverso paralelo"
         },
         "storage_provider": {
+          "account": "arkham.build",
+          "arkhamdb": "ArkhamDB",
           "local": "Privado",
           "shared": "Compartido",
           "title": "Almacenamiento"
@@ -957,6 +1199,7 @@
       "create_local_copy_help": "Crea una copia local de este mazo. Esto aplicará todas las ediciones pendientes y te permitirá guardarlas. Las mejoras y el historial del mazo no se transferirán.",
       "customizable": {
         "skill_placeholder": "Seleccionar habilidad...",
+        "traits_placeholder_many": "Seleccionar rasgos...",
         "traits_placeholder_one": "Seleccionar rasgo...",
         "traits_placeholder_other": "Seleccionar rasgos..."
       },
@@ -1041,8 +1284,22 @@
         "title": "Versiones"
       }
     },
+    "deck_sync": {
+      "conflict": {
+        "action_error": "No se pudo resolver el conflicto del mazo: {{error}}",
+        "collection_badge": "Hay un conflicto del mazo que requiere atención",
+        "description": "Este mazo cambió de forma remota antes de completar tu cambio. Actualiza para aplicar el estado remoto más reciente.",
+        "description_remote_missing": "Este mazo se eliminó de forma remota antes de completar tu cambio. Descarta el mazo local para reflejar el estado remoto.",
+        "discard_local": "Descartar mazo local",
+        "edit_locked": "Resuelve el conflicto del mazo antes de editarlo.",
+        "refresh": "Actualizar",
+        "remote_version": "Versión remota: {{version}}",
+        "title": "Conflicto de sincronización del mazo"
+      }
+    },
     "deck_view": {
       "actions": {
+        "check_card": "Marcar {{card}} como parte de la colección",
         "display_as_list": "Mostrar como lista",
         "display_as_scans": "Mostrar como escaneos",
         "import": "Importar mazo",
@@ -1050,8 +1307,10 @@
         "save_upgrade_close": "Guardar mejora y cerrar",
         "save_upgrade_close_short": "Guardar y cerrar",
         "save_upgrade_short": "Mejorar y editar",
-        "upload": "Subir a {{provider}}"
+        "upload": "Subir a {{provider}}",
+        "upload_account": "Subir"
       },
+      "checklist": "Lista de comprobación",
       "connections": {
         "description": "Este mazo está configurado para sincronizarse con {{provider}}.",
         "view": "Ver en {{provider}}"
@@ -1064,12 +1323,14 @@
       },
       "history": {
         "added": "Añadido",
+        "created": "Creado",
         "current_upgrade": "Mejora actual",
         "discounts": "Descuentos",
         "initial_deck": "Mazo inicial",
         "no_changes": "Sin cambios",
         "removed": "Eliminado",
         "slot_changes": "Cambios en {{slot}}",
+        "updated": "Actualizado",
         "upgrade": "Mejora #{{index}}",
         "upgrade_xp": "XP disponible: {{xp}}{{adjustment}} (gastado: {{spent}})"
       },
@@ -1080,7 +1341,7 @@
       "newer_version": "Hay una <a>versión más nueva</a> de este mazo. Este mazo es de sólo lectura.",
       "scans": "Imágenes",
       "sharing": {
-        "api_link": "Json API",
+        "api_link": "API JSON",
         "create": "Crear enlace para compartir",
         "create_failed": "Error al crear el enlace compartido: {{error}}",
         "create_tooltip": "Crea un enlace público al mazo de sólo lectura. Cualquier persona con el enlace puede ver el mazo, pero no editarlo.<br />Los enlaces compartidos se pueden eliminar en cualquier momento. Eliminar un enlace no afecta al mazo.",
@@ -1090,7 +1351,8 @@
         "description_present": "Este mazo tiene un enlace público compartido, se puede ver usando <a>este enlace</a>.",
         "title": "Compartir mazo",
         "update": "Actualizar enlace compartido",
-        "update_failed": "Error al actualizar el enlace compartido: {{error}}"
+        "update_failed": "Error al actualizar el enlace compartido: {{error}}",
+        "view_on_arkhamdb": "Ver en ArkhamDB"
       },
       "show_deck_list": "Mostrar lista de mazos",
       "tab_deck_list": "Mazo",
@@ -1116,6 +1378,7 @@
         "title": "Guías de mazos"
       },
       "filters": {
+        "allowed_packs": "Packs seleccionados",
         "author": "Autor",
         "author_placeholder": "Introduce el nombre del autor (p. ej. Valentin1331)...",
         "description_length": "Longitud mínima de la guía",
@@ -1129,6 +1392,7 @@
         "required_cards": "Cartas requeridas",
         "submit": "Aplicar",
         "title": "Criterios de filtro",
+        "use_collection": "Usar mi colección",
         "xp_range": "XP requeridos"
       },
       "sorting": {
@@ -1158,6 +1422,11 @@
       "home": "Volver al inicio",
       "preview_publish": "El mazo contiene cartas no compatibles con {{provider}}: {{names}}. Por favor, elimínalas antes de subirlo.",
       "report": "Reportar incidencia"
+    },
+    "external_embed": {
+      "load": "Cargar contenido externo",
+      "notice": "Este contenido externo está bloqueado hasta que decidas cargarlo. Al cargarlo, el proveedor podrá procesar tus datos y establecer cookies.",
+      "title": "Contenido externo"
     },
     "fan_made_content": {
       "actions": {
@@ -1222,6 +1491,11 @@
       "asset": {
         "title": "Apoyo"
       },
+      "card_tags": {
+        "favorites": "Favoritas",
+        "placeholder": "Selecciona etiquetas...",
+        "title": "Etiquetas de cartas"
+      },
       "cost": {
         "even": "Par",
         "nocost": "Sin coste",
@@ -1238,6 +1512,9 @@
       },
       "environment": {
         "title": "Entorno"
+      },
+      "faction": {
+        "title": "Clase"
       },
       "fan_made_content": {
         "all": "Mostrar todo",
@@ -1267,6 +1544,12 @@
       "level": {
         "no_level": "Nulo",
         "title": "Nivel"
+      },
+      "limited_access": {
+        "hidden": "Oculto: {{options}}",
+        "title": "Acceso a cartas",
+        "unlimited": "Acceso ilimitado",
+        "unusable": "Cartas no utilizables"
       },
       "ownership": {
         "owned": "Propiedad",
@@ -1315,6 +1598,15 @@
         "title": "Usos"
       }
     },
+    "footer": {
+      "arkham_title": "Arkham Horror: El juego de cartas™",
+      "disclaimer": "<arkham>Arkham Horror: El juego de cartas™</arkham> y todo el contenido relacionado © <ffg>Fantasy Flight Games (FFG)</ffg>. Este sitio no está producido, respaldado ni afiliado a FFG.",
+      "ffg": "Fantasy Flight Games (FFG)",
+      "legal": "Información legal",
+      "legal_notice": "Aviso legal",
+      "privacy": "Política de privacidad",
+      "terms": "Condiciones del servicio"
+    },
     "help": {
       "about": "Acerca de este sitio",
       "shortcuts": {
@@ -1337,6 +1629,7 @@
         "display_as_list": "Mostrar lista",
         "display_as_list_text": "Mostrar lista con texto de carta",
         "display_as_scans": "Mostrar imágenes",
+        "flip_all_scans": "Voltear todas las imágenes",
         "focus_search": "Enfocar búsqueda",
         "move_down": "Mover abajo",
         "move_up": "Mover arriba",
@@ -1347,6 +1640,7 @@
         "show_unusable_cards": "Mostrar cartas no utilizables",
         "toggle_filter_menu": "Menú de filtros",
         "toggle_filters": "Alternar filtros",
+        "toggle_limited_access": "Alternar acceso limitado",
         "toggle_sidebar": "Alternar barra lateral"
       },
       "all_cards": "Todas las cartas",
@@ -1364,9 +1658,14 @@
         "subtype": "Subtipo",
         "type": "Tipo"
       },
+      "empty_previews": {
+        "description": "Los spoilers están ocultos en los ajustes de tu colección. Actívalos para ver este contenido.",
+        "enable": "Activar spoilers"
+      },
       "group_by": "Agrupar por",
       "nav": {
         "card_count_hidden": "({{count}} ocultas por filtros)",
+        "card_count_many": "{{count}} cartas",
         "card_count_one": "{{count}} carta",
         "card_count_other": "{{count}} cartas",
         "display": "Mostrar",
@@ -1378,8 +1677,10 @@
         "export": "Exportar",
         "jump_to": "Ir a...",
         "list_settings": "Ajustes de lista",
+        "max_columns": "Máx. de imágenes por columna",
         "sort": "Ordenar",
-        "sort_default": "Por defecto del usuario"
+        "sort_default": "Por defecto del usuario",
+        "taboo_filter_override": "Anulado por el filtro «Lista de Tabúes»"
       },
       "reset": "Restablecer valores por defecto",
       "search": {
@@ -1387,10 +1688,50 @@
         "include_flavor": "Texto de ambientación",
         "include_game_text": "Texto de juego",
         "include_name": "Nombre",
+        "match_display_mode": "Coincidir con el modo de visualización",
+        "match_visible_taboo": "Coincidir con los tabúes visibles",
         "placeholder": "Buscar cartas...",
+        "share": "Compartir consulta",
+        "share_settings": "Compartir ajustes",
         "title": "Buscar"
       },
       "sort_by": "Ordenar por"
+    },
+    "masthead": {
+      "browse": "Explorar",
+      "cards": "Cartas",
+      "navigation": "Navegación principal",
+      "rules": "Reglas"
+    },
+    "oauth_consent": {
+      "allow": "Permitir",
+      "authorize": "Autorizar {{clientName}}",
+      "deny": "Denegar",
+      "description": "{{clientName}} solicita acceso a tu cuenta de arkham.build.",
+      "error": "No se pudo cargar la solicitud de autorización. Vuelve a la aplicación e inténtalo de nuevo.",
+      "expired": "Esta solicitud de autorización no es válida o ha caducado. Vuelve a la aplicación y empieza de nuevo.",
+      "loading": "Cargando solicitud de autorización...",
+      "permissions": "Permisos solicitados",
+      "redirecting_to_login": "Redirigiendo al inicio de sesión...",
+      "scopes": {
+        "decks_delete": {
+          "description": "Eliminar tus mazos.",
+          "title": "Eliminar mazos"
+        },
+        "decks_read": {
+          "description": "Ver tus mazos.",
+          "title": "Leer mazos"
+        },
+        "decks_write": {
+          "description": "Crear y actualizar tus mazos.",
+          "title": "Escribir mazos"
+        },
+        "profile_read": {
+          "description": "Ver el ID de tu cuenta y tu nombre de usuario.",
+          "title": "Leer perfil"
+        }
+      },
+      "title": "Autorización de la aplicación"
     },
     "popular_decks": {
       "decklists_link": "Ver todas las guías de mazos",
@@ -1409,15 +1750,71 @@
     },
     "rules": {
       "back_to_top": "Volver arriba",
+      "grimoire": {
+        "empty": "No se encontró contenido del Grimorio.",
+        "error": "No se pudo cargar el contenido del Grimorio.",
+        "intro_description": "El Grimorio de Arkham es una colección completa de aclaraciones que abarca todas las situaciones conocidas del juego. Como documento vivo, se mantiene en línea y se actualiza a medida que se introducen o descubren nuevas cartas, reglas e interacciones. Contiene información sobre temas avanzados, como la interpretación del texto de las cartas, la resolución de conflictos de tiempo, preguntas frecuentes y una lista de todas las palabras clave y otros textos de reglas.",
+        "intro_title": "El Grimorio de Arkham",
+        "loading": "Cargando contenido del Grimorio...",
+        "open_link": "Abrir el Grimorio",
+        "references": "Referencias"
+      },
       "search_placeholder": "Buscar palabras clave...",
       "title": "Referencia de reglas",
       "toc": "Índice"
+    },
+    "sealed_deck": {
+      "empty": "Este conjunto de cartas Sealed no contiene cartas.",
+      "loading": "Obteniendo conjunto de cartas Sealed...",
+      "title": "Conjunto de cartas Sealed: {{name}}"
     },
     "search": {
       "title": "Resultados de búsqueda"
     },
     "settings": {
       "account": {
+        "connected_apps": {
+          "error": "No se pudieron cargar las aplicaciones conectadas.",
+          "granted_at": "Acceso concedido",
+          "last_authorized_at": "Última autorización",
+          "loading": "Cargando aplicaciones conectadas...",
+          "permissions": "Permisos",
+          "revoke_confirm": "¿Revocar el acceso de {{clientName}} a tu cuenta?",
+          "revoke_error": "No se pudo revocar el acceso de {{clientName}}: {{error}}",
+          "revoking_app": "Revocando el acceso de {{clientName}}...",
+          "status": {
+            "active": "Conectada",
+            "disabled": "Desactivada"
+          }
+        },
+        "danger_zone": "Zona de peligro",
+        "delete": {
+          "confirm_help": "Escribe {{username}} para confirmar la eliminación de la cuenta.",
+          "confirm_label": "Confirmación",
+          "deleting": "Eliminando cuenta...",
+          "help": "Elimina permanentemente tu cuenta de arkham.build y sus datos asociados. Se eliminarán las credenciales, sesiones, mazos sincronizados con la cuenta, ajustes y conexiones OAuth del servidor. Los mazos vinculados a la cuenta se eliminarán de este dispositivo. No se eliminarán los mazos guardados solo en el dispositivo, los ajustes ni otros datos del navegador. El contenido sincronizado con ArkhamDB no se eliminará de ArkhamDB.",
+          "submit": "Eliminar cuenta",
+          "title": "Eliminar cuenta"
+        },
+        "email": {
+          "add": "Añadir correo electrónico",
+          "add_help": "Añade una dirección de correo electrónico y una contraseña como forma alternativa de iniciar sesión.",
+          "cancel_pending": "Cancelar verificación del correo electrónico",
+          "canceling_pending": "Cancelando verificación del correo electrónico...",
+          "current_password": "Contraseña actual",
+          "new_email": "Nuevo correo electrónico",
+          "new_email_help": "Déjalo en blanco para conservar tu correo electrónico actual.",
+          "new_password": "Nueva contraseña",
+          "new_password_help": "Déjalo en blanco para conservar tu contraseña actual.",
+          "pending": "Correo electrónico pendiente",
+          "pending_help": "Revisa {{email}} para <verifyLink>verificarlo</verifyLink>.",
+          "save": "Actualizar credenciales",
+          "saving": "Guardando credenciales...",
+          "status": "Estado",
+          "status_pending": "Pendiente de verificación",
+          "status_verified": "Verificado",
+          "title": "Credenciales"
+        },
         "oauth": {
           "connect": "Conectar",
           "connect_help": "Conecta tu cuenta de {{provider}} para sincronizar tus mazos e iniciar sesión con ella.",
@@ -1428,15 +1825,34 @@
           "disconnect_error": "No se pudo desconectar {{provider}}: {{error}}",
           "disconnected": "Hay un problema con esta conexión, por favor reconecta.",
           "disconnecting": "Desconectando {{provider}}...",
+          "last_error": "Último error",
           "last_synced_at": "Última sincronización",
+          "none": "Ninguna",
           "not_connected": "No conectado",
           "providers": {
             "arkhamdb": "ArkhamDB"
           },
           "reconnect": "Refrescar",
+          "status": {
+            "healthy": "Funciona correctamente",
+            "unhealthy": "No funciona correctamente"
+          },
+          "sync_status": "Estado de sincronización",
           "title": "Conexiones",
           "user_id": "ID de usuario"
-        }
+        },
+        "privacy_rights": {
+          "body": "Puedes exportar tus datos desde la pestaña Soporte y eliminar tu cuenta a continuación. Para solicitudes del RGPD que no puedas gestionar por tu cuenta, como solicitudes de limitación u oposición, contacta con <privacyEmail />.",
+          "title": "Privacidad y derechos sobre los datos"
+        },
+        "profile": {
+          "save": "Guardar perfil",
+          "saving": "Guardando perfil...",
+          "title": "Perfil",
+          "username": "Nombre de usuario",
+          "username_help": "Solo letras, números, guiones bajos y guiones"
+        },
+        "title": "Cuenta"
       },
       "card_data": {
         "card_count": "Número de cartas",
@@ -1460,6 +1876,12 @@
         "show_previews": "Mostrar cartas spoilers",
         "show_previews_help": "Cuando está seleccionado, las cartas no publicadas se mostrarán en la aplicación y se podrán añadir a los mazos.",
         "title": "Colección"
+      },
+      "conflict": {
+        "description": "Los ajustes de tu cuenta han cambiado en otro lugar. Actualiza para cargar la versión remota o sobrescríbela con tus cambios locales actuales.",
+        "overwrite": "Sobrescribir",
+        "refresh": "Recargar página",
+        "remote_revision": "Revisión remota: {{revision}}"
       },
       "connections": {
         "disconnected_all": "Hay un problema con una de tus conexiones. Por favor, reconecta en los ajustes.",
@@ -1488,7 +1910,9 @@
         "card_level_icon_only": "Sólo en el icono de carta",
         "card_show_collection_number": "Mostrar número de colección",
         "card_show_details": "Mostrar detalles de la carta",
+        "card_show_favorite_highlights": "Resaltar favoritas",
         "card_show_icon": "Mostrar icono de la carta",
+        "card_show_tags": "Mostrar etiquetas de las cartas",
         "card_show_thumbnail": "Mostrar miniatura de la carta",
         "card_show_unique_icon": "Mostrar icono de carta única",
         "card_size": "Tamaño",
@@ -1527,6 +1951,7 @@
         "deck_view_scans": "Cartas del mazo (imágenes)",
         "title": "Listas"
       },
+      "load_error": "No se pudieron cargar los ajustes de la cuenta. Se usarán los ajustes locales: {{error}}",
       "locale": {
         "help": "Cambia el idioma de visualización de la app, incluyendo el texto de las cartas y metadatos.",
         "title": "Idioma"
@@ -1537,6 +1962,7 @@
       "support": {
         "confirm": "¿Seguro que quieres restaurar esta copia de seguridad? Cualquier dato existente se sobreescribirá.",
         "create": "Crear copia de seguridad",
+        "data_export_title": "Exportación de datos",
         "help": "Crea una copia de seguridad de tus ajustes, mazos y colección de cartas como un archivo JSON. Puedes usar este archivo para restaurar tus datos en cualquier dispositivo.",
         "help_warning": "Cuando se restaura una copia de seguridad, <strong>cualquier dato existente se sobreescribirá.</strong>",
         "metadata_title": "Datos de la aplicación",
@@ -1562,6 +1988,7 @@
     },
     "ui": {
       "cards_combobox": {
+        "placeholder_many": "Selecciona cartas...",
         "placeholder_one": "Selecciona una carta...",
         "placeholder_other": "Selecciona cartas..."
       },
@@ -1578,6 +2005,10 @@
       "pagination": {
         "next": "Siguiente",
         "previous": "Anterior"
+      },
+      "password_input": {
+        "hide_password": "Ocultar contraseña",
+        "show_password": "Mostrar contraseña"
       }
     }
   }
