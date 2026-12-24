@@ -1263,13 +1263,13 @@ export const selectInvestigatorOptions = createSelector(
 
 export const selectCardOptions = createSelector(
   selectMetadata,
-  selectActiveList,
-  selectLocaleSortingCollator,
-  (metadata, activeList, collator) => {
-    const sortFn = makeSortFunction(["name", "level"], metadata, collator);
-    const contentType = Object.values(activeList?.filterValues ?? {}).find(
+  (state: StoreState) =>
+    Object.values(selectActiveList(state)?.filterValues ?? {}).find(
       isFanMadeContentFilterObject,
-    )?.value;
+    )?.value ?? "all",
+  selectLocaleSortingCollator,
+  (metadata, contentType, collator) => {
+    const sortFn = makeSortFunction(["name", "level"], metadata, collator);
 
     return Object.values(metadata.cards)
       .filter((card) => {
