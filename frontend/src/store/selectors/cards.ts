@@ -64,21 +64,7 @@ const deckAccessEqual = (
   a: ResolvedDeck | undefined,
   b: ResolvedDeck | undefined,
 ) => {
-  if (a === b) return true;
-  if (!isResolvedDeck(a) || !isResolvedDeck(b)) {
-    // oxlint-disable-next-line eqeqeq -- we want a shallow equality check in this context.
-    return a == b;
-  }
-
-  if (
-    a.id !== b.id ||
-    a.taboo_id !== b.taboo_id ||
-    a.date_update !== b.date_update ||
-    a.metaParsed.buildql_deck_options_override !==
-      b.metaParsed.buildql_deck_options_override
-  ) {
-    return false;
-  }
+  if (!a || !b) return false;
 
   // Pool exceptions check whether a card is already in the deck.
   if (
@@ -100,13 +86,17 @@ const deckAccessEqual = (
   }
 
   // BuildQL options can read live quantities (e.g. in_deck).
+  if (
+    back.deck_options?.some(usesBuildQl) ||
+    back.side_deck_options?.some(usesBuildQl)
+  ) {
+    return false;
+  }
+
   const options = getAdditionalDeckOptions(a);
   return (
-    !back.deck_options?.some(usesBuildQl) &&
-    !back.side_deck_options?.some(usesBuildQl) &&
     !options.some(usesBuildQl) &&
     JSON.stringify(options) === JSON.stringify(getAdditionalDeckOptions(b)) &&
-    JSON.stringify(a.customizations) === JSON.stringify(b.customizations) &&
     JSON.stringify(a.selections) === JSON.stringify(b.selections)
   );
 };
