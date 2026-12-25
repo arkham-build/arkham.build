@@ -93,23 +93,40 @@ export function packCompatibilityCond({
   ]);
 }
 
+export type NormalizedDateRange = {
+  endDate: Date | undefined;
+  startDate: Date;
+};
+
+export function normalizeDateRange(
+  dateRange: DateRange,
+  now = new Date(),
+): NormalizedDateRange {
+  const startDate = new Date(dateRange[0]);
+  const endDate = new Date(dateRange[1]);
+
+  const hasUpperBound =
+    endDate.getFullYear() !== now.getFullYear() ||
+    endDate.getMonth() !== now.getMonth();
+
+  return {
+    endDate: hasUpperBound ? endDate : undefined,
+    startDate,
+  };
+}
+
 export function inDateRangeConds(
   dateCreation: Expression<Date>,
-  dateRange: DateRange,
+  dateRange: DateRange | NormalizedDateRange,
 ) {
   const eb = expressionBuilder<DB>();
-
-  const startDate = new Date(dateRange[0]);
+  const { endDate, startDate } = Array.isArray(dateRange)
+    ? normalizeDateRange(dateRange)
+    : dateRange;
 
   const conds = [eb(dateCreation, ">=", startDate)];
 
-  const now = new Date();
-  const endDate = new Date(dateRange[1]);
-
-  if (
-    endDate.getFullYear() !== now.getFullYear() ||
-    endDate.getMonth() !== now.getMonth()
-  ) {
+  if (endDate) {
     conds.push(eb(dateCreation, "<=", endDate));
   }
 

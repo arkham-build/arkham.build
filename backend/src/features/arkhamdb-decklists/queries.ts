@@ -14,10 +14,14 @@ import {
   excludedSlotsCond,
   inDateRangeConds,
   inXpRangeConds,
+  type NormalizedDateRange,
+  normalizeDateRange,
   packCompatibilityCond,
   requiredSlotsCond,
 } from "../../lib/decklist-query-helpers.ts";
 import { decodePackCodes } from "./pack-codes.ts";
+
+const DEFAULT_UNFILTERED_START_DATE_MS = Date.parse("2016-09");
 
 type UnfilteredCountCacheState = {
   entries: Map<
@@ -72,6 +76,11 @@ export async function searchDecklists(
       ? decodedPackCodes
       : undefined;
 
+  const now = new Date();
+  const dateRangeBounds = search.date_range
+    ? normalizeDateRange(search.date_range, now)
+    : undefined;
+
   const buildConditions = (
     eb: ExpressionBuilder<
       DB & {
@@ -94,11 +103,11 @@ export async function searchDecklists(
       );
     }
 
-    if (search.date_range) {
+    if (dateRangeBounds) {
       conds.push(
         ...inDateRangeConds(
           eb.ref("arkhamdb_decklist.date_creation"),
-          search.date_range,
+          dateRangeBounds,
         ),
       );
     }
@@ -199,6 +208,8 @@ export async function searchDecklists(
   const unfilteredCountKey = getUnfilteredCountCacheKey(
     search,
     packCodesFilter,
+    dateRangeBounds,
+    now,
   );
 
   const countPromise =
@@ -271,6 +282,8 @@ export async function searchDecklists(
 function getUnfilteredCountCacheKey(
   search: DecklistSearchRequest,
   packCodesFilter: string | undefined,
+  dateRangeBounds: NormalizedDateRange | undefined,
+  now: Date,
 ) {
   if (
     search.canonical_investigator_code ||
@@ -287,27 +300,27 @@ function getUnfilteredCountCacheKey(
     return null;
   }
 
-  if (!search.date_range) {
+  if (!dateRangeBounds) {
     return "all";
   }
 
-  // Only cache exact YYYY-MM strings for the default start month and current/next month.
-  const [start, end] = search.date_range;
-  if (start !== "2016-09") return null;
+  // Cache only the default start date with no upper bound, or with the current or next month start.
+  const { endDate, startDate } = dateRangeBounds;
+  if (startDate.getTime() !== DEFAULT_UNFILTERED_START_DATE_MS) {
+    return null;
+  }
 
-  const now = new Date();
-  const currentMonth = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1),
-  )
-    .toISOString()
-    .slice(0, 7);
-  const nextMonth = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1),
-  )
-    .toISOString()
-    .slice(0, 7);
+  if (!endDate) {
+    return `${startDate.toISOString()}:unbounded`;
+  }
 
-  return end === currentMonth || end === nextMonth ? `${start}:${end}` : null;
+  const endTime = endDate.getTime();
+  const currentMonthStartMs = Date.UTC(now.getFullYear(), now.getMonth(), 1);
+  const nextMonthStartMs = Date.UTC(now.getFullYear(), now.getMonth() + 1, 1);
+
+  return endTime === currentMonthStartMs || endTime === nextMonthStartMs
+    ? `${startDate.toISOString()}:${endDate.toISOString()}`
+    : null;
 }
 
 async function hasIncompatiblePackMask(
