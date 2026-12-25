@@ -3,9 +3,8 @@ import {
   decodeDeckRequirements,
   decodeRestrictions,
 } from "@arkham-build/shared";
-import type { Selectable } from "kysely";
-import type { Card } from "../../db/schema.types.ts";
 import type { ItemTranslation } from "../../lib/json-data.types.ts";
+import { CARD_COLUMNS, type CacheCardRow } from "./queries.ts";
 
 const CARD_TRANSLATED_KEYS = [
   "back_flavor",
@@ -24,6 +23,8 @@ const CARD_TRANSLATED_KEYS = [
   "traits",
 ] as const;
 
+const CARD_TRANSLATED_KEY_SET = new Set<string>(CARD_TRANSLATED_KEYS);
+
 const NAME_TRANSLATED_KEYS = ["name"] as const;
 const CAMPAIGN_TRANSLATED_KEYS = ["name", "campaign_guide_url"] as const;
 const SCENARIO_TRANSLATED_KEYS = [
@@ -31,13 +32,6 @@ const SCENARIO_TRANSLATED_KEYS = [
   "campaign_guide_location",
   "rules_insert_url",
 ] as const;
-
-export function applyCardLocaleTranslations<T>(
-  input: T & { translations?: ItemTranslation<T>[] },
-  locale: string,
-) {
-  return applyLocaleTranslations(input, locale, CARD_TRANSLATED_KEYS);
-}
 
 export function applyNameLocaleTranslations<T>(
   input: T & { translations?: ItemTranslation<T>[] },
@@ -69,31 +63,64 @@ function applyLocaleTranslations<T>(
     (translation) => translation.locale === locale,
   );
 
-  const output: Record<string, unknown> = structuredClone(input);
-  delete output["translations"];
+  const output: Record<string, unknown> = {};
 
-  for (const key of translatedKeys) {
-    output[`real_${key}`] = output[key];
-    if (match && Object.hasOwn(match, key)) {
-      output[key] = match[key];
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (key === "translations") continue;
+
+    if (translatedKeys.includes(key)) {
+      output[`real_${key}`] = value;
+      if (match && Object.hasOwn(match, key)) {
+        output[key] = match[key];
+      }
     } else {
-      delete output[key];
+      output[key] = value;
+    }
+  }
+
+  if (match) {
+    for (const key of translatedKeys) {
+      if (!Object.hasOwn(output, key) && Object.hasOwn(match, key)) {
+        output[key] = match[key];
+      }
     }
   }
 
   return output;
 }
 
-export function mapCardRowToV1Card(card: Selectable<Card>) {
+export function mapCardRowToV1Card(card: CacheCardRow) {
   const output: Record<string, unknown> = {};
 
-  for (const key of Object.keys(card)) {
-    if (key === "bonded_to" || key === "bonded_count") continue;
+  for (const key of CARD_COLUMNS) {
+    if (
+      key === "bonded_to" ||
+      key === "duplicate_of" ||
+      key === "alternate_of" ||
+      key === "back_link"
+    ) {
+      continue;
+    }
 
-    const value = card[key as keyof Card];
+    const value = card[key];
+
+    if (CARD_TRANSLATED_KEY_SET.has(key)) {
+      if (value != null) {
+        output[`real_${key}`] = value;
+      }
+      continue;
+    }
 
     if (value != null && (value !== false || key === "exceptional")) {
       output[key] = value;
+    }
+  }
+
+  if (card.translation) {
+    for (const key of CARD_TRANSLATED_KEYS) {
+      if (Object.hasOwn(card.translation, key)) {
+        output[key] = card.translation[key];
+      }
     }
   }
 
@@ -138,17 +165,14 @@ export function mapCardRowToV1Card(card: Selectable<Card>) {
 
   if (card.duplicate_of) {
     output["duplicate_of_code"] = card.duplicate_of;
-    delete output["duplicate_of"];
   }
 
   if (card.alternate_of) {
     output["alternate_of_code"] = card.alternate_of;
-    delete output["alternate_of"];
   }
 
   if (card.back_link) {
     output["back_link_id"] = card.back_link;
-    delete output["back_link"];
   }
 
   if (

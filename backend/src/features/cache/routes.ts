@@ -16,12 +16,11 @@ import {
 import type { HonoEnv } from "../../lib/hono-env.ts";
 import {
   applyCampaignLocaleTranslations,
-  applyCardLocaleTranslations,
   applyNameLocaleTranslations,
   applyScenarioLocaleTranslations,
   mapCardRowToV1Card,
 } from "./mapping.ts";
-import { getDataVersionByLocale } from "./queries.ts";
+import { getCardsForLocale, getDataVersionByLocale } from "./queries.ts";
 import {
   STARTER_DECKS_ARRAY,
   STARTER_DECKS_VERSION,
@@ -30,6 +29,8 @@ import {
 const router = new Hono<HonoEnv>();
 
 const METADATA_VERSION = 6;
+
+const textEncoder = new TextEncoder();
 
 const responseCaches = new WeakMap<Database, Map<string, ResponseCacheEntry>>();
 
@@ -100,7 +101,7 @@ type TabooSetCard = {
 
 type ResponseCacheEntry = {
   etag: string;
-  response: unknown;
+  body: Uint8Array<ArrayBuffer>;
 };
 
 type CachedResponseOptions<T> = {
@@ -139,22 +140,18 @@ async function cachedResponse<T>(
     return c.body(null, 304);
   }
 
-  const response = await getCachedResponse(db, {
+  const body = await getCachedResponseBody(db, {
     cacheKey: `${options.resource}:${options.locale}`,
     etag,
     buildResponse: () => options.buildResponse(db, options.locale, version),
   });
 
-  return c.json(response);
+  return c.body(body, 200, { "Content-Type": "application/json" });
 }
 
 async function cardsResponse(db: Database, locale: string) {
-  const cards = await db.selectFrom("card").selectAll().execute();
-
-  const all_card = cards.map((c) =>
-    applyCardLocaleTranslations(mapCardRowToV1Card(c), locale),
-  );
-
+  const cards = await getCardsForLocale(db, locale);
+  const all_card = cards.map((card) => mapCardRowToV1Card(card));
   return { data: { all_card } };
 }
 
@@ -280,7 +277,7 @@ function versionResponse(_db: Database, _locale: string, version: DataVersion) {
   });
 }
 
-async function getCachedResponse<T>(
+async function getCachedResponseBody<T>(
   db: Database,
   options: {
     cacheKey: string;
@@ -292,12 +289,13 @@ async function getCachedResponse<T>(
   const cached = responseCache.get(options.cacheKey);
 
   if (cached?.etag === options.etag) {
-    return cached.response as T;
+    return cached.body;
   }
 
   const response = await options.buildResponse();
-  responseCache.set(options.cacheKey, { etag: options.etag, response });
-  return response;
+  const body = textEncoder.encode(JSON.stringify(response));
+  responseCache.set(options.cacheKey, { etag: options.etag, body });
+  return body;
 }
 
 function getResponseCache(db: Database) {
