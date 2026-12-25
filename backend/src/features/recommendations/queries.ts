@@ -1,8 +1,8 @@
 import assert from "node:assert";
 import type { RecommendationsRequest } from "@arkham-build/shared";
-import { expressionBuilder, type Selectable, sql } from "kysely";
+import { expressionBuilder, sql } from "kysely";
 import type { Database } from "../../db/db.ts";
-import type { Card, DB } from "../../db/schema.types.ts";
+import type { DB } from "../../db/schema.types.ts";
 import {
   canonicalInvestigatorCodeCond,
   deckFilterConds,
@@ -43,50 +43,47 @@ export async function getRecommendationsByAbsolutePercentage(
         );
       }
 
-      if (required_cards) {
-        conditions.push(
-          requiredSlotsCond({
-            slots: eb.ref("arkhamdb_decklist.slots"),
-            sideSlots: eb.ref("arkhamdb_decklist.side_slots"),
-            analyzeSideDecks: analyze_side_decks,
-            requiredCards: required_cards,
-          }),
-        );
+      if (required_cards.length) {
+        const requiredCond = requiredSlotsCond({
+          slots: eb.ref("arkhamdb_decklist.slots"),
+          sideSlots: eb.ref("arkhamdb_decklist.side_slots"),
+          analyzeSideDecks: analyze_side_decks,
+          requiredCards: required_cards,
+        });
+
+        if (requiredCond) {
+          conditions.push(requiredCond);
+        }
       }
 
       return db
         .selectFrom("arkhamdb_decklist")
-        .select(["id", "slots", "side_slots"])
+        .select(["slots", "side_slots"])
         .where(eb.and(conditions));
     })
-    .with("deck_card_usage", (db) => {
-      const stmt = db
-        .selectFrom("investigator_decks")
-        .select(["id", sql<string>`jsonb_object_keys(slots)`.as("card_code")]);
-
-      if (!analyze_side_decks) return stmt;
-
-      return stmt.union((db) => {
-        return db
-          .selectFrom("investigator_decks")
-          .select([
-            "id",
-            sql<string>`jsonb_object_keys(side_slots)`.as("card_code"),
-          ])
-          .where("side_slots", "is not", null);
-      });
-    })
-    .selectFrom("deck_card_usage")
+    .selectFrom("investigator_decks")
+    .crossJoinLateral(
+      analyze_side_decks
+        ? sql<{ card_code: string }>`jsonb_object_keys(
+            CASE
+              WHEN investigator_decks.side_slots IS NOT NULL
+                THEN investigator_decks.slots || investigator_decks.side_slots
+              ELSE investigator_decks.slots
+            END
+          )`.as("card_code")
+        : sql<{ card_code: string }>`jsonb_object_keys(
+            investigator_decks.slots
+          )`.as("card_code"),
+    )
     .select([
-      "deck_card_usage.card_code",
-      sql<number>`COUNT(DISTINCT deck_card_usage.id)::int`.as(
-        "decks_with_card",
-      ),
+      sql<string>`card_code`.as("card_code"),
+      sql<number>`COUNT(*)::int`.as("decks_with_card"),
       sql<number>`(SELECT COUNT(*)::int FROM investigator_decks)`.as(
         "decks_analyzed",
       ),
     ])
-    .groupBy("deck_card_usage.card_code")
+    .groupBy(sql`card_code`)
+    .orderBy(sql`card_code`, "asc")
     .execute();
 
   const recommendations = inclusions.reduce((acc, inc) => {
@@ -111,22 +108,39 @@ export async function getRecommendationsByPercentileRank(
     req;
 
   const inclusions = await db
-    .with("deck_scope", (db) =>
-      db
-        .selectFrom("arkhamdb_decklist")
-        .select(["id", "slots", "side_slots", "canonical_investigator_code"])
-        .where((eb) =>
-          eb.and([
-            ...deckFilterConds(eb.ref("is_duplicate"), eb.ref("is_searchable")),
-            eb("like_count", ">", 0),
-            requiredSlotsCond({
-              analyzeSideDecks: analyze_side_decks,
-              slots: eb.ref("slots"),
-              sideSlots: eb.ref("side_slots"),
-              requiredCards: required_cards,
-            }),
-          ]),
-        ),
+    .with(
+      (cte) =>
+        required_cards.length
+          ? cte("deck_scope")
+          : cte("deck_scope").notMaterialized(),
+      (db) =>
+        db
+          .selectFrom("arkhamdb_decklist")
+          .select(["slots", "side_slots", "canonical_investigator_code"])
+          .where((eb) => {
+            const conditions = [
+              ...deckFilterConds(
+                eb.ref("is_duplicate"),
+                eb.ref("is_searchable"),
+              ),
+              eb("like_count", ">", 0),
+            ];
+
+            if (required_cards.length) {
+              const requiredCond = requiredSlotsCond({
+                analyzeSideDecks: analyze_side_decks,
+                slots: eb.ref("slots"),
+                sideSlots: eb.ref("side_slots"),
+                requiredCards: required_cards,
+              });
+
+              if (requiredCond) {
+                conditions.push(requiredCond);
+              }
+            }
+
+            return eb.and(conditions);
+          }),
     )
     .with("by_investigator", (db) =>
       db
@@ -134,39 +148,40 @@ export async function getRecommendationsByPercentileRank(
         .select([
           "canonical_investigator_code",
           sql<number>`COUNT(*)::numeric`.as("total_decks"),
-          sql<number>`SUM(COUNT(*)) OVER()`.as("decks_analyzed"),
+          sql<number>`SUM(COUNT(*)) OVER()::int`.as("decks_analyzed"),
         ])
         .groupBy("canonical_investigator_code"),
     )
-    .with("by_card_used", (db) => {
-      return db
+    .with("card_occurrences", (db) => {
+      const mainSlots = db
         .selectFrom("deck_scope")
-        .crossJoinLateral(
-          sql<{ card_code: string }>`
-          (
-            SELECT
-              unnest(
-                array(
-                  SELECT
-                    jsonb_object_keys(slots)
-                ) || CASE
-                  WHEN ${analyze_side_decks} AND side_slots IS NOT NULL THEN array(
-                    SELECT
-                      jsonb_object_keys(side_slots)
-                  )
-                  ELSE ARRAY[]::TEXT[]
-                END
-              ) AS card_code
-          )
-          `.as("cards"),
-        )
         .select([
-          "cards.card_code",
+          "canonical_investigator_code",
+          sql<string>`jsonb_object_keys(slots)`.as("card_code"),
+        ]);
+
+      if (!analyze_side_decks) return mainSlots;
+
+      return mainSlots.unionAll((db) =>
+        db
+          .selectFrom("deck_scope")
+          .select([
+            "canonical_investigator_code",
+            sql<string>`jsonb_object_keys(side_slots)`.as("card_code"),
+          ])
+          .where("side_slots", "is not", null),
+      );
+    })
+    .with("by_card_used", (db) =>
+      db
+        .selectFrom("card_occurrences")
+        .select([
+          "card_code",
           "canonical_investigator_code",
           sql<number>`COUNT(*)::numeric`.as("deck_count"),
         ])
-        .groupBy(["canonical_investigator_code", "cards.card_code"]);
-    })
+        .groupBy(["canonical_investigator_code", "card_code"]),
+    )
     .with("percentiles", (db) =>
       db
         .selectFrom("by_card_used")
@@ -178,11 +193,7 @@ export async function getRecommendationsByPercentileRank(
         .select([
           "by_card_used.card_code",
           "by_card_used.canonical_investigator_code",
-          sql<number>`by_investigator.total_decks::int`.as("total_decks"),
-          sql<number>`by_investigator.decks_analyzed::int`.as("decks_analyzed"),
-          sql<number>`ROUND((by_card_used.deck_count / by_investigator.total_decks) * 100, 2)::float`.as(
-            "usage_percentage",
-          ),
+          "by_investigator.decks_analyzed",
           sql<number>`ROUND(
             PERCENT_RANK() OVER (
               PARTITION BY by_card_used.card_code
@@ -197,7 +208,7 @@ export async function getRecommendationsByPercentileRank(
         ),
     )
     .selectFrom("percentiles")
-    .selectAll()
+    .select(["card_code", "decks_analyzed", "percentile_rank"])
     .where("canonical_investigator_code", "=", canonical_investigator_code)
     .execute();
 
@@ -219,15 +230,21 @@ export async function findCanonicalInvestigatorCode(
     return null;
   }
 
+  if (frontCode === backCode) {
+    const card = await getCardSummaryById(db, frontCode);
+    if (card.type_code !== "investigator") {
+      return null;
+    }
+
+    return `${card.code}-${card.code}`;
+  }
+
   const [front, back] = await Promise.all([
-    getCardById(db, frontCode),
-    getCardById(db, backCode),
+    getCardSummaryById(db, frontCode),
+    getCardSummaryById(db, backCode),
   ]);
 
-  if (
-    front?.type_code !== "investigator" ||
-    back.type_code !== "investigator"
-  ) {
+  if (front.type_code !== "investigator" || back.type_code !== "investigator") {
     return null;
   }
 
@@ -245,17 +262,11 @@ function formatRecommendations(
     : { decksAnalyzed, recommendations };
 }
 
-async function getCardById(
-  db: Database,
-  code: string,
-  tabooSetId?: number,
-): Promise<Selectable<Card>> {
-  const id = tabooSetId ? `${code}-${tabooSetId}` : code;
-
+async function getCardSummaryById(db: Database, code: string) {
   const card = await db
     .selectFrom("card")
-    .selectAll()
-    .where("id", "=", ({ fn, val }) => fn<string>("resolve_card", [val(id)]))
+    .select(["code", "type_code"])
+    .where("id", "=", ({ fn, val }) => fn<string>("resolve_card", [val(code)]))
     .limit(1)
     .executeTakeFirst();
 

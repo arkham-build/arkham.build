@@ -36,15 +36,19 @@ export function excludedSlotsCond({
   sideSlots: Expression<unknown>;
   slots: Expression<unknown>;
 }) {
-  const eb = expressionBuilder<DB>();
+  const uniqueCards = [...new Set(requiredCards)];
+  if (!uniqueCards.length) return undefined;
 
-  const and = [eb.not(requiredCardsCond(slots, requiredCards, "?|"))];
+  const eb = expressionBuilder<DB>();
+  const filter = resolvedCardCodesSql(uniqueCards);
+
+  const and = [eb.not(eb(slots, "?|", filter))];
 
   if (analyzeSideDecks) {
     and.push(
       eb.or([
-        eb.not(requiredCardsCond(sideSlots, requiredCards, "?|")),
         eb(sideSlots, "is", sql.lit(null)),
+        eb.not(eb(sideSlots, "?|", filter)),
       ]),
     );
   }
@@ -62,7 +66,21 @@ export function packCompatibilityCond({
   selectedPackCodes: string;
 }) {
   const eb = expressionBuilder<DB>();
-  const conditions = [
+
+  if (analyzeSideDecks) {
+    return eb.and([
+      sql<boolean>`
+        NOT EXISTS (
+          SELECT 1
+          FROM slots_pack_mask
+          WHERE slots_pack_mask.decklist_id = ${decklistId}
+            AND (slots_pack_mask.pack_mask & ${selectedPackCodes}::bit(512)) = B'0'::bit(512)
+        )
+      `,
+    ]);
+  }
+
+  return eb.and([
     sql<boolean>`
       NOT EXISTS (
         SELECT 1
@@ -72,21 +90,7 @@ export function packCompatibilityCond({
           AND (slots_pack_mask.pack_mask & ${selectedPackCodes}::bit(512)) = B'0'::bit(512)
       )
     `,
-  ];
-
-  if (analyzeSideDecks) {
-    conditions.push(sql<boolean>`
-      NOT EXISTS (
-        SELECT 1
-        FROM slots_pack_mask
-        WHERE slots_pack_mask.decklist_id = ${decklistId}
-          AND slots_pack_mask.is_side_deck
-          AND (slots_pack_mask.pack_mask & ${selectedPackCodes}::bit(512)) = B'0'::bit(512)
-      )
-    `);
-  }
-
-  return eb.and(conditions);
+  ]);
 }
 
 export function inDateRangeConds(
@@ -127,23 +131,6 @@ export function inXpRangeConds(
   return conds;
 }
 
-function requiredCardsCond(
-  slotsRef: Expression<unknown>,
-  requiredCards: string[],
-  op: "?|" | "?&",
-) {
-  const eb = expressionBuilder<DB>();
-
-  const filter = sql<
-    string[]
-  >`ARRAY[${sql.join(requiredCards.map((c) => sql`resolve_card(${c})`))}]::text[]`;
-
-  return eb.and([
-    eb(slotsRef, "is not", sql.lit(null)),
-    eb(slotsRef, op, filter),
-  ]);
-}
-
 export function requiredSlotsCond({
   analyzeSideDecks,
   requiredCards,
@@ -155,9 +142,32 @@ export function requiredSlotsCond({
   sideSlots: Expression<unknown>;
   slots: Expression<unknown>;
 }) {
-  const targetSlots = analyzeSideDecks
-    ? sql<unknown>`(${slots} || COALESCE(${sideSlots}, '{}'::jsonb))`
-    : slots;
+  const uniqueCards = [...new Set(requiredCards)];
+  if (!uniqueCards.length) return undefined;
 
-  return requiredCardsCond(targetSlots, requiredCards, "?&");
+  const eb = expressionBuilder<DB>();
+
+  if (!analyzeSideDecks) {
+    return eb(slots, "?&", resolvedCardCodesSql(uniqueCards));
+  }
+
+  // Test each card across both JSONB columns so PostgreSQL can use both GIN indexes.
+  return eb.and(
+    uniqueCards.map((card) => {
+      const resolved = sql<string>`resolve_card(${card})`;
+      return eb.or([
+        eb(slots, "?", resolved),
+        eb.and([
+          eb(sideSlots, "is not", sql.lit(null)),
+          eb(sideSlots, "?", resolved),
+        ]),
+      ]);
+    }),
+  );
+}
+
+function resolvedCardCodesSql(cardCodes: string[]) {
+  return sql<
+    string[]
+  >`ARRAY[${sql.join(cardCodes.map((c) => sql`resolve_card(${c})`))}]::text[]`;
 }
