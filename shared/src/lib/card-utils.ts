@@ -1,7 +1,12 @@
 import type { Card } from "../schemas/card.schema.ts";
 import { SPECIAL_CARD_CODES } from "./constants.ts";
 
-export function countExperience(card: Card, quantity: number) {
+type ExperienceCard = Pick<
+  Card,
+  "customization_xp" | "exceptional" | "myriad" | "taboo_xp" | "xp"
+>;
+
+export function countExperience(card: ExperienceCard, quantity: number) {
   if (card.customization_xp) return card.customization_xp;
 
   let xp = card.xp ?? 0;

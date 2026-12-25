@@ -6,9 +6,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pipeline } from "node:stream/promises";
-import { type Card, countExperience } from "@arkham-build/shared";
+import { countExperience } from "@arkham-build/shared";
 import { parse, parseFile, type Row } from "@fast-csv/parse";
-import type { Insertable, Transaction } from "kysely";
+import { type Insertable, sql, type Transaction } from "kysely";
 import { connectionString, type Database, getDatabase } from "../../db/db.ts";
 import type { ArkhamdbDecklist, DB } from "../../db/schema.types.ts";
 import { type Config, configFromEnv } from "../../lib/config.ts";
@@ -21,7 +21,7 @@ export async function runIngestArkhamDbDecklists() {
   const db = getDatabase(connectionString(config));
 
   try {
-    await ingest(config, db);
+    await ingestArkhamDbDecklists(config, db);
   } catch (err) {
     log("error", "Failed to process ArkhamDB decklists", {
       details: { error: String(err) },
@@ -32,7 +32,7 @@ export async function runIngestArkhamDbDecklists() {
   }
 }
 
-async function ingest(config: Config, db: Database) {
+export async function ingestArkhamDbDecklists(config: Config, db: Database) {
   const downloadStartedAt = Date.now();
   const tempDir = await mkdtemp(join(tmpdir(), "arkhamdb-decklists-"));
 
@@ -99,16 +99,19 @@ async function ingest(config: Config, db: Database) {
         { id: number; likeCount: number }[]
       >();
 
-      const cards = Object.fromEntries(
-        (await tx.selectFrom("card").selectAll().execute()).map((c) => [
-          c.id,
-          c,
-        ]),
+      const cards = new Map(
+        (
+          await tx
+            .selectFrom("card")
+            .select(["id", "xp", "exceptional", "taboo_xp", "myriad"])
+            .execute()
+        ).map((card) => [card.id, card]),
       );
 
       await streamCsvAndInsert(
         decklistsFile,
         (deck: ApiDecklist) => {
+          const deckId = Number(deck.id);
           const meta = JSON.parse(deck.meta || "{}");
           const slots = parseSlots(deck.slots, resolutions) as Record<
             string,
@@ -119,7 +122,7 @@ async function ingest(config: Config, db: Database) {
             deck.ignoreDeckLimitSlots,
             resolutions,
           );
-          const likeCount = statsByDecklistId.get(Number(deck.id)) ?? 0;
+          const likeCount = statsByDecklistId.get(deckId) ?? 0;
           const slotsHash = hashSlots(slots, weaknessCodes);
 
           const backCode = meta.alternate_back || deck.investigator_code;
@@ -136,24 +139,24 @@ async function ingest(config: Config, db: Database) {
             : 0;
 
           const deckInfo = {
-            id: deck.id,
-            likeCount: likeCount,
+            id: deckId,
+            likeCount,
           };
 
           if (likeCount > maxLikeCount) {
             maxLikeCount = likeCount;
           }
 
-          if (decklistsByHash.has(hash)) {
-            // oxlint-disable-next-line typescript/no-non-null-assertion -- checked above
-            decklistsByHash.get(hash)!.push(deckInfo);
+          const existingGroup = decklistsByHash.get(hash);
+          if (existingGroup) {
+            existingGroup.push(deckInfo);
           } else {
             decklistsByHash.set(hash, [deckInfo]);
           }
 
           const formatted: Insertable<ArkhamdbDecklist> = {
             ...deck,
-            id: Number(deck.id),
+            id: deckId,
             canonical_investigator_code: canonicalInvestigatorCode,
             description_word_count: descriptionWordCount,
             user_id: Number(deck.user_id),
@@ -174,34 +177,24 @@ async function ingest(config: Config, db: Database) {
             next_deck: deck.next_deck ? Number(deck.next_deck) : null,
           };
 
-          const xpRequired = Object.entries(formatted.slots).reduce(
-            (acc, [code, quantity]) => {
-              const dbCard = formatted.taboo_id
-                ? (cards[`${code}-${formatted.taboo_id}`] ?? cards[code])
-                : cards[code];
+          let xpRequired = 0;
 
-              if (!dbCard) return acc;
+          for (const [code, quantity] of Object.entries(formatted.slots)) {
+            const dbCard = formatted.taboo_id
+              ? (cards.get(`${code}-${formatted.taboo_id}`) ?? cards.get(code))
+              : cards.get(code);
 
-              const card = structuredClone(dbCard) as unknown as Card;
+            if (!dbCard) continue;
 
-              const customizations: string = meta[`cus_${code}`];
+            const customizationXp = parseCustomizationXp(meta[`cus_${code}`]);
 
-              if (customizations) {
-                try {
-                  card.customization_xp = customizations
-                    .split(",")
-                    .map((p) => {
-                      const x = p.split("|").at(1) ?? "0";
-                      return Number.parseInt(x, 10);
-                    })
-                    .reduce((acc, curr) => acc + curr, 0);
-                } catch {}
-              }
-
-              return acc + countExperience(card, quantity);
-            },
-            0,
-          );
+            xpRequired += countExperience(
+              customizationXp == null
+                ? dbCard
+                : { ...dbCard, customization_xp: customizationXp },
+              quantity,
+            );
+          }
 
           formatted.xp_required = xpRequired;
 
@@ -214,29 +207,31 @@ async function ingest(config: Config, db: Database) {
 
       await refreshDecklistCardPackMasks(tx);
 
-      const duplicates = Array.from(decklistsByHash.values()).reduce(
-        (acc, curr) => {
-          if (curr.length === 1) return acc;
+      const duplicateIds: number[] = [];
 
-          const sorted = curr.sort((a, b) => b.likeCount - a.likeCount);
+      for (const group of decklistsByHash.values()) {
+        if (group.length <= 1) continue;
 
-          const original = sorted[0];
+        let original = group[0];
 
-          for (const dupe of curr.slice(1)) {
-            // oxlint-disable-next-line typescript/no-non-null-assertion -- length checked above
-            acc.push({ duplicate_of: original!.id, id: dupe.id });
+        for (const entry of group) {
+          if (original && entry.likeCount > original.likeCount) {
+            original = entry;
           }
+        }
 
-          return acc;
-        },
-        [] as Duplicate[],
-      );
+        for (const entry of group) {
+          if (entry !== original) {
+            duplicateIds.push(entry.id);
+          }
+        }
+      }
 
-      for (const duplicate of duplicates) {
+      if (duplicateIds.length > 0) {
         await tx
           .updateTable("arkhamdb_decklist")
           .set({ is_duplicate: true })
-          .where("id", "=", duplicate.id)
+          .where("id", "=", sql<number>`any(${duplicateIds}::int[])`)
           .execute();
       }
 
@@ -267,11 +262,6 @@ async function ingest(config: Config, db: Database) {
     await rm(tempDir, { force: true, recursive: true }).catch(console.error);
   }
 }
-
-type Duplicate = {
-  duplicate_of: number;
-  id: number;
-};
 
 type ApiAuthor = {
   date_ingested: string;
@@ -420,6 +410,21 @@ function hashSlots(
 
 function resolveId(code: string, cardResolutions: Map<string, string>): string {
   return cardResolutions.get(code) ?? code;
+}
+
+function parseCustomizationXp(customizations: unknown): number | undefined {
+  if (typeof customizations !== "string" || !customizations) {
+    return undefined;
+  }
+
+  let total = 0;
+
+  for (const part of customizations.split(",")) {
+    const xpSegment = part.split("|").at(1) ?? "0";
+    total += Number.parseInt(xpSegment, 10);
+  }
+
+  return total;
 }
 
 function getAllCardResolutions(db: Database) {
