@@ -104,8 +104,12 @@ export async function getRecommendationsByPercentileRank(
   db: Database,
   req: RecommendationsRequest,
 ) {
-  const { analyze_side_decks, canonical_investigator_code, required_cards } =
-    req;
+  const {
+    analyze_side_decks,
+    canonical_investigator_code,
+    date_range,
+    required_cards,
+  } = req;
 
   const inclusions = await db
     .with(
@@ -125,6 +129,12 @@ export async function getRecommendationsByPercentileRank(
               ),
               eb("like_count", ">", 0),
             ];
+
+            if (date_range) {
+              conditions.push(
+                ...inDateRangeConds(eb.ref("date_creation"), date_range),
+              );
+            }
 
             if (required_cards.length) {
               const requiredCond = requiredSlotsCond({
