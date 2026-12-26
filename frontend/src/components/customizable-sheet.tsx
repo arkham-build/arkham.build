@@ -5,6 +5,7 @@ import type { ResolvedDeck } from "@/store/lib/types";
 import { selectMetadata } from "@/store/selectors/shared";
 import type { Metadata } from "@/store/slices/metadata.types";
 import { displayAttribute } from "@/utils/card-utils";
+import { base64Unpadded } from "@/utils/compat";
 import { isEmpty } from "@/utils/is-empty";
 import { CardScanInner } from "./card-scan";
 
@@ -51,7 +52,8 @@ function customizationSheetUrl(
   const tabooId = deck.taboo_id ?? "0";
 
   const customizations = deck.metaParsed[`cus_${card.code}`] ?? "";
-  const customizationStr = base64(customizations);
+  // The sheet API uses PHP and expects base64 without padding.
+  const customizationStr = base64Unpadded(customizations);
 
   const names = card.customization_options?.reduce(
     (acc, choice, index) => {
@@ -74,13 +76,8 @@ function customizationSheetUrl(
 
   if (!isEmpty(names)) {
     const namesStr = JSON.stringify({ names });
-    params += `-${base64(namesStr)}`;
+    params += `-${base64Unpadded(namesStr)}`;
   }
 
   return `${base}/${params}.webp`;
-}
-
-function base64(str: string) {
-  // The sheet API uses PHP and expects base64 without padding.
-  return new TextEncoder().encode(str).toBase64({ omitPadding: true });
 }

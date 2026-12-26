@@ -1,3 +1,4 @@
+import { escapeRegex } from "./compat";
 import { isEmpty } from "./is-empty";
 import { normalizeDiacritics } from "./normalize-diacritics";
 
@@ -46,7 +47,7 @@ export function prepareNeedle(str: string, tokenDistance = 20) {
   const parts = prepareSearchText(str).split(/\s+/);
   if (isEmpty(parts)) return null;
 
-  const expression = parts.map(RegExp.escape).join(`.{0,${tokenDistance}}`);
+  const expression = parts.map(escapeRegex).join(`.{0,${tokenDistance}}`);
 
   return new RegExp(expression, "iu");
 }
