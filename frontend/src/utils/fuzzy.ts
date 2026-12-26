@@ -1,3 +1,4 @@
+import "regexp.escape/auto";
 import { isEmpty } from "./is-empty";
 import { normalizeDiacritics } from "./normalize-diacritics";
 
