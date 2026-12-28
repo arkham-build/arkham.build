@@ -249,6 +249,7 @@ export function CardSearch(props: Props) {
                 {iconSlotNode}
               </div>
             }
+            keybind="/"
             ref={inputRef}
             value={inputValue}
           />

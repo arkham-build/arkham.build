@@ -74,6 +74,7 @@ export function DeckCollectionFilters(props: Props) {
           data-testid="deck-search-input"
           id="deck-search-input"
           inputClassName={css["search-input"]}
+          keybind={bindSlashKey ? "/" : undefined}
           label={t("deck_collection.search_placeholder")}
           onValueChange={onSearchChange}
           placeholder={t("deck_collection.search_placeholder")}
