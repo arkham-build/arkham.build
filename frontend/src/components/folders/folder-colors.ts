@@ -2,8 +2,13 @@ import type { Folder } from "@/store/slices/data.types";
 
 export const THEME_FOLDER_COLOR = "var(--palette-1)";
 
-export function getFolderColor(folder: Folder) {
+function getFolderColor(folder: Folder) {
   return folder.color ?? THEME_FOLDER_COLOR;
+}
+
+export function getFolderTint(folder: Folder) {
+  const color = getFolderColor(folder);
+  return `light-dark(oklch(from ${color} min(l, 0.48) c h), oklch(from ${color} max(l, 0.8) c h))`;
 }
 
 export const FOLDER_COLORS = [

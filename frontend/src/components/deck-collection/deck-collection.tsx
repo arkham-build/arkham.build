@@ -27,6 +27,7 @@ import {
   useImportFromFilesMutation,
 } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
+import type { Folder } from "@/store/slices/data.types";
 import {
   type DecklistEntry,
   selectDecksDisplayList,
@@ -40,7 +41,7 @@ import {
 import { cx } from "@/utils/cx";
 import { useHotkey } from "@/utils/use-hotkey";
 import { useLongPress } from "@/utils/use-long-press";
-import { getFolderColor } from "../folders/folder-colors";
+import { getFolderTint } from "../folders/folder-colors";
 import { Notice } from "../ui/notice";
 import css from "./deck-collection.module.css";
 import { DeckCollectionFilters } from "./deck-collection-filters";
@@ -196,7 +197,12 @@ export function DeckCollection() {
       </header>
       <div className={css["cta"]}>
         <Link asChild to="/deck/create">
-          <Button as="a" data-testid="collection-create-deck" size="sm">
+          <Button
+            as="a"
+            data-testid="collection-create-deck"
+            size="sm"
+            variant="primary"
+          >
             <PlusIcon />
             {t("deck.actions.create")}
           </Button>
@@ -230,13 +236,30 @@ export function DeckCollection() {
             overscan={5}
             totalCount={deckCollection.total}
             skipAnimationFrameInResizeObserver
-            itemContent={(_, entry) => (
-              <DeckCollectionEntry
-                deleteDeck={deleteDeck}
-                entry={entry}
-                selecting={selecting}
-              />
-            )}
+            itemContent={(_, entry) =>
+              entry.type === "folder-end" ? (
+                <CollectionRow
+                  ancestors={entry.ancestors}
+                  className={css["folder-end"]}
+                >
+                  <div
+                    aria-hidden="true"
+                    className={css["folder-end-cap"]}
+                    style={
+                      {
+                        "--folder-tint": getFolderTint(entry.folder),
+                      } as React.CSSProperties
+                    }
+                  />
+                </CollectionRow>
+              ) : (
+                <DeckCollectionEntry
+                  deleteDeck={deleteDeck}
+                  entry={entry}
+                  selecting={selecting}
+                />
+              )
+            }
           />
         </Scroller>
       ) : (
@@ -271,12 +294,45 @@ export function DeckCollection() {
   );
 }
 
+type SelectableEntry = Exclude<DecklistEntry, { type: "folder-end" }>;
+
 type EntryProps = {
   deleteDeck: (id: DeckId) => Promise<void>;
   selecting: boolean;
 };
 
-function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
+type CollectionRowProps = {
+  ancestors: Folder[];
+} & React.ComponentProps<"div">;
+
+function CollectionRow(props: CollectionRowProps) {
+  const { ancestors, children, className, ...rest } = props;
+
+  return (
+    <div
+      {...rest}
+      className={cx(css["collection-entry"], className)}
+      style={{ "--depth": ancestors.length } as React.CSSProperties}
+    >
+      {ancestors.map((folder, index) => (
+        <span
+          aria-hidden="true"
+          className={css["rail"]}
+          key={folder.id}
+          style={
+            {
+              "--rail-index": index,
+              "--folder-tint": getFolderTint(folder),
+            } as React.CSSProperties
+          }
+        />
+      ))}
+      {children}
+    </div>
+  );
+}
+
+function DeckCollectionEntry(props: EntryProps & { entry: SelectableEntry }) {
   const { entry, selecting } = props;
 
   const setEntrySelected = useStore((state) => state.setEntrySelected);
@@ -298,16 +354,7 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
   );
 
   return (
-    <div
-      {...longPress}
-      className={css["collection-entry"]}
-      style={
-        {
-          "--depth": entry.depth,
-          "--folder-color": entry.folder && getFolderColor(entry.folder),
-        } as React.CSSProperties
-      }
-    >
+    <CollectionRow {...longPress} ancestors={entry.ancestors}>
       {entry.type === "folder" ? (
         <DeckCollectionFolder
           count={entry.count}
@@ -323,7 +370,7 @@ function DeckCollectionEntry(props: EntryProps & { entry: DecklistEntry }) {
           selectControl={selectControl}
         />
       )}
-    </div>
+    </CollectionRow>
   );
 }
 

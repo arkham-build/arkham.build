@@ -424,7 +424,12 @@ const selectDecksSortingFunc = createSelector(
   },
 );
 
-export type DecklistEntry = DeckEntry | FolderEntry;
+type OrderedEntry = DeckEntry | FolderEntry;
+
+// `ancestors` lists the expanded folders that contain the entry, outermost first.
+export type DecklistEntry = (OrderedEntry | FolderEndEntry) & {
+  ancestors: Folder[];
+};
 
 // Range [start, end) of the decks in `deckOrder` that the entry contains.
 type DeckOrderRange = [number, number];
@@ -448,9 +453,16 @@ type FolderEntry = {
   type: "folder";
 };
 
+// Closes an expanded folder that shows at least one entry.
+type FolderEndEntry = {
+  folder: Folder;
+  key: string;
+  type: "folder-end";
+};
+
 export type FolderTreeItem = { depth: number; folder: Folder };
 
-const selectFolderHierarchy = createSelector(
+export const selectFolderHierarchy = createSelector(
   (state: StoreState) => state.data.folders,
   selectLocaleSortingCollator,
   (storedFolders, collator) => {
@@ -524,7 +536,7 @@ const selectOrderedDeckCollection = createSelector(
       }
     }
 
-    const entries: DecklistEntry[] = [];
+    const entries: OrderedEntry[] = [];
     const deckOrder: DeckSummary["id"][] = [];
     const visitedFolderIds = new Set<string>();
 
@@ -595,19 +607,45 @@ export const selectDecksDisplayList = createSelector(
   (state: StoreState) => state.deckCollection.expandedFolders,
   (ordered, expandedFolders) => {
     const entries: DecklistEntry[] = [];
+    const openFolders: FolderEntry[] = [];
     let collapsedDepth = Infinity;
+
+    const closeFoldersFrom = (depth: number) => {
+      let open = openFolders.at(-1);
+
+      for (; open && open.depth >= depth; open = openFolders.at(-1)) {
+        openFolders.pop();
+
+        // An expanded folder without visible content needs no closing entry.
+        if (entries.at(-1)?.key === open.key) continue;
+
+        entries.push({
+          ancestors: openFolders.map(({ folder }) => folder),
+          folder: open.folder,
+          key: `folder-end:${open.folder.id}`,
+          type: "folder-end",
+        });
+      }
+    };
 
     for (const entry of ordered.entries) {
       if (entry.depth > collapsedDepth) continue;
 
+      closeFoldersFrom(entry.depth);
+
+      const ancestors = openFolders.map(({ folder }) => folder);
+
       if (entry.type === "folder" && !expandedFolders[entry.folder.id]) {
-        entries.push({ ...entry, expanded: false });
+        entries.push({ ...entry, ancestors, expanded: false });
         collapsedDepth = entry.depth;
       } else {
-        entries.push(entry);
+        entries.push({ ...entry, ancestors });
         collapsedDepth = Infinity;
+        if (entry.type === "folder") openFolders.push(entry);
       }
     }
+
+    closeFoldersFrom(0);
 
     return { ...ordered, entries };
   },

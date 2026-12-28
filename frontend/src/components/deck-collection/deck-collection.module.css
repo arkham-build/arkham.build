@@ -23,16 +23,36 @@
 }
 
 .collection-entry {
+  --rail-step: 0.5rem;
+
+  position: relative;
   padding-top: 0.625rem;
-  margin-left: calc(1px * var(--depth) / max(var(--depth), 1));
-  padding-left: calc(var(--depth) * 1rem);
-  border-left: calc(1px * var(--depth) / max(var(--depth), 1)) dashed
-    var(--folder-color);
+  padding-inline: calc(var(--depth) * var(--rail-step));
 
   @media (pointer: coarse) {
     -webkit-touch-callout: none;
     user-select: none;
   }
+}
+
+.rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--rail-index) * var(--rail-step));
+  border-inline: 1px dashed
+    color-mix(in srgb, var(--folder-tint) 60%, transparent);
+  pointer-events: none;
+}
+
+.folder-end {
+  padding-top: 0;
+}
+
+.folder-end-cap {
+  height: var(--rail-step);
+  border: 1px dashed color-mix(in srgb, var(--folder-tint) 60%, transparent);
+  border-top: 0;
+  border-radius: 0 0 0.375rem 0.375rem;
 }
 
 .selecting {

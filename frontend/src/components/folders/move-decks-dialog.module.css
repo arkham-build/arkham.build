@@ -4,34 +4,43 @@
   gap: 1rem;
 }
 
-.folders {
+.folders,
+.children {
   display: flex;
   flex-flow: column nowrap;
   gap: 0.25rem;
   list-style: none;
   padding: 0;
   margin: 0;
+}
 
-  & li {
-    padding-left: calc(var(--depth) * 1rem);
-  }
+.children {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.4375rem 0.5rem;
+  border: 1px dashed color-mix(in srgb, var(--folder-tint) 60%, transparent);
+  border-top: 0;
+  border-radius: 0 0 0.375rem 0.375rem;
 }
 
 .folder {
+  --folder-background: color-mix(in srgb, var(--folder-tint) 14%, transparent);
+
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0.5rem;
-  background: var(--folder-color, transparent);
-  color: contrast-color(var(--folder-color, var(--palette-0)));
+  background: var(--folder-background);
+  color: var(--text);
   border: 1px solid transparent;
   border-radius: var(--rounded);
   font-size: var(--text-sm);
   line-height: 1.25;
   cursor: pointer;
+  transition: background-color 150ms ease-out;
 
   & > :is(svg, :global(.external-svg-icon)) {
     flex: 0 0 auto;
+    color: var(--folder-tint);
   }
 
   &.new {
@@ -55,6 +64,11 @@
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
+      --folder-background: color-mix(
+        in srgb,
+        var(--folder-tint) 24%,
+        transparent
+      );
       border-color: var(--palette-3);
     }
   }
