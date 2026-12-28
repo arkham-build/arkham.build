@@ -5,6 +5,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 export async function importDeck(page: Page) {
   await page.goto("/");
 
+  await page.getByTestId("collection-more-actions").click();
   await page.getByTestId("import-trigger").click();
   await page.getByTestId("import-input").click();
 
@@ -49,18 +50,10 @@ export async function importDeckFromFile(
   await page.goto("/");
   await page.mouse.move(0, 0);
 
-  const emptyImportButton = page.getByTestId("collection-empty-import-json");
-  const moreActionsButton = page.getByTestId("collection-more-actions");
-  await expect(emptyImportButton.or(moreActionsButton)).toBeVisible();
-
   const fileChooserPromise = page.waitForEvent("filechooser");
 
-  if (await emptyImportButton.isVisible()) {
-    await emptyImportButton.click();
-  } else {
-    await moreActionsButton.click();
-    await page.getByTestId("collection-import-button").click();
-  }
+  await page.getByTestId("collection-more-actions").click();
+  await page.getByTestId("collection-import-button").click();
 
   const fileChooser = await fileChooserPromise;
 

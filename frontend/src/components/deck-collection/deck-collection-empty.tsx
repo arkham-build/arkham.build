@@ -1,6 +1,5 @@
 import type { Card } from "@arkham-build/shared";
-import { ChevronRightIcon, PlusIcon, UploadIcon } from "lucide-react";
-import { useId } from "react";
+import { ChevronRightIcon, PlusIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { CardIcon } from "@/components/card-icon";
@@ -15,10 +14,7 @@ import {
 } from "@/utils/card-utils";
 import { cx } from "@/utils/cx";
 import css from "./deck-collection-empty.module.css";
-import {
-  DeckCollectionImport,
-  DeckJsonImportInput,
-} from "./deck-collection-import";
+import { DeckCollectionActionsMenu } from "./deck-collection-actions-menu";
 
 const STARTER_INVESTIGATOR_CODES = [
   "12001",
@@ -30,24 +26,27 @@ const STARTER_INVESTIGATOR_CODES = [
 
 type Props = {
   className?: string;
+  hideTitle?: boolean;
 };
 
 export function DeckCollectionEmpty(props: Props) {
   const { t } = useTranslation();
 
   const starters = useStarterInvestigators();
-  const jsonImportId = useId();
-
-  const authenticated = useStore(
-    (state) => state.auth.status === "authenticated",
-  );
 
   return (
     <section
       className={cx(css["empty"], props.className)}
       data-testid="collection-empty"
     >
-      <h2 className={css["title"]}>{t("deck_collection.title")}</h2>
+      <header className={css["header"]}>
+        {!props.hideTitle && (
+          <h2 className={css["title"]}>{t("deck_collection.title")}</h2>
+        )}
+        <div className={css["actions"]}>
+          <DeckCollectionActionsMenu />
+        </div>
+      </header>
       <Link asChild to="/deck/create">
         <Button
           as="a"
@@ -72,20 +71,6 @@ export function DeckCollectionEmpty(props: Props) {
           </nav>
         </>
       )}
-
-      <DeckJsonImportInput id={jsonImportId} />
-      <div className={css["secondary-actions"]}>
-        <Button
-          as="label"
-          data-testid="collection-empty-import-json"
-          htmlFor={jsonImportId}
-          size="sm"
-        >
-          <UploadIcon />
-          {t("deck_collection.import_json")}
-        </Button>
-        {!authenticated && <DeckCollectionImport showLabel />}
-      </div>
     </section>
   );
 }

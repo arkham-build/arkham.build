@@ -8,6 +8,7 @@ import {
   useClick,
   useDismiss,
   useFloating,
+  useFloatingNodeId,
   useHover,
   useInteractions,
   useRole,
@@ -43,6 +44,7 @@ export function usePopover({
   const canHover = useMedia(MQ_HOVER);
   const [labelId, setLabelId] = useState<string | undefined>();
   const [descriptionId, setDescriptionId] = useState<string | undefined>();
+  const nodeId = useFloatingNodeId();
 
   const open = controlledOpen ?? uncontrolledOpen;
 
@@ -52,6 +54,7 @@ export function usePopover({
   };
 
   const data = useFloating({
+    nodeId,
     placement,
     open,
     onOpenChange: (value, event, reason) => {
@@ -100,6 +103,7 @@ export function usePopover({
     ...interactions,
     ...data,
     modal,
+    nodeId,
     labelId,
     descriptionId,
     setLabelId,

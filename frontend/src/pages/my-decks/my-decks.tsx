@@ -107,7 +107,7 @@ function MyDecks() {
           </Scroller>
         ) : (
           <div className={css["empty"]}>
-            <DeckCollectionEmpty className={css["empty-content"]} />
+            <DeckCollectionEmpty className={css["empty-content"]} hideTitle />
           </div>
         )}
       </main>
