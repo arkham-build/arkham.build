@@ -225,7 +225,7 @@ test.describe("account folders", () => {
     const modal = await openEditFolder(page, "Campaign");
     await modal.locator('input[name="name"]').fill("Renamed");
     saved = waitForFoldersSaved(page);
-    await modal.getByTestId("edit-folder-submit").click();
+    await modal.getByTestId("folder-submit").click();
     await saved;
     await waitForAccountSync(page);
 

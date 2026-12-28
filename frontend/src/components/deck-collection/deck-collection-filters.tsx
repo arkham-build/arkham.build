@@ -2,6 +2,8 @@ import { CircleIcon, FilterIcon } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
+import { cx } from "@/utils/cx";
+import { useHotkey } from "@/utils/use-hotkey";
 import {
   selectDeckFactionFilter,
   selectDeckFilterChanges,
@@ -24,12 +26,21 @@ import { DeckXPCostFilter } from "./deck-xp-cost-filter";
 import { MQ_FLOATING_SIDEBAR } from "@/utils/constants";
 
 type Props = {
+  bindSlashKey?: boolean;
+  className?: string;
   filteredCount: number;
+  filtersPopover?: boolean;
   totalCount: number;
 };
 
 export function DeckCollectionFilters(props: Props) {
-  const { filteredCount, totalCount } = props;
+  const {
+    bindSlashKey,
+    className,
+    filteredCount,
+    filtersPopover = true,
+    totalCount,
+  } = props;
   const { t } = useTranslation();
 
   const hasChanges = useStore(selectDeckFilterChanges);
@@ -44,15 +55,18 @@ export function DeckCollectionFilters(props: Props) {
   const searchRef = useRef<HTMLInputElement>(null);
   const searchValue = useStore(selectDeckSearchTerm);
 
-  const factionOptions = useStore(selectFactionsInLocalDecks);
-  const selectedFactions = useStore(selectDeckFactionFilter);
-  const onFactionFilterChange = (value: string[]) => {
-    addFilter("faction", value);
-  };
+  useHotkey(
+    "/",
+    () => {
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    },
+    { disabled: !bindSlashKey },
+  );
 
   return (
     <section
-      className={css["filters-wrap"]}
+      className={cx(css["filters-wrap"], className)}
       data-testid="deck-filters-container"
     >
       <div className={css["search-container"]}>
@@ -67,49 +81,64 @@ export function DeckCollectionFilters(props: Props) {
           value={searchValue}
           className={css["search-outer"]}
         />
-        <Popover
-          placement={isNarrow ? "bottom-end" : "right-start"}
-          modal
-          strategy="fixed"
-        >
-          <PopoverTrigger asChild>
-            <Button
-              className={css["expand-filters"]}
-              data-testid="expand-deck-filters"
-              aria-label={t("deck_collection.more_filters")}
-              variant="bare"
-            >
-              {hasChanges && <CircleIcon className={css["active"]} />}
-              <FilterIcon />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent>
-            <Scroller
-              className={css["filters-container"]}
-              data-testid="deck-filters-expanded"
-              padded
-              type="auto"
-            >
-              {factionOptions.length > 1 && (
-                <FactionToggle
-                  options={factionOptions}
-                  value={selectedFactions}
-                  onValueChange={onFactionFilterChange}
-                />
-              )}
-              <DeckCardsFilter />
-              <DeckTagsFilter />
-              <DeckXPCostFilter />
-              <DeckProviderFilter />
-              <DeckPropertiesFilter />
-            </Scroller>
-          </PopoverContent>
-        </Popover>
+        {filtersPopover && (
+          <Popover
+            placement={isNarrow ? "bottom-end" : "right-start"}
+            modal
+            strategy="fixed"
+          >
+            <PopoverTrigger asChild>
+              <Button
+                className={css["expand-filters"]}
+                data-testid="expand-deck-filters"
+                aria-label={t("deck_collection.more_filters")}
+                variant="bare"
+              >
+                {hasChanges && <CircleIcon className={css["active"]} />}
+                <FilterIcon />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent>
+              <Scroller
+                className={css["filters-container"]}
+                data-testid="deck-filters-expanded"
+                padded
+                type="auto"
+              >
+                <DeckFilterFields />
+              </Scroller>
+            </PopoverContent>
+          </Popover>
+        )}
       </div>
       <DeckSortingOptions
         filteredCount={filteredCount}
         totalCount={totalCount}
       />
     </section>
+  );
+}
+
+export function DeckFilterFields() {
+  const addFilter = useStore((state) => state.addDecksFilter);
+  const factionOptions = useStore(selectFactionsInLocalDecks);
+  const selectedFactions = useStore(selectDeckFactionFilter);
+
+  return (
+    <>
+      {factionOptions.length > 1 && (
+        <FactionToggle
+          className={css["factions"]}
+          options={factionOptions}
+          value={selectedFactions}
+          onValueChange={(value) => addFilter("faction", value)}
+        />
+      )}
+      <DeckCardsFilter />
+      <DeckTagsFilter />
+      <DeckXPCostFilter />
+      <DeckProviderFilter />
+      <DeckPropertiesFilter />
+    </>
   );
 }

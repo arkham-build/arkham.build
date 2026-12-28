@@ -11,7 +11,7 @@ import { useStore } from "@/store";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
 import { cx } from "@/utils/cx";
-import { EditFolderDialog } from "../folders/edit-folder-dialog";
+import { FolderDialog } from "../folders/folder-dialog";
 import { getFolderTint } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
 import { Button } from "../ui/button";
@@ -123,7 +123,7 @@ export function DeckCollectionFolder(props: Props) {
               </DropdownMenu>
             </PopoverContent>
           </Popover>
-          <EditFolderDialog
+          <FolderDialog
             folder={folder}
             onOpenChange={setEditOpen}
             open={editOpen}

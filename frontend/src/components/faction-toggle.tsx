@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import type { Coded } from "@/store/lib/types";
+import { cx } from "@/utils/cx";
 import type { MultiselectFilter } from "@/store/slices/lists.types";
 import css from "./faction-toggle.module.css";
 import { FactionIconFancy } from "./icons/faction-icon-fancy";
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
 
 type Props = {
+  className?: string;
   disabled?: boolean;
   options: Coded[];
   value: MultiselectFilter;
@@ -13,12 +15,12 @@ type Props = {
 };
 
 export function FactionToggle(props: Props) {
-  const { disabled, options, value, onValueChange } = props;
+  const { className, disabled, options, value, onValueChange } = props;
   const { t } = useTranslation();
 
   return (
     <ToggleGroup
-      className={css["toggle"]}
+      className={cx(css["toggle"], className)}
       data-testid="filters-faction"
       disabled={disabled}
       full

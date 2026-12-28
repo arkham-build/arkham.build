@@ -48,8 +48,6 @@
       "eligible": "Elegível para {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "A API do ArkhamDB está lenta no momento. Se tiver problemas, entre com seu e-mail.",
-      "arkhamdb_signup_banner": "A API do ArkhamDB está lenta no momento. Se tiver problemas, cadastre-se com seu e-mail.",
       "email": "E-mail",
       "email_or_username": "E-mail ou nome de usuário",
       "errors": {
@@ -984,7 +982,6 @@
     },
     "deck_collection": {
       "archive": "Arquivo",
-      "arkhamdb_response_time_banner": "A API do ArkhamDB está lenta no momento. Se tiver problemas, envie os baralhos diretamente para o arkham.build.",
       "collection_empty": "Coleção vazia",
       "count": "{{count}} baralhos",
       "count_hidden": " ({{count}} filtrados)",

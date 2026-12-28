@@ -3,11 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Notice } from "@/components/ui/notice";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useLoginMutation } from "@/queries/mutations/auth";
 import { ApiError } from "@/store/services/requests/shared";
-import { ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
 import { getLocalReturnPath } from "@/utils/navigation-returns";
 import { AuthForm } from "./auth-form";
 import { AuthLayout } from "./auth-layout";
@@ -104,9 +102,6 @@ function Login() {
         </div>
 
         <OAuthSeparator />
-        {ARKHAMDB_WARNING_VISIBLE && (
-          <Notice variant="warning">{t("auth.arkhamdb_login_banner")}</Notice>
-        )}
         <Button as="a" href={getArkhamDbLoginHref(returnTo)} full>
           <i className="icon-elder_sign" />
           {t("auth.login.with_arkhamdb")}

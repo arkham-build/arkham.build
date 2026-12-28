@@ -6,25 +6,12 @@
   min-height: 0;
 }
 
-.banner {
-  flex: 0 0 auto;
-  align-items: center;
-  margin: 0.625rem var(--scrollbar-padding) 0;
-  font-size: var(--text-sm);
-}
-
-.banner + .header {
-  padding-top: 0;
-}
-
 .scroller {
   flex: 1 1 auto;
   padding-bottom: 0.75rem;
 }
 
 .collection-entry {
-  --rail-step: 0.5rem;
-
   position: relative;
   padding-top: 0.625rem;
   padding-inline: calc(var(--depth) * var(--rail-step));
@@ -53,6 +40,12 @@
   border: 1px dashed color-mix(in srgb, var(--folder-tint) 60%, transparent);
   border-top: 0;
   border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.deck-row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--deck-grid-gap);
 }
 
 .selecting {
@@ -149,6 +142,7 @@
 
 .filters {
   flex: 0 0 auto;
+  margin-bottom: -0.5rem;
 }
 
 .cta {

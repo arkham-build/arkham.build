@@ -47,7 +47,13 @@ type Props = {
   invert?: boolean;
 };
 
-type MastheadSection = "cards" | "content" | "decklists" | "rules" | "settings";
+type MastheadSection =
+  | "cards"
+  | "content"
+  | "decklists"
+  | "decks"
+  | "rules"
+  | "settings";
 
 export function Masthead(props: Props) {
   const { children, className, invert, navSlot, slotRight } = props;
@@ -145,6 +151,16 @@ function MastheadNav(props: { location: string; navSlot?: React.ReactNode }) {
       >
         <MapIcon />
         {t("content.title")}
+      </NavLink>
+      <NavLink
+        className={css["nav-link"]}
+        href="~/decks"
+        location={location}
+        section="decks"
+        testId="masthead-my-decks"
+      >
+        <i className="icon-deck" />
+        {t("my_decks.title")}
       </NavLink>
       <NavLink
         className={css["nav-link"]}
@@ -308,6 +324,15 @@ function AccountMenu(props: { collapseNav: boolean; location: string }) {
               {t("content.title")}
             </NavDropdownLink>
             <NavDropdownLink
+              href="~/decks"
+              location={location}
+              section="decks"
+              testId="masthead-my-decks"
+            >
+              <i className="icon-deck" />
+              {t("my_decks.title")}
+            </NavDropdownLink>
+            <NavDropdownLink
               href="~/decklists"
               location={location}
               section="decklists"
@@ -416,6 +441,8 @@ function isMastheadPathActive(
       return location.startsWith("/content");
     case "decklists":
       return location.startsWith("/decklists");
+    case "decks":
+      return location === "/decks";
     case "rules":
       return location.startsWith("/rules");
     case "settings":

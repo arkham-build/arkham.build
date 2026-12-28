@@ -12,28 +12,28 @@ import { useStore } from "@/store";
 import { selectFolderTree } from "@/store/selectors/deck-collection";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
-import css from "./edit-folder-dialog.module.css";
 import { FolderFields } from "./folder-fields";
+import css from "./folder-dialog.module.css";
 
 type Props = {
-  folder: Folder;
+  folder?: Folder;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 };
 
-export function EditFolderDialog(props: Props) {
+export function FolderDialog(props: Props) {
   const { onOpenChange, open } = props;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <EditFolderModal {...props} />
+        <FolderModal {...props} />
       </DialogContent>
     </Dialog>
   );
 }
 
-function EditFolderModal(props: Props) {
+function FolderModal(props: Props) {
   const { folder, onOpenChange } = props;
 
   const { t } = useTranslation();
@@ -41,6 +41,7 @@ function EditFolderModal(props: Props) {
   const client = useHttpClient();
 
   const folderTree = useStore(selectFolderTree);
+  const moveDecksToNewFolder = useStore((state) => state.moveDecksToNewFolder);
   const updateFolder = useStore((state) => state.updateFolder);
 
   const parentOptions = [];
@@ -48,7 +49,7 @@ function EditFolderModal(props: Props) {
 
   for (const item of folderTree) {
     if (skipDepth != null && item.depth > skipDepth) continue;
-    skipDepth = item.folder.id === folder.id ? item.depth : undefined;
+    skipDepth = item.folder.id === folder?.id ? item.depth : undefined;
     if (skipDepth == null) parentOptions.push(item);
   }
 
@@ -58,38 +59,49 @@ function EditFolderModal(props: Props) {
     const formData = new FormData(evt.currentTarget);
     onOpenChange(false);
 
+    const values = {
+      name: (formData.get("name") as string).trim(),
+      color: (formData.get("color") as string) || undefined,
+      parent_id: (formData.get("parent") as string) || undefined,
+    };
+
     try {
-      await updateFolder(client, folder.id, {
-        name: (formData.get("name") as string).trim(),
-        color: (formData.get("color") as string) || undefined,
-        parent_id: (formData.get("parent") as string) || undefined,
-      });
+      if (folder) {
+        await updateFolder(client, folder.id, values);
+      } else {
+        await moveDecksToNewFolder(client, [], values);
+      }
     } catch (err) {
       toast.show({
-        children: t("deck_collection.folder.edit_error", {
-          error: (err as Error).message,
-        }),
+        children: t(
+          folder
+            ? "deck_collection.folder.edit_error"
+            : "deck_collection.folder.create_error",
+          { error: (err as Error).message },
+        ),
         variant: "error",
       });
     }
   };
 
   return (
-    <Modal data-testid="edit-folder-modal">
+    <Modal data-testid="folder-modal">
       <ModalInner size="28rem">
         <ModalActions />
-        <DefaultModalContent title={t("deck_collection.folder.edit")}>
+        <DefaultModalContent
+          title={t(
+            folder
+              ? "deck_collection.folder.edit"
+              : "deck_collection.folder.create",
+          )}
+        >
           <form className={css["form"]} onSubmit={onSubmit}>
             <FolderFields
-              defaultParentId={folder.parent_id}
+              defaultParentId={folder?.parent_id}
               folder={folder}
               parentOptions={parentOptions}
             />
-            <Button
-              data-testid="edit-folder-submit"
-              type="submit"
-              variant="primary"
-            >
+            <Button data-testid="folder-submit" type="submit" variant="primary">
               {t("deck_collection.folder.save")}
             </Button>
           </form>

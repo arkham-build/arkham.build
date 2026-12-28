@@ -26,6 +26,11 @@ export function DeckCollectionSelectionBar() {
     (state) => selectDeckOrder(state).length > 0,
   );
   const setAllDecksSelected = useStore((state) => state.setAllDecksSelected);
+  const selecting = useStore(
+    (state) => selectSelectedDeckIds(state).length > 0,
+  );
+
+  if (!selecting) return null;
 
   return (
     <div className={css["bar"]} data-testid="collection-selection-bar">
@@ -56,7 +61,7 @@ export function DeckSelectionActions() {
   const deleting = deleteDecksMutation.isPending;
 
   useHotkey("escape", clearDeckSelection, {
-    disabled: deleting,
+    disabled: deleting || !selectedDeckIds.length,
   });
 
   const onDelete = async () => {
@@ -92,6 +97,8 @@ export function DeckSelectionActions() {
 
     toast.dismiss(toastId);
   };
+
+  if (!selectedDeckIds.length) return null;
 
   return (
     <FloatingPortal id={FLOATING_PORTAL_ID}>

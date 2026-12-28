@@ -47,8 +47,6 @@
       "eligible": "Dostępna dla {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "Obecnie ArkhamDB API działa bardzo powolnie. Jeśli występują problemy, zaloguj się przy użyciu adresu email.",
-      "arkhamdb_signup_banner": "Obecnie ArkhamDB API działa bardzo powolnie. Jeśli występują problemy, zarejestruj się przy użyciu adresu email.",
       "email": "E-mail",
       "email_or_username": "Email lub nazwa użytkownika",
       "errors": {
@@ -1005,7 +1003,6 @@
     },
     "deck_collection": {
       "archive": "Archiwum",
-      "arkhamdb_response_time_banner": "Obecnie ArkhamDB API działa bardzo powolnie. Jeśli występują problemy, załaduj talie bezpośrednio na arkham.build.",
       "collection_empty": "Kolekcja talii pusta",
       "count": "{{count}} talie",
       "count_hidden": " ({{count}} ukryte)",

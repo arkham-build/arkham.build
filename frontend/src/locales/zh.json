@@ -47,8 +47,6 @@
       "eligible": "適用於{{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "ArkhamDB API 目前回應緩慢。若遇到問題，請改用電子郵件登入。",
-      "arkhamdb_signup_banner": "ArkhamDB API 目前回應緩慢。若遇到問題，請改用電子郵件註冊。",
       "email": "電子郵件",
       "email_or_username": "電子郵件或使用者名稱",
       "errors": {
@@ -972,7 +970,6 @@
     },
     "deck_collection": {
       "archive": "歸檔",
-      "arkhamdb_response_time_banner": "ArkhamDB API 目前回應緩慢。若遇到問題，請改將牌組直接上傳到 arkham.build。",
       "collection_empty": "收藏為空",
       "count": "{{count}}個牌組",
       "count_hidden": "（已篩選 {{count}} 個）",

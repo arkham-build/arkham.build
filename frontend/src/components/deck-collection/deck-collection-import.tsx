@@ -10,7 +10,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useToast } from "@/components/ui/toast.hooks";
-import { useImportDeckMutation } from "@/queries/mutations/decks";
+import {
+  useImportDeckMutation,
+  useImportFromFilesMutation,
+} from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { selectSession } from "@/store/selectors/auth";
 import css from "./deck-collection.module.css";
@@ -48,7 +51,9 @@ export function DeckCollectionImport() {
       <PopoverTrigger asChild>
         <Button
           data-testid="import-trigger"
+          iconOnly
           tooltip={t("deck_collection.import_arkhamdb")}
+          variant="bare"
         >
           <CloudDownloadIcon />
         </Button>
@@ -131,4 +136,54 @@ function useImportDeck() {
     importDeck,
     isPending: importDeckMutation.isPending,
   };
+}
+
+type DeckJsonImportInputProps = {
+  id: string;
+  onImported?: () => void;
+};
+
+export function DeckJsonImportInput(props: DeckJsonImportInputProps) {
+  const { id, onImported } = props;
+
+  const { t } = useTranslation();
+  const toast = useToast();
+  const importDecksMutation = useImportFromFilesMutation();
+
+  const onChange = async (evt: React.ChangeEvent<HTMLInputElement>) => {
+    const input = evt.currentTarget;
+    const files = Array.from(input.files ?? []);
+    if (!files.length) return;
+
+    const toastId = toast.show({
+      children: t("deck_collection.import_loading"),
+      variant: "loading",
+    });
+
+    try {
+      await importDecksMutation.mutateAsync(files);
+    } catch (error) {
+      toast.show({
+        children: t("deck_collection.import_error", {
+          error: error instanceof Error ? error.message : "Unknown error",
+        }),
+        variant: "error",
+      });
+    }
+
+    input.value = "";
+    onImported?.();
+    toast.dismiss(toastId);
+  };
+
+  return (
+    <input
+      className="sr-only"
+      accept="application/json"
+      id={id}
+      type="file"
+      multiple
+      onChange={onChange}
+    />
+  );
 }

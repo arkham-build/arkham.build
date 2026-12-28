@@ -47,8 +47,6 @@
       "eligible": "Éligible pour {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, connectez-vous avec votre adresse e-mail.",
-      "arkhamdb_signup_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, inscrivez-vous avec votre adresse e-mail.",
       "email": "E-mail",
       "email_or_username": "E-mail ou nom d’utilisateur",
       "errors": {
@@ -993,7 +991,6 @@
     },
     "deck_collection": {
       "archive": "Archives",
-      "arkhamdb_response_time_banner": "L’API d’ArkhamDB est actuellement lente. Si vous rencontrez des difficultés, transférez vos decks directement vers arkham.build.",
       "collection_empty": "Collection vide",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} masqués)",

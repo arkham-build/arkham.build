@@ -4,10 +4,8 @@ import { Trans, useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { Notice } from "@/components/ui/notice";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useSignupMutation } from "@/queries/mutations/auth";
-import { ARKHAMDB_WARNING_VISIBLE } from "@/utils/constants";
 import { AuthForm } from "./auth-form";
 import { AuthLayout } from "./auth-layout";
 import { ErrorBox } from "./error-box";
@@ -141,9 +139,6 @@ function Signup() {
         </Button>
 
         <OAuthSeparator />
-        {ARKHAMDB_WARNING_VISIBLE && (
-          <Notice variant="warning">{t("auth.arkhamdb_signup_banner")}</Notice>
-        )}
         <Button
           as="a"
           href={`${import.meta.env.VITE_API_URL}/auth/arkhamdb/signup`}

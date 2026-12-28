@@ -48,8 +48,6 @@
       "eligible": "Eligible for {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "The ArkhamDB API is currently slow. If you are having trouble, log in with your email.",
-      "arkhamdb_signup_banner": "The ArkhamDB API is currently slow. If you are having trouble, sign up with your email.",
       "email": "Email",
       "email_or_username": "Email or username",
       "errors": {
@@ -993,7 +991,6 @@
     },
     "deck_collection": {
       "archive": "Archive",
-      "arkhamdb_response_time_banner": "The ArkhamDB API is currently slow. If you are having trouble, upload decks directly to arkham.build instead.",
       "collection_empty": "Collection empty",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} filtered)",
@@ -1005,6 +1002,8 @@
       "folder": {
         "color": "Color",
         "color_default": "Default",
+        "create": "New folder",
+        "create_error": "Failed to create folder: {{error}}",
         "delete": "Delete folder",
         "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move up one level.",
         "delete_error": "Failed to delete folder: {{error}}",
@@ -1019,7 +1018,7 @@
       "import_arkhamdb": "Import from ArkhamDB",
       "import_arkhamdb_help": "Enter a public ArkhamDB deck id, deck url or deck guide url. Decks will be <strong>copied</strong> over and deck history and upgrade state will not be imported. If you are meaning to sync your ArkhamDB decks with this app, <settings_link>connect your arkhamdb account.</settings_link>",
       "import_error": "Failed to import deck: {{error}}",
-      "import_json": "Import from JSON files",
+      "import_json": "Import from JSON",
       "import_loading": "Importing deck...",
       "more_filters": "More filters",
       "move": {
@@ -1030,6 +1029,7 @@
         "title_one": "Move {{count}} deck",
         "title_other": "Move {{count}} decks"
       },
+      "open_page": "Collection",
       "search_placeholder": "Search decks...",
       "selection": {
         "clear": "Clear selection",
@@ -1659,6 +1659,10 @@
       "cards": "Cards",
       "navigation": "Primary navigation",
       "rules": "Rules"
+    },
+    "my_decks": {
+      "open": "Open My decks",
+      "title": "My decks"
     },
     "oauth_consent": {
       "allow": "Allow",

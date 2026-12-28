@@ -116,7 +116,7 @@ test.describe("deck folders", () => {
     await modal.locator('select[name="parent"]').selectOption({
       label: "Campaign",
     });
-    await modal.getByTestId("edit-folder-submit").click();
+    await modal.getByTestId("folder-submit").click();
     await expect(modal).toBeHidden();
 
     await expect(page.getByTestId("collection-folder-Side")).toBeHidden();

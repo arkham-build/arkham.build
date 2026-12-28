@@ -47,8 +47,6 @@
       "eligible": "Доступно для {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "В настоящее время API ArkhamDB работает медленно. Если у вас возникли проблемы, войдите в систему с помощью электронной почты.",
-      "arkhamdb_signup_banner": "В настоящее время API ArkhamDB работает медленно. Если у вас возникли проблемы, зарегистрируйтесь с помощью электронной почты.",
       "email": "Почта",
       "email_or_username": "Почта или имя пользователя",
       "errors": {
@@ -992,7 +990,6 @@
     },
     "deck_collection": {
       "archive": "Архив",
-      "arkhamdb_response_time_banner": "В настоящее время API ArkhamDB работает медленно. Если у вас возникли проблемы, загрузите колоды напрямую на arkham.build.",
       "collection_empty": "Коллекция пуста",
       "count": "{{count}} колод",
       "count_hidden": " ({{count}} скрыто)",
