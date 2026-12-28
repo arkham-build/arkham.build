@@ -50,6 +50,7 @@
 
 .selecting {
   user-select: none;
+  padding-bottom: 5rem;
 
   & .deck {
     cursor: pointer;

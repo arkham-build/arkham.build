@@ -126,7 +126,10 @@ test.describe("deck folders", () => {
 
     await expandFolder(page, "Campaign");
     const folder = page.getByTestId("collection-folder-Standalone");
-    await expect(folder).toHaveAttribute("style", /--folder-color: #ff6568/);
+    await expect(folder).toHaveAttribute(
+      "style",
+      /--folder-tint: [^;]*#ff6568/,
+    );
     await expectDecksInFolder(page, "Standalone", ["test_tony"]);
   });
 

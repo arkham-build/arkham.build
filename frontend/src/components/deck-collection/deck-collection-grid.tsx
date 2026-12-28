@@ -32,7 +32,7 @@ export function DeckCollectionGrid(props: Props) {
   const selecting = useStore(
     (state) => selectSelectedDeckIds(state).length > 0,
   );
-  const deleteDeck = useDeleteDeck();
+  const deleteDeck = useDeleteDeck({ redirect: false });
 
   const virtuosoRef = useRef<VirtuosoHandle>(null);
   const filters = useStore((state) => state.deckCollection.filters);

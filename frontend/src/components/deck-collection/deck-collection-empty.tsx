@@ -1,5 +1,6 @@
 import type { Card } from "@arkham-build/shared";
-import { ChevronRightIcon, PlusIcon } from "lucide-react";
+import { ChevronRightIcon, PlusIcon, UploadIcon } from "lucide-react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { CardIcon } from "@/components/card-icon";
@@ -14,7 +15,10 @@ import {
 } from "@/utils/card-utils";
 import { cx } from "@/utils/cx";
 import css from "./deck-collection-empty.module.css";
-import { DeckCollectionImport } from "./deck-collection-import";
+import {
+  DeckCollectionImport,
+  DeckJsonImportInput,
+} from "./deck-collection-import";
 
 const STARTER_INVESTIGATOR_CODES = [
   "12001",
@@ -32,6 +36,7 @@ export function DeckCollectionEmpty(props: Props) {
   const { t } = useTranslation();
 
   const starters = useStarterInvestigators();
+  const jsonImportId = useId();
 
   const authenticated = useStore(
     (state) => state.auth.status === "authenticated",
@@ -68,11 +73,19 @@ export function DeckCollectionEmpty(props: Props) {
         </>
       )}
 
-      {!authenticated && (
-        <div className={css["secondary-actions"]}>
-          <DeckCollectionImport showLabel />
-        </div>
-      )}
+      <DeckJsonImportInput id={jsonImportId} />
+      <div className={css["secondary-actions"]}>
+        <Button
+          as="label"
+          data-testid="collection-empty-import-json"
+          htmlFor={jsonImportId}
+          size="sm"
+        >
+          <UploadIcon />
+          {t("deck_collection.import_json")}
+        </Button>
+        {!authenticated && <DeckCollectionImport showLabel />}
+      </div>
     </section>
   );
 }

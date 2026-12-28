@@ -278,7 +278,7 @@ test.describe("account folders", () => {
       account,
     );
     await waitForAccountSync(page2);
-    await expect(page2.getByText("Collection empty")).toBeVisible();
+    await expect(page2.getByTestId("collection-empty")).toBeVisible();
 
     await context.close();
   });
