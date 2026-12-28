@@ -991,7 +991,6 @@
     },
     "deck_collection": {
       "archive": "Archives",
-      "collection_empty": "Collection vide",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} masqués)",
       "deck_url_or_id": "URL ou ID du deck",

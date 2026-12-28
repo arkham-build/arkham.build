@@ -18,7 +18,12 @@ import { useStore } from "@/store";
 import { selectSession } from "@/store/selectors/auth";
 import css from "./deck-collection.module.css";
 
-export function DeckCollectionImport() {
+type DeckCollectionImportProps = {
+  showLabel?: boolean;
+};
+
+export function DeckCollectionImport(props: DeckCollectionImportProps) {
+  const { showLabel } = props;
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { importDeck, isPending } = useImportDeck();
@@ -49,14 +54,20 @@ export function DeckCollectionImport() {
       strategy="fixed"
     >
       <PopoverTrigger asChild>
-        <Button
-          data-testid="import-trigger"
-          iconOnly
-          tooltip={t("deck_collection.import_arkhamdb")}
-          variant="bare"
-        >
-          <CloudDownloadIcon />
-        </Button>
+        {showLabel ? (
+          <Button data-testid="import-trigger" size="sm">
+            {t("deck_collection.import_arkhamdb")}
+          </Button>
+        ) : (
+          <Button
+            data-testid="import-trigger"
+            iconOnly
+            tooltip={t("deck_collection.import_arkhamdb")}
+            variant="bare"
+          >
+            <CloudDownloadIcon />
+          </Button>
+        )}
       </PopoverTrigger>
       <PopoverContent>
         <form className={css["import"]} onSubmit={onFormSubmit}>

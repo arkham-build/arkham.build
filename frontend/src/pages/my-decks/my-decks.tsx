@@ -2,7 +2,7 @@ import { FolderPlusIcon, PlusIcon, UploadIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
-import { DeckCollectionEmpty } from "@/components/deck-collection/deck-collection-entries";
+import { DeckCollectionEmpty } from "@/components/deck-collection/deck-collection-empty";
 import {
   DeckCollectionFilters,
   DeckFilterFields,
@@ -45,43 +45,47 @@ function MyDecks() {
 
   return (
     <div className={cx(css["layout"], showSidebar && css["with-sidebar"])}>
-      <PageTitle>{t("my_decks.title")}</PageTitle>
+      <PageTitle>{t("deck_collection.title")}</PageTitle>
       <Masthead className={css["masthead"]} />
       <DeckJsonImportInput id="my-decks-import" />
       <main className={css["main"]}>
-        <header className={css["header"]}>
-          <h1 className={css["title"]}>{t("my_decks.title")}</h1>
-          <div className={css["actions"]}>
-            <Button
-              data-testid="my-decks-new-folder"
-              onClick={() => setFolderDialogOpen(true)}
-              size="sm"
-            >
-              <FolderPlusIcon />
-              {t("deck_collection.folder.create")}
-            </Button>
-            <Button
-              as="label"
-              data-testid="my-decks-import"
-              htmlFor="my-decks-import"
-              size="sm"
-            >
-              <UploadIcon />
-              {t("deck_collection.import_json")}
-            </Button>
-            <Link asChild to="/deck/create">
+        {deckCollection.total ? (
+          <header className={css["header"]}>
+            <h1 className={css["title"]}>{t("deck_collection.title")}</h1>
+            <div className={css["actions"]}>
               <Button
-                as="a"
-                data-testid="my-decks-create-deck"
+                data-testid="my-decks-new-folder"
+                onClick={() => setFolderDialogOpen(true)}
                 size="sm"
-                variant="primary"
               >
-                <PlusIcon />
-                {t("deck.actions.create")}
+                <FolderPlusIcon />
+                {t("deck_collection.folder.create")}
               </Button>
-            </Link>
-          </div>
-        </header>
+              <Button
+                as="label"
+                data-testid="my-decks-import"
+                htmlFor="my-decks-import"
+                size="sm"
+              >
+                <UploadIcon />
+                {t("deck_collection.import_json")}
+              </Button>
+              <Link asChild to="/deck/create">
+                <Button
+                  as="a"
+                  data-testid="my-decks-create-deck"
+                  size="sm"
+                  variant="primary"
+                >
+                  <PlusIcon />
+                  {t("deck.actions.create")}
+                </Button>
+              </Link>
+            </div>
+          </header>
+        ) : (
+          <h1 className="sr-only">{t("deck_collection.title")}</h1>
+        )}
         {showFilters && (
           <DeckCollectionFilters
             bindSlashKey
@@ -102,7 +106,9 @@ function MyDecks() {
             <DeckCollectionGrid scrollParent={scrollParent} />
           </Scroller>
         ) : (
-          <DeckCollectionEmpty />
+          <div className={css["empty"]}>
+            <DeckCollectionEmpty className={css["empty-content"]} />
+          </div>
         )}
       </main>
       {showSidebar && (

@@ -826,7 +826,6 @@
     },
     "deck_collection": {
       "archive": "Archivo",
-      "collection_empty": "Colección vacía",
       "count": "{{count}} mazos",
       "count_hidden": " ({{count}} ocultos)",
       "deck_url_or_id": "URL o ID del mazo",

@@ -974,7 +974,6 @@
     },
     "deck_collection": {
       "archive": "보관하기",
-      "collection_empty": "보유 게임이 비어있음",
       "count": "덱 {{count}}개",
       "count_hidden": " ({{count}}개 숨겨짐)",
       "deck_url_or_id": "덱 URL 또는 ID",

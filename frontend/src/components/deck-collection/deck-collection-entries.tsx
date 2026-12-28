@@ -1,21 +1,13 @@
 import type { DeckId } from "@arkham-build/shared";
-import { PlusIcon } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { Link } from "wouter";
 import {
   DeckSummary,
   DeckSummaryQuickActions,
 } from "@/components/deck-summary/deck-summary";
-import { Button } from "@/components/ui/button";
 import { useStore } from "@/store";
 import type { DecklistEntry } from "@/store/selectors/deck-collection";
 import type { Folder } from "@/store/slices/data.types";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { cx } from "@/utils/cx";
-import {
-  createAuthRedirectPath,
-  getCurrentLocalPath,
-} from "@/utils/navigation-returns";
 import { useLongPress } from "@/utils/use-long-press";
 import { getFolderTint } from "../folders/folder-colors";
 import css from "./deck-collection.module.css";
@@ -163,38 +155,6 @@ function DeckEntry(
           selecting={selecting}
         />
       </DeckSummary>
-    </div>
-  );
-}
-
-export function DeckCollectionEmpty() {
-  const { t } = useTranslation();
-
-  return (
-    <div className={css["placeholder-container"]}>
-      <figure className={css["placeholder"]}>
-        <i className="icon-deck" />
-        <figcaption className={css["placeholder-caption"]}>
-          {t("deck_collection.collection_empty")}
-          <nav className={css["placeholder-actions"]}>
-            <Link href="/deck/create" asChild>
-              <Button variant="bare">
-                <PlusIcon />
-                {t("deck.actions.create")}
-              </Button>
-            </Link>
-            <Link
-              asChild
-              href={createAuthRedirectPath(
-                "/auth/login",
-                getCurrentLocalPath(),
-              )}
-            >
-              <Button variant="bare">{t("auth.login.action")}</Button>
-            </Link>
-          </nav>
-        </figcaption>
-      </figure>
     </div>
   );
 }

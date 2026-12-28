@@ -991,7 +991,6 @@
     },
     "deck_collection": {
       "archive": "Archive",
-      "collection_empty": "Collection empty",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} filtered)",
       "deck_url_or_id": "Deck URL or ID",
@@ -999,6 +998,9 @@
       "delete_all_confirm": "Are you sure you want to delete all local decks in your collection?",
       "delete_all_error": "Failed to delete local decks: {{error}}",
       "delete_all_loading": "Deleting local decks...",
+      "empty": {
+        "starters": "Or begin with an investigator from the chapter 2 core set"
+      },
       "folder": {
         "color": "Color",
         "color_default": "Default",
@@ -1029,7 +1031,6 @@
         "title_one": "Move {{count}} deck",
         "title_other": "Move {{count}} decks"
       },
-      "open_page": "Collection",
       "search_placeholder": "Search decks...",
       "selection": {
         "clear": "Clear selection",
@@ -1659,10 +1660,6 @@
       "database": "Database",
       "navigation": "Primary navigation",
       "rules": "Rules"
-    },
-    "my_decks": {
-      "open": "Open My decks",
-      "title": "My decks"
     },
     "oauth_consent": {
       "allow": "Allow",

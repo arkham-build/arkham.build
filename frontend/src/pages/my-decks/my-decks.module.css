@@ -47,6 +47,18 @@
   padding-bottom: 0.75rem;
 }
 
+.main > .empty {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-block: 2rem;
+}
+
+.empty-content {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
 .header {
   display: flex;
   flex-flow: row wrap;

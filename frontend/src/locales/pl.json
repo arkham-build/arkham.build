@@ -1003,7 +1003,6 @@
     },
     "deck_collection": {
       "archive": "Archiwum",
-      "collection_empty": "Kolekcja talii pusta",
       "count": "{{count}} talie",
       "count_hidden": " ({{count}} ukryte)",
       "deck_url_or_id": "URL lub ID talii",

@@ -366,7 +366,7 @@ test.describe("deck view", () => {
 
     await expect(page).toHaveURL(/\//);
     await expect(page.getByTestId("collection-deck")).not.toBeVisible();
-    await expect(page.getByText("Collection empty")).toBeVisible();
+    await expect(page.getByTestId("collection-empty")).toBeVisible();
   });
 
   test("duplicate deck", async ({ page }) => {

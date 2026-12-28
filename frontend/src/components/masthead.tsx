@@ -143,7 +143,7 @@ function MastheadNav(props: { location: string; navSlot?: React.ReactNode }) {
         testId="masthead-my-decks"
       >
         <i className="icon-deck" />
-        {t("my_decks.title")}
+        {t("deck_collection.title")}
       </NavLink>
       <DatabaseMenu location={location} />
       <NavLink
@@ -350,7 +350,7 @@ function AccountMenu(props: { collapseNav: boolean; location: string }) {
               testId="masthead-my-decks"
             >
               <i className="icon-deck" />
-              {t("my_decks.title")}
+              {t("deck_collection.title")}
             </NavDropdownLink>
           </DropdownMenuSection>
           <DropdownMenuSection title={t("masthead.database")}>

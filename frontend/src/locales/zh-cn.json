@@ -992,7 +992,6 @@
     },
     "deck_collection": {
       "archive": "归档",
-      "collection_empty": "收藏为空",
       "count": "{{count}}个卡组",
       "count_hidden": "（{{count}}张隐藏）",
       "deck_url_or_id": "卡组URL或ID",

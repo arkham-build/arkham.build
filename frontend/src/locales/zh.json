@@ -970,7 +970,6 @@
     },
     "deck_collection": {
       "archive": "歸檔",
-      "collection_empty": "收藏為空",
       "count": "{{count}}個牌組",
       "count_hidden": "（已篩選 {{count}} 個）",
       "deck_url_or_id": "牌組URL或ID",

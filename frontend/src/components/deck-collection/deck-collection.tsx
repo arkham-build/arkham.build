@@ -25,7 +25,7 @@ import { useDeleteAllDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { selectDecksDisplayList } from "@/store/selectors/deck-collection";
 import css from "./deck-collection.module.css";
-import { DeckCollectionEmpty } from "./deck-collection-entries";
+import { DeckCollectionEmpty } from "./deck-collection-empty";
 import { DeckCollectionFilters } from "./deck-collection-filters";
 import { DeckCollectionGrid } from "./deck-collection-grid";
 import {
@@ -81,6 +81,14 @@ export function DeckCollection() {
 
   useCreateDeckHotkey();
 
+  if (!deckCollection.total) {
+    return (
+      <div className={css["container"]}>
+        <DeckCollectionEmpty className={css["empty"]} />
+      </div>
+    );
+  }
+
   return (
     <div className={css["container"]}>
       <DeckJsonImportInput
@@ -88,20 +96,17 @@ export function DeckCollection() {
         onImported={() => setPopoverOpen(false)}
       />
       <header className={css["header"]}>
-        <h2 className={css["title"]}>{t("deck_collection.title")}</h2>
-        <div className={css["actions"]}>
-          <Link asChild href="/decks">
-            <Button
-              as="a"
-              data-testid="collection-open-page"
-              size="sm"
-              tooltip={t("my_decks.open")}
-              variant="bare"
-            >
-              <ExternalLinkIcon />
-              {t("deck_collection.open_page")}
-            </Button>
+        <h2 className={css["title"]}>
+          <Link
+            className={css["title-link"]}
+            data-testid="collection-open-page"
+            href="/decks"
+          >
+            {t("deck_collection.title")}
+            <ExternalLinkIcon />
           </Link>
+        </h2>
+        <div className={css["actions"]}>
           {!hasConnections && <DeckCollectionImport />}
           <Popover onOpenChange={setPopoverOpen} open={popoverOpen}>
             <PopoverTrigger asChild>
@@ -164,20 +169,16 @@ export function DeckCollection() {
         </div>
       )}
       <DeckCollectionSelectionBar />
-      {deckCollection.total ? (
-        <Scroller
-          className={css["scroller"]}
-          padded
-          ref={
-            setScrollParent as unknown as React.RefObject<HTMLDivElement | null>
-          }
-          type="hover"
-        >
-          <DeckCollectionGrid railStepRem={0.5} scrollParent={scrollParent} />
-        </Scroller>
-      ) : (
-        <DeckCollectionEmpty />
-      )}
+      <Scroller
+        className={css["scroller"]}
+        padded
+        ref={
+          setScrollParent as unknown as React.RefObject<HTMLDivElement | null>
+        }
+        type="hover"
+      >
+        <DeckCollectionGrid railStepRem={0.5} scrollParent={scrollParent} />
+      </Scroller>
       <DeckSelectionActions />
     </div>
   );

@@ -982,7 +982,6 @@
     },
     "deck_collection": {
       "archive": "Arquivo",
-      "collection_empty": "Coleção vazia",
       "count": "{{count}} baralhos",
       "count_hidden": " ({{count}} filtrados)",
       "deck_url_or_id": "URL ou ID do baralho",

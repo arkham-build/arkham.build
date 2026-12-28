@@ -990,7 +990,6 @@
     },
     "deck_collection": {
       "archive": "Архив",
-      "collection_empty": "Коллекция пуста",
       "count": "{{count}} колод",
       "count_hidden": " ({{count}} скрыто)",
       "deck_url_or_id": "URL или ID колоды",
