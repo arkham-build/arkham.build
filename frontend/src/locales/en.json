@@ -873,7 +873,7 @@
         "campaigns": "Campaigns",
         "standalone_scenarios": "Standalone scenarios"
       },
-      "title": "Content",
+      "title": "Campaigns",
       "unknown_release_year": "Unknown year"
     },
     "deck": {
@@ -1655,8 +1655,8 @@
       "sort_by": "Sort by"
     },
     "masthead": {
-      "browse": "Browse",
       "cards": "Cards",
+      "database": "Database",
       "navigation": "Primary navigation",
       "rules": "Rules"
     },

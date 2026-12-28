@@ -863,7 +863,7 @@
         "campaigns": "캠페인",
         "standalone_scenarios": "독립 시나리오"
       },
-      "title": "콘텐츠",
+      "title": "캠페인",
       "unknown_release_year": "연도 미상"
     },
     "deck": {
@@ -1584,8 +1584,8 @@
       "sort_by": "정렬 기준"
     },
     "masthead": {
-      "browse": "찾아보기",
       "cards": "카드",
+      "database": "데이터베이스",
       "navigation": "주요 탐색 메뉴",
       "rules": "규칙"
     },

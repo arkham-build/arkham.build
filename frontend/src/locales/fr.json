@@ -876,7 +876,7 @@
         "campaigns": "Campagnes",
         "standalone_scenarios": "Scénarios indépendants"
       },
-      "title": "Contenu",
+      "title": "Campagnes",
       "unknown_release_year": "Année inconnue"
     },
     "deck": {
@@ -1618,8 +1618,8 @@
       "sort_by": "Trier par"
     },
     "masthead": {
-      "browse": "Parcourir",
       "cards": "Cartes",
+      "database": "Base de données",
       "navigation": "Navigation principale",
       "rules": "Règles"
     },

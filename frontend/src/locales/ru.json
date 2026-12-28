@@ -877,7 +877,7 @@
         "campaigns": "Кампании",
         "standalone_scenarios": "Одиночные сценарии"
       },
-      "title": "Материалы",
+      "title": "Кампании",
       "unknown_release_year": "Неизвестный год"
     },
     "deck": {
@@ -1604,8 +1604,8 @@
       "sort_by": "Сортировка"
     },
     "masthead": {
-      "browse": "Обзор",
       "cards": "Карты",
+      "database": "База данных",
       "navigation": "Основная навигация",
       "rules": "Правила"
     },

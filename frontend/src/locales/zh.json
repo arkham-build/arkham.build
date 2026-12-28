@@ -859,7 +859,7 @@
         "campaigns": "戰役",
         "standalone_scenarios": "獨立劇本"
       },
-      "title": "內容",
+      "title": "戰役",
       "unknown_release_year": "年份不明"
     },
     "deck": {
@@ -1580,8 +1580,8 @@
       "sort_by": "排序依據"
     },
     "masthead": {
-      "browse": "瀏覽",
       "cards": "卡牌",
+      "database": "資料庫",
       "navigation": "主導航",
       "rules": "規則"
     },

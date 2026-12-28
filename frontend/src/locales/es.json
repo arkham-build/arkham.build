@@ -1392,6 +1392,9 @@
       },
       "sort_by": "Ordenar por"
     },
+    "masthead": {
+      "database": "Base de datos"
+    },
     "popular_decks": {
       "decklists_link": "Ver todas las guías de mazos",
       "error": "No se pudieron cargar las guías de mazos populares: {{error}}",

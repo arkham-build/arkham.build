@@ -873,7 +873,7 @@
         "campaigns": "战役",
         "standalone_scenarios": "独立剧本"
       },
-      "title": "内容",
+      "title": "战役",
       "unknown_release_year": "年份未知"
     },
     "deck": {
@@ -1653,8 +1653,8 @@
       "sort_by": "按"
     },
     "masthead": {
-      "browse": "浏览",
       "cards": "卡牌",
+      "database": "数据库",
       "navigation": "主导航",
       "rules": "规则"
     },
