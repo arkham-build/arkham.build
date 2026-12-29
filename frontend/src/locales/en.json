@@ -1584,7 +1584,14 @@
     "home": {
       "back_to_home": "Back to home",
       "browse_all": "Browse all cards",
-      "leave_browse_hint": "Press <key></key> again to go back to home"
+      "leave_browse_hint": "Press <key></key> again to go back to home",
+      "resources": {
+        "buildql_subtitle": "Write advanced card searches",
+        "buildql_title": "BuildQL reference",
+        "rules_subtitle": "Read the latest Grimoire",
+        "rules_title": "Rules reference",
+        "title": "Resources"
+      }
     },
     "lists": {
       "actions": {

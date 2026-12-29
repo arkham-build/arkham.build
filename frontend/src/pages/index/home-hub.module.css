@@ -17,6 +17,29 @@
   gap: 0.5rem;
 }
 
+.columns {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.main-column,
+.side-column {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 1.375rem;
+  min-width: 0;
+}
+
+.main-column {
+  flex: 5 1 28.75rem;
+}
+
+.side-column {
+  flex: 3 1 18.75rem;
+}
+
 .hub .classes {
   padding-top: 0;
 }

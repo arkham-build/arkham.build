@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useStore } from "@/store";
 import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
+import { HomeResources } from "./home-resources";
 
 const CLASS_OPTIONS = FACTION_ORDER.slice(0, 5).map((code) => ({ code }));
 
@@ -39,6 +40,12 @@ export function HomeHub(props: Props) {
         <Button onClick={onBrowse} size="sm">
           {t("home.browse_all")}
         </Button>
+      </div>
+      <div className={css["columns"]}>
+        <div className={css["main-column"]} />
+        <div className={css["side-column"]}>
+          <HomeResources />
+        </div>
       </div>
     </div>
   );

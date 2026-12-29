@@ -12,6 +12,7 @@ import {
   selectCanonicalTabooSetId,
 } from "@/store/selectors/lists";
 import { selectActiveList } from "@/store/selectors/shared";
+import { BUILDQL_DOCS_URL } from "@/utils/constants";
 import { assert } from "@/utils/assert";
 import { cx } from "@/utils/cx";
 import { useAgathaEasterEggTrigger } from "@/utils/easter-egg-agatha";
@@ -225,7 +226,7 @@ export function CardSearch(props: CardSearchProps) {
             css["buildql-tag"],
             search.mode === "buildql" && css["active"],
           )}
-          href="https://github.com/arkham-build/arkham.build/blob/main/frontend/src/store/lib/buildql/buildql.md#buildql"
+          href={BUILDQL_DOCS_URL}
           target="_blank"
           rel="noreferrer"
         >
