@@ -1,8 +1,8 @@
 import "./styles/main.css";
-import "@fontsource-variable/noto-sans/standard.css";
-import "@fontsource-variable/noto-sans/standard-italic.css";
-import "@fontsource-variable/noto-serif/standard.css";
-import "@fontsource-variable/noto-serif/standard-italic.css";
+import "@fontsource-variable/noto-sans/wght.css";
+import "@fontsource-variable/noto-sans/wght-italic.css";
+import "@fontsource-variable/noto-serif/wght.css";
+import "@fontsource-variable/noto-serif/wght-italic.css";
 import "./styles/icons-encounters.css";
 import "./styles/icons-icon.css";
 
