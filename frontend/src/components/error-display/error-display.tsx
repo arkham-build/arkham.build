@@ -30,7 +30,7 @@ export function ErrorImage({ className }: { className?: string }) {
   return (
     <img
       className={cx(className, css["error-image"])}
-      src={theme === "dark" ? "/404-dark.png" : "/404-light.png"}
+      src={theme === "dark" ? "/404-dark.webp" : "/404-light.webp"}
       alt="Stylized illustration of the False Lead card"
     />
   );
