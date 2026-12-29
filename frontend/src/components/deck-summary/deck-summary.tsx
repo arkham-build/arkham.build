@@ -22,7 +22,6 @@ import {
   ProviderTag,
   SealedDeckTag,
 } from "../deck-tags/deck-tags";
-import { FolderTag } from "../folders/folder-tag";
 import { Button } from "../ui/button";
 import { CopyToClipboard } from "../ui/copy-to-clipboard";
 import { DefaultTooltip } from "../ui/tooltip";
@@ -135,7 +134,6 @@ export function DeckSummary(props: DeckSummaryProps) {
         {children}
         <DeckTagsContainer>
           {(type === "deck" || showProviderTag) && <ProviderTag deck={deck} />}
-          {type === "deck" && <FolderTag deckId={deck.id} />}
           <LimitedCardPoolTag deck={deck} omitLegacy />
           <SealedDeckTag deck={deck} />
           <DeckTags tags={deckTags(deck, type === "decklist" ? ", " : " ")} />

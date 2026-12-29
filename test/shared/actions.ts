@@ -45,10 +45,17 @@ export async function waitForImagesLoaded(locator: Page | Locator) {
 export async function importDeckFromFile(
   page: Page,
   deckPath: string,
-  { navigate }: { navigate?: "view" | "edit" } = {},
+  {
+    beforeOpenMenu,
+    navigate,
+  }: {
+    beforeOpenMenu?: (page: Page) => Promise<void>;
+    navigate?: "view" | "edit";
+  } = {},
 ) {
   await page.goto("/");
   await page.mouse.move(0, 0);
+  await beforeOpenMenu?.(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
 

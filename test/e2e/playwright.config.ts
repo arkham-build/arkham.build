@@ -76,7 +76,6 @@ export default defineConfig({
     : {
         command: "cd ../../frontend && npm run build && npm run preview",
         url: "http://localhost:3000",
-        env: { VITE_SHOW_PREVIEW_BANNER: "true" },
         reuseExistingServer: !process.env.CI,
       },
 });

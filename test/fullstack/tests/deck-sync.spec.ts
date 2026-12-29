@@ -111,7 +111,10 @@ test.describe("ArkhamDB deck sync", () => {
 
   test("upload", async ({ baseURL, browser, page }) => {
     const account = await createConnectedAccount(page);
-    await importDeckFromFile(page, "hunch_deck.json", { navigate: "view" });
+    await importDeckFromFile(page, "hunch_deck.json", {
+      beforeOpenMenu: waitForAccountSync,
+      navigate: "view",
+    });
     await uploadDeck(page, arkhamDbProvider);
     await reloadAndSyncAccount(page);
     await expect(page.getByTestId("view-edit")).toBeVisible();
