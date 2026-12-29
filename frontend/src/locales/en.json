@@ -427,6 +427,7 @@
       "taboo_none": "none",
       "taboo_original_text": "Original card text",
       "taboo_unchained": "Costs {{xp}} experience less.",
+      "tags": "Tags",
       "total": "total",
       "trait_one": "Trait",
       "trait_other": "Traits",
