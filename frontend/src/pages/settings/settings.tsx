@@ -1,8 +1,6 @@
 import type { Settings as SettingsState } from "@arkham-build/shared";
-import { featherText } from "@lucide/lab";
 import {
   DatabaseBackupIcon,
-  Icon,
   LibraryIcon,
   SlidersVerticalIcon,
   UserIcon,
@@ -13,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useSearch } from "wouter";
 import { CollectionSettings } from "@/components/collection/collection";
 import { FanMadeContent } from "@/components/fan-made-content/fan-made-content";
+import { FeatherTextIcon } from "@/components/icons/feather-text-icon";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTabUrlState } from "@/components/ui/tabs.hooks";
@@ -97,7 +96,7 @@ function Settings() {
               <span>{t("settings.collection.title")}</span>
             </TabsTrigger>
             <TabsTrigger data-testid="tab-fan-made" value="fan-made-content">
-              <Icon iconNode={featherText} />
+              <FeatherTextIcon />
               <span>{t("fan_made_content.title")}</span>
             </TabsTrigger>
             <TabsTrigger data-testid="tab-support" value="support">

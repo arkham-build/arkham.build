@@ -1,6 +1,6 @@
-import { featherText } from "@lucide/lab";
-import { FileIcon, Icon, LibraryIcon } from "lucide-react";
+import { FileIcon, LibraryIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { FeatherTextIcon } from "@/components/icons/feather-text-icon";
 import { useStore } from "@/store";
 import { isEmpty } from "@/utils/is-empty";
 import {
@@ -57,7 +57,7 @@ export function FanMadeContentFilter({ id }: FilterProps) {
           tooltip={t("filters.fan_made_content.fan_made")}
           value="fan-made"
         >
-          <Icon iconNode={featherText} />
+          <FeatherTextIcon />
         </RadioButtonGroupItem>
       </RadioButtonGroup>
     </FilterContainer>
