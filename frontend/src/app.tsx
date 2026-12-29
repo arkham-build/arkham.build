@@ -15,7 +15,6 @@ import { KeyboardShortcutsModal } from "./components/keyboard-shortcuts/keyboard
 import { Loader } from "./components/ui/loader";
 import { Toaster } from "./components/ui/toast";
 import { useToast } from "./components/ui/toast.hooks";
-import { ErrorStatus } from "./pages/errors/404";
 import {
   useDataVersionQuery,
   useRefreshMetadataMutation,
@@ -35,6 +34,12 @@ import {
 const browserLocationHook = useBrowserLocation;
 
 const Index = lazy(() => import("./pages/index"));
+
+const ErrorStatus = lazy(() =>
+  import("./pages/errors/404").then((module) => ({
+    default: module.ErrorStatus,
+  })),
+);
 
 const AccountMigration = lazy(
   () => import("./pages/account-migration/account-migration"),
