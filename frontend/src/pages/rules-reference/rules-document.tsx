@@ -82,6 +82,7 @@ export function RulesDocument({
             <SearchInput
               className="rules-search"
               id="rules-search"
+              keybind="/"
               onValueChange={setSearchInput}
               placeholder={t("rules.search_placeholder")}
               ref={searchRef}

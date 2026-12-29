@@ -48,8 +48,6 @@
       "eligible": "Eligible for {{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "The ArkhamDB API is currently slow. If you are having trouble, log in with your email.",
-      "arkhamdb_signup_banner": "The ArkhamDB API is currently slow. If you are having trouble, sign up with your email.",
       "email": "Email",
       "email_or_username": "Email or username",
       "errors": {
@@ -993,8 +991,6 @@
     },
     "deck_collection": {
       "archive": "Archive",
-      "arkhamdb_response_time_banner": "The ArkhamDB API is currently slow. If you are having trouble, upload decks directly to arkham.build instead.",
-      "collection_empty": "Collection empty",
       "count": "{{count}} decks",
       "count_hidden": " ({{count}} filtered)",
       "deck_url_or_id": "Deck URL or ID",
@@ -1002,9 +998,14 @@
       "delete_all_confirm": "Are you sure you want to delete all local decks in your collection?",
       "delete_all_error": "Failed to delete local decks: {{error}}",
       "delete_all_loading": "Deleting local decks...",
+      "empty": {
+        "starters": "Or begin with an investigator from the chapter 2 core set"
+      },
       "folder": {
         "color": "Color",
         "color_default": "Default",
+        "create": "New folder",
+        "create_error": "Failed to create folder: {{error}}",
         "delete": "Delete folder",
         "delete_confirm": "Delete the folder \"{{name}}\"? Its decks and subfolders move up one level.",
         "delete_error": "Failed to delete folder: {{error}}",
@@ -1019,7 +1020,7 @@
       "import_arkhamdb": "Import from ArkhamDB",
       "import_arkhamdb_help": "Enter a public ArkhamDB deck id, deck url or deck guide url. Decks will be <strong>copied</strong> over and deck history and upgrade state will not be imported. If you are meaning to sync your ArkhamDB decks with this app, <settings_link>connect your arkhamdb account.</settings_link>",
       "import_error": "Failed to import deck: {{error}}",
-      "import_json": "Import from JSON files",
+      "import_json": "Import from JSON",
       "import_loading": "Importing deck...",
       "more_filters": "More filters",
       "move": {
@@ -1655,8 +1656,8 @@
       "sort_by": "Sort by"
     },
     "masthead": {
-      "browse": "Browse",
       "cards": "Cards",
+      "database": "Database",
       "navigation": "Primary navigation",
       "rules": "Rules"
     },

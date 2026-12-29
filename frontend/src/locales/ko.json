@@ -47,8 +47,6 @@
       "eligible": "{{name}} 적용 대상"
     },
     "auth": {
-      "arkhamdb_login_banner": "현재 ArkhamDB API의 응답 속도가 느립니다. 문제가 발생할 경우, 이메일 주소로 로그인해 주세요.",
-      "arkhamdb_signup_banner": "현재 ArkhamDB API의 응답 속도가 느립니다. 문제가 발생하면 이메일로 가입해 주세요.",
       "email": "이메일",
       "email_or_username": "이메일 또는 계정명",
       "errors": {
@@ -976,8 +974,6 @@
     },
     "deck_collection": {
       "archive": "보관하기",
-      "arkhamdb_response_time_banner": "ArkhamDB API가 현재 느립니다. 문제가 발생하면 대신 arkham.build에 덱을 직접 업로드해 주세요.",
-      "collection_empty": "보유 게임이 비어있음",
       "count": "덱 {{count}}개",
       "count_hidden": " ({{count}}개 숨겨짐)",
       "deck_url_or_id": "덱 URL 또는 ID",
@@ -1587,8 +1583,8 @@
       "sort_by": "정렬 기준"
     },
     "masthead": {
-      "browse": "찾아보기",
       "cards": "카드",
+      "database": "데이터베이스",
       "navigation": "주요 탐색 메뉴",
       "rules": "규칙"
     },

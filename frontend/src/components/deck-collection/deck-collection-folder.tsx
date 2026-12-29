@@ -11,8 +11,8 @@ import { useStore } from "@/store";
 import { useHttpClient } from "@/store/services/http-client.context";
 import type { Folder } from "@/store/slices/data.types";
 import { cx } from "@/utils/cx";
-import { EditFolderDialog } from "../folders/edit-folder-dialog";
-import { getFolderColor } from "../folders/folder-colors";
+import { FolderDialog } from "../folders/folder-dialog";
+import { getFolderTint } from "../folders/folder-colors";
 import { FolderIcon } from "../folders/folder-icon";
 import { Button } from "../ui/button";
 import { DropdownButton, DropdownMenu } from "../ui/dropdown-menu";
@@ -62,11 +62,9 @@ export function DeckCollectionFolder(props: Props) {
 
   return (
     <div
-      className={cx(css["folder"], folder.color != null && css["colored"])}
+      className={css["folder"]}
       data-testid={`collection-folder-${folder.name}`}
-      style={
-        { "--folder-color": getFolderColor(folder) } as React.CSSProperties
-      }
+      style={{ "--folder-tint": getFolderTint(folder) } as React.CSSProperties}
     >
       <button
         aria-expanded={expanded}
@@ -87,7 +85,6 @@ export function DeckCollectionFolder(props: Props) {
       {editable ? (
         <>
           <Popover
-            hoverDisabled
             onOpenChange={setActionsOpen}
             open={actionsOpen}
             placement="bottom-end"
@@ -125,7 +122,7 @@ export function DeckCollectionFolder(props: Props) {
               </DropdownMenu>
             </PopoverContent>
           </Popover>
-          <EditFolderDialog
+          <FolderDialog
             folder={folder}
             onOpenChange={setEditOpen}
             open={editOpen}

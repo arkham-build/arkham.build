@@ -1,16 +1,20 @@
 import {
   BookOpenTextIcon,
   BookTextIcon,
+  ChevronDownIcon,
+  DatabaseIcon,
   KeyboardIcon,
   LogOutIcon,
   MapIcon,
   MenuIcon,
+  PinIcon,
   RefreshCwIcon,
   SettingsIcon,
   UserIcon,
 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   useAccountSyncMutation,
   useLogoutMutation,
@@ -47,7 +51,13 @@ type Props = {
   invert?: boolean;
 };
 
-type MastheadSection = "cards" | "content" | "decklists" | "rules" | "settings";
+type MastheadSection =
+  | "cards"
+  | "content"
+  | "decklists"
+  | "decks"
+  | "rules"
+  | "settings";
 
 export function Masthead(props: Props) {
   const { children, className, invert, navSlot, slotRight } = props;
@@ -128,24 +138,15 @@ function MastheadNav(props: { location: string; navSlot?: React.ReactNode }) {
     <nav className={css["nav"]} aria-label={t("masthead.navigation")}>
       <NavLink
         className={css["nav-link"]}
-        href="~/browse"
+        href="~/decks"
         location={location}
-        section="cards"
-        testId="masthead-browse-cards"
+        section="decks"
+        testId="masthead-my-decks"
       >
-        <i className="icon-card-outline-bold" />
-        {t("masthead.cards")}
+        <i className="icon-deck" />
+        {t("deck_collection.title")}
       </NavLink>
-      <NavLink
-        className={css["nav-link"]}
-        href="~/content"
-        location={location}
-        section="content"
-        testId="masthead-browse-content"
-      >
-        <MapIcon />
-        {t("content.title")}
-      </NavLink>
+      <DatabaseMenu location={location} />
       <NavLink
         className={css["nav-link"]}
         href="~/decklists"
@@ -212,17 +213,19 @@ function NavLink(props: {
 }
 
 function NavDropdownLink(props: {
+  active?: boolean;
   children: React.ReactNode;
   href: string;
   location: string;
+  onClick?: () => void;
   section: MastheadSection;
   testId: string;
 }) {
-  const { children, href, location, section, testId } = props;
-  const active = isMastheadPathActive(location, section);
+  const { children, href, location, onClick, section, testId } = props;
+  const active = props.active ?? isMastheadPathActive(location, section);
 
   return (
-    <Link asChild href={href}>
+    <Link asChild href={href} onClick={onClick}>
       <DropdownButton
         as="a"
         aria-current={active ? "page" : undefined}
@@ -232,6 +235,87 @@ function NavDropdownLink(props: {
         {children}
       </DropdownButton>
     </Link>
+  );
+}
+
+function DatabaseMenu(props: { location: string }) {
+  const { location } = props;
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+
+  const active =
+    isMastheadPathActive(location, "cards") ||
+    isMastheadPathActive(location, "content");
+
+  const closeMenu = () => setOpen(false);
+
+  return (
+    <Popover onOpenChange={setOpen} open={open} placement="bottom-start">
+      <PopoverTrigger asChild>
+        <Button
+          className={cx(css["nav-link"], active && css["active"])}
+          data-testid="masthead-database"
+          size="sm"
+          variant="bare"
+        >
+          <DatabaseIcon />
+          {t("masthead.database")}
+          <ChevronDownIcon className={css["nav-chevron"]} />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent>
+        <DropdownMenu>
+          <DatabaseLinks location={location} onNavigate={closeMenu} />
+        </DropdownMenu>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function DatabaseLinks(props: { location: string; onNavigate?: () => void }) {
+  const { location, onNavigate } = props;
+  const { t } = useTranslation();
+
+  const contentTab = new URLSearchParams(useSearch()).get("tab");
+  const onContentPage = isMastheadPathActive(location, "content");
+  const standaloneActive =
+    onContentPage && contentTab === "standalone-scenarios";
+
+  return (
+    <>
+      <NavDropdownLink
+        href="~/browse"
+        location={location}
+        onClick={onNavigate}
+        section="cards"
+        testId="masthead-browse-cards"
+      >
+        <i className="icon-card-outline-bold" />
+        {t("masthead.cards")}
+      </NavDropdownLink>
+      <NavDropdownLink
+        active={onContentPage && !standaloneActive}
+        href="~/content?tab=campaigns"
+        location={location}
+        onClick={onNavigate}
+        section="content"
+        testId="masthead-browse-content"
+      >
+        <MapIcon />
+        {t("content.tabs.campaigns")}
+      </NavDropdownLink>
+      <NavDropdownLink
+        active={standaloneActive}
+        href="~/content?tab=standalone-scenarios"
+        location={location}
+        onClick={onNavigate}
+        section="content"
+        testId="masthead-browse-standalone-scenarios"
+      >
+        <PinIcon />
+        {t("content.tabs.standalone_scenarios")}
+      </NavDropdownLink>
+    </>
   );
 }
 
@@ -288,25 +372,21 @@ function AccountMenu(props: { collapseNav: boolean; location: string }) {
       )}
       {collapseNav && (
         <>
-          <DropdownMenuSection title={t("masthead.browse")}>
+          <DropdownMenuSection>
             <NavDropdownLink
-              href="~/browse"
+              href="~/decks"
               location={location}
-              section="cards"
-              testId="masthead-browse-cards"
+              section="decks"
+              testId="masthead-my-decks"
             >
-              <i className="icon-card-outline-bold" />
-              {t("masthead.cards")}
+              <i className="icon-deck" />
+              {t("deck_collection.title")}
             </NavDropdownLink>
-            <NavDropdownLink
-              href="~/content"
-              location={location}
-              section="content"
-              testId="masthead-browse-content"
-            >
-              <MapIcon />
-              {t("content.title")}
-            </NavDropdownLink>
+          </DropdownMenuSection>
+          <DropdownMenuSection title={t("masthead.database")}>
+            <DatabaseLinks location={location} />
+          </DropdownMenuSection>
+          <DropdownMenuSection>
             <NavDropdownLink
               href="~/decklists"
               location={location}
@@ -416,6 +496,8 @@ function isMastheadPathActive(
       return location.startsWith("/content");
     case "decklists":
       return location.startsWith("/decklists");
+    case "decks":
+      return location === "/decks";
     case "rules":
       return location.startsWith("/rules");
     case "settings":

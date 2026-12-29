@@ -1,15 +1,17 @@
 import { SearchIcon, XIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cx } from "@/utils/cx";
 import { Button } from "./button";
+import { Keybind } from "./hotkey";
 import css from "./search-input.module.css";
 
 interface Props extends React.ComponentProps<"input"> {
-  bindSlashKey?: boolean;
   className?: string;
   error?: Error;
   iconSlotSize?: number;
   iconSlot?: React.ReactNode;
   inputClassName?: string;
+  keybind?: string;
   label?: string;
   omitSearchIcon?: boolean;
   onValueChange: (value: string) => void;
@@ -18,13 +20,13 @@ interface Props extends React.ComponentProps<"input"> {
 }
 
 export function SearchInput({
-  bindSlashKey,
   className,
   error,
   iconSlot,
   iconSlotSize,
   inputClassName,
   id,
+  keybind,
   label,
   omitSearchIcon,
   onValueChange,
@@ -32,6 +34,10 @@ export function SearchInput({
   value,
   ...rest
 }: Props) {
+  const { t } = useTranslation();
+
+  const showKeybind = !!keybind && !value;
+
   const onClear = () => {
     onValueChange("");
   };
@@ -73,9 +79,18 @@ export function SearchInput({
         type="text"
         value={value}
       />
-      {(!!iconSlot || !!value) && (
+      {(!!iconSlot || !!value || showKeybind) && (
         <div className={css["icon_clear"]}>
           {iconSlot}
+          {showKeybind && (
+            <span
+              aria-hidden="true"
+              className={css["keybind"]}
+              title={t("lists.actions.focus_search")}
+            >
+              <Keybind keybind={keybind} />
+            </span>
+          )}
           {!!value && (
             <Button
               data-testid="search-clear"

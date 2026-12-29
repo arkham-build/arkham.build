@@ -83,7 +83,7 @@ test.describe("deck collection", () => {
     await page.getByTestId("collection-more-actions").click();
     await page.getByTestId("collection-delete-all").click();
 
-    await expect(page.getByText("Collection empty")).toBeVisible();
+    await expect(page.getByTestId("collection-empty")).toBeVisible();
     await expect(page.getByTestId("collection-deck")).not.toBeVisible();
   });
 });

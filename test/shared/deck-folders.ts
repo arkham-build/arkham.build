@@ -17,7 +17,7 @@ export async function openEditFolder(page: Page, folderName: string) {
   await folder.getByTestId("folder-more-actions").click();
   await page.getByTestId("folder-action-edit").click();
 
-  const modal = page.getByTestId("edit-folder-modal");
+  const modal = page.getByTestId("folder-modal");
   await expect(modal).toBeVisible();
   return modal;
 }

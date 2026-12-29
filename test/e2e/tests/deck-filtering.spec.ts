@@ -84,5 +84,9 @@ test.describe("deck filtering", () => {
       .fill("theme");
     await page.getByTestId("combobox-menu-item-theme").click();
     await expect(page.getByTestId("collection-deck")).toHaveCount(1);
+
+    await page.getByTestId("deck-filters-reset").click();
+    await expect(page.getByTestId("collection-deck")).toHaveCount(2);
+    await expect(page.getByTestId("deck-filters-reset")).toBeDisabled();
   });
 });

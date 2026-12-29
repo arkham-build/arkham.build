@@ -826,7 +826,6 @@
     },
     "deck_collection": {
       "archive": "Archivo",
-      "collection_empty": "Colección vacía",
       "count": "{{count}} mazos",
       "count_hidden": " ({{count}} ocultos)",
       "deck_url_or_id": "URL o ID del mazo",
@@ -1391,6 +1390,9 @@
         "title": "Buscar"
       },
       "sort_by": "Ordenar por"
+    },
+    "masthead": {
+      "database": "Base de datos"
     },
     "popular_decks": {
       "decklists_link": "Ver todas las guías de mazos",

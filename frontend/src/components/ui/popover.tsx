@@ -1,6 +1,9 @@
 import {
   FloatingFocusManager,
+  FloatingNode,
   FloatingPortal,
+  FloatingTree,
+  useFloatingParentNodeId,
   useMergeRefs,
   useTransitionStyles,
 } from "@floating-ui/react";
@@ -16,18 +19,38 @@ import {
 } from "./popover.hooks";
 import { floatingTransitionStyles } from "./transition-styles";
 
-export function Popover({
+type PopoverProps = {
+  children: React.ReactNode;
+} & PopoverOptions;
+
+export function Popover(props: PopoverProps) {
+  const parentId = useFloatingParentNodeId();
+
+  if (parentId == null) {
+    return (
+      <FloatingTree>
+        <PopoverNode {...props} />
+      </FloatingTree>
+    );
+  }
+
+  return <PopoverNode {...props} />;
+}
+
+function PopoverNode({
   children,
   modal = false,
   ...restOptions
-}: {
-  children: React.ReactNode;
-} & PopoverOptions) {
+}: PopoverProps) {
   // This can accept any props as options, e.g. `placement`,
   // or other positioning options.
   const popover = usePopover({ modal, ...restOptions });
 
-  return <PopoverContext value={popover}>{children}</PopoverContext>;
+  return (
+    <FloatingNode id={popover.nodeId}>
+      <PopoverContext value={popover}>{children}</PopoverContext>
+    </FloatingNode>
+  );
 }
 
 interface PopoverTriggerProps {

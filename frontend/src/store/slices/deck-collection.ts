@@ -79,6 +79,18 @@ export const createDeckCollectionSlice: StateCreator<
     });
   },
 
+  resetDeckFilters() {
+    set((state) => ({
+      deckCollection: {
+        ...state.deckCollection,
+        filters: {
+          ...getInitialUIState().filters,
+          search: state.deckCollection.filters.search,
+        },
+      },
+    }));
+  },
+
   clearDeckSelection() {
     set((state) => ({
       deckCollection: {
@@ -116,13 +128,17 @@ export const createDeckCollectionSlice: StateCreator<
       const { selection } = state.deckCollection;
       const { deckOrder, entries } = selectDecksDisplayList(state);
 
-      const range = entries.find(({ key }) => key === entryKey)?.deckRange;
+      const findRange = (key?: string) => {
+        const entry = entries.find((e) => e.key === key);
+        return entry && entry.type !== "folder-end"
+          ? entry.deckRange
+          : undefined;
+      };
+
+      const range = findRange(entryKey);
       if (!range) return state;
 
-      const anchorRange =
-        (extendRange &&
-          entries.find(({ key }) => key === selection.anchor)?.deckRange) ||
-        range;
+      const anchorRange = (extendRange && findRange(selection.anchor)) || range;
 
       const start = Math.min(range[0], anchorRange[0]);
       const end = Math.max(range[1], anchorRange[1]);

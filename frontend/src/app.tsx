@@ -44,6 +44,8 @@ const BrowseRoutes = lazy(() => import("./pages/browse/index"));
 
 const Content = lazy(() => import("./pages/content/content"));
 
+const MyDecks = lazy(() => import("./pages/my-decks/my-decks"));
+
 const Campaign = lazy(() => import("./pages/campaign/campaign"));
 
 const Scenario = lazy(() => import("./pages/scenario/scenario"));
@@ -172,6 +174,7 @@ function AppInner() {
                     path={/^\/browse(?:\/.*)?$/}
                   />
                   <Route component={Content} path="/content" />
+                  <Route component={MyDecks} path="/decks" />
                   <Route component={Campaign} path="/campaign/:id" />
                   <Route component={Scenario} path="/scenario/:code" />
                   <Route component={Search} path="/search" />

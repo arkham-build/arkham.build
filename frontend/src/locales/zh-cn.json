@@ -48,8 +48,6 @@
       "eligible": "适用于{{name}}"
     },
     "auth": {
-      "arkhamdb_login_banner": "ArkhamDB API 目前响应缓慢。如果遇到问题，请改用电子邮箱登录。",
-      "arkhamdb_signup_banner": "ArkhamDB API 目前响应缓慢。如果遇到问题，请改用电子邮箱注册。",
       "email": "邮箱",
       "email_or_username": "邮箱或用户名",
       "errors": {
@@ -994,8 +992,6 @@
     },
     "deck_collection": {
       "archive": "归档",
-      "arkhamdb_response_time_banner": "ArkhamDB API 目前响应缓慢。如果遇到问题，请改将卡组直接上传到 arkham.build。",
-      "collection_empty": "收藏为空",
       "count": "{{count}}个卡组",
       "count_hidden": "（{{count}}张隐藏）",
       "deck_url_or_id": "卡组URL或ID",
@@ -1656,8 +1652,8 @@
       "sort_by": "按"
     },
     "masthead": {
-      "browse": "浏览",
       "cards": "卡牌",
+      "database": "数据库",
       "navigation": "主导航",
       "rules": "规则"
     },

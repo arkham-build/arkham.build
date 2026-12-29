@@ -6,7 +6,6 @@ import {
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import type { DeckValidationResult } from "@/store/lib/deck-validation";
@@ -24,7 +23,6 @@ import {
   SealedDeckTag,
 } from "../deck-tags/deck-tags";
 import { FolderTag } from "../folders/folder-tag";
-import { MoveDecksDialog } from "../folders/move-decks-dialog";
 import { Button } from "../ui/button";
 import { CopyToClipboard } from "../ui/copy-to-clipboard";
 import { DefaultTooltip } from "../ui/tooltip";
@@ -152,10 +150,11 @@ type DeckSummaryQuickActionsProps = {
   selectControl?: React.ReactNode;
   selecting?: boolean;
   onDeleteDeck?: (id: Id) => Promise<void>;
+  onMoveDeck: (id: Id) => void;
 };
 
 export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
-  const { deck, onDeleteDeck, selectControl, selecting } = props;
+  const { deck, onDeleteDeck, onMoveDeck, selectControl, selecting } = props;
 
   const { t } = useTranslation();
 
@@ -164,11 +163,9 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
     void onDeleteDeck?.(deck.id)?.catch(console.error);
   };
 
-  const [moveOpen, setMoveOpen] = useState(false);
-
   const onMove = (evt: React.MouseEvent) => {
     cancelEvent(evt);
-    setMoveOpen(true);
+    onMoveDeck(deck.id);
   };
 
   return (
@@ -207,11 +204,6 @@ export function DeckSummaryQuickActions(props: DeckSummaryQuickActionsProps) {
           >
             <FolderInputIcon />
           </Button>
-          <MoveDecksDialog
-            deckIds={[deck.id]}
-            onOpenChange={setMoveOpen}
-            open={moveOpen}
-          />
           <CopyToClipboard
             className={css["quick-action"]}
             text={deck.id.toString()}

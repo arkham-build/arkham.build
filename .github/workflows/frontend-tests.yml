@@ -43,7 +43,6 @@ jobs:
       VITE_ARKHAMDB_BASE_URL: ${{ vars.VITE_ARKHAMDB_BASE_URL }}
       VITE_API_URL: ${{ vars.VITE_API_URL }}
       VITE_CARD_IMAGE_URL: ${{ vars.VITE_CARD_IMAGE_URL }}
-      VITE_SHOW_PREVIEW_BANNER: ${{ vars.VITE_SHOW_PREVIEW_BANNER }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

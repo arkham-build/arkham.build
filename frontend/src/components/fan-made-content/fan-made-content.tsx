@@ -244,9 +244,9 @@ function FanMadeSearch({ portalTarget, search, onSearchChange }: SearchProps) {
   const searchElement = (
     <search>
       <SearchInput
-        bindSlashKey
         placeholder={t("fan_made_content.filter_fan_made_content")}
         id="fanmade-search-input"
+        keybind="/"
         ref={ref}
         value={search}
         onValueChange={onSearchChange}

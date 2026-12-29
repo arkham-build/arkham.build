@@ -42,6 +42,7 @@ export type DeckCollectionSlice = {
   ): void;
   clearDeckSelection(): void;
   resetDeckFilter(filter: DeckFiltersKey): void;
+  resetDeckFilters(): void;
   setAllDecksSelected(selected: boolean): void;
   setDeckFilterOpen(filter: CollapsibleFilter, status: boolean): void;
   setEntrySelected(

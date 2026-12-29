@@ -5,6 +5,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 export async function importDeck(page: Page) {
   await page.goto("/");
 
+  await page.getByTestId("collection-more-actions").click();
   await page.getByTestId("import-trigger").click();
   await page.getByTestId("import-input").click();
 

@@ -116,7 +116,7 @@ test.describe("deck folders", () => {
     await modal.locator('select[name="parent"]').selectOption({
       label: "Campaign",
     });
-    await modal.getByTestId("edit-folder-submit").click();
+    await modal.getByTestId("folder-submit").click();
     await expect(modal).toBeHidden();
 
     await expect(page.getByTestId("collection-folder-Side")).toBeHidden();
@@ -126,7 +126,10 @@ test.describe("deck folders", () => {
 
     await expandFolder(page, "Campaign");
     const folder = page.getByTestId("collection-folder-Standalone");
-    await expect(folder).toHaveAttribute("style", /--folder-color: #ff6568/);
+    await expect(folder).toHaveAttribute(
+      "style",
+      /--folder-tint: [^;]*#ff6568/,
+    );
     await expectDecksInFolder(page, "Standalone", ["test_tony"]);
   });
 

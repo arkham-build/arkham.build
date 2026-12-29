@@ -59,6 +59,20 @@
   white-space: nowrap;
 }
 
+.nav-chevron {
+  transition: transform 150ms ease;
+}
+
+[data-state="open"] > .nav-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-chevron {
+    transition: none;
+  }
+}
+
 .icon-link {
   flex: 0 0 auto;
 }

@@ -62,7 +62,7 @@ describe("selectDecksDisplayList", () => {
 
     const result = selectDecksDisplayList(store.getState());
 
-    expect(result.entries).toHaveLength(2);
+    expect(result.entries).toHaveLength(3);
     expect(result.entries[0]).toMatchObject({
       type: "folder",
       depth: 0,

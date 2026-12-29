@@ -16,7 +16,9 @@ import { useHttpClient } from "@/store/services/http-client.context";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import { download } from "@/utils/download";
 
-export function useDeleteDeck() {
+export function useDeleteDeck(options?: { redirect?: boolean }) {
+  const redirect = options?.redirect ?? true;
+
   const toast = useToast();
   const { t } = useTranslation();
   const [, navigate] = useLocation();
@@ -32,7 +34,7 @@ export function useDeleteDeck() {
       try {
         await deleteDeckMutation.mutateAsync({
           deckId,
-          onBeforeTransition: () => navigate("~/"),
+          onBeforeTransition: redirect ? () => navigate("~/") : undefined,
         });
         toast.dismiss(toastId);
       } catch (err) {
