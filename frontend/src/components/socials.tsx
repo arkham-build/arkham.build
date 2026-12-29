@@ -1,5 +1,4 @@
 import { BoardGameGeekIcon } from "./icons/boardgamegeek-icon";
-import { DiscordIcon } from "./icons/discord-icon";
 import { GithubIcon } from "./icons/github-icon";
 import { PatreonIcon } from "./icons/patreon-icon";
 import { Button } from "./ui/button";
@@ -39,17 +38,6 @@ export function Socials(props: { className?: string }) {
         size="lg"
       >
         <BoardGameGeekIcon />
-      </Button>
-      <Button
-        as="a"
-        href="https://discord.gg/tq96ZJrXtY"
-        target="_blank"
-        rel="noreferrer"
-        variant="bare"
-        iconOnly
-        size="lg"
-      >
-        <DiscordIcon />
       </Button>
     </div>
   );
