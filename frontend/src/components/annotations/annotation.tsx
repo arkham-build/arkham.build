@@ -1,8 +1,10 @@
 import { MessageCircleIcon } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { cx } from "@/utils/cx";
-import DeckDescription from "../deck-description";
 import css from "./annotation.module.css";
+
+const DeckDescription = lazy(() => import("../deck-description"));
 
 type Props = {
   actions?: React.ReactNode;
@@ -16,7 +18,9 @@ export function Annotation(props: Props) {
 
   return (
     <AnnotationContainer {...rest}>
-      <DeckDescription className={css["content"]} content={content} />
+      <Suspense>
+        <DeckDescription className={css["content"]} content={content} />
+      </Suspense>
     </AnnotationContainer>
   );
 }

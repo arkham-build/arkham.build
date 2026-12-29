@@ -5,6 +5,7 @@ import {
   CheckCircleIcon,
   DownloadIcon,
 } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { useStore } from "@/store";
@@ -31,7 +32,6 @@ import { useMedia } from "@/utils/use-media";
 import { Annotation } from "../annotations/annotation";
 import { PopularDecks } from "../arkhamdb-decklists/popular-decks";
 import { Card } from "../card/card";
-import { CardFaq } from "../card-faq/card-faq";
 import { CardScenarios } from "../card-scenarios/card-scenarios";
 import { CardFavorite } from "../card-tags/card-favorite";
 import { CardTagManager, CardTags } from "../card-tags/card-tags";
@@ -53,6 +53,12 @@ import { CardModalQuantities } from "./card-modal-quantities";
 import { CardPageLink } from "./card-page-link";
 import { InvestigatorTraitsChoice } from "./investigator-traits-choice";
 import { SpecialistAccess, SpecialistInvestigators } from "./specialist";
+
+const CardFaq = lazy(() =>
+  import("../card-faq/card-faq").then((module) => ({
+    default: module.CardFaq,
+  })),
+);
 
 type Props = {
   code: string;
@@ -255,11 +261,13 @@ export function CardModal(props: Props) {
           <SpecialistInvestigators card={cardWithRelations.card} />
         </div>
       )}
-      <CardFaq
-        className={css["related"]}
-        code={cardWithRelations.card.code}
-        hideEmpty
-      />
+      <Suspense>
+        <CardFaq
+          className={css["related"]}
+          code={cardWithRelations.card.code}
+          hideEmpty
+        />
+      </Suspense>
       {!cardWithRelations.card.preview &&
         !ctx.resolvedDeck &&
         settings.showCardModalPopularDecks &&
