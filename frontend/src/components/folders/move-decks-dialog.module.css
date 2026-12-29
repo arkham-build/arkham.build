@@ -23,7 +23,11 @@
 }
 
 .folder {
-  --folder-background: color-mix(in srgb, var(--folder-tint) 14%, transparent);
+  --folder-background: color-mix(
+    in srgb,
+    var(--folder-tint, transparent) 14%,
+    transparent
+  );
 
   display: flex;
   align-items: center;
@@ -40,7 +44,7 @@
 
   & > :is(svg, :global(.external-svg-icon)) {
     flex: 0 0 auto;
-    color: var(--folder-tint);
+    color: var(--folder-tint, currentColor);
   }
 
   &.new {
@@ -66,7 +70,7 @@
     &:hover {
       --folder-background: color-mix(
         in srgb,
-        var(--folder-tint) 24%,
+        var(--folder-tint, transparent) 24%,
         transparent
       );
       border-color: var(--palette-3);

@@ -1,4 +1,5 @@
 import { LoaderCircleIcon } from "lucide-react";
+import { useId } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,13 @@ import {
 import css from "./deck-collection.module.css";
 
 type ArkhamDbImportFormProps = {
-  onImported?: () => void;
+  onImported: () => void;
 };
 
 export function ArkhamDbImportForm(props: ArkhamDbImportFormProps) {
   const { onImported } = props;
   const { t } = useTranslation();
+  const inputId = useId();
   const { importDeck, isPending } = useImportDeck();
 
   const onFormSubmit = async (evt: React.SubmitEvent<HTMLFormElement>) => {
@@ -27,7 +29,7 @@ export function ArkhamDbImportForm(props: ArkhamDbImportFormProps) {
 
     try {
       await importDeck(input);
-      onImported?.();
+      onImported();
     } catch {
       return;
     }
@@ -51,14 +53,14 @@ export function ArkhamDbImportForm(props: ArkhamDbImportFormProps) {
           />
         }
       >
-        <label className="sr-only" htmlFor="deck-id">
+        <label className="sr-only" htmlFor={inputId}>
           {t("deck_collection.deck_url_or_id")}
         </label>
         <input
           autoComplete="off"
           data-1p-ignore=""
           data-testid="import-input"
-          id="deck-id"
+          id={inputId}
           name="deck-id"
           placeholder="https://arkhamdb.com/deck/view/123456"
           required

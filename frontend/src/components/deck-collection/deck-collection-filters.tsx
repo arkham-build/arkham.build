@@ -1,4 +1,4 @@
-import { CircleIcon, FilterIcon } from "lucide-react";
+import { CircleIcon, FilterIcon, RotateCcwIcon } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
@@ -121,12 +121,28 @@ export function DeckCollectionFilters(props: Props) {
 }
 
 export function DeckFilterFields() {
+  const { t } = useTranslation();
+
   const addFilter = useStore((state) => state.addDecksFilter);
+  const resetFilters = useStore((state) => state.resetDeckFilters);
+  const hasChanges = useStore(selectDeckFilterChanges);
   const factionOptions = useStore(selectFactionsInLocalDecks);
   const selectedFactions = useStore(selectDeckFactionFilter);
 
   return (
     <>
+      <header className={css["header"]}>
+        <h3 className={css["title"]}>{t("filters.title")}</h3>
+        <Button
+          data-testid="deck-filters-reset"
+          disabled={!hasChanges}
+          onClick={resetFilters}
+          size="sm"
+          variant="bare"
+        >
+          <RotateCcwIcon /> {t("common.reset")}
+        </Button>
+      </header>
       {factionOptions.length > 1 && (
         <FactionToggle
           className={css["factions"]}

@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import type { DeckId } from "@arkham-build/shared";
+import { useEffect, useRef, useState } from "react";
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso";
 import { useDeleteDeck } from "@/components/deck-display/hooks";
+import { MoveDecksDialog } from "@/components/folders/move-decks-dialog";
 import { useStore } from "@/store";
 import {
   type DecklistEntry,
@@ -33,6 +35,7 @@ export function DeckCollectionGrid(props: Props) {
     (state) => selectSelectedDeckIds(state).length > 0,
   );
   const deleteDeck = useDeleteDeck({ redirect: false });
+  const [moveDeckId, setMoveDeckId] = useState<DeckId>();
 
   const virtuosoRef = useRef<VirtuosoHandle>(null);
   const filters = useStore((state) => state.deckCollection.filters);
@@ -43,18 +46,15 @@ export function DeckCollectionGrid(props: Props) {
   }, [filters, sort]);
 
   const [measureRef, rect] = useMeasure<HTMLDivElement>();
+  const [remRef, remRect] = useMeasure<HTMLSpanElement>();
 
-  const rem = Number.parseFloat(
-    getComputedStyle(document.documentElement).fontSize,
-  );
+  const rem = remRect.width || 16;
+  const gap = GAP_REM * rem;
+  const columnWidth = DECK_MIN_WIDTH_REM * rem + gap;
 
   const getColumns = (depth: number) => {
     const width = rect.width - 2 * depth * railStepRem * rem;
-    const gap = GAP_REM * rem;
-    return Math.max(
-      1,
-      Math.floor((width + gap) / (DECK_MIN_WIDTH_REM * rem + gap)),
-    );
+    return Math.max(1, Math.floor((width + gap) / columnWidth));
   };
 
   const rows = toDeckGridRows(entries, getColumns);
@@ -70,6 +70,7 @@ export function DeckCollectionGrid(props: Props) {
         } as React.CSSProperties
       }
     >
+      <span aria-hidden="true" className={css["rem-probe"]} ref={remRef} />
       <Virtuoso
         ref={virtuosoRef}
         computeItemKey={(_, row) => row.key}
@@ -91,6 +92,7 @@ export function DeckCollectionGrid(props: Props) {
               <CollectionRow ancestors={row.ancestors}>
                 <CollectionEntry
                   deleteDeck={deleteDeck}
+                  moveDeck={setMoveDeckId}
                   entry={row}
                   selecting={selecting}
                 />
@@ -111,6 +113,7 @@ export function DeckCollectionGrid(props: Props) {
                 {row.decks.map((entry) => (
                   <CollectionEntry
                     deleteDeck={deleteDeck}
+                    moveDeck={setMoveDeckId}
                     entry={entry}
                     key={entry.key}
                     selecting={selecting}
@@ -120,6 +123,13 @@ export function DeckCollectionGrid(props: Props) {
             </CollectionRow>
           );
         }}
+      />
+      <MoveDecksDialog
+        deckIds={moveDeckId ? [moveDeckId] : []}
+        onOpenChange={(open) => {
+          if (!open) setMoveDeckId(undefined);
+        }}
+        open={moveDeckId != null}
       />
     </div>
   );

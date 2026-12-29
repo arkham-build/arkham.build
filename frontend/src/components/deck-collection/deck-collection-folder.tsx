@@ -85,7 +85,6 @@ export function DeckCollectionFolder(props: Props) {
       {editable ? (
         <>
           <Popover
-            hoverDisabled
             onOpenChange={setActionsOpen}
             open={actionsOpen}
             placement="bottom-end"

@@ -48,7 +48,7 @@ export function DeckCollection() {
           </Link>
         </h2>
         <div className={css["actions"]}>
-          <DeckCollectionActionsMenu showDeleteAll />
+          <DeckCollectionActionsMenu />
         </div>
       </header>
       <div className={css["cta"]}>

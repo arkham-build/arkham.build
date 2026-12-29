@@ -65,6 +65,7 @@ export function FolderEndRow(props: { ancestors: Folder[]; folder: Folder }) {
 
 type CollectionEntryProps = {
   deleteDeck: (id: DeckId) => Promise<void>;
+  moveDeck: (id: DeckId) => void;
   entry: SelectableEntry;
   selecting: boolean;
 };
@@ -113,7 +114,7 @@ function DeckEntry(
     selectControl: React.ReactNode;
   },
 ) {
-  const { deleteDeck, entry, selectControl, selecting } = props;
+  const { deleteDeck, entry, moveDeck, selectControl, selecting } = props;
   const { deck } = entry;
 
   const hasSyncConflict = useStore(
@@ -138,7 +139,7 @@ function DeckEntry(
       onClick={onClick}
     >
       <DeckSummary
-        className={cx(selected && css["selected"])}
+        className={cx(css["deck-summary"], selected && css["selected"])}
         data-testid="collection-deck"
         deck={deck}
         hasSyncConflict={hasSyncConflict}
@@ -151,6 +152,7 @@ function DeckEntry(
         <DeckSummaryQuickActions
           deck={deck}
           onDeleteDeck={deleteDeck}
+          onMoveDeck={moveDeck}
           selectControl={selectControl}
           selecting={selecting}
         />

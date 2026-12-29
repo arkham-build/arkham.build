@@ -79,6 +79,18 @@ export const createDeckCollectionSlice: StateCreator<
     });
   },
 
+  resetDeckFilters() {
+    set((state) => ({
+      deckCollection: {
+        ...state.deckCollection,
+        filters: {
+          ...getInitialUIState().filters,
+          search: state.deckCollection.filters.search,
+        },
+      },
+    }));
+  },
+
   clearDeckSelection() {
     set((state) => ({
       deckCollection: {

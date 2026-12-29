@@ -26,13 +26,7 @@ import {
   DeckJsonImportInput,
 } from "./deck-collection-import";
 
-type Props = {
-  showDeleteAll?: boolean;
-};
-
-export function DeckCollectionActionsMenu(props: Props) {
-  const { showDeleteAll } = props;
-
+export function DeckCollectionActionsMenu() {
   const { t } = useTranslation();
   const toast = useToast();
   const jsonImportId = useId();
@@ -46,8 +40,6 @@ export function DeckCollectionActionsMenu(props: Props) {
     setOpen(value);
     if (!value) setArkhamDbOpen(false);
   };
-
-  const onImported = () => onOpenChange(false);
 
   const deleteAllDecksMutation = useDeleteAllDecksMutation();
 
@@ -78,7 +70,10 @@ export function DeckCollectionActionsMenu(props: Props) {
 
   return (
     <>
-      <DeckJsonImportInput id={jsonImportId} onImported={onImported} />
+      <DeckJsonImportInput
+        id={jsonImportId}
+        onImported={() => onOpenChange(false)}
+      />
       <Popover onOpenChange={onOpenChange} open={open}>
         <PopoverTrigger asChild>
           <Button
@@ -111,29 +106,21 @@ export function DeckCollectionActionsMenu(props: Props) {
                 placement="right-start"
               >
                 <PopoverTrigger asChild>
-                  <DropdownButton
-                    data-testid="import-trigger"
-                    full
-                    variant="bare"
-                  >
+                  <DropdownButton data-testid="import-trigger">
                     <CloudDownloadIcon /> {t("deck_collection.import_arkhamdb")}
                   </DropdownButton>
                 </PopoverTrigger>
                 <PopoverContent>
-                  <ArkhamDbImportForm onImported={onImported} />
+                  <ArkhamDbImportForm onImported={() => onOpenChange(false)} />
                 </PopoverContent>
               </Popover>
             )}
-            {showDeleteAll && (
-              <DropdownButton
-                data-testid="collection-delete-all"
-                onClick={onDeleteAll}
-                full
-                variant="bare"
-              >
-                <Trash2Icon /> {t("deck_collection.delete_all")}
-              </DropdownButton>
-            )}
+            <DropdownButton
+              data-testid="collection-delete-all"
+              onClick={onDeleteAll}
+            >
+              <Trash2Icon /> {t("deck_collection.delete_all")}
+            </DropdownButton>
           </DropdownMenu>
         </PopoverContent>
       </Popover>

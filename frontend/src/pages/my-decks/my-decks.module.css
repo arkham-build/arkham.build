@@ -44,14 +44,21 @@
 .scroller {
   flex: 1 1 auto;
   min-height: 0;
-  padding-bottom: 0.75rem;
 }
 
 .main > .empty {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding-block: 2rem;
+  padding-top: 2rem;
+}
+
+.footer {
+  margin-top: -0.75rem;
+
+  @media screen and (max-width: 52rem) {
+    display: none;
+  }
 }
 
 .empty-content {

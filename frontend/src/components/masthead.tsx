@@ -7,13 +7,14 @@ import {
   LogOutIcon,
   MapIcon,
   MenuIcon,
+  PinIcon,
   RefreshCwIcon,
   SettingsIcon,
   UserIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   useAccountSyncMutation,
   useLogoutMutation,
@@ -212,6 +213,7 @@ function NavLink(props: {
 }
 
 function NavDropdownLink(props: {
+  active?: boolean;
   children: React.ReactNode;
   href: string;
   location: string;
@@ -220,7 +222,7 @@ function NavDropdownLink(props: {
   testId: string;
 }) {
   const { children, href, location, onClick, section, testId } = props;
-  const active = isMastheadPathActive(location, section);
+  const active = props.active ?? isMastheadPathActive(location, section);
 
   return (
     <Link asChild href={href} onClick={onClick}>
@@ -263,29 +265,57 @@ function DatabaseMenu(props: { location: string }) {
       </PopoverTrigger>
       <PopoverContent>
         <DropdownMenu>
-          <NavDropdownLink
-            href="~/browse"
-            location={location}
-            onClick={closeMenu}
-            section="cards"
-            testId="masthead-browse-cards"
-          >
-            <i className="icon-card-outline-bold" />
-            {t("masthead.cards")}
-          </NavDropdownLink>
-          <NavDropdownLink
-            href="~/content"
-            location={location}
-            onClick={closeMenu}
-            section="content"
-            testId="masthead-browse-content"
-          >
-            <MapIcon />
-            {t("content.title")}
-          </NavDropdownLink>
+          <DatabaseLinks location={location} onNavigate={closeMenu} />
         </DropdownMenu>
       </PopoverContent>
     </Popover>
+  );
+}
+
+function DatabaseLinks(props: { location: string; onNavigate?: () => void }) {
+  const { location, onNavigate } = props;
+  const { t } = useTranslation();
+
+  const contentTab = new URLSearchParams(useSearch()).get("tab");
+  const onContentPage = isMastheadPathActive(location, "content");
+  const standaloneActive =
+    onContentPage && contentTab === "standalone-scenarios";
+
+  return (
+    <>
+      <NavDropdownLink
+        href="~/browse"
+        location={location}
+        onClick={onNavigate}
+        section="cards"
+        testId="masthead-browse-cards"
+      >
+        <i className="icon-card-outline-bold" />
+        {t("masthead.cards")}
+      </NavDropdownLink>
+      <NavDropdownLink
+        active={onContentPage && !standaloneActive}
+        href="~/content?tab=campaigns"
+        location={location}
+        onClick={onNavigate}
+        section="content"
+        testId="masthead-browse-content"
+      >
+        <MapIcon />
+        {t("content.tabs.campaigns")}
+      </NavDropdownLink>
+      <NavDropdownLink
+        active={standaloneActive}
+        href="~/content?tab=standalone-scenarios"
+        location={location}
+        onClick={onNavigate}
+        section="content"
+        testId="masthead-browse-standalone-scenarios"
+      >
+        <PinIcon />
+        {t("content.tabs.standalone_scenarios")}
+      </NavDropdownLink>
+    </>
   );
 }
 
@@ -354,24 +384,7 @@ function AccountMenu(props: { collapseNav: boolean; location: string }) {
             </NavDropdownLink>
           </DropdownMenuSection>
           <DropdownMenuSection title={t("masthead.database")}>
-            <NavDropdownLink
-              href="~/browse"
-              location={location}
-              section="cards"
-              testId="masthead-browse-cards"
-            >
-              <i className="icon-card-outline-bold" />
-              {t("masthead.cards")}
-            </NavDropdownLink>
-            <NavDropdownLink
-              href="~/content"
-              location={location}
-              section="content"
-              testId="masthead-browse-content"
-            >
-              <MapIcon />
-              {t("content.title")}
-            </NavDropdownLink>
+            <DatabaseLinks location={location} />
           </DropdownMenuSection>
           <DropdownMenuSection>
             <NavDropdownLink

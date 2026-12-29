@@ -1,5 +1,5 @@
-import type { Card } from "@arkham-build/shared";
 import { ChevronRightIcon, PlusIcon } from "lucide-react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { CardIcon } from "@/components/card-icon";
@@ -31,8 +31,9 @@ type Props = {
 
 export function DeckCollectionEmpty(props: Props) {
   const { t } = useTranslation();
+  const startersTitleId = useId();
 
-  const starters = useStarterInvestigators();
+  const metadata = useStore(selectMetadata);
 
   return (
     <section
@@ -59,45 +60,30 @@ export function DeckCollectionEmpty(props: Props) {
         </Button>
       </Link>
 
-      {starters.length > 0 && (
-        <>
-          <p className={css["starters-title"]}>
-            {t("deck_collection.empty.starters")}
-          </p>
-          <nav className={css["starters"]}>
-            {starters.map((card) => (
-              <StarterInvestigatorLink card={card} key={card.code} />
-            ))}
-          </nav>
-        </>
-      )}
+      <p className={css["starters-title"]} id={startersTitleId}>
+        {t("deck_collection.empty.starters")}
+      </p>
+      <nav aria-labelledby={startersTitleId} className={css["starters"]}>
+        {STARTER_INVESTIGATOR_CODES.map((code) => {
+          const card = metadata.cards[code];
+
+          return (
+            <Link
+              className={cx(css["starter"], getCardColor(card))}
+              data-testid={`collection-empty-starter-${code}`}
+              key={code}
+              to={deckCreateLink(card)}
+            >
+              <CardThumbnail card={card} className={css["starter-thumbnail"]} />
+              <CardIcon card={card} className={css["starter-icon"]} />
+              <span className={css["starter-name"]}>
+                {displayAttribute(card, "name")}
+              </span>
+              <ChevronRightIcon className={css["starter-chevron"]} />
+            </Link>
+          );
+        })}
+      </nav>
     </section>
-  );
-}
-
-function StarterInvestigatorLink(props: { card: Card }) {
-  const { card } = props;
-
-  return (
-    <Link
-      className={cx(css["starter"], getCardColor(card))}
-      data-testid={`collection-empty-starter-${card.code}`}
-      to={deckCreateLink(card)}
-    >
-      <CardThumbnail card={card} className={css["starter-thumbnail"]} />
-      <CardIcon card={card} className={css["starter-icon"]} />
-      <span className={css["starter-name"]}>
-        {displayAttribute(card, "name")}
-      </span>
-      <ChevronRightIcon className={css["starter-chevron"]} />
-    </Link>
-  );
-}
-
-function useStarterInvestigators() {
-  const metadata = useStore(selectMetadata);
-
-  return STARTER_INVESTIGATOR_CODES.map((code) => metadata.cards[code]).filter(
-    (card): card is Card => card != null,
   );
 }

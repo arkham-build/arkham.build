@@ -46,6 +46,10 @@
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: var(--deck-grid-gap);
+
+  & > * {
+    height: 100%;
+  }
 }
 
 .selecting {
@@ -68,7 +72,18 @@
 }
 
 .deck {
+  height: 100%;
   text-decoration: none;
+}
+
+.deck-summary {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  & > :last-child {
+    flex: 1 1 auto;
+  }
 }
 
 .header {
@@ -151,4 +166,12 @@
   & > * {
     width: 100%;
   }
+}
+
+.rem-probe {
+  position: absolute;
+  width: 1rem;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
