@@ -3,7 +3,7 @@ import html from "@/assets/rules.html?raw";
 import { parseCardTextHtml } from "@/utils/card-utils";
 import { RulesDocument } from "./rules-document";
 
-export function RulesChapterOne() {
+function RulesChapterOne() {
   const [toc, rules] = html.split("<!-- BEGIN RULES -->");
 
   return (
@@ -20,6 +20,8 @@ export function RulesChapterOne() {
     />
   );
 }
+
+export default RulesChapterOne;
 
 function RulesHtmlContent(props: { rules: string }) {
   const { rules } = props;

@@ -1,11 +1,13 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Loader } from "@/components/ui/loader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTabUrlState } from "@/components/ui/tabs.hooks";
 import { AppLayout } from "@/layouts/app-layout";
-import { RulesChapterOne } from "./rules-chapter-one";
 import { RulesChapterTwo } from "./rules-chapter-two";
 import "./rules-reference.css";
+
+const RulesChapterOne = lazy(() => import("./rules-chapter-one"));
 
 function RulesReference() {
   const { t } = useTranslation();
@@ -33,7 +35,9 @@ function RulesReference() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="chapter_1">
-          <RulesChapterOne />
+          <Suspense fallback={<Loader delay={300} show />}>
+            <RulesChapterOne />
+          </Suspense>
         </TabsContent>
         <TabsContent value="chapter_2">
           <RulesChapterTwo />
