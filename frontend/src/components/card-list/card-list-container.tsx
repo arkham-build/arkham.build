@@ -18,7 +18,7 @@ import { CardList } from "./card-list";
 import css from "./card-list-container.module.css";
 import { CardlistCount } from "./card-list-count";
 import { CardListNav } from "./card-list-nav";
-import { CardSearch } from "./card-search";
+import { CardSearch, type CardSearchProps } from "./card-search";
 import { PreviewCardsEmptyState } from "./preview-cards-empty-state";
 import type { CardListProps } from "./types";
 
@@ -29,6 +29,11 @@ const LIST_SCAN_MAX_COLUMNS_DEFAULT = 6;
 
 interface Props extends CardListProps {
   ref?: React.Ref<HTMLDivElement>;
+  replacementContent?: React.ReactNode;
+  searchProps?: Pick<
+    CardSearchProps,
+    "hideFlags" | "onValueChange" | "slotFlagsEnd"
+  >;
   topContent?: React.ReactNode;
   hasPreviewContent?: boolean;
 }
@@ -37,6 +42,8 @@ export function CardListContainer(props: Props) {
   const {
     className,
     hasPreviewContent,
+    replacementContent,
+    searchProps,
     showPackQuantities,
     slotLeft,
     slotRight,
@@ -140,6 +147,7 @@ export function CardListContainer(props: Props) {
         <>
           {topContent}
           <CardSearch
+            {...searchProps}
             key={list?.key}
             onInputKeyDown={onKeyboardNavigate}
             slotLeft={slotLeft}
@@ -150,60 +158,66 @@ export function CardListContainer(props: Props) {
       }
     >
       <div className={css["container"]}>
-        <CardListNav
-          deck={ctx.resolvedDeck}
-          data={data}
-          metadata={metadata}
-          onScanMaxColumnsChange={onScanMaxColumnsChange}
-          onSelectGroup={onSelectGroup}
-          scanMaxColumns={scanMaxColumns}
-          viewMode={listDisplay.viewMode}
-        />
-        {showPreviewPlaceholder ? (
-          <PreviewCardsEmptyState />
+        {replacementContent ? (
+          <div className={css["replacement"]}>{replacementContent}</div>
         ) : (
-          data && (
-            <>
-              {listDisplay.viewMode === "scans" && (
-                <CardGrid
-                  {...rest}
-                  data={data}
-                  defaultFlipped={list.defaultFlipped}
-                  getListCardProps={getListCardProps}
-                  listDisplay={listDisplay}
-                  metadata={metadata}
-                  resolvedDeck={ctx.resolvedDeck}
-                  scanMaxColumns={scanMaxColumns}
-                  search={search}
-                />
-              )}
-              {listDisplay.viewMode === "scans-grouped" && (
-                <CardGridGrouped
-                  {...rest}
-                  data={data}
-                  defaultFlipped={list.defaultFlipped}
-                  getListCardProps={getListCardProps}
-                  listDisplay={listDisplay}
-                  metadata={metadata}
-                  resolvedDeck={ctx.resolvedDeck}
-                  scanMaxColumns={scanMaxColumns}
-                  search={search}
-                />
-              )}
-              {listDisplay.viewMode !== "scans" &&
-                listDisplay.viewMode !== "scans-grouped" && (
-                  <CardList
-                    {...rest}
-                    data={data}
-                    getListCardProps={getListCardProps}
-                    listDisplay={listDisplay}
-                    metadata={metadata}
-                    resolvedDeck={ctx.resolvedDeck}
-                    search={search}
-                  />
-                )}
-            </>
-          )
+          <>
+            <CardListNav
+              deck={ctx.resolvedDeck}
+              data={data}
+              metadata={metadata}
+              onScanMaxColumnsChange={onScanMaxColumnsChange}
+              onSelectGroup={onSelectGroup}
+              scanMaxColumns={scanMaxColumns}
+              viewMode={listDisplay.viewMode}
+            />
+            {showPreviewPlaceholder ? (
+              <PreviewCardsEmptyState />
+            ) : (
+              data && (
+                <>
+                  {listDisplay.viewMode === "scans" && (
+                    <CardGrid
+                      {...rest}
+                      data={data}
+                      defaultFlipped={list.defaultFlipped}
+                      getListCardProps={getListCardProps}
+                      listDisplay={listDisplay}
+                      metadata={metadata}
+                      resolvedDeck={ctx.resolvedDeck}
+                      scanMaxColumns={scanMaxColumns}
+                      search={search}
+                    />
+                  )}
+                  {listDisplay.viewMode === "scans-grouped" && (
+                    <CardGridGrouped
+                      {...rest}
+                      data={data}
+                      defaultFlipped={list.defaultFlipped}
+                      getListCardProps={getListCardProps}
+                      listDisplay={listDisplay}
+                      metadata={metadata}
+                      resolvedDeck={ctx.resolvedDeck}
+                      scanMaxColumns={scanMaxColumns}
+                      search={search}
+                    />
+                  )}
+                  {listDisplay.viewMode !== "scans" &&
+                    listDisplay.viewMode !== "scans-grouped" && (
+                      <CardList
+                        {...rest}
+                        data={data}
+                        getListCardProps={getListCardProps}
+                        listDisplay={listDisplay}
+                        metadata={metadata}
+                        resolvedDeck={ctx.resolvedDeck}
+                        search={search}
+                      />
+                    )}
+                </>
+              )
+            )}
+          </>
         )}
         <Footer className={css["footer"]} />
       </div>

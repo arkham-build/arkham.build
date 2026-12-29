@@ -5,6 +5,12 @@
   container-type: inline-size;
 }
 
+.replacement {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .footer {
   @media screen and (max-width: 52rem) {
     display: none;

@@ -1,0 +1,46 @@
+.hint {
+  position: fixed;
+  top: calc(var(--safe-area-top) + 6rem);
+  left: 50%;
+  z-index: 100;
+  max-width: min(90vw, 40rem);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--rounded-xl);
+  background: rgb(32 33 36 / 0.88);
+  color: #fff;
+  font-family: var(--font-family-ui);
+  font-size: var(--text-lg);
+  text-align: center;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-lg);
+  animation: key-hint var(--duration) ease forwards;
+}
+
+.hint kbd {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.24);
+  color: inherit;
+  font-size: var(--text-base);
+}
+
+@keyframes key-hint {
+  0% {
+    opacity: 0;
+  }
+
+  6%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}

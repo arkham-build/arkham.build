@@ -1,7 +1,8 @@
 import type { Deck } from "@arkham-build/shared";
-import { MegaphoneIcon, XIcon } from "lucide-react";
-import { useEffect } from "react";
+import { ArrowLeftIcon, MegaphoneIcon, XIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation, useSearchParams } from "wouter";
 import { CardListContainer } from "@/components/card-list/card-list-container";
 import { CardModalProvider } from "@/components/card-modal/card-modal-provider";
 import { DeckCollection } from "@/components/deck-collection/deck-collection";
@@ -16,6 +17,8 @@ import { useStore } from "@/store";
 import { parseDeckJson } from "@/store/lib/deck-io";
 import { selectIsInitialized } from "@/store/selectors/shared";
 import { cx } from "@/utils/cx";
+import { HomeHub } from "./index/home-hub";
+import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
 import css from "./index.module.css";
 
@@ -32,23 +35,81 @@ function Index() {
     setActiveList("index");
   }, [setActiveList]);
 
-  if (!isInitalized || !activeListId?.startsWith("index")) return null;
+  const ready = isInitalized && !!activeListId?.startsWith("index");
+  const { browsing, enterBrowse, leaveBrowse } = useBrowseMode(ready);
+
+  if (!ready) return null;
+
+  const onSearchValueChange = (value: string) => {
+    if (value) enterBrowse();
+  };
 
   return (
     <CardModalProvider>
       <PageTitle>{t("browse.title")}</PageTitle>
       <ListLayoutContextProvider>
         <ListLayout
-          filters={<Filters targetDeck={undefined} />}
+          filters={browsing ? <Filters targetDeck={undefined} /> : undefined}
           mastheadNav={<RandomCardButton />}
           sidebar={<DeckCollection />}
           sidebarWidthMax="var(--sidebar-width-one-col)"
         >
-          {(props) => <CardListContainer {...props} />}
+          {(props) => (
+            <CardListContainer
+              {...props}
+              replacementContent={
+                browsing ? undefined : <HomeHub onBrowse={enterBrowse} />
+              }
+              searchProps={
+                browsing
+                  ? {
+                      slotFlagsEnd: (
+                        <Button onClick={leaveBrowse} size="sm">
+                          <ArrowLeftIcon />
+                          {t("home.back_to_home")}
+                        </Button>
+                      ),
+                    }
+                  : { hideFlags: true, onValueChange: onSearchValueChange }
+              }
+            />
+          )}
         </ListLayout>
       </ListLayoutContextProvider>
+      {browsing && <LeaveBrowseHint onLeave={leaveBrowse} />}
     </CardModalProvider>
   );
+}
+
+function useBrowseMode(ready: boolean) {
+  const [, navigate] = useLocation();
+  const [searchParams] = useSearchParams();
+  const browsing = searchParams.get("view") === "browse";
+
+  const resetFilters = useStore((state) => state.resetFilters);
+  const setSearchValue = useStore((state) => state.setSearchValue);
+  const previousModeRef = useRef<"browse" | "hub">(undefined);
+
+  useEffect(() => {
+    if (!ready) return;
+
+    if (!browsing && previousModeRef.current !== "hub") {
+      resetFilters();
+      setSearchValue("");
+    }
+
+    previousModeRef.current = browsing ? "browse" : "hub";
+  }, [browsing, ready, resetFilters, setSearchValue]);
+
+  const enterBrowse = () => {
+    if (!browsing) navigate("/?view=browse");
+  };
+
+  const leaveBrowse = () => {
+    navigate("/");
+  };
+
+  return { browsing, enterBrowse, leaveBrowse };
 }
 
 function usePasteDeckImport() {

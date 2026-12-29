@@ -1581,6 +1581,11 @@
         "title": "Keyboard shortcuts"
       }
     },
+    "home": {
+      "back_to_home": "Back to home",
+      "browse_all": "Browse all cards",
+      "leave_browse_hint": "Press <key></key> again to go back to home"
+    },
     "lists": {
       "actions": {
         "blur_search": "Unfocus search",
