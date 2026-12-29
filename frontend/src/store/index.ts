@@ -37,7 +37,9 @@ const stateCreator = (...args: [any, any, any]) => ({
 });
 
 export const useStore = create<StoreState>()(
-  import.meta.env.MODE === "test" ? stateCreator : devtools(stateCreator),
+  import.meta.env.DEV && import.meta.env.MODE !== "test"
+    ? devtools(stateCreator)
+    : stateCreator,
 );
 
 export function getStoreState() {
