@@ -11,9 +11,7 @@ const routes = new Hono<HonoEnv>();
 
 routes.get("/", async (c) => {
   const projects = await listFanMadeProjectInfos(c.get("db"));
-  const data = projects.map((project) =>
-    FanMadeProjectInfoSchema.parse(project),
-  );
+  const data = projects.map(parseFanMadeProjectInfo);
   return c.json({ data });
 });
 
@@ -27,7 +25,16 @@ routes.get("/:id", async (c) => {
     throw new HTTPException(404, { message: "Project not found." });
   }
 
-  return c.json(FanMadeProjectInfoSchema.parse(project));
+  return c.json(parseFanMadeProjectInfo(project));
 });
+
+function parseFanMadeProjectInfo(
+  project: Awaited<ReturnType<typeof listFanMadeProjectInfos>>[number],
+) {
+  return FanMadeProjectInfoSchema.parse({
+    ...project,
+    created_at: project.created_at.toISOString(),
+  });
+}
 
 export default routes;

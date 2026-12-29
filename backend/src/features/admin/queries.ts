@@ -119,7 +119,7 @@ export async function setAccountSettingsFlag(
 
 export function upsertFanMadeProjectInfo(
   db: Database,
-  listing: Omit<FanMadeProjectInfo, "id">,
+  listing: Omit<FanMadeProjectInfo, "created_at" | "id">,
 ) {
   const id = listing.meta.code;
 

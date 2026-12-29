@@ -1,7 +1,7 @@
 \restrict dbmate
 
 -- Dumped from database version 18.3
--- Dumped by pg_dump version 18.6 (Homebrew)
+-- Dumped by pg_dump version 18.7 (Homebrew)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -178,6 +178,7 @@ CREATE FUNCTION pgboss.create_queue(queue_name text, options jsonb) RETURNS void
     EXECUTE pgboss.job_table_format($cmd$CREATE INDEX job_i15 ON pgboss.job (name, created_on)$cmd$, tablename);
     EXECUTE pgboss.job_table_format($cmd$CREATE INDEX job_i16 ON pgboss.job (name, completed_on) WHERE completed_on IS NOT NULL$cmd$, tablename);
     EXECUTE pgboss.job_table_format($cmd$CREATE INDEX job_i17 ON pgboss.job (name, singleton_key, created_on) WHERE state < 'active' AND singleton_key IS NOT NULL$cmd$, tablename);
+    EXECUTE pgboss.job_table_format($cmd$CREATE INDEX job_i18 ON pgboss.job (name, group_id, priority DESC, created_on, start_after) WHERE state < 'active' AND NOT blocked AND group_id IS NOT NULL$cmd$, tablename);
 
     IF options->>'policy' = 'short' THEN
     EXECUTE pgboss.job_table_format($cmd$CREATE UNIQUE INDEX job_i1 ON pgboss.job (name, COALESCE(singleton_key, '')) WHERE state = 'created' AND policy = 'short'$cmd$, tablename);
@@ -550,6 +551,7 @@ CREATE TABLE pgboss.queue (
     ready_oldest_seconds integer,
     retained_count integer,
     retained_on timestamp with time zone,
+    paused_on timestamp with time zone,
     CONSTRAINT queue_check CHECK ((dead_letter IS DISTINCT FROM name))
 );
 
@@ -645,6 +647,7 @@ CREATE TABLE pgboss.schedule (
     updated_on timestamp with time zone DEFAULT now() NOT NULL,
     kind text DEFAULT 'cron'::text NOT NULL,
     last_job_id uuid,
+    sent_on timestamp with time zone,
     CONSTRAINT schedule_kind_check CHECK ((kind = ANY (ARRAY['cron'::text, 'rrule'::text])))
 );
 
@@ -1181,7 +1184,8 @@ CREATE TABLE public.faction (
 CREATE TABLE public.fan_made_project_info (
     id uuid NOT NULL,
     bucket_path text NOT NULL,
-    meta jsonb NOT NULL
+    meta jsonb NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 
@@ -2326,6 +2330,13 @@ CREATE INDEX job_common_i16 ON pgboss.job_common USING btree (name, completed_on
 --
 
 CREATE INDEX job_common_i17 ON pgboss.job_common USING btree (name, singleton_key, created_on) WHERE ((state < 'active'::pgboss.job_state) AND (singleton_key IS NOT NULL));
+
+
+--
+-- Name: job_common_i18; Type: INDEX; Schema: pgboss; Owner: -
+--
+
+CREATE INDEX job_common_i18 ON pgboss.job_common USING btree (name, group_id, priority DESC, created_on, start_after) WHERE ((state < 'active'::pgboss.job_state) AND (NOT blocked) AND (group_id IS NOT NULL));
 
 
 --
@@ -3627,4 +3638,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261016120000'),
     ('20261017140000'),
     ('20261022181500'),
-    ('20261120123000');
+    ('20261120123000'),
+    ('20261229140000');

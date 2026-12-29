@@ -42,7 +42,10 @@ routes.route("/oauth", oauthClientAdminRoutes);
 routes.post(
   "/fan_made_project_info",
   adminKeyMiddleware,
-  zodValidator("json", z.omit(FanMadeProjectInfoSchema, { id: true })),
+  zodValidator(
+    "json",
+    z.omit(FanMadeProjectInfoSchema, { created_at: true, id: true }),
+  ),
   async (c) => {
     const body = c.req.valid("json");
 

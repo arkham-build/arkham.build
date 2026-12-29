@@ -346,6 +346,7 @@ export interface Faction {
 
 export interface FanMadeProjectInfo {
   bucket_path: string;
+  created_at: Generated<Timestamp>;
   id: string;
   meta: Json;
 }
