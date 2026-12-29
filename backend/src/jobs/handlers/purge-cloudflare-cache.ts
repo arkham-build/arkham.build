@@ -1,10 +1,10 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { fetchWithTimeout } from "../../lib/fetch-with-timeout.ts";
 import { log } from "../../lib/logger.ts";
 
 const purgeConfigSchema = z.object({
-  CLOUDFLARE_API_TOKEN: z.string().min(1),
-  CLOUDFLARE_ZONE_ID: z.string().min(1),
+  CLOUDFLARE_API_TOKEN: z.string().check(z.minLength(1)),
+  CLOUDFLARE_ZONE_ID: z.string().check(z.minLength(1)),
 });
 
 const CACHE_TAG = "cache";

@@ -18,7 +18,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "wouter";
-import { z } from "zod";
+import * as z from "zod/mini";
+import en from "zod/v4/locales/en.js";
 import type { SettingProps } from "@/pages/settings/types";
 import {
   useFanMadeProjectsQuery,
@@ -59,6 +60,8 @@ import { Select } from "../ui/select";
 import { Tag } from "../ui/tag";
 import { useToast } from "../ui/toast.hooks";
 import css from "./fan-made-content.module.css";
+
+z.config(en());
 
 type Filterable = {
   meta: FanMadeProject["meta"];
@@ -681,7 +684,7 @@ function QuickInstallDialog({
                         })
                       : t("fan_made_content.messages.parse_failed", {
                           error: z.prettifyError(
-                            validation?.error as z.ZodError,
+                            validation?.error as z.core.$ZodError,
                           ),
                         })
                   }

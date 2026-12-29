@@ -1,7 +1,7 @@
-import { ApiCardSchema } from "@arkham-build/shared";
-import type z from "zod";
+import * as z from "zod/mini";
+import { ApiCardSchema } from "./card.schema.ts";
 
-export const TabooSchema = ApiCardSchema.pick({
+export const TabooSchema = z.pick(ApiCardSchema, {
   back_text: true,
   code: true,
   customization_change: true,

@@ -1,5 +1,5 @@
 import { Hono, type MiddlewareHandler } from "hono";
-import { z, ZodType } from "zod";
+import * as z from "zod/mini";
 import type { HonoEnv } from "../../../lib/hono-env.ts";
 import { isWellFormedRedirectUri } from "../../../lib/oauth/redirect-uri.ts";
 import {
@@ -91,26 +91,30 @@ const OAuthGrantTypeSchema = z.enum(["authorization_code", "refresh_token"]);
 
 const OAuthClientCredentialsSchema = z.object({
   client_id: z.uuid(),
-  client_secret: z.string().min(1),
+  client_secret: z.string().check(z.minLength(1)),
 });
 
-const OAuthAuthorizationCodeExchangeFormSchema =
-  OAuthAuthorizationCodeTokenRequestSchema.transform((input) => ({
+const OAuthAuthorizationCodeExchangeFormSchema = z.pipe(
+  OAuthAuthorizationCodeTokenRequestSchema,
+  z.transform((input) => ({
     grantType: input.grant_type,
     clientId: input.client_id,
     clientSecret: input.client_secret,
     code: input.code,
     codeVerifier: input.code_verifier,
     redirectUri: input.redirect_uri,
-  }));
+  })),
+);
 
-const OAuthRefreshTokenExchangeFormSchema =
-  OAuthRefreshTokenRequestSchema.transform((input) => ({
+const OAuthRefreshTokenExchangeFormSchema = z.pipe(
+  OAuthRefreshTokenRequestSchema,
+  z.transform((input) => ({
     grantType: input.grant_type,
     clientId: input.client_id,
     clientSecret: input.client_secret,
     refreshToken: input.refresh_token,
-  }));
+  })),
+);
 
 routes.post(
   "/token",
@@ -145,12 +149,13 @@ routes.post(
   },
 );
 
-const OAuthRevocationInputSchema = OAuthRevocationRequestSchema.transform(
-  (input) => ({
+const OAuthRevocationInputSchema = z.pipe(
+  OAuthRevocationRequestSchema,
+  z.transform((input) => ({
     clientId: input.client_id,
     clientSecret: input.client_secret,
     token: input.token,
-  }),
+  })),
 );
 
 routes.use("/revoke", async (c, next) => {
@@ -179,7 +184,10 @@ routes.post(
 );
 
 function parseOAuthTokenForm(input: z.infer<typeof OAuthTokenFormSchema>) {
-  const grantType = z.string().min(1).safeParse(input.grant_type);
+  const grantType = z
+    .string()
+    .check(z.minLength(1))
+    .safeParse(input.grant_type);
   if (!grantType.success) throw malformedTokenRequest();
 
   const supportedGrantType = OAuthGrantTypeSchema.safeParse(grantType.data);
@@ -263,7 +271,10 @@ function oauthFormRequestMiddleware(
   };
 }
 
-function oauthQueryValidator<T>(schema: ZodType<T>, errorDescription: string) {
+function oauthQueryValidator<T>(
+  schema: z.ZodMiniType<T>,
+  errorDescription: string,
+) {
   return validator("query", (value, c) => {
     const result = schema.safeParse(value);
     if (result.success) return result.data;
@@ -278,7 +289,10 @@ function oauthQueryValidator<T>(schema: ZodType<T>, errorDescription: string) {
   });
 }
 
-function oauthFormValidator<T>(schema: ZodType<T>, errorDescription: string) {
+function oauthFormValidator<T>(
+  schema: z.ZodMiniType<T>,
+  errorDescription: string,
+) {
   return validator("form", (value, c) => {
     const result = schema.safeParse(value);
     if (result.success) return result.data;

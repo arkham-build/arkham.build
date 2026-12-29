@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { JsonDataCardSchema } from "./card.schema.ts";
 
 export const JsonDataTabooSetSchema = z.object({
@@ -6,9 +6,9 @@ export const JsonDataTabooSetSchema = z.object({
   code: z.string(),
   date_start: z.string(),
   cards: z.array(
-    JsonDataCardSchema.partial().extend({
-      replacement_text: z.string().nullish(),
-      replacement_back_text: z.string().nullish(),
+    z.extend(z.partial(JsonDataCardSchema), {
+      replacement_text: z.nullish(z.string()),
+      replacement_back_text: z.nullish(z.string()),
     }),
   ),
 });

@@ -1,7 +1,7 @@
 import { CheckIcon, ClipboardCopyIcon, Share2Icon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { useStore } from "@/store";
 import {
   setSearchContextParams,

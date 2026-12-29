@@ -1,6 +1,6 @@
 import type { Context } from "hono";
 import { deleteCookie, getSignedCookie, setSignedCookie } from "hono/cookie";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { HonoEnv } from "../../../../lib/hono-env.ts";
 import { OAuthFlowError, type OAuthProvider } from "../../../../lib/oauth.ts";
 import { hashToken } from "../crypto.ts";
@@ -8,14 +8,14 @@ import { hashToken } from "../crypto.ts";
 const OAuthIntentSchema = z.enum(["login", "signup", "connect"]);
 
 const OAuthContextSchema = z.object({
-  accountId: z.string().optional(),
-  sessionId: z.uuid().optional(),
+  accountId: z.optional(z.string()),
+  sessionId: z.optional(z.uuid()),
   intent: OAuthIntentSchema,
   returnTo: z.string(),
-  successReturnTo: z.string().optional(),
+  successReturnTo: z.optional(z.string()),
 });
 
-const OAuthStateCookieSchema = OAuthContextSchema.extend({
+const OAuthStateCookieSchema = z.extend(OAuthContextSchema, {
   state: z.string(),
 });
 

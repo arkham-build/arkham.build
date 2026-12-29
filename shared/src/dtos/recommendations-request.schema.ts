@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import {
   coerceStringArray,
   coerceStringBoolean,
@@ -8,24 +8,28 @@ import { DateRangeSchema } from "./date-range.schema.ts";
 export const RECOMMENDATIONS_REQUIRED_CARDS_LIMIT = 50;
 
 export const RecommendationsRequestSchema = z.object({
-  analysis_algorithm: z
-    .enum(["absolute_rank", "percentile_rank"])
-    .optional()
-    .default("absolute_rank"),
-  analyze_side_decks: z
-    .preprocess(coerceStringBoolean, z.boolean())
-    .optional()
-    .default(true),
-  author_name: z.string().max(255).optional(),
+  analysis_algorithm: z._default(
+    z.optional(z.enum(["absolute_rank", "percentile_rank"])),
+    "absolute_rank",
+  ),
+  analyze_side_decks: z._default(
+    z.optional(z.pipe(z.transform(coerceStringBoolean), z.boolean())),
+    true,
+  ),
+  author_name: z.optional(z.string().check(z.maxLength(255))),
   canonical_investigator_code: z.string(),
   date_range: DateRangeSchema,
-  required_cards: z
-    .preprocess(
-      coerceStringArray,
-      z.array(z.string()).max(RECOMMENDATIONS_REQUIRED_CARDS_LIMIT),
-    )
-    .optional()
-    .default([]),
+  required_cards: z._default(
+    z.optional(
+      z.pipe(
+        z.transform(coerceStringArray),
+        z
+          .array(z.string())
+          .check(z.maxLength(RECOMMENDATIONS_REQUIRED_CARDS_LIMIT)),
+      ),
+    ),
+    [],
+  ),
 });
 
 export type RecommendationsRequest = z.infer<

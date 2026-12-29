@@ -6,7 +6,7 @@ import {
 } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
+import * as z from "zod/mini";
 import oauthClientAdminRoutes from "./oauth-clients/routes.ts";
 import { findAccountByUsername } from "../../lib/auth/accounts.ts";
 import { isExclusionViolation } from "../../lib/db-errors.ts";
@@ -42,7 +42,7 @@ routes.route("/oauth", oauthClientAdminRoutes);
 routes.post(
   "/fan_made_project_info",
   adminKeyMiddleware,
-  zodValidator("json", FanMadeProjectInfoSchema.omit({ id: true })),
+  zodValidator("json", z.omit(FanMadeProjectInfoSchema, { id: true })),
   async (c) => {
     const body = c.req.valid("json");
 
@@ -54,7 +54,7 @@ routes.post(
 );
 
 const ImportAccountBackupDecksQuerySchema = z.object({
-  username: z.string().min(1).max(64),
+  username: z.string().check(z.minLength(1), z.maxLength(64)),
 });
 
 const AccountBackupDecksRequestSchema = z.object({
@@ -100,8 +100,8 @@ routes.post(
 );
 
 const SetAccountSettingsFlagRequestSchema = z.object({
-  username: z.string().min(1).max(64),
-  flag: z.string().min(1).max(128),
+  username: z.string().check(z.minLength(1), z.maxLength(64)),
+  flag: z.string().check(z.minLength(1), z.maxLength(128)),
   value: z.boolean(),
 });
 
@@ -135,7 +135,7 @@ routes.post(
 );
 
 const AccountModerationActionsQuerySchema = z.object({
-  username: z.string().min(1).max(64),
+  username: z.string().check(z.minLength(1), z.maxLength(64)),
 });
 
 routes.get(
@@ -159,19 +159,21 @@ routes.get(
 
 const CreateAccountModerationActionRequestSchema = z
   .object({
-    username: z.string().min(1).max(64),
+    username: z.string().check(z.minLength(1), z.maxLength(64)),
     type: z.enum(["warning", "ban"]),
-    reason: z.string().min(1),
-    endsAt: z.coerce.date().optional(),
-    endReason: z.string().min(1).optional(),
+    reason: z.string().check(z.minLength(1)),
+    endsAt: z.optional(z.coerce.date()),
+    endReason: z.optional(z.string().check(z.minLength(1))),
   })
-  .refine(
-    (value) =>
-      (value.endsAt == null && value.endReason == null) ||
-      (value.endsAt != null && value.endReason != null),
-    {
-      error: "endsAt and endReason must be provided together",
-    },
+  .check(
+    z.refine(
+      (value) =>
+        (value.endsAt == null && value.endReason == null) ||
+        (value.endsAt != null && value.endReason != null),
+      {
+        error: "endsAt and endReason must be provided together",
+      },
+    ),
   );
 
 routes.post(
@@ -213,7 +215,7 @@ routes.post(
 );
 
 const EndAccountModerationActionRequestSchema = z.object({
-  endReason: z.string().min(1),
+  endReason: z.string().check(z.minLength(1)),
 });
 
 routes.post(

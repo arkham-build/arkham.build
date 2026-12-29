@@ -7,7 +7,7 @@ import {
   type Slots,
   SPECIAL_CARD_CODES,
 } from "@arkham-build/shared";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { AttachmentQuantities } from "@/store/slices/deck-edits.types";
 import type { Metadata } from "@/store/slices/metadata.types";
 import { range } from "@/utils/range";
@@ -22,7 +22,7 @@ import type {
 } from "./types";
 
 const DeckCardTagsSchema = z.record(
-  z.string().min(1).max(255),
+  z.string().check(z.minLength(1), z.maxLength(255)),
   z.array(CardTagSchema),
 );
 
@@ -332,7 +332,10 @@ function normalizeDeckCardTags(deckCardTags: Record<string, string[]>) {
   const result: Record<string, string[]> = {};
 
   for (const [cardCode, tagNames] of Object.entries(deckCardTags)) {
-    const parsedCardCode = z.string().min(1).max(255).parse(cardCode);
+    const parsedCardCode = z
+      .string()
+      .check(z.minLength(1), z.maxLength(255))
+      .parse(cardCode);
     const parsedTagNames = parseCardTagNames(tagNames);
 
     if (parsedTagNames.length) {

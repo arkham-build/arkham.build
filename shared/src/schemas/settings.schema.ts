@@ -1,10 +1,12 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const COLLECTION_KEY_LIMIT = 5000;
 
 export const CollectionSchema = z
   .record(z.string(), z.number())
-  .refine((value) => Object.keys(value).length <= COLLECTION_KEY_LIMIT);
+  .check(
+    z.refine((value) => Object.keys(value).length <= COLLECTION_KEY_LIMIT),
+  );
 export type Collection = z.infer<typeof CollectionSchema>;
 
 const GroupingTypeSchema = z.enum([
@@ -33,12 +35,13 @@ const SortingTypeSchema = z.enum([
   "type",
 ]);
 
-const TabooSetIdSchema = z.preprocess(
-  (value) =>
+const TabooSetIdSchema = z.pipe(
+  z.transform((value) =>
     value == null || (typeof value === "number" && Number.isNaN(value))
       ? undefined
       : value,
-  z.union([z.number(), z.literal("latest")]).optional(),
+  ),
+  z.optional(z.union([z.number(), z.literal("latest")])),
 );
 
 export const ListConfigSchema = z.object({
@@ -67,32 +70,32 @@ export const DeckSortSchema = z.object({
 export type DeckSort = z.infer<typeof DeckSortSchema>;
 
 export const STORAGE_PROVIDERS = ["local", "account", "arkhamdb"] as const;
-export const StorageProviderSchema = z
-  .enum(["local", "account", "shared", "arkhamdb"])
-  .nullish();
+export const StorageProviderSchema = z.nullish(
+  z.enum(["local", "account", "shared", "arkhamdb"]),
+);
 export type StorageProvider = z.infer<typeof StorageProviderSchema>;
 
 export const SettingsSchema = z.object({
   cardLevelDisplay: z.enum(["icon-only", "dots", "text"]),
   cardListsDefaultContentType: z.enum(["fan-made", "official", "all"]),
-  cardShowCollectionNumber: z.boolean().optional(),
-  cardShowUniqueIcon: z.boolean().optional(),
+  cardShowCollectionNumber: z.optional(z.boolean()),
+  cardShowUniqueIcon: z.optional(z.boolean()),
   cardShowIcon: z.boolean(),
   cardShowDetails: z.boolean(),
-  cardShowTags: z.boolean().default(true),
-  cardShowFavoriteHighlights: z.boolean().default(true),
+  cardShowTags: z._default(z.boolean(), true),
+  cardShowFavoriteHighlights: z._default(z.boolean(), true),
   cardShowThumbnail: z.boolean(),
   cardSize: z.enum(["sm", "standard"]),
   cardSkillIconsDisplay: z.enum(["simple", "as_printed"]),
   collection: CollectionSchema,
-  deckCollectionSort: DeckSortSchema.default({
+  deckCollectionSort: z._default(DeckSortSchema, {
     criteria: "date_updated",
     order: "desc",
   }),
   defaultEnvironment: z.enum(["current", "legacy"]),
   defaultStorageProvider: StorageProviderSchema,
   devModeEnabled: z.boolean(),
-  flags: z.record(z.string(), z.boolean()).optional(),
+  flags: z.optional(z.record(z.string(), z.boolean())),
   fontSize: z.number(),
   hideWeaknessesByDefault: z.boolean(),
   lists: z.object({
@@ -123,7 +126,7 @@ export const SettingsSchema = z.object({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 
-export const RemoteSettingsSchema = SettingsSchema.omit({
+export const RemoteSettingsSchema = z.omit(SettingsSchema, {
   collection: true,
   devModeEnabled: true,
   fontSize: true,

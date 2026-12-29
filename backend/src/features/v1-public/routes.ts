@@ -2,7 +2,7 @@ import { DeckSchema } from "@arkham-build/shared";
 import { type Context, Hono } from "hono";
 import { proxy } from "hono/proxy";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
+import * as z from "zod/mini";
 import {
   fetchDeck,
   fetchDeckHistory,

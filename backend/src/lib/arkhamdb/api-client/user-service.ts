@@ -7,7 +7,7 @@ import {
   type DeckMutablePayload,
 } from "@arkham-build/shared";
 import type { Context } from "hono";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { getAccountIdentityByAccountIdAndProvider } from "../../auth/account-identities.ts";
 import type { HonoEnv } from "../../hono-env.ts";
 import { log } from "../../logger.ts";
@@ -240,12 +240,15 @@ export async function deleteArkhamDbDeck<E extends HonoEnv>(
   });
 }
 
-const ArkhamDbRemoteDeckManifestSourceSchema = ArkhamDbRemoteDeckSchema.pick({
-  date_creation: true,
-  date_update: true,
-  id: true,
-  version: true,
-});
+const ArkhamDbRemoteDeckManifestSourceSchema = z.pick(
+  ArkhamDbRemoteDeckSchema,
+  {
+    date_creation: true,
+    date_update: true,
+    id: true,
+    version: true,
+  },
+);
 const ArkhamDbRemoteDeckManifestSourcesSchema = z.array(
   ArkhamDbRemoteDeckManifestSourceSchema,
 );

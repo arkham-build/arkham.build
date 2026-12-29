@@ -1,10 +1,10 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { JsonDataPack } from "../schemas/pack.schema.ts";
 
 export const PACK_CODES_BIT_COUNT = 512;
 export const PACK_CODES_HEX_LENGTH = PACK_CODES_BIT_COUNT / 4;
 
-export const PackCodesSchema = z.string().regex(/^[0-9a-fA-F]{128}$/);
+export const PackCodesSchema = z.string().check(z.regex(/^[0-9a-fA-F]{128}$/));
 
 export function comparePacksByReleaseDate(
   a: Pick<JsonDataPack, "code" | "date_release">,

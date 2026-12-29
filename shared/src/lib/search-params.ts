@@ -1,4 +1,4 @@
-import type { ZodType } from "zod";
+import type { ZodMiniType } from "zod/mini";
 
 export function encodeSearch(params: Record<string, unknown>): URLSearchParams {
   const searchParams = new URLSearchParams();
@@ -22,7 +22,7 @@ export function encodeSearch(params: Record<string, unknown>): URLSearchParams {
 }
 
 export function decodeSearch<T>(
-  schema: ZodType<T>,
+  schema: ZodMiniType<T>,
   params: Record<string, string | string[]>,
 ): T {
   const parsedParams: Record<string, unknown> = {};

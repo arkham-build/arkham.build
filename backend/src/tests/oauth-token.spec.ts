@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { describe, expect, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { appFactory } from "../app.ts";
 import type { Database } from "../db/db.ts";
 import {

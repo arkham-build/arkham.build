@@ -1,5 +1,5 @@
 import { type Deck, DeckSchema, isDeck } from "@arkham-build/shared";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { HttpClient } from "../http-client";
 
 const DecksSchema = z.array(DeckSchema);

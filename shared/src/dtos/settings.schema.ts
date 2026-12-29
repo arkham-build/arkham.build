@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { utf8ByteLength } from "../lib/validation.ts";
 import {
   CollectionSchema,
@@ -7,22 +7,27 @@ import {
 
 export const REMOTE_SETTINGS_MAX_BYTES = 64 * 1024;
 
-const RemoteSettingsRequestSchema = RemoteSettingsSchema.partial().refine(
-  (value) => utf8ByteLength(JSON.stringify(value)) <= REMOTE_SETTINGS_MAX_BYTES,
-);
+const RemoteSettingsRequestSchema = z
+  .partial(RemoteSettingsSchema)
+  .check(
+    z.refine(
+      (value) =>
+        utf8ByteLength(JSON.stringify(value)) <= REMOTE_SETTINGS_MAX_BYTES,
+    ),
+  );
 
 export const SettingsRequestSchema = z.object({
-  collection: CollectionSchema.nullable(),
-  expectedRevision: z.uuid().nullable(),
-  settings: RemoteSettingsRequestSchema.nullable(),
+  collection: z.nullable(CollectionSchema),
+  expectedRevision: z.nullable(z.uuid()),
+  settings: z.nullable(RemoteSettingsRequestSchema),
 });
 
 export type SettingsRequest = z.infer<typeof SettingsRequestSchema>;
 
 export const SettingsResponseSchema = z.object({
-  collection: CollectionSchema.nullable(),
-  revision: z.uuid().nullable(),
-  settings: RemoteSettingsRequestSchema.nullable(),
+  collection: z.nullable(CollectionSchema),
+  revision: z.nullable(z.uuid()),
+  settings: z.nullable(RemoteSettingsRequestSchema),
 });
 
 export type SettingsResponse = z.infer<typeof SettingsResponseSchema>;

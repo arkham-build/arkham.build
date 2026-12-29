@@ -1,19 +1,18 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type {
   ApiDeckRequirements,
   ApiRestrictions,
 } from "../schemas/card.schema.ts";
 
-const DeckSizeSchema = z
-  .string()
-  .regex(/^-?\d+$/)
-  .transform(Number)
-  .pipe(z.number().int());
+const DeckSizeSchema = z.pipe(
+  z.pipe(z.string().check(z.regex(/^-?\d+$/)), z.transform(Number)),
+  z.int(),
+);
 
-const FieldValueSchema = z.string().trim().min(1);
+const FieldValueSchema = z.string().check(z.trim(), z.minLength(1));
 
 const RandomRequirementSchema = z.tuple([FieldValueSchema, FieldValueSchema]);
-const CardCodesSchema = z.tuple([FieldValueSchema]).rest(FieldValueSchema);
+const CardCodesSchema = z.tuple([FieldValueSchema], FieldValueSchema);
 
 export function decodeRestrictions(
   value: string | null | undefined,

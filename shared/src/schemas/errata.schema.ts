@@ -1,15 +1,15 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const JsonDataErrataSchema = z.discriminatedUnion("type", [
   z.object({
     citation: z.string(),
-    cycles: z.array(z.string()).nullish(),
+    cycles: z.nullish(z.array(z.string())),
     ruling: z.string(),
-    scenario_codes: z.array(z.string()).nullish(),
+    scenario_codes: z.nullish(z.array(z.string())),
     type: z.literal("campaign_errata"),
   }),
   z.object({
-    card_codes: z.array(z.string()).nullish(),
+    card_codes: z.nullish(z.array(z.string())),
     citation: z.string(),
     ruling: z.string(),
     type: z.literal("card_errata"),
@@ -24,7 +24,8 @@ export const JsonDataErrataSchema = z.discriminatedUnion("type", [
 
 export type JsonDataErrata = z.infer<typeof JsonDataErrataSchema>;
 
-export const ErrataSchema = JsonDataErrataSchema.and(
+export const ErrataSchema = z.intersection(
+  JsonDataErrataSchema,
   z.object({
     id: z.number(),
     position: z.number(),

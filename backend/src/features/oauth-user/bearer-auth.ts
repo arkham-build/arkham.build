@@ -1,6 +1,6 @@
 import type { OAuthScope } from "@arkham-build/shared";
 import type { MiddlewareHandler } from "hono";
-import { z } from "zod";
+import type * as z from "zod/mini";
 import { findAccountForAuth } from "../../lib/auth/accounts.ts";
 import type { HonoEnv, OAuthBearerHonoEnv } from "../../lib/hono-env.ts";
 import { hashOAuthCredential } from "../../lib/oauth/crypto.ts";

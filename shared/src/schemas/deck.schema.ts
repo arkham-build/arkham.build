@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { maxUtf8Bytes } from "../lib/validation.ts";
 import type { Card } from "./card.schema.ts";
 import type { Cycle } from "./cycle.schema.ts";
@@ -15,10 +15,9 @@ export const DECK_VERSION_MAX_LENGTH = 8;
 
 export const DeckVersionSchema = z
   .string()
-  .max(DECK_VERSION_MAX_LENGTH)
-  .regex(/^\d+\.\d+$/);
+  .check(z.maxLength(DECK_VERSION_MAX_LENGTH), z.regex(/^\d+\.\d+$/));
 
-const DeckStringIdSchema = z.string().max(DECK_ID_MAX_LENGTH);
+const DeckStringIdSchema = z.string().check(z.maxLength(DECK_ID_MAX_LENGTH));
 export const DeckIdSchema = z.union([z.number(), DeckStringIdSchema]);
 export type DeckId = z.infer<typeof DeckIdSchema>;
 export type Id = DeckId;
@@ -36,37 +35,40 @@ export const DeckProblemSchema = z.enum([
 ]);
 export type DeckProblem = z.infer<typeof DeckProblemSchema>;
 
-const SafeSlotsSchema = z.preprocess(
-  (val) => (Array.isArray(val) ? {} : val),
-  SlotsSchema.nullish(),
+const SafeSlotsSchema = z.pipe(
+  z.transform((val) => (Array.isArray(val) ? {} : val)),
+  z.nullish(SlotsSchema),
 );
 
 export const DeckSchema = z.object({
   date_creation: z.string(),
   date_update: z.string(),
   description_md: maxUtf8Bytes(DECK_DESCRIPTION_MAX_BYTES),
-  exile_string: maxUtf8Bytes(DECK_EXILE_STRING_MAX_BYTES).nullish(),
+  exile_string: z.nullish(maxUtf8Bytes(DECK_EXILE_STRING_MAX_BYTES)),
   ignoreDeckLimitSlots: SafeSlotsSchema,
   id: DeckIdSchema,
   investigator_code: z.string(),
-  investigator_name: z.string().nullish(),
+  investigator_name: z.nullish(z.string()),
   meta: z.string(),
   name: z.string(),
-  next_deck: DeckIdSchema.nullish(),
-  previous_deck: DeckIdSchema.nullish(),
-  problem: z
-    .union([DeckProblemSchema, z.string().max(DECK_PROBLEM_MAX_LENGTH)])
-    .nullish(),
+  next_deck: z.nullish(DeckIdSchema),
+  previous_deck: z.nullish(DeckIdSchema),
+  problem: z.nullish(
+    z.union([
+      DeckProblemSchema,
+      z.string().check(z.maxLength(DECK_PROBLEM_MAX_LENGTH)),
+    ]),
+  ),
   sideSlots: SafeSlotsSchema,
   slots: SlotsSchema,
   source: StorageProviderSchema,
-  taboo_id: z.number().nullish(),
+  taboo_id: z.nullish(z.number()),
   tags: maxUtf8Bytes(DECK_TAGS_MAX_BYTES),
-  user_id: z.number().nullish(),
+  user_id: z.nullish(z.number()),
   version: DeckVersionSchema,
-  xp_adjustment: z.number().nullish(),
-  xp_spent: z.number().nullish(),
-  xp: z.number().nullish(),
+  xp_adjustment: z.nullish(z.number()),
+  xp_spent: z.nullish(z.number()),
+  xp: z.nullish(z.number()),
 });
 
 export type Deck = z.infer<typeof DeckSchema>;

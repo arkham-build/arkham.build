@@ -5,7 +5,7 @@ import {
 } from "@arkham-build/shared";
 import { Mutex } from "async-mutex";
 import type { Context } from "hono";
-import type { z } from "zod";
+import type * as z from "zod/mini";
 import type { Database } from "../../../../db/db.ts";
 import type { AccountIdentity } from "../../../../db/schema.types.ts";
 import {
@@ -25,7 +25,7 @@ import { request, type WrappedResponse } from "./request.ts";
 
 type ArkhamDbRequest = <T, R = never>(
   path: string,
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
   options?: RequestInit,
   handleApiError?: (error: ApiError) => WrappedResponse<R> | undefined,
 ) => Promise<WrappedResponse<T | R>>;
@@ -102,7 +102,7 @@ async function executeArkhamDbRequest<
   c: Context<E>,
   executor: ArkhamDbExecutor,
   path: string,
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
   options: RequestInit = {},
   handleApiError?: (error: ApiError) => WrappedResponse<R> | undefined,
 ): Promise<WrappedResponse<T | R>> {
@@ -210,7 +210,7 @@ async function patchArkhamDbIdentityFailure(
 
 function parseWrappedResponse<T>(
   response: WrappedResponse<unknown>,
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
 ): WrappedResponse<T> {
   return {
     ...response,

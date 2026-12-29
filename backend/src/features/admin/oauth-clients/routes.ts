@@ -1,6 +1,6 @@
 import { type Context, Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { adminKeyMiddleware } from "../admin-key.ts";
 import {
   generateOAuthClientId,
@@ -23,43 +23,46 @@ import { zodValidator } from "../../../lib/validation.ts";
 const routes = new Hono<HonoEnv>();
 routes.use("*", adminKeyMiddleware);
 
-const ClientNameSchema = z.string().trim().min(1).max(128);
+const ClientNameSchema = z
+  .string()
+  .check(z.trim(), z.minLength(1), z.maxLength(128));
 
 const RedirectUrisSchema = z
   .array(
-    z.string().refine(isValidOAuthRedirectUri, "Invalid OAuth redirect URI"),
+    z
+      .string()
+      .check(z.refine(isValidOAuthRedirectUri, "Invalid OAuth redirect URI")),
   )
-  .min(1)
-  .superRefine((redirectUris, context) => {
-    if (new Set(redirectUris).size !== redirectUris.length) {
-      context.addIssue({
-        code: "custom",
-        message: "OAuth redirect URIs must be unique",
-      });
-    }
-  });
+  .check(
+    z.minLength(1),
+    z.superRefine((redirectUris, context) => {
+      if (new Set(redirectUris).size !== redirectUris.length) {
+        context.addIssue({
+          code: "custom",
+          message: "OAuth redirect URIs must be unique",
+        });
+      }
+    }),
+  );
 
-const CreateClientRequestSchema = z
-  .object({
-    name: ClientNameSchema,
-    redirectUris: RedirectUrisSchema,
-  })
-  .strict();
+const CreateClientRequestSchema = z.strictObject({
+  name: ClientNameSchema,
+  redirectUris: RedirectUrisSchema,
+});
 
-export const ClientResponseSchema = z
-  .object({
-    clientId: z.uuid(),
-    name: z.string(),
-    redirectUris: z.array(z.string()),
-    disabledAt: z.string().nullable(),
-    createdAt: z.string(),
-    updatedAt: z.string(),
-  })
-  .strict();
+export const ClientResponseSchema = z.strictObject({
+  clientId: z.uuid(),
+  name: z.string(),
+  redirectUris: z.array(z.string()),
+  disabledAt: z.nullable(z.string()),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
 
-export const CreatedClientResponseSchema = ClientResponseSchema.extend({
-  clientSecret: z.string().startsWith("ab_cs_"),
-}).strict();
+export const CreatedClientResponseSchema = z.strictObject({
+  ...ClientResponseSchema.shape,
+  clientSecret: z.string().check(z.startsWith("ab_cs_")),
+});
 
 routes.post(
   "/clients",
@@ -95,14 +98,15 @@ routes.get("/clients/:clientId", async (c) => {
 });
 
 const UpdateClientRequestSchema = z
-  .object({
-    name: ClientNameSchema.optional(),
-    redirectUris: RedirectUrisSchema.optional(),
+  .strictObject({
+    name: z.optional(ClientNameSchema),
+    redirectUris: z.optional(RedirectUrisSchema),
   })
-  .strict()
-  .refine(
-    (value) => value.name != null || value.redirectUris != null,
-    "At least one client field must be provided",
+  .check(
+    z.refine(
+      (value) => value.name != null || value.redirectUris != null,
+      "At least one client field must be provided",
+    ),
   );
 
 routes.patch(

@@ -5,6 +5,7 @@ import {
   type JsonDataPack,
   JsonDataPackSchema,
 } from "@arkham-build/shared";
+import * as z from "zod/mini";
 import localCardData from "../../../../data/card-patches/index.ts";
 import localCycles from "../../../../data/cycles.json" with { type: "json" };
 import localEncounterSets from "../../../../data/encounter_sets.json" with { type: "json" };
@@ -61,7 +62,7 @@ function applyLocalCards(cards: JsonDataCard[]) {
 function applyLocalCycles(cycles: JsonDataCycle[]) {
   const merged = new Map(cycles.map((cycle) => [cycle.code, cycle]));
 
-  for (const cycle of JsonDataCycleSchema.array().parse(localCycles)) {
+  for (const cycle of z.array(JsonDataCycleSchema).parse(localCycles)) {
     merged.set(cycle.code, cycle);
   }
 
@@ -71,9 +72,9 @@ function applyLocalCycles(cycles: JsonDataCycle[]) {
 function applyLocalEncounterSets(encounterSets: IngestEncounterSet[]) {
   const merged = new Map(encounterSets.map((set) => [set.code, set]));
 
-  for (const encounterSet of IngestEncounterSetSchema.array().parse(
-    localEncounterSets,
-  )) {
+  for (const encounterSet of z
+    .array(IngestEncounterSetSchema)
+    .parse(localEncounterSets)) {
     merged.set(encounterSet.code, encounterSet);
   }
 
@@ -89,7 +90,7 @@ function applyLocalPacks(packs: JsonDataPack[]) {
     rcore.reprint_packs = ["core"];
   }
 
-  for (const pack of JsonDataPackSchema.array().parse(localPacks)) {
+  for (const pack of z.array(JsonDataPackSchema).parse(localPacks)) {
     merged.set(pack.code, pack);
   }
 

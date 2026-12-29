@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { OAuthErrorCodeSchema, OAuthErrorResponseSchema } from "../dtos.ts";
 
 const OAuthAuthorizationErrorCodeSchema = z.enum([

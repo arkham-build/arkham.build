@@ -4,7 +4,7 @@ import type { Deck } from "@arkham-build/shared";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { Transaction } from "kysely";
-import { ZodError } from "zod";
+import * as z from "zod/mini";
 import type { DB } from "../../db/schema.types.ts";
 import {
   ArkhamDbContentSaveError,
@@ -466,7 +466,7 @@ async function requireArkhamDb<T>(operation: () => Promise<T>) {
 function isArkhamDbUnavailable(error: unknown): error is Error {
   return (
     error instanceof ApiError ||
-    error instanceof ZodError ||
+    error instanceof z.core.$ZodError ||
     (error instanceof Error &&
       error.message === "Missing ArkhamDB identity or OAuth token for account.")
   );

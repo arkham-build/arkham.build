@@ -1,9 +1,9 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const RecommendationSchema = z.object({
-  card_code: z.string().max(72),
+  card_code: z.string().check(z.maxLength(72)),
   recommendation: z.number(),
-  decks_matched: z.number().optional(),
+  decks_matched: z.optional(z.number()),
 });
 
 export const RecommendationsResponseSchema = z.object({

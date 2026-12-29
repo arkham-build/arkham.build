@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const JsonDataRulesVersionSchema = z.object({
   citation: z.string(),

@@ -1,6 +1,6 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
+import * as z from "zod/mini";
 import {
   FetchTimeoutError,
   fetchWithTimeout,
@@ -12,7 +12,7 @@ const TURNSTILE_VERIFY_URL =
 
 const turnstileVerifyResponseSchema = z.object({
   success: z.boolean(),
-  "error-codes": z.array(z.string()).optional(),
+  "error-codes": z.optional(z.array(z.string())),
 });
 
 export async function assertTurnstileToken(

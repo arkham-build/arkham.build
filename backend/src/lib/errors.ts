@@ -2,9 +2,12 @@ import { STATUS_CODES } from "node:http";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
-import { ZodError } from "zod";
+import * as z from "zod/mini";
+import en from "zod/v4/locales/en.js";
 import { ApiError } from "./arkhamdb/api-client/core/errors.ts";
 import type { HonoEnv } from "./hono-env.ts";
+
+z.config(en());
 
 export function errorHandler(err: unknown, c: Context<HonoEnv>) {
   if (err instanceof ApiError) {
@@ -58,7 +61,7 @@ function formatError(err: HTTPException & { cause?: unknown }) {
 }
 
 function formatErrorCause(cause: unknown) {
-  if (cause instanceof ZodError) return cause.issues;
+  if (cause instanceof z.core.$ZodError) return cause.issues;
   if (cause instanceof Error) return cause.message;
   if (cause != null && typeof cause === "object") return cause;
   return undefined;

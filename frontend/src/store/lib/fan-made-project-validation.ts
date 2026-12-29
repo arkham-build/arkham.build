@@ -3,7 +3,10 @@ import {
   type FanMadeProject,
   FanMadeProjectSchema,
 } from "@arkham-build/shared";
-import { z } from "zod";
+import * as z from "zod/mini";
+import en from "zod/v4/locales/en.js";
+
+z.config(en());
 
 export function parseFanMadeProject(data: unknown): FanMadeProject {
   return z.parse(FanMadeProjectSchema, data);

@@ -1,5 +1,6 @@
 import { type Deck, DeckSchema } from "@arkham-build/shared";
 import type { Context } from "hono";
+import * as z from "zod/mini";
 import {
   fetchDeck,
   fetchDeckHistory,
@@ -104,5 +105,5 @@ async function fetchLegacyDeck(
     throw new Error(`Legacy API request failed with status ${response.status}`);
   }
 
-  return DeckSchema.nullable().parse(await response.json());
+  return z.nullable(DeckSchema).parse(await response.json());
 }

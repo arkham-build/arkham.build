@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { AccountPermissionsSchema } from "../schemas/account-permissions.schema.ts";
 import { DeckSchema } from "../schemas/deck.schema.ts";
 import {
@@ -18,16 +18,15 @@ import {
 export const PATTERN_VALID_USERNAME = "^[a-zA-Z0-9_\\-]+$";
 const PASSWORD_MAX_LENGTH = 255;
 
-const CanonicalEmailSchema = z
-  .string()
-  .trim()
-  .pipe(z.email().max(255))
-  .transform((email) => email.toLowerCase());
+const CanonicalEmailSchema = z.pipe(
+  z.pipe(z.string().check(z.trim()), z.email().check(z.maxLength(255))),
+  z.transform((email) => email.toLowerCase()),
+);
 
 export const SignupRequestSchema = z.object({
   email: CanonicalEmailSchema,
-  password: z.string().min(8).max(PASSWORD_MAX_LENGTH),
-  captchaToken: z.string().min(1).max(2048).optional(),
+  password: z.string().check(z.minLength(8), z.maxLength(PASSWORD_MAX_LENGTH)),
+  captchaToken: z.optional(z.string().check(z.minLength(1), z.maxLength(2048))),
 });
 
 export const PATTERN_VALID_PASSWORD = ".{8,255}";
@@ -36,14 +35,14 @@ export type SignupRequest = z.infer<typeof SignupRequestSchema>;
 
 export const LoginRequestSchema = z.object({
   email: CanonicalEmailSchema,
-  password: z.string().max(PASSWORD_MAX_LENGTH),
+  password: z.string().check(z.maxLength(PASSWORD_MAX_LENGTH)),
 });
 
 export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 
 export const CreateEmailIdentityRequestSchema = z.object({
   email: CanonicalEmailSchema,
-  password: z.string().min(8).max(PASSWORD_MAX_LENGTH),
+  password: z.string().check(z.minLength(8), z.maxLength(PASSWORD_MAX_LENGTH)),
 });
 
 export type CreateEmailIdentityRequest = z.infer<
@@ -52,41 +51,45 @@ export type CreateEmailIdentityRequest = z.infer<
 
 export const UpdateCredentialsRequestSchema = z
   .object({
-    currentPassword: z.string().min(1).max(PASSWORD_MAX_LENGTH),
-    newEmail: CanonicalEmailSchema.nullish(),
-    newPassword: z.string().min(8).max(PASSWORD_MAX_LENGTH).nullish(),
+    currentPassword: z
+      .string()
+      .check(z.minLength(1), z.maxLength(PASSWORD_MAX_LENGTH)),
+    newEmail: z.nullish(CanonicalEmailSchema),
+    newPassword: z.nullish(
+      z.string().check(z.minLength(8), z.maxLength(PASSWORD_MAX_LENGTH)),
+    ),
   })
-  .refine((value) => value.newEmail != null || value.newPassword != null, {
-    error: "At least one credential change is required",
-  });
+  .check(
+    z.refine((value) => value.newEmail != null || value.newPassword != null, {
+      error: "At least one credential change is required",
+    }),
+  );
 
 export type UpdateCredentialsRequest = z.infer<
   typeof UpdateCredentialsRequestSchema
 >;
 
 export const ForgotPasswordRequestSchema = z.object({
-  emailOrUsername: z
-    .string()
-    .trim()
-    .min(1)
-    .max(255)
-    .transform((value) => (value.includes("@") ? value.toLowerCase() : value)),
+  emailOrUsername: z.pipe(
+    z.string().check(z.trim(), z.minLength(1), z.maxLength(255)),
+    z.transform((value) => (value.includes("@") ? value.toLowerCase() : value)),
+  ),
 });
 
 export type ForgotPasswordRequest = z.infer<typeof ForgotPasswordRequestSchema>;
 
 export const EmailIdentitySchema = z.object({
   provider: z.literal("email"),
-  email: z.email().max(255).nullable(),
-  pendingEmail: z.email().max(255).nullable(),
+  email: z.nullable(z.email().check(z.maxLength(255))),
+  pendingEmail: z.nullable(z.email().check(z.maxLength(255))),
   verified: z.boolean(),
 });
 
 export const ArkhamDbIdentityStateSchema = z.object({
-  lastError: z.string().nullish(),
-  lastSyncedAt: z.string().nullish(),
+  lastError: z.nullish(z.string()),
+  lastSyncedAt: z.nullish(z.string()),
   status: z.enum(["healthy", "unhealthy"]),
-  username: z.string().nullish(),
+  username: z.nullish(z.string()),
 });
 
 export const ArkhamDBIdentitySchema = z.object({
@@ -97,7 +100,7 @@ export const ArkhamDBIdentitySchema = z.object({
 });
 
 export const OAuthIdentitySchema = z.object({
-  provider: z.string().refine((provider) => provider !== "email"),
+  provider: z.string().check(z.refine((provider) => provider !== "email")),
   providerUserId: z.string(),
   canDisconnect: z.boolean(),
 });
@@ -122,7 +125,7 @@ export function isArkhamDBIdentity(
 export const SessionResponseSchema = z.object({
   account: z.object({
     id: z.uuid(),
-    name: z.string().max(64),
+    name: z.string().check(z.maxLength(64)),
     permissions: AccountPermissionsSchema,
     profileComplete: z.boolean(),
   }),
@@ -133,7 +136,7 @@ export type SessionResponse = z.infer<typeof SessionResponseSchema>;
 
 export const ResetPasswordRequestSchema = z.object({
   token: z.string(),
-  password: z.string().min(8).max(PASSWORD_MAX_LENGTH),
+  password: z.string().check(z.minLength(8), z.maxLength(PASSWORD_MAX_LENGTH)),
 });
 
 export type ResetPasswordRequest = z.infer<typeof ResetPasswordRequestSchema>;
@@ -153,17 +156,25 @@ export type ResendVerificationRequest = z.infer<
 >;
 
 export const CompleteProfileRequestSchema = z.object({
-  username: z.string().min(3).max(64).regex(new RegExp(PATTERN_VALID_USERNAME)),
-  uploads: z
-    .object({
-      cardTags: CardTagsStateSchema.optional(),
-      decks: z.array(DeckSchema).optional(),
-      folders: FolderSyncStateSchema.optional(),
-      settings: SettingsRequestSchema.omit({
-        expectedRevision: true,
-      }).optional(),
-    })
-    .optional(),
+  username: z
+    .string()
+    .check(
+      z.minLength(3),
+      z.maxLength(64),
+      z.regex(new RegExp(PATTERN_VALID_USERNAME)),
+    ),
+  uploads: z.optional(
+    z.object({
+      cardTags: z.optional(CardTagsStateSchema),
+      decks: z.optional(z.array(DeckSchema)),
+      folders: z.optional(FolderSyncStateSchema),
+      settings: z.optional(
+        z.omit(SettingsRequestSchema, {
+          expectedRevision: true,
+        }),
+      ),
+    }),
+  ),
 });
 
 export type CompleteProfileRequest = z.infer<
@@ -171,15 +182,15 @@ export type CompleteProfileRequest = z.infer<
 >;
 
 export const CompleteProfileResponseSchema = z.object({
-  uploads: z
-    .object({
-      cardTags: CardTagsSyncResponseSchema.optional(),
-      deckIdMap: z.record(z.string(), z.string()).optional(),
-      decks: z.array(DeckSchema).optional(),
-      folders: FolderSyncResponseSchema.optional(),
-      settings: SettingsResponseSchema.optional(),
-    })
-    .optional(),
+  uploads: z.optional(
+    z.object({
+      cardTags: z.optional(CardTagsSyncResponseSchema),
+      deckIdMap: z.optional(z.record(z.string(), z.string())),
+      decks: z.optional(z.array(DeckSchema)),
+      folders: z.optional(FolderSyncResponseSchema),
+      settings: z.optional(SettingsResponseSchema),
+    }),
+  ),
 });
 
 export type CompleteProfileResponse = z.infer<

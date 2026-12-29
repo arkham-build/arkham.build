@@ -1,11 +1,11 @@
-import type { z } from "zod";
+import type * as z from "zod/mini";
 import type { HttpClient } from "../http-client";
 import { ApiError } from "./shared";
 
 export function createRevisionedAccountStateClient<Request, Response>(config: {
   path: string;
-  requestSchema: z.ZodType<Request>;
-  responseSchema: z.ZodType<Response>;
+  requestSchema: z.ZodMiniType<Request>;
+  responseSchema: z.ZodMiniType<Response>;
   conflictErrorName: string;
 }) {
   class ConflictError extends ApiError {

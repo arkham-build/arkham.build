@@ -4,17 +4,17 @@ import {
 } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { sessionAuth } from "../../lib/auth/session-auth-middleware.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
 import { type ScansStorage, ScanIdSchema } from "./storage.ts";
 
-const RouteScanIdSchema = z
-  .string()
-  .min(1)
-  .max(128)
-  .regex(/^[a-zA-Z0-9_-]+$/)
-  .pipe(ScanIdSchema);
+const RouteScanIdSchema = z.pipe(
+  z
+    .string()
+    .check(z.minLength(1), z.maxLength(128), z.regex(/^[a-zA-Z0-9_-]+$/)),
+  ScanIdSchema,
+);
 
 export function createScansRoutes(scansStorage: ScansStorage) {
   const routes = new Hono<HonoEnv>();

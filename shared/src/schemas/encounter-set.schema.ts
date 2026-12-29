@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const JsonDataEncounterSetSchema = z.object({
   code: z.string(),
@@ -7,12 +7,12 @@ export const JsonDataEncounterSetSchema = z.object({
 
 export type JsonDataEncounterSet = z.infer<typeof JsonDataEncounterSetSchema>;
 
-export const EncounterSetSchema = JsonDataEncounterSetSchema.extend({
+export const EncounterSetSchema = z.extend(JsonDataEncounterSetSchema, {
   real_name: z.string(),
   pack_code: z.string(),
-  icon_url: z.string().nullish(),
-  position: z.number().nullish(),
-  official: z.boolean().nullish(),
+  icon_url: z.nullish(z.string()),
+  position: z.nullish(z.number()),
+  official: z.nullish(z.boolean()),
 });
 
 export type EncounterSet = z.infer<typeof EncounterSetSchema>;

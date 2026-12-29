@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const JsonDataCycleSchema = z.object({
   code: z.string(),
@@ -8,10 +8,10 @@ export const JsonDataCycleSchema = z.object({
 
 export type JsonDataCycle = z.infer<typeof JsonDataCycleSchema>;
 
-export const CycleSchema = JsonDataCycleSchema.extend({
-  image_url: z.string().nullish(),
-  name: z.string().nullish(),
-  official: z.boolean().nullish(),
+export const CycleSchema = z.extend(JsonDataCycleSchema, {
+  image_url: z.nullish(z.string()),
+  name: z.nullish(z.string()),
+  official: z.nullish(z.boolean()),
   real_name: z.string(),
 });
 

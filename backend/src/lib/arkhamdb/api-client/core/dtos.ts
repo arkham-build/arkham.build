@@ -1,40 +1,40 @@
 import { DeckProblemSchema, SlotsSchema } from "@arkham-build/shared";
-import { z } from "zod";
+import * as z from "zod/mini";
 
-const SafeSlotsSchema = z.preprocess(
-  (value) => (Array.isArray(value) ? {} : value),
-  SlotsSchema.nullish(),
+const SafeSlotsSchema = z.pipe(
+  z.transform((value) => (Array.isArray(value) ? {} : value)),
+  z.nullish(SlotsSchema),
 );
 
-const SafeRequiredSlotsSchema = z.preprocess(
-  (value) => (Array.isArray(value) ? {} : value),
+const SafeRequiredSlotsSchema = z.pipe(
+  z.transform((value) => (Array.isArray(value) ? {} : value)),
   SlotsSchema,
 );
 
 export const ArkhamDbRemoteDeckSchema = z.object({
-  date_creation: z.string().nullish(),
-  date_update: z.string().nullish(),
-  description_md: z.string().nullish(),
-  exile_string: z.string().nullish(),
+  date_creation: z.nullish(z.string()),
+  date_update: z.nullish(z.string()),
+  description_md: z.nullish(z.string()),
+  exile_string: z.nullish(z.string()),
   id: z.number(),
   ignoreDeckLimitSlots: SafeSlotsSchema,
   investigator_code: z.string(),
-  investigator_name: z.string().nullish(),
+  investigator_name: z.nullish(z.string()),
   meta: z.string(),
   name: z.string(),
-  problem: z.union([DeckProblemSchema, z.string()]).nullish(),
+  problem: z.nullish(z.union([DeckProblemSchema, z.string()])),
   sideSlots: SafeSlotsSchema,
   slots: SafeRequiredSlotsSchema,
-  taboo: z.number().nullish(),
-  taboo_id: z.number().nullish(),
-  tags: z.string().nullish(),
-  user_id: z.number().nullish(),
+  taboo: z.nullish(z.number()),
+  taboo_id: z.nullish(z.number()),
+  tags: z.nullish(z.string()),
+  user_id: z.nullish(z.number()),
   version: z.string(),
-  xp: z.number().nullish(),
-  xp_adjustment: z.number().nullish(),
-  xp_spent: z.number().nullish(),
-  previous_deck: z.number().nullish(),
-  next_deck: z.number().nullish(),
+  xp: z.nullish(z.number()),
+  xp_adjustment: z.nullish(z.number()),
+  xp_spent: z.nullish(z.number()),
+  previous_deck: z.nullish(z.number()),
+  next_deck: z.nullish(z.number()),
 });
 
 export type ArkhamDbRemoteDeck = z.infer<typeof ArkhamDbRemoteDeckSchema>;
@@ -47,11 +47,11 @@ export const ArkhamDbOperationResponseSchema = z.object({
 });
 
 export const ArkhamDbOperationFailureSchema = z.object({
-  msg: z.union([z.string(), z.number()]).nullish(),
+  msg: z.nullish(z.union([z.string(), z.number()])),
   success: z.literal(false),
 });
 
 export const ArkhamDbSuccessResponseSchema = z.object({
-  msg: z.union([z.string(), z.number()]).nullish(),
+  msg: z.nullish(z.union([z.string(), z.number()])),
   success: z.boolean(),
 });

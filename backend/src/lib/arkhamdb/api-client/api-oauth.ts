@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { HonoEnv } from "../../hono-env.ts";
 import { ArkhamDbRemoteDecksSchema } from "./core/dtos.ts";
 import { ApiError } from "./core/errors.ts";
@@ -86,7 +86,7 @@ const OAuthAccessTokenSchema = z.object({
   access_token: z.string(),
   expires_in: z.number(),
   token_type: z.string(),
-  scope: z.string().nullish(),
+  scope: z.nullish(z.string()),
   refresh_token: z.string(),
 });
 

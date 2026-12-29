@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const CARD_TAG_FAVORITE_ID = "favorite";
 export const CARD_TAG_ASSIGNMENTS_MAX_COUNT = 10_000;
@@ -7,19 +7,23 @@ export const CARD_TAGS_MAX_COUNT = 1_000;
 
 export const CardTagSchema = z
   .string()
-  .trim()
-  .min(1)
-  .max(CARD_TAG_NAME_MAX_LENGTH);
+  .check(z.trim(), z.minLength(1), z.maxLength(CARD_TAG_NAME_MAX_LENGTH));
 
 export type CardTag = z.infer<typeof CardTagSchema>;
 
 export const CardTagsStateSchema = z
   .object({
-    tags: z.array(CardTagSchema).max(CARD_TAGS_MAX_COUNT),
-    cardTags: z.record(z.string().min(1).max(255), z.array(CardTagSchema)),
-    favorites: z.record(z.string().min(1).max(255), z.literal(true)),
+    tags: z.array(CardTagSchema).check(z.maxLength(CARD_TAGS_MAX_COUNT)),
+    cardTags: z.record(
+      z.string().check(z.minLength(1), z.maxLength(255)),
+      z.array(CardTagSchema),
+    ),
+    favorites: z.record(
+      z.string().check(z.minLength(1), z.maxLength(255)),
+      z.literal(true),
+    ),
   })
-  .superRefine(validateCardTagsState);
+  .check(z.superRefine(validateCardTagsState));
 
 export type CardTagsState = z.infer<typeof CardTagsStateSchema>;
 
@@ -79,13 +83,13 @@ export function normalizeCardTagName(name: string): string {
 }
 
 export const CardTagsSyncRequestSchema = z.object({
-  expectedRevision: z.uuid().nullable(),
+  expectedRevision: z.nullable(z.uuid()),
   state: CardTagsStateSchema,
 });
 
 export const CardTagsSyncResponseSchema = z.object({
-  revision: z.uuid().nullable(),
-  state: CardTagsStateSchema.nullable(),
+  revision: z.nullable(z.uuid()),
+  state: z.nullable(CardTagsStateSchema),
 });
 
 export type CardTagsSyncResponse = z.infer<typeof CardTagsSyncResponseSchema>;

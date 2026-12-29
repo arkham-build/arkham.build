@@ -1,7 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { type JsonDataCard, JsonDataCardSchema } from "@arkham-build/shared";
-import type { z } from "zod";
+import * as z from "zod/mini";
 import { patchFlavorText } from "../../../../data/card-patches/flavor-text.ts";
 import type { Config } from "../../../../lib/config.ts";
 import type {
@@ -21,7 +21,9 @@ export function downloadMetadataRepo(config: Config) {
   return downloadRepo(config.INGEST_METADATA_REPO, "metadata");
 }
 
-const cardDataSchema = JsonDataCardSchema.pick({ code: true }).loose().array();
+const cardDataSchema = z.array(
+  z.looseObject(z.pick(JsonDataCardSchema, { code: true }).shape),
+);
 
 export async function getCardDataWithTranslations(
   root: string,
@@ -77,9 +79,9 @@ type MetadataOptions<
 > = {
   file: string;
   locales: string[];
-  schema?: z.ZodType<SourceItem[]>;
+  schema?: z.ZodMiniType<SourceItem[]>;
   translationFile?: string;
-  translationSchema?: z.ZodType<TranslationItem[]>;
+  translationSchema?: z.ZodMiniType<TranslationItem[]>;
 };
 
 export async function getMetadataWithTranslations<
@@ -96,7 +98,7 @@ export async function getMetadataWithTranslations<
 export async function getJsonData<Data>(
   root: string,
   file: string,
-  schema: z.ZodType<Data>,
+  schema: z.ZodMiniType<Data>,
 ) {
   return schema.parse(await safeReadJson<unknown>(path.join(root, file)));
 }
@@ -175,7 +177,7 @@ export function withTranslations<
 
 async function readSourceData<SourceItem>(
   filePath: string,
-  schema: z.ZodType<SourceItem[]> | undefined,
+  schema: z.ZodMiniType<SourceItem[]> | undefined,
 ): Promise<SourceItem[]> {
   if (!schema) return safeReadJson<SourceItem>(filePath);
 
@@ -184,7 +186,7 @@ async function readSourceData<SourceItem>(
 
 async function readTranslationData<TranslationItem>(
   filePath: string,
-  schema: z.ZodType<TranslationItem[]> | undefined,
+  schema: z.ZodMiniType<TranslationItem[]> | undefined,
 ): Promise<TranslationItem[]> {
   if (!schema) return safeReadJson<TranslationItem>(filePath);
 

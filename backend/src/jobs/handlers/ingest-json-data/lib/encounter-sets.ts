@@ -3,10 +3,10 @@ import {
   type JsonDataEncounterSet,
   JsonDataEncounterSetSchema,
 } from "@arkham-build/shared";
-import { z } from "zod";
+import * as z from "zod/mini";
 
-export const IngestEncounterSetSchema = JsonDataEncounterSetSchema.extend({
-  pack_code: z.string().optional(),
+export const IngestEncounterSetSchema = z.extend(JsonDataEncounterSetSchema, {
+  pack_code: z.optional(z.string()),
 });
 
 export type IngestEncounterSet = z.infer<typeof IngestEncounterSetSchema>;

@@ -1,6 +1,7 @@
 import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { sql } from "kysely";
+import * as z from "zod/mini";
 import {
   GrimoireEntrySchema,
   GrimoireSectionSchema,
@@ -148,7 +149,7 @@ export async function runIngestJsonData() {
       getMetadataWithTranslations<JsonDataPack>(dir, {
         locales: config.METADATA_LOCALES,
         file: "packs.json",
-        schema: JsonDataPackSchema.array(),
+        schema: z.array(JsonDataPackSchema),
       }),
       getTabooDataWithTranslations(tabooDir, {
         locales: config.METADATA_LOCALES,
@@ -160,9 +161,9 @@ export async function runIngestJsonData() {
       >(metadataDir, {
         file: "campaigns/campaigns.json",
         locales: config.METADATA_LOCALES,
-        schema: JsonDataCampaignSchema.array(),
+        schema: z.array(JsonDataCampaignSchema),
         translationFile: "campaigns.json",
-        translationSchema: JsonDataCampaignTranslationSchema.array(),
+        translationSchema: z.array(JsonDataCampaignTranslationSchema),
       }),
       getMetadataWithTranslations<
         JsonDataScenario,
@@ -170,42 +171,42 @@ export async function runIngestJsonData() {
       >(metadataDir, {
         file: "scenarios/scenarios.json",
         locales: config.METADATA_LOCALES,
-        schema: JsonDataScenarioSchema.array(),
+        schema: z.array(JsonDataScenarioSchema),
         translationFile: "scenarios.json",
-        translationSchema: JsonDataScenarioTranslationSchema.array(),
+        translationSchema: z.array(JsonDataScenarioTranslationSchema),
       }),
       Promise.all([
         getJsonData(
           metadataDir,
           "errata/campaign_errata.json",
-          JsonDataErrataSchema.array(),
+          z.array(JsonDataErrataSchema),
         ),
         getJsonData(
           metadataDir,
           "errata/card_errata.json",
-          JsonDataErrataSchema.array(),
+          z.array(JsonDataErrataSchema),
         ),
         getJsonData(
           metadataDir,
           "errata/rulebook_errata.json",
-          JsonDataErrataSchema.array(),
+          z.array(JsonDataErrataSchema),
         ),
       ]).then((data) => data.flat()),
       Promise.all([
         getJsonData(
           metadataDir,
           "faqs/campaign_faq.json",
-          JsonDataFaqSchema.array(),
+          z.array(JsonDataFaqSchema),
         ),
         getJsonData(
           metadataDir,
           "faqs/general_faq.json",
-          JsonDataFaqSchema.array(),
+          z.array(JsonDataFaqSchema),
         ),
         getJsonData(
           metadataDir,
           "faqs/rules_form_faq.json",
-          JsonDataFaqSchema.array(),
+          z.array(JsonDataFaqSchema),
         ),
       ]).then((data) => data.flat()),
       Promise.all(
@@ -213,7 +214,7 @@ export async function runIngestJsonData() {
           getJsonData(
             metadataDir,
             `grimoire/${file}`,
-            GrimoireSectionSchema.array(),
+            z.array(GrimoireSectionSchema),
           ),
         ),
       ).then((data) => data.flat()),
@@ -222,14 +223,14 @@ export async function runIngestJsonData() {
           getJsonData(
             metadataDir,
             `grimoire/${file}`,
-            GrimoireEntrySchema.array(),
+            z.array(GrimoireEntrySchema),
           ),
         ),
       ).then((data) => data.flat()),
       getJsonData(
         metadataDir,
         "versions.json",
-        JsonDataRulesVersionSchema.array(),
+        z.array(JsonDataRulesVersionSchema),
       ),
       getCardDataWithTranslations(dir, config.METADATA_LOCALES),
     ]).then(

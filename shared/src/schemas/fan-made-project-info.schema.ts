@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { ProjectMetaSchema } from "./fan-made-project.schema.ts";
 
 export const FanMadeProjectInfoSchema = z.object({

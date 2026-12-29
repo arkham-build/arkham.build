@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { ApiCardSchema } from "../../shared/src/index";
 
 // oxlint-disable-next-line no-console -- schema generation script

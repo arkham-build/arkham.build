@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import type { z } from "zod";
+import type * as z from "zod/mini";
 import type { HonoEnv } from "../../hono-env.ts";
 import { mergeAdditionalMeta } from "../additional-metadata.ts";
 import {
@@ -101,7 +101,7 @@ async function fetchSurroundingDeck(
 async function publicRequest<T>(
   c: Context<HonoEnv>,
   path: string,
-  schema: z.ZodType<T>,
+  schema: z.ZodMiniType<T>,
 ): Promise<WrappedResponse<T>> {
   const response = await request<unknown>(c, `/api/public${path}`, {
     headers: {

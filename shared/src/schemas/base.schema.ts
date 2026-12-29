@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 type JsonPrimitive = boolean | number | string | null;
 export type JsonValue =
@@ -13,7 +13,7 @@ const JsonPrimitiveSchema = z.union([
   z.null(),
 ]);
 
-export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
+export const JsonValueSchema: z.ZodMiniType<JsonValue> = z.lazy(() =>
   z.union([
     JsonPrimitiveSchema,
     z.array(JsonValueSchema),

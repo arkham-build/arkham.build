@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { PackCodesSchema } from "../lib/pack-codes.ts";
 import {
   coerceStringArray,
@@ -9,40 +9,55 @@ import { DateRangeSchema } from "./date-range.schema.ts";
 export const DECKLIST_SEARCH_CARD_FILTER_LIMIT = 50;
 
 export const DecklistSearchRequestSchema = z.object({
-  analyze_side_decks: z
-    .preprocess(coerceStringBoolean, z.boolean())
-    .default(false),
-  author_name: z.string().max(255).optional(),
-  canonical_investigator_code: z.string().optional(),
-  description_length: z.coerce.number().int().min(0).max(1000).optional(),
-  date_range: DateRangeSchema.nullish(),
-  excluded: z
-    .preprocess(
-      coerceStringArray,
-      z.array(z.string()).max(DECKLIST_SEARCH_CARD_FILTER_LIMIT),
-    )
-    .optional(),
-  investigator_factions: z
-    .preprocess(coerceStringArray, z.array(z.string()))
-    .optional(),
-  limit: z.coerce.number().int().min(1).max(100).optional().default(10),
-  name: z.string().max(255).optional(),
-  offset: z.coerce.number().int().min(0).optional().default(0),
-  packCodes: PackCodesSchema.optional(),
-  required: z
-    .preprocess(
-      coerceStringArray,
-      z.array(z.string()).max(DECKLIST_SEARCH_CARD_FILTER_LIMIT),
-    )
-    .optional(),
-  sort_by: z
-    .enum(["user_reputation", "date", "likes", "popularity"])
-    .default("popularity"),
-  sort_dir: z.enum(["asc", "desc"]).optional().default("desc"),
-  taboo_id: z.coerce.number().int().positive().optional(),
-  xp: z
-    .tuple([z.coerce.number().int().min(0), z.coerce.number().int().min(0)])
-    .optional(),
+  analyze_side_decks: z._default(
+    z.pipe(z.transform(coerceStringBoolean), z.boolean()),
+    false,
+  ),
+  author_name: z.optional(z.string().check(z.maxLength(255))),
+  canonical_investigator_code: z.optional(z.string()),
+  description_length: z.optional(
+    z.pipe(z.coerce.number(), z.int().check(z.minimum(0), z.maximum(1000))),
+  ),
+  date_range: z.nullish(DateRangeSchema),
+  excluded: z.optional(
+    z.pipe(
+      z.transform(coerceStringArray),
+      z.array(z.string()).check(z.maxLength(DECKLIST_SEARCH_CARD_FILTER_LIMIT)),
+    ),
+  ),
+  investigator_factions: z.optional(
+    z.pipe(z.transform(coerceStringArray), z.array(z.string())),
+  ),
+  limit: z._default(
+    z.optional(
+      z.pipe(z.coerce.number(), z.int().check(z.minimum(1), z.maximum(100))),
+    ),
+    10,
+  ),
+  name: z.optional(z.string().check(z.maxLength(255))),
+  offset: z._default(
+    z.optional(z.pipe(z.coerce.number(), z.int().check(z.minimum(0)))),
+    0,
+  ),
+  packCodes: z.optional(PackCodesSchema),
+  required: z.optional(
+    z.pipe(
+      z.transform(coerceStringArray),
+      z.array(z.string()).check(z.maxLength(DECKLIST_SEARCH_CARD_FILTER_LIMIT)),
+    ),
+  ),
+  sort_by: z._default(
+    z.enum(["user_reputation", "date", "likes", "popularity"]),
+    "popularity",
+  ),
+  sort_dir: z._default(z.optional(z.enum(["asc", "desc"])), "desc"),
+  taboo_id: z.optional(z.pipe(z.coerce.number(), z.int().check(z.positive()))),
+  xp: z.optional(
+    z.tuple([
+      z.pipe(z.coerce.number(), z.int().check(z.minimum(0))),
+      z.pipe(z.coerce.number(), z.int().check(z.minimum(0))),
+    ]),
+  ),
 });
 
 export type DecklistSearchRequest = z.infer<typeof DecklistSearchRequestSchema>;

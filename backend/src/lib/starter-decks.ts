@@ -1,6 +1,6 @@
 import { DeckSchema } from "@arkham-build/shared";
 import { readFileSync } from "node:fs";
-import { z } from "zod";
+import * as z from "zod/mini";
 
 export const STARTER_DECKS = z
   .record(z.string(), DeckSchema)

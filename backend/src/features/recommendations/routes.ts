@@ -5,6 +5,7 @@ import {
 } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+import * as z from "zod/mini";
 import type { Database } from "../../db/db.ts";
 import { publicCache } from "../../lib/cache-headers.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
@@ -19,7 +20,7 @@ const routes = new Hono<HonoEnv>();
 
 routes.use("*", publicCache(86400, true));
 
-const RecommendationsQuerySchema = RecommendationsRequestSchema.omit({
+const RecommendationsQuerySchema = z.omit(RecommendationsRequestSchema, {
   canonical_investigator_code: true,
 });
 
