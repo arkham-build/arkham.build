@@ -1,8 +1,4 @@
 import type { StateCreator } from "zustand";
-import {
-  parseFanMadeProject,
-  validateFanMadeProject,
-} from "../lib/fan-made-content";
 import { dehydrate } from "../persist";
 import type { StoreState } from ".";
 import type { FanMadeDataSlice, FanMadeDataState } from "./fan-made-data.types";
@@ -22,6 +18,8 @@ export const createFanMadeDataSlice: StateCreator<
   fanMadeData: getInitialFanMadeData(),
 
   async addFanMadeProject(payload) {
+    const { parseFanMadeProject, validateFanMadeProject } =
+      await import("../lib/fan-made-project-validation");
     const project = parseFanMadeProject(payload);
     validateFanMadeProject(project);
 

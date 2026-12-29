@@ -10,7 +10,7 @@ import { PageTitle } from "@/components/ui/page-title";
 import { useToast } from "@/components/ui/toast.hooks";
 import { useAddFanMadeProjectMutation } from "@/queries/mutations/fan-made";
 import { useStore } from "@/store";
-import { parseFanMadeProject } from "@/store/lib/fan-made-content";
+import { parseFanMadeProject } from "@/store/lib/fan-made-project-validation";
 import { selectMetadata } from "@/store/selectors/shared";
 import { cardToApiFormat } from "@/utils/arkhamdb-json-format";
 import { cx } from "@/utils/cx";
