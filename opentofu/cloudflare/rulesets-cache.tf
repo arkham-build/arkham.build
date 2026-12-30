@@ -92,40 +92,6 @@ resource "cloudflare_ruleset" "cache" {
     },
     {
       action      = "set_cache_settings"
-      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path eq \"/v2/public/arkhamdb-decklists/search\")"
-      description = "[API] Decklist search cache"
-      enabled     = true
-
-      action_parameters = {
-        cache = true
-        browser_ttl = {
-          mode = "respect_origin"
-        }
-        edge_ttl = {
-          mode            = "bypass_by_default"
-          status_code_ttl = local.cache_non_success_status_ttl
-        }
-      }
-    },
-    {
-      action      = "set_cache_settings"
-      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path eq \"/v2/public/spotlight\")"
-      description = "[API] Spotlight cache"
-      enabled     = true
-
-      action_parameters = {
-        cache = true
-        browser_ttl = {
-          mode = "respect_origin"
-        }
-        edge_ttl = {
-          mode            = "bypass_by_default"
-          status_code_ttl = local.cache_non_success_status_ttl
-        }
-      }
-    },
-    {
-      action      = "set_cache_settings"
       expression  = "(http.host eq \"api.arkham.build\" and starts_with(http.request.uri.path, \"/v2/public/customization-sheet\"))"
       description = "[API] Customizable sheets"
       enabled     = true
@@ -218,6 +184,40 @@ resource "cloudflare_ruleset" "cache" {
         edge_ttl = {
           default         = 31536000
           mode            = "override_origin"
+          status_code_ttl = local.cache_non_success_status_ttl
+        }
+      }
+    },
+    {
+      action      = "set_cache_settings"
+      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path eq \"/v2/public/arkhamdb-decklists/search\")"
+      description = "[API] Decklist search cache"
+      enabled     = true
+
+      action_parameters = {
+        cache = true
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+        edge_ttl = {
+          mode            = "bypass_by_default"
+          status_code_ttl = local.cache_non_success_status_ttl
+        }
+      }
+    },
+    {
+      action      = "set_cache_settings"
+      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path eq \"/v2/public/spotlight\")"
+      description = "[API] Spotlight cache"
+      enabled     = true
+
+      action_parameters = {
+        cache = true
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+        edge_ttl = {
+          mode            = "bypass_by_default"
           status_code_ttl = local.cache_non_success_status_ttl
         }
       }
