@@ -6,6 +6,7 @@ export type CacheResource =
   | "decklists"
   | "grimoire"
   | "metadata"
+  | "spotlight"
   | "taboo_sets_with_cards"
   | "version";
 
@@ -80,8 +81,9 @@ function browserCacheControlHeader(_resource: CacheResource) {
 }
 
 function cloudflareCacheControlHeader(resource: CacheResource) {
-  const maxAge =
-    resource === "grimoire" || resource === "version" ? 300 : 86400;
+  const maxAge = ["grimoire", "spotlight", "version"].includes(resource)
+    ? 300
+    : 86400;
   return ["public", `s-maxage=${maxAge}`, "stale-while-revalidate=0"].join(
     ", ",
   );
