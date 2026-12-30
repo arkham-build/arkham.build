@@ -59,6 +59,8 @@
     min-width: 1rem;
     height: 1.125rem;
     padding: 0 0.25rem;
+    background-color: light-dark(var(--palette-3), var(--palette-point-five));
+    color: light-dark(var(--text), var(--palette-5));
     font-size: 0.6875rem;
     line-height: 1;
   }

@@ -61,11 +61,11 @@
 }
 
 .filters hr {
-  border-bottom-color: var(--palette-1);
+  border-bottom-color: var(--color-divider);
 }
 
 .filters-footer {
-  border-top: 1px solid var(--palette-1);
+  border-top: 1px solid var(--color-divider);
   padding-top: 0.5rem;
   flex: 0 0 100%;
 

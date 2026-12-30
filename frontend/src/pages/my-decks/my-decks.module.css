@@ -94,8 +94,8 @@
 .sidebar {
   grid-area: filters;
   min-height: 0;
-  background: var(--palette-point-two-five);
-  border: 1px solid var(--palette-1);
+  background: var(--palette-point-two-five) padding-box;
+  border: 1px solid var(--color-divider);
   border-top: none;
 }
 

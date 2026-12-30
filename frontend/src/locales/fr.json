@@ -1852,7 +1852,9 @@
         "sort_ignore_punctuation_help": "Si activé, la liste de cartes ignore les guillemets et autres signes de ponctuation lors du tri.",
         "theme": "Thème",
         "theme_dark": "Sombre",
+        "theme_dark_high_contrast": "Sombre (contraste élevé)",
         "theme_light": "Clair",
+        "theme_light_high_contrast": "Clair (contraste élevé)",
         "theme_system": "Système",
         "title": "Affichage"
       },

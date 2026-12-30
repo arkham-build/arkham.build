@@ -3,7 +3,7 @@
     padding: 0.375rem 0.5rem;
     border-radius: var(--rounded);
     background-color: var(--palette-1);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-control-border);
     font-size: var(--text-sm);
     display: flex;
     flex-flow: row nowrap;
@@ -24,7 +24,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .control:hover {
-      border-color: var(--palette-3);
+      border-color: var(--color-control-border-strong);
     }
   }
 

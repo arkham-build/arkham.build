@@ -1794,7 +1794,9 @@
         "sort_ignore_punctuation_help": "勾選此項後，卡牌列表排序時將忽略引號及其他標點符號。",
         "theme": "主題",
         "theme_dark": "深色",
+        "theme_dark_high_contrast": "深色（高對比）",
         "theme_light": "淺色",
+        "theme_light_high_contrast": "淺色（高對比）",
         "theme_system": "系統",
         "title": "顯示"
       },

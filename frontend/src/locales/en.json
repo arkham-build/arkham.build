@@ -1872,7 +1872,9 @@
         "sort_ignore_punctuation_help": "When this is checked, the card list will ignore quotes and other punctuation when sorting.",
         "theme": "Theme",
         "theme_dark": "Dark",
+        "theme_dark_high_contrast": "Dark (High Contrast)",
         "theme_light": "Light",
+        "theme_light_high_contrast": "Light (High Contrast)",
         "theme_system": "System",
         "title": "Display"
       },

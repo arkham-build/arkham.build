@@ -7,7 +7,7 @@
   width: 0.75rem;
   height: 0.75rem;
   background: var(--color-error);
-  color: var(--color-inverted);
+  color: var(--color-status-contrast);
   border-radius: var(--rounded-full);
   padding: 1px;
   position: absolute;

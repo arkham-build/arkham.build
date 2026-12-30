@@ -1818,7 +1818,9 @@
         "sort_ignore_punctuation_help": "Список карт будет игнорировать кавычки и другую пунктуацию при сортировке.",
         "theme": "Тема",
         "theme_dark": "Тёмная",
+        "theme_dark_high_contrast": "Тёмная (высокая контрастность)",
         "theme_light": "Светлая",
+        "theme_light_high_contrast": "Светлая (высокая контрастность)",
         "theme_system": "Системная",
         "title": "Отображение"
       },

@@ -7,7 +7,7 @@
 }
 
 .footer-inner {
-  border-top: 1px dashed var(--palette-1);
+  border-top: 1px dashed var(--color-divider);
   padding-top: 0.25rem;
   line-height: 1.2;
   text-align: center;

@@ -39,7 +39,6 @@
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       text-decoration: underline;
-      color: var(--color-inverted);
     }
   }
 }

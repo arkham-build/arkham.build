@@ -65,9 +65,7 @@ export function FactionsChart({ data, onSelect }: Props) {
 
 function renderFactionSector(props: PieSectorShapeProps) {
   const faction = props.payload?.x as FactionName | undefined;
-  const fill = faction
-    ? `var(--${faction === "neutral" ? "text" : "color"}-${faction})`
-    : "var(--text)";
+  const fill = faction ? `var(--color-${faction})` : "var(--text)";
   return (
     <Sector
       {...props}

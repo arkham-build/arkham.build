@@ -1511,7 +1511,9 @@
         "sort_ignore_punctuation_help": "Cuando está seleccionado, la lista de cartas ignorará comillas y otros signos de puntuación al ordenar.",
         "theme": "Tema",
         "theme_dark": "Oscuro",
+        "theme_dark_high_contrast": "Oscuro (alto contraste)",
         "theme_light": "Claro",
+        "theme_light_high_contrast": "Claro (alto contraste)",
         "theme_system": "Sistema",
         "title": "Visualización"
       },
