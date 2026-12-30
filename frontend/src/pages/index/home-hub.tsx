@@ -10,6 +10,7 @@ import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
 import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
+import { HomeFooter } from "./home-footer";
 import { HomeNews } from "./home-news";
 import { HomeNotice } from "./home-notice";
 import { HomeResources } from "./home-resources";
@@ -73,6 +74,7 @@ export function HomeHub(props: Props) {
           </div>
         </div>
       </Suspense>
+      <HomeFooter />
     </div>
   );
 }

@@ -1598,6 +1598,13 @@
         "see_all": "See all",
         "title": "New fan-made content"
       },
+      "footer": {
+        "about": "About",
+        "classic_view": "Switch home to classic view",
+        "github": "GitHub",
+        "links": "Community links",
+        "patreon": "Support on Patreon"
+      },
       "leave_browse_hint": "Press <key></key> again to go back to home",
       "news": {
         "title": "News"
