@@ -4,7 +4,7 @@ import { assert } from "@/utils/assert";
 import { cardLimit, displayAttribute } from "@/utils/card-utils";
 import { capitalize } from "@/utils/formatting";
 import { range } from "@/utils/range";
-import { clampAttachmentQuantity } from "../lib/attachments";
+import { clampAttachmentQuantity, moveAttachments } from "../lib/attachments";
 import { parseCardTagNames, resolveCardTagCardCode } from "../lib/card-tags";
 import { randomBasicWeaknessForDeck } from "../lib/random-basic-weakness";
 import { getDeckLimitOverride } from "../lib/resolve-deck";
@@ -573,6 +573,20 @@ function getCardUpgrade(
       cardLimit(metadata.cards[code]),
       slots,
     );
+
+    const edits = nextState.deckEdits?.[deckId];
+
+    if (slots === "slots" && deck.attachments && edits) {
+      const [from, to] = delta > 0 ? [code, upgradeCode] : [upgradeCode, code];
+
+      edits.attachments = moveAttachments(
+        edits.attachments,
+        deck,
+        from,
+        metadata.cards[to],
+        edits.quantities?.slots?.[to] ?? 0,
+      );
+    }
   }
 
   return nextState;

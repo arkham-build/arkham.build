@@ -1,6 +1,9 @@
-import type { Attachments, Deck } from "@arkham-build/shared";
+import type { Attachments, Card, Deck } from "@arkham-build/shared";
+import { cardLimit } from "@/utils/card-utils";
 import type { AttachmentQuantities } from "../slices/deck-edits.types";
 import type { Metadata } from "../slices/metadata.types";
+import { filterAttribute } from "./filtering";
+import type { ResolvedDeck } from "./types";
 
 export function getAttachableCards(deck: Deck, metadata: Metadata) {
   const attachableCards: Record<string, Attachments> = {};
@@ -20,6 +23,39 @@ export function getAttachableCards(deck: Deck, metadata: Metadata) {
   }
 
   return attachableCards;
+}
+
+export function canAttach(card: Card, definition: Attachments) {
+  const traitsMatch =
+    !definition.traits?.length ||
+    definition.traits.some((trait) => card.real_traits?.includes(trait));
+
+  const filtersMatch =
+    definition.filters?.every((attributeFilter) =>
+      filterAttribute(attributeFilter)(card),
+    ) ?? true;
+
+  return (
+    definition.code !== card.code &&
+    traitsMatch &&
+    filtersMatch &&
+    !card.permanent
+  );
+}
+
+export function attachmentLimit(card: Card, quantityInDeck: number) {
+  return Math.min(quantityInDeck, cardLimit(card));
+}
+
+export function attachmentDefinitionLimit(
+  card: Card,
+  quantityInDeck: number,
+  attachmentDefinitionLimit: number | undefined | null,
+) {
+  return Math.min(
+    attachmentLimit(card, quantityInDeck),
+    attachmentDefinitionLimit ?? Number.MAX_SAFE_INTEGER,
+  );
 }
 
 export function clampAttachmentQuantity(
@@ -45,6 +81,52 @@ export function clampAttachmentQuantity(
         }
       }
     }
+  }
+
+  return next;
+}
+
+/**
+ * When copies of a card are swapped for another version of it, moves the
+ * attachments these copies had to the new version where it can be attached.
+ */
+export function moveAttachments(
+  edits: AttachmentQuantities | undefined,
+  deck: ResolvedDeck,
+  from: string,
+  to: Card,
+  quantity: number,
+) {
+  const next = structuredClone(edits ?? {});
+
+  const attachedTo = (targetCode: string, code: string) =>
+    next[targetCode]?.[code] ?? deck.attachments?.[targetCode]?.[code] ?? 0;
+
+  let available = Object.keys({ ...deck.attachments, ...next }).reduce(
+    (acc, targetCode) => acc - attachedTo(targetCode, to.code),
+    attachmentLimit(to, quantity),
+  );
+
+  for (const definition of deck.availableAttachments) {
+    if (!canAttach(to, definition)) continue;
+
+    const removed =
+      (deck.attachments?.[definition.code]?.[from] ?? 0) -
+      attachedTo(definition.code, from);
+
+    const attached = attachedTo(definition.code, to.code);
+
+    const moved = Math.min(
+      removed,
+      available,
+      attachmentDefinitionLimit(to, quantity, definition.limit) - attached,
+    );
+
+    if (moved <= 0) continue;
+
+    next[definition.code] ??= {};
+    next[definition.code][to.code] = attached + moved;
+    available -= moved;
   }
 
   return next;

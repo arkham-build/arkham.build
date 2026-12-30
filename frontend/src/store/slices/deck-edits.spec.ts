@@ -190,4 +190,78 @@ describe("deck-view slice", () => {
       });
     });
   });
+
+  describe("upgradeCard", () => {
+    beforeEach(() => {
+      store.setState({
+        deckEdits: {},
+        data: {
+          decks: {
+            "deck-id": deckAttachments,
+          },
+          history: {
+            "deck-id": [],
+          },
+          folders: {},
+          deckFolders: {},
+        },
+      });
+    });
+
+    function upgradeContraband(upgradeCode: string, delta: number) {
+      const state = store.getState();
+
+      state.upgradeCard({
+        availableUpgrades: {
+          shrewdAnalysisPresent: false,
+          upgrades: { "02109": [state.metadata.cards[upgradeCode]] },
+        },
+        code: "02109",
+        deckId: "deck-id",
+        delta,
+        slots: "slots",
+        upgradeCode,
+      });
+    }
+
+    function getAttachments() {
+      return selectResolvedDeckById(store.getState(), "deck-id", true)
+        ?.attachments;
+    }
+
+    it("moves attachments to the upgraded card", () => {
+      upgradeContraband("51005", 1);
+
+      expect(getAttachments()).toEqual({
+        "03264": { "51005": 1 },
+        "09077": { "02109": 1, "07305": 2 },
+      });
+
+      upgradeContraband("51005", 1);
+
+      expect(getAttachments()).toEqual({
+        "03264": { "51005": 1 },
+        "09077": { "07305": 2, "51005": 1 },
+      });
+    });
+
+    it("moves attachments back when an upgrade is reverted", () => {
+      upgradeContraband("51005", 1);
+      upgradeContraband("51005", 1);
+      upgradeContraband("51005", -1);
+      upgradeContraband("51005", -1);
+
+      expect(getAttachments()).toEqual({
+        "03264": { "02109": 1 },
+        "09077": { "02109": 1, "07305": 2 },
+      });
+    });
+
+    it("does not move attachments if the upgraded card can not be attached", () => {
+      upgradeContraband("03192", 1);
+      upgradeContraband("03192", 1);
+
+      expect(getAttachments()).toEqual({ "09077": { "07305": 2 } });
+    });
+  });
 });
