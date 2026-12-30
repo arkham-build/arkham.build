@@ -385,18 +385,14 @@ function formatCustomizableSelection(
     .join(", ");
 }
 
-function formatTagsSet(
-  tags : string
-) {
-  return tags.split(" ")
+function formatTagsSet(tags: string) {
+  return tags
+    .split(" ")
     .map((s) => `\`${s.trim()}\``)
     .join(", ");
 }
 
-function fmtKeyValue(
-  key : string,
-  val: string
-) {
+function fmtKeyValue(key: string, val: string) {
   return `${key}:\n: ${val}\n\n`;
 }
 
