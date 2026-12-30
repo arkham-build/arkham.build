@@ -37,6 +37,9 @@ export const LOCALES: Record<string, Locale> = {
   },
 };
 
+export const BUILDQL_DOCS_URL =
+  "https://github.com/arkham-build/arkham.build/blob/main/frontend/src/store/lib/buildql/buildql.md#buildql";
+
 export const FLOATING_PORTAL_ID = "floating";
 
 export const ISSUE_URL =

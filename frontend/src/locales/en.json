@@ -1123,6 +1123,8 @@
           "current_faq25_help": "When deckbuilding in the Current Environment, players may only deckbuild with core cards, the five starter decks and the three most recent investigator expansions.",
           "current_help": "When deckbuilding in the the Current environment, players may use the following products: The 2026 core set, the five investigator decks, the two most recently released deckbuilding expansions and the two most recently released investigator expansions after the 2026 core set.",
           "custom": "Custom pool",
+          "digital": "Digital Edition",
+          "digital_help": "Build decks for the Digital Edition of Arkham Horror: The Card Game™.",
           "help": "Investigators, signature cards and story assets are not affected by this selection.",
           "help_chapter_1": "This is a Chapter 1 environment.",
           "legacy": "Legacy",
@@ -1581,6 +1583,54 @@
         "title": "Keyboard shortcuts"
       }
     },
+    "home": {
+      "back_to_home": "Back to home",
+      "browse_all": "Browse all cards",
+      "deck_guides": {
+        "card_pool": "Show deck guides compatible with",
+        "card_pools": {
+          "chapter_2": "Chapter 2",
+          "digital": "Digital Edition",
+          "legacy": "Legacy"
+        },
+        "see_all": "All deck guides",
+        "title": "Popular deck guides"
+      },
+      "fan_made_content": {
+        "see_all": "See all",
+        "title": "New fan-made content"
+      },
+      "footer": {
+        "about": "About",
+        "classic_view": "Switch home to classic view",
+        "github": "GitHub",
+        "links": "Community links",
+        "patreon": "Support on Patreon"
+      },
+      "leave_browse_hint": "Press <key></key> again to go back to home",
+      "news": {
+        "title": "News"
+      },
+      "notice": {
+        "dismiss": "Got it",
+        "keep_classic": "Keep the classic view",
+        "title": "Home has a new look."
+      },
+      "resources": {
+        "buildql_subtitle": "Write advanced card searches",
+        "buildql_title": "BuildQL reference",
+        "rules_subtitle": "Read the latest Grimoire",
+        "rules_title": "Rules reference",
+        "title": "Resources"
+      },
+      "spotlight": {
+        "next": "Next",
+        "position": "{{index}} of {{count}}",
+        "previous": "Previous",
+        "title": "Community spotlight"
+      },
+      "switch_to_hub": "Switch to home hub"
+    },
     "lists": {
       "actions": {
         "blur_search": "Unfocus search",
@@ -1882,6 +1932,11 @@
       "general": {
         "default_environment": "Default environment",
         "default_taboo": "Default taboo list",
+        "home_view": "Home page",
+        "home_view_classic": "Classic",
+        "home_view_classic_help": "The home page opens the card list directly.",
+        "home_view_hub": "Hub",
+        "home_view_hub_help": "The hub shows news, community content and popular deck guides while retaining the same quick way to search for cards.",
         "latest_taboo": "Latest",
         "title": "General",
         "weakness_limited_card_pool": "Use limited card pool for random basic weakness draws",

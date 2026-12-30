@@ -16,6 +16,10 @@ cp backend/.env.example backend/.env
 npm run compose:up --workspace backend
 npm run dbmate --workspace backend -- up
 npm run ingest --workspace backend
+
+# Copy the list of fan-made projects from production.
+npm run sync:fan-made-projects --workspace backend
+
 npm run dev --workspace backend
 
 # Run in another terminal when background jobs are needed.

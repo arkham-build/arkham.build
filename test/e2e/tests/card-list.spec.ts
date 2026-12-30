@@ -6,7 +6,7 @@ import { mockApiCalls } from "./mocks";
 
 test.beforeEach(async ({ page }) => {
   await mockApiCalls(page);
-  await page.goto("/");
+  await page.goto("/?view=browse");
 });
 
 async function showScans(page: Page) {

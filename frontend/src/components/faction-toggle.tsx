@@ -9,13 +9,21 @@ import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
 type Props = {
   className?: string;
   disabled?: boolean;
+  full?: boolean;
   options: Coded[];
   value: MultiselectFilter;
   onValueChange: (value: string[]) => void;
 };
 
 export function FactionToggle(props: Props) {
-  const { className, disabled, options, value, onValueChange } = props;
+  const {
+    className,
+    disabled,
+    full = true,
+    options,
+    value,
+    onValueChange,
+  } = props;
   const { t } = useTranslation();
 
   return (
@@ -23,7 +31,7 @@ export function FactionToggle(props: Props) {
       className={cx(css["toggle"], className)}
       data-testid="filters-faction"
       disabled={disabled}
-      full
+      full={full}
       icons
       onValueChange={onValueChange}
       type="multiple"

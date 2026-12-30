@@ -25,6 +25,7 @@
 
 a.author-link {
   color: currentColor;
+  text-decoration: none;
 }
 
 .author-link span {

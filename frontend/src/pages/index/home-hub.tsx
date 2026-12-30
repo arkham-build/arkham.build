@@ -1,0 +1,80 @@
+import { FACTION_ORDER } from "@arkham-build/shared";
+import { Suspense } from "react";
+import { useTranslation } from "react-i18next";
+import { ErrorBoundary } from "@/components/error-boundary";
+import { FactionToggle } from "@/components/faction-toggle";
+import { Button } from "@/components/ui/button";
+import { Loader } from "@/components/ui/loader";
+import { useStore } from "@/store";
+import { selectActiveList } from "@/store/selectors/shared";
+import css from "./home-hub.module.css";
+import { HomeDeckGuides } from "./home-deck-guides";
+import { HomeFanMadeContent } from "./home-fan-made-content";
+import { HomeFooter } from "./home-footer";
+import { HomeNews } from "./home-news";
+import { HomeNotice } from "./home-notice";
+import { HomeResources } from "./home-resources";
+import { HomeSpotlight } from "./home-spotlight";
+
+const CLASS_OPTIONS = FACTION_ORDER.slice(0, 6).map((code) => ({ code }));
+
+type Props = {
+  onBrowse: () => void;
+};
+
+export function HomeHub(props: Props) {
+  const { onBrowse } = props;
+  const { t } = useTranslation();
+
+  const factionFilterId = useStore(
+    (state) => selectActiveList(state)?.filters.indexOf("faction") ?? -1,
+  );
+  const setFilterValue = useStore((state) => state.setFilterValue);
+
+  const onPickClass = (value: string[]) => {
+    if (factionFilterId >= 0) setFilterValue(factionFilterId, value);
+    onBrowse();
+  };
+
+  return (
+    <div className={css["hub"]}>
+      <div className={css["actions"]}>
+        <FactionToggle
+          className={css["classes"]}
+          full={false}
+          options={CLASS_OPTIONS}
+          value={[]}
+          onValueChange={onPickClass}
+        />
+        <Button onClick={onBrowse} size="sm">
+          {t("home.browse_all")}
+        </Button>
+      </div>
+      <HomeNotice />
+      <Suspense
+        fallback={<Loader className={css["loader"]} delay={300} show />}
+      >
+        <div className={css["columns"]}>
+          <div className={css["main-column"]}>
+            <ErrorBoundary fallback={null}>
+              <HomeNews />
+            </ErrorBoundary>
+            <ErrorBoundary fallback={null}>
+              <HomeDeckGuides />
+            </ErrorBoundary>
+          </div>
+          <div className={css["side-column"]}>
+            <HomeResources />
+            <ErrorBoundary fallback={null}>
+              <HomeSpotlight />
+            </ErrorBoundary>
+            <ErrorBoundary fallback={null}>
+              <HomeFanMadeContent />
+            </ErrorBoundary>
+          </div>
+        </div>
+      </Suspense>
+      <HomeFooter />
+    </div>
+  );
+}

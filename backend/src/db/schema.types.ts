@@ -28,6 +28,10 @@ export type ModerationActionType = "ban" | "warning";
 
 export type OauthAuthorizationDecision = "approved" | "denied";
 
+export type SpotlightItemImageLayout = "banner" | "side";
+
+export type SpotlightItemPlacement = "news" | "spotlight";
+
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
 export interface Account {
@@ -346,6 +350,7 @@ export interface Faction {
 
 export interface FanMadeProjectInfo {
   bucket_path: string;
+  created_at: Generated<Timestamp>;
   id: string;
   meta: Json;
 }
@@ -564,6 +569,23 @@ export interface SlotsPackMask {
   pack_mask: string;
 }
 
+export interface SpotlightItem {
+  created_at: Generated<Timestamp>;
+  description: string;
+  ends_at: Timestamp | null;
+  id: Generated<string>;
+  image_alt: string | null;
+  image_layout: Generated<SpotlightItemImageLayout>;
+  image_url: string | null;
+  link_label: string;
+  link_url: string;
+  placement: SpotlightItemPlacement;
+  position: Generated<number>;
+  starts_at: Generated<Timestamp>;
+  subtitle: string | null;
+  title: string;
+}
+
 export interface Subtype {
   code: string;
   name: string;
@@ -645,6 +667,7 @@ export interface DB {
   schema_migrations: SchemaMigrations;
   session: Session;
   slots_pack_mask: SlotsPackMask;
+  spotlight_item: SpotlightItem;
   subtype: Subtype;
   taboo_set: TabooSet;
   type: Type;

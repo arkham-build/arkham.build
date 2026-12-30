@@ -28,6 +28,16 @@ export const formatDate = createSelector(
     }),
 );
 
+export function formatRecentDate(date: string | number, now = new Date()) {
+  const value = new Date(date);
+
+  return new Intl.DateTimeFormat(navigator.language, {
+    day: "numeric",
+    month: "short",
+    year: value.getFullYear() === now.getFullYear() ? undefined : "numeric",
+  }).format(value);
+}
+
 // `toLocaleString()` is slow, memoize it.
 export const formatDateTime = createSelector(
   (date: string | number) => date,

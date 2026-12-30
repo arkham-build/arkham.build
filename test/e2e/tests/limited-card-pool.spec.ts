@@ -171,6 +171,50 @@ test.describe("limited card pool", () => {
 });
 
 test.describe("environments", () => {
+  test("applies the Digital Edition environment", async ({ page }) => {
+    await page.goto("deck/create/01001");
+    await page.getByTestId("limited-card-pool-environments").click();
+    await page.getByRole("tab", { name: "Digital Edition" }).click();
+    await page
+      .getByRole("button", { name: "Apply Digital Edition environment" })
+      .click();
+
+    await expectDigitalEditionPool(page);
+  });
+
+  test("uses Digital Edition as the default for new decks", async ({
+    page,
+  }) => {
+    await page.goto("/settings");
+    await page
+      .getByTestId("settings-default-environment")
+      .selectOption("digital");
+    await page.getByTestId("settings-save").click();
+    await page.goto("deck/create/01001");
+    await expectDigitalEditionPool(page);
+  });
+
+  async function expectDigitalEditionPool(page: Page) {
+    const pool = page.getByTestId("limited-card-pool-field");
+    const packs = [
+      "rcore",
+      "dwlp",
+      "nat",
+      "har",
+      "win",
+      "jac",
+      "ste",
+      "rtnotz",
+      "rtdwl",
+    ];
+    await expect(pool.getByTestId("combobox-result-remove")).toHaveCount(
+      packs.length,
+    );
+    for (const code of packs) {
+      await expect(pool.getByTestId(`combobox-result-${code}`)).toBeVisible();
+    }
+  }
+
   test("applies the current environment", async ({ page }) => {
     await page.goto("deck/create/01001");
     await page.getByTestId("limited-card-pool-environments").click();

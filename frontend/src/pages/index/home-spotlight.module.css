@@ -1,0 +1,58 @@
+.section {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.controls {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+
+  & > * {
+    height: 100%;
+  }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--palette-3);
+  cursor: pointer;
+
+  &.active {
+    background: var(--palette-5);
+  }
+}

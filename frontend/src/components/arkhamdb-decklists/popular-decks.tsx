@@ -1,4 +1,4 @@
-import type { Card } from "@arkham-build/shared";
+import type { Card, DecklistSearchResult } from "@arkham-build/shared";
 import { AlertCircleIcon, ExternalLinkIcon } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "wouter";
@@ -90,15 +90,6 @@ export function PopularDecks(props: Props) {
         </div>
       )}
 
-      {data?.data.length === 0 && (
-        <output className={css["status"]}>
-          <div className={css["status-inner"]}>
-            <AlertCircleIcon className={css["status-icon"]} />
-            <p>{t("popular_decks.no_results")}</p>
-          </div>
-        </output>
-      )}
-
       {error && (
         <output className={css["status"]}>
           <div className={css["status-inner"]}>
@@ -112,17 +103,40 @@ export function PopularDecks(props: Props) {
         </output>
       )}
 
-      {data && (
-        <Expander collapsedHeight="19.5rem">
-          <ol className={css["decks"]}>
-            {data.data.map((result) => (
-              <li key={result.id}>
-                <ArkhamDBDecklistResult result={result} />
-              </li>
-            ))}
-          </ol>
-        </Expander>
-      )}
+      {data && <PopularDecksList decklists={data.data} />}
     </Plane>
+  );
+}
+
+type PopularDecksListProps = {
+  collapsedHeight?: string;
+  decklists: DecklistSearchResult[];
+};
+
+export function PopularDecksList(props: PopularDecksListProps) {
+  const { collapsedHeight = "19.5rem", decklists } = props;
+  const { t } = useTranslation();
+
+  if (!decklists.length) {
+    return (
+      <output className={css["status"]}>
+        <div className={css["status-inner"]}>
+          <AlertCircleIcon className={css["status-icon"]} />
+          <p>{t("popular_decks.no_results")}</p>
+        </div>
+      </output>
+    );
+  }
+
+  return (
+    <Expander collapsedHeight={collapsedHeight}>
+      <ol className={css["decks"]}>
+        {decklists.map((result) => (
+          <li key={result.id}>
+            <ArkhamDBDecklistResult result={result} />
+          </li>
+        ))}
+      </ol>
+    </Expander>
   );
 }

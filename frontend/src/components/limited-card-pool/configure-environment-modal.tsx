@@ -97,6 +97,7 @@ export function ConfigureEnvironmentModal(props: Props) {
                 <EnvironmentsTabTrigger value="collection" />
                 <EnvironmentsTabTrigger value="chapter_1" />
                 <EnvironmentsTabTrigger value="chapter_2" />
+                <EnvironmentsTabTrigger value="digital" />
                 <EnvironmentsTabTrigger value="progression" />
                 <div className={css["nav-section"]}>
                   <h4>FAQ 2.5</h4>
@@ -109,7 +110,10 @@ export function ConfigureEnvironmentModal(props: Props) {
                   <LegacyTab {...tabProps} />
                 </EnvironmentsTabContent>
                 <EnvironmentsTabContent value="current">
-                  <CurrentTab {...tabProps} />
+                  <PresetTab {...tabProps} environment="current" />
+                </EnvironmentsTabContent>
+                <EnvironmentsTabContent value="digital">
+                  <PresetTab {...tabProps} environment="digital" />
                 </EnvironmentsTabContent>
                 <EnvironmentsTabContent value="limited">
                   <LimitedTab {...tabProps} />
@@ -186,14 +190,18 @@ function LegacyTab({ dialogCtx, onValueChange }: TabProps) {
   );
 }
 
-function CurrentTab({ dialogCtx, onValueChange }: TabProps) {
+function PresetTab({
+  dialogCtx,
+  environment,
+  onValueChange,
+}: TabProps & { environment: "current" | "digital" }) {
   return (
     <EnvironmentsTabConfirm
       onClick={() => {
-        onValueChange(environments.current());
+        onValueChange(environments[environment]());
         dialogCtx.setOpen(false);
       }}
-      environment="current"
+      environment={environment}
     />
   );
 }

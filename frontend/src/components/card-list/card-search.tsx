@@ -12,6 +12,7 @@ import {
   selectCanonicalTabooSetId,
 } from "@/store/selectors/lists";
 import { selectActiveList } from "@/store/selectors/shared";
+import { BUILDQL_DOCS_URL } from "@/utils/constants";
 import { assert } from "@/utils/assert";
 import { cx } from "@/utils/cx";
 import { useAgathaEasterEggTrigger } from "@/utils/easter-egg-agatha";
@@ -32,19 +33,25 @@ import { Tag } from "../ui/tag";
 import { DefaultTooltip } from "../ui/tooltip";
 import css from "./card-search.module.css";
 
-type Props = {
+export type CardSearchProps = {
+  hideFlags?: boolean;
   onInputKeyDown?: (evt: React.KeyboardEvent) => void;
+  onValueChange?: (value: string) => void;
   mode?: "force-hover" | "dynamic";
   slotLeft?: React.ReactNode;
   slotRight?: React.ReactNode;
   slotFlags?: React.ReactNode;
+  slotFlagsEnd?: React.ReactNode;
 };
 
-export function CardSearch(props: Props) {
+export function CardSearch(props: CardSearchProps) {
   const {
+    hideFlags,
     onInputKeyDown,
+    onValueChange: onValueChangeProp,
     mode = "dynamic",
     slotFlags,
+    slotFlagsEnd,
     slotLeft,
     slotRight,
   } = props;
@@ -81,6 +88,7 @@ export function CardSearch(props: Props) {
   const searchValueTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
+  const submittedValueRef = useRef(search.value ?? "");
 
   const cardType = (() => {
     const id = activeList?.filters.indexOf("card_type");
@@ -146,12 +154,23 @@ export function CardSearch(props: Props) {
     return () => clearTimeout(searchValueTimerRef.current);
   }, []);
 
+  const storeValue = search.value ?? "";
+
+  useEffect(() => {
+    if (storeValue === submittedValueRef.current) return;
+
+    clearTimeout(searchValueTimerRef.current);
+    submittedValueRef.current = storeValue;
+    setInputValue(storeValue);
+  }, [storeValue]);
+
   const debouncedSetSearchValue = (
     value: string,
     changeOpts: { clearMode: boolean },
   ) => {
     clearTimeout(searchValueTimerRef.current);
     searchValueTimerRef.current = setTimeout(() => {
+      submittedValueRef.current = value;
       setSearchValue(value, resolvedDeck, changeOpts);
     }, 50);
   };
@@ -164,6 +183,7 @@ export function CardSearch(props: Props) {
     pasted.current = false;
     setInputValue(val);
     debouncedSetSearchValue(val, changeOpts);
+    onValueChangeProp?.(val);
 
     if (easterEggHandler(val)) {
       setInputValue("");
@@ -206,7 +226,7 @@ export function CardSearch(props: Props) {
             css["buildql-tag"],
             search.mode === "buildql" && css["active"],
           )}
-          href="https://github.com/arkham-build/arkham.build/blob/main/frontend/src/store/lib/buildql/buildql.md#buildql"
+          href={BUILDQL_DOCS_URL}
           target="_blank"
           rel="noreferrer"
         >
@@ -256,41 +276,50 @@ export function CardSearch(props: Props) {
         </div>
         {slotRight}
       </div>
-      <div className={css["flags"]}>
-        <div className={css["buildql-flags-tag"]}>{iconSlotNode}</div>
-        <div className={css["flags-slot"]}>{slotFlags}</div>
-        {}
-        {search.mode === "simple" && (
-          <>
-            <Checkbox
-              checked={search.includeName}
-              data-testid="search-card-name"
-              id="search-card-name"
-              label={t("lists.search.include_name")}
-              onCheckedChange={onToggleCardName}
-            />
-            <Checkbox
-              checked={search.includeGameText}
-              data-testid="search-game-text"
-              id="search-game-text"
-              label={t("lists.search.include_game_text")}
-              onCheckedChange={onToggleGameText}
-            />
-            <Checkbox
-              checked={search.includeFlavor}
-              id="search-game-flavor"
-              label={t("lists.search.include_flavor")}
-              onCheckedChange={onToggleFlavor}
-            />
-          </>
-        )}
-        <Checkbox
-          checked={search.includeBacks}
-          id="search-back"
-          label={t("lists.search.include_backs")}
-          onCheckedChange={onToggleBacks}
-        />
-      </div>
+      {(!hideFlags || slotFlagsEnd) && (
+        <div className={css["flags-row"]}>
+          {!hideFlags && (
+            <div className={css["flags"]}>
+              <div className={css["buildql-flags-tag"]}>{iconSlotNode}</div>
+              <div className={css["flags-slot"]}>{slotFlags}</div>
+              {}
+              {search.mode === "simple" && (
+                <>
+                  <Checkbox
+                    checked={search.includeName}
+                    data-testid="search-card-name"
+                    id="search-card-name"
+                    label={t("lists.search.include_name")}
+                    onCheckedChange={onToggleCardName}
+                  />
+                  <Checkbox
+                    checked={search.includeGameText}
+                    data-testid="search-game-text"
+                    id="search-game-text"
+                    label={t("lists.search.include_game_text")}
+                    onCheckedChange={onToggleGameText}
+                  />
+                  <Checkbox
+                    checked={search.includeFlavor}
+                    id="search-game-flavor"
+                    label={t("lists.search.include_flavor")}
+                    onCheckedChange={onToggleFlavor}
+                  />
+                </>
+              )}
+              <Checkbox
+                checked={search.includeBacks}
+                id="search-back"
+                label={t("lists.search.include_backs")}
+                onCheckedChange={onToggleBacks}
+              />
+            </div>
+          )}
+          {slotFlagsEnd && (
+            <div className={css["flags-end"]}>{slotFlagsEnd}</div>
+          )}
+        </div>
+      )}
     </search>
   );
 }

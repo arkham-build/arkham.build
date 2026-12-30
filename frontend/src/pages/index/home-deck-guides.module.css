@@ -1,0 +1,31 @@
+.section {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.see-all {
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.content {
+  padding-top: 0.625rem;
+  transition: opacity 150ms ease-in-out;
+}
+
+.stale {
+  opacity: 0.6;
+}

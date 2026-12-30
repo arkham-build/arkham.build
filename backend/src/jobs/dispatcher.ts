@@ -5,6 +5,7 @@ import {
   EMAIL_DELIVER_QUEUE,
   type JobName,
   type JobPayloadMap,
+  type PurgeCloudflareCacheJobData,
   TASK_CLEANUP_OAUTH_CREDENTIALS_QUEUE,
   TASK_INGEST_ARKHAMDB_DECKLISTS_QUEUE,
   TASK_INGEST_JSON_DATA_QUEUE,
@@ -23,7 +24,10 @@ export interface JobDispatcher {
   ): Promise<void>;
   enqueueIngestArkhamDbDecklists(options?: EnqueueOptions): Promise<void>;
   enqueueIngestJsonData(options?: EnqueueOptions): Promise<void>;
-  enqueuePurgeCloudflareCache(options?: EnqueueOptions): Promise<void>;
+  enqueuePurgeCloudflareCache(
+    data?: PurgeCloudflareCacheJobData,
+    options?: EnqueueOptions,
+  ): Promise<void>;
 }
 
 export class PgBossJobDispatcher implements JobDispatcher {
@@ -54,8 +58,11 @@ export class PgBossJobDispatcher implements JobDispatcher {
     return this.#send(TASK_INGEST_JSON_DATA_QUEUE, {}, options);
   }
 
-  enqueuePurgeCloudflareCache(options?: EnqueueOptions) {
-    return this.#send(TASK_PURGE_CLOUDFLARE_CACHE_QUEUE, {}, options);
+  enqueuePurgeCloudflareCache(
+    data: PurgeCloudflareCacheJobData = {},
+    options?: EnqueueOptions,
+  ) {
+    return this.#send(TASK_PURGE_CLOUDFLARE_CACHE_QUEUE, data, options);
   }
 
   async #send<TName extends JobName>(

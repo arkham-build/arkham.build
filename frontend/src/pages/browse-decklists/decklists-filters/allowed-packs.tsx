@@ -1,10 +1,4 @@
-import {
-  createPackCodeBitPositions,
-  decodePackCodeMask,
-  encodePackCodes,
-  sortPacksByReleaseDate,
-  type Pack,
-} from "@arkham-build/shared";
+import { decodePackCodeMask, type Pack } from "@arkham-build/shared";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfigureEnvironmentModal } from "@/components/limited-card-pool/configure-environment-modal";
@@ -22,8 +16,8 @@ import {
 import { selectMetadata } from "@/store/selectors/shared";
 import { official } from "@/utils/card-utils";
 import {
+  createPackCodesEncoder,
   isDeckbuildingPoolPack,
-  resolveLimitedPoolPacks,
 } from "@/utils/environments";
 import { displayPackName } from "@/utils/formatting";
 import css from "../browser-decklists.module.css";
@@ -133,27 +127,13 @@ function useAllowedPacksValueChange(
   setFormState: DecklistFilterProps["setFormState"],
 ) {
   const metadata = useStore(selectMetadata);
-  const orderedPacks = useMemo(
-    () =>
-      sortPacksByReleaseDate(Object.values(metadata.packs).filter(official)),
-    [metadata.packs],
-  );
-  const bitPositions = useMemo(
-    () => createPackCodeBitPositions(orderedPacks),
-    [orderedPacks],
+  const { encode, orderedPacks } = useMemo(
+    () => createPackCodesEncoder(metadata),
+    [metadata],
   );
 
   const onValueChange = (values: readonly string[]) => {
-    const selectedPackCodes = resolveLimitedPoolPacks(metadata, [...values])
-      .map((pack) => pack.code)
-      .filter((code) => bitPositions.has(code));
-
-    setFormState((prev) => ({
-      ...prev,
-      packCodes: selectedPackCodes.length
-        ? encodePackCodes(selectedPackCodes, bitPositions)
-        : undefined,
-    }));
+    setFormState((prev) => ({ ...prev, packCodes: encode([...values]) }));
   };
 
   return { onValueChange, orderedPacks };

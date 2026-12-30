@@ -51,6 +51,10 @@ export const fanMadeKeys = {
     [...fanMadeKeys.all, "quick-install", idOrUrl] as const,
 };
 
+export const spotlightKeys = {
+  all: ["spotlight"] as const,
+};
+
 export const grimoireKeys = {
   all: ["grimoire"] as const,
   grimoire: (revision?: string) =>

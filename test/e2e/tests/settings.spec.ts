@@ -83,7 +83,7 @@ test.describe("settings", () => {
   });
 
   test("update collection settings", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/?view=browse");
     await expect(
       page.locator("div").filter({ hasText: /^Ownership$/ }),
     ).not.toBeVisible();
@@ -172,7 +172,7 @@ test.describe("settings", () => {
   });
 
   test("update default taboo", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/?view=browse");
 
     await page.getByTestId("search-input").focus();
     await page.getByTestId("search-game-text").click();
@@ -204,7 +204,7 @@ test.describe("settings", () => {
   });
 
   test("update list settings", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/?view=browse");
     await expect(
       page.getByTestId("virtuoso-top-item-list").getByText("Investigator"),
     ).toBeVisible();
@@ -268,6 +268,7 @@ test.describe("settings", () => {
     await page.getByTestId("player-sort-position").click();
     await page.getByTestId("settings-save").click();
     await page.getByTestId("masthead-logo").click();
+    await page.getByRole("button", { name: "Browse all cards" }).click();
     await expect(page.getByTestId("card-list-scroller")).toBeVisible();
   });
 

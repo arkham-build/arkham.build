@@ -3,8 +3,10 @@ import type { HonoEnv } from "./hono-env.ts";
 
 export type CacheResource =
   | "cards"
+  | "decklists"
   | "grimoire"
   | "metadata"
+  | "spotlight"
   | "taboo_sets_with_cards"
   | "version";
 
@@ -18,12 +20,19 @@ export function applyCacheHeaders(
   options: ApplyCacheHeadersOptions,
 ) {
   c.header("Cache-Control", browserCacheControlHeader(options.resource));
+  applyEdgeCacheHeaders(c, options.resource);
+  c.header("ETag", formatWeakEtag(options.etag));
+}
+
+export function applyEdgeCacheHeaders(
+  c: Context<HonoEnv>,
+  resource: CacheResource,
+) {
   c.header(
     "Cloudflare-CDN-Cache-Control",
-    cloudflareCacheControlHeader(options.resource),
+    cloudflareCacheControlHeader(resource),
   );
-  c.header("Cache-Tag", `cache,${options.resource}`);
-  c.header("ETag", formatWeakEtag(options.etag));
+  c.header("Cache-Tag", `cache,${resource}`);
 }
 
 export function requestHasMatchingEtag(c: Context<HonoEnv>, etag: string) {
@@ -72,8 +81,9 @@ function browserCacheControlHeader(_resource: CacheResource) {
 }
 
 function cloudflareCacheControlHeader(resource: CacheResource) {
-  const maxAge =
-    resource === "grimoire" || resource === "version" ? 300 : 86400;
+  const maxAge = ["grimoire", "spotlight", "version"].includes(resource)
+    ? 300
+    : 86400;
   return ["public", `s-maxage=${maxAge}`, "stale-while-revalidate=0"].join(
     ", ",
   );

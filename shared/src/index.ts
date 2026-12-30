@@ -289,6 +289,10 @@ export {
   FanMadeProjectInfoSchema,
 } from "./schemas/fan-made-project-info.schema.ts";
 export {
+  type SpotlightItem,
+  SpotlightItemSchema,
+} from "./schemas/spotlight-item.schema.ts";
+export {
   type Faq,
   FaqSchema,
   type JsonDataFaq,

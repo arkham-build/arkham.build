@@ -25,6 +25,21 @@
     text-align: left;
   }
 
+  .list.sm {
+    gap: 0.25rem;
+
+    & > * {
+      flex: 0 0 auto;
+    }
+
+    & .trigger {
+      container-type: normal;
+      padding: 0.5rem 0.75rem;
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+  }
+
   .list.vertical {
     flex-direction: column;
     flex-wrap: nowrap;

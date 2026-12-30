@@ -1,7 +1,7 @@
 resource "cloudflare_bot_management" "zone" {
   zone_id = var.cloudflare_zone_id
 
-  ai_bots_protection              = "block"
+  ai_bots_protection              = "disabled"
   content_bots_protection         = "disabled"
   crawler_protection              = "disabled"
   enable_js                       = false

@@ -9,7 +9,8 @@ export function DefaultEnvironmentSetting(props: SettingProps) {
 
   const onChange = (evt: React.ChangeEvent<HTMLSelectElement>) => {
     if (evt.target instanceof HTMLSelectElement) {
-      const defaultEnvironment = evt.target.value as "current" | "legacy";
+      const defaultEnvironment = evt.target
+        .value as typeof settings.defaultEnvironment;
       setSettings((settings) => ({ ...settings, defaultEnvironment }));
     }
   };
@@ -22,6 +23,10 @@ export function DefaultEnvironmentSetting(props: SettingProps) {
     {
       value: "current",
       label: t("deck_edit.config.card_pool.current"),
+    },
+    {
+      value: "digital",
+      label: t("deck_edit.config.card_pool.digital"),
     },
   ];
 
