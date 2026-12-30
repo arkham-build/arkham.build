@@ -24,6 +24,7 @@ import { AccountSettings } from "./account-settings";
 import { CardDataSync } from "./card-data-sync";
 import { CardDisplaySettings } from "./card-display";
 import { CardModalPopularDecksSetting } from "./card-modal-popular-decks";
+import { HomeViewSetting } from "./home-view";
 import { DataExport } from "./data-export";
 import { DefaultEnvironmentSetting } from "./default-environment";
 import { DevModeSetting } from "./dev-mode";
@@ -163,6 +164,7 @@ function ApplicationSettings({
           />
           <TabooSetSetting settings={settings} setSettings={setSettings} />
           <WeaknessPoolSetting settings={settings} setSettings={setSettings} />
+          <HomeViewSetting settings={settings} setSettings={setSettings} />
         </Section>
         <Section title={t("settings.display.title")}>
           <LocaleSetting settings={settings} setSettings={setSettings} />

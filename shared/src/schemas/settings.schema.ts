@@ -98,6 +98,7 @@ export const SettingsSchema = z.object({
   flags: z.optional(z.record(z.string(), z.boolean())),
   fontSize: z.number(),
   hideWeaknessesByDefault: z.boolean(),
+  homeView: z._default(z.enum(["hub", "classic"]), "hub"),
   lists: z.object({
     encounter: ListConfigSchema,
     mixed: ListConfigSchema,

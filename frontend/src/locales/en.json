@@ -1599,6 +1599,11 @@
         "title": "New fan-made content"
       },
       "leave_browse_hint": "Press <key></key> again to go back to home",
+      "notice": {
+        "dismiss": "Got it",
+        "keep_classic": "Keep the classic view",
+        "title": "Home has a new look."
+      },
       "resources": {
         "buildql_subtitle": "Write advanced card searches",
         "buildql_title": "BuildQL reference",
@@ -1906,6 +1911,11 @@
       "general": {
         "default_environment": "Default environment",
         "default_taboo": "Default taboo list",
+        "home_view": "Home page",
+        "home_view_classic": "Classic",
+        "home_view_classic_help": "The home page opens the card list directly.",
+        "home_view_hub": "Home",
+        "home_view_hub_help": "The home page shows decks, deck guides and news. Search or pick a class to browse cards.",
         "latest_taboo": "Latest",
         "title": "General",
         "weakness_limited_card_pool": "Use limited card pool for random basic weakness draws",

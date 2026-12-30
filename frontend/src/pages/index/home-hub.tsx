@@ -10,6 +10,7 @@ import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
 import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
+import { HomeNotice } from "./home-notice";
 import { HomeResources } from "./home-resources";
 
 const CLASS_OPTIONS = FACTION_ORDER.slice(0, 5).map((code) => ({ code }));
@@ -46,6 +47,7 @@ export function HomeHub(props: Props) {
           {t("home.browse_all")}
         </Button>
       </div>
+      <HomeNotice />
       <Suspense
         fallback={<Loader className={css["loader"]} delay={300} show />}
       >

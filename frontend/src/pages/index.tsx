@@ -1,5 +1,5 @@
 import type { Deck } from "@arkham-build/shared";
-import { ArrowLeftIcon, MegaphoneIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "wouter";
@@ -16,11 +16,9 @@ import { useImportDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { parseDeckJson } from "@/store/lib/deck-io";
 import { selectIsInitialized } from "@/store/selectors/shared";
-import { cx } from "@/utils/cx";
 import { HomeHub } from "./index/home-hub";
 import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
-import css from "./index.module.css";
 
 function Index() {
   const { t } = useTranslation();
@@ -36,7 +34,7 @@ function Index() {
   }, [setActiveList]);
 
   const ready = isInitalized && !!activeListId?.startsWith("index");
-  const { browsing, enterBrowse, leaveBrowse } = useBrowseMode(ready);
+  const { browsing, classic, enterBrowse, leaveBrowse } = useBrowseMode(ready);
 
   if (!ready) return null;
 
@@ -63,7 +61,7 @@ function Index() {
               searchProps={
                 browsing
                   ? {
-                      slotFlagsEnd: (
+                      slotFlagsEnd: !classic && (
                         <Button onClick={leaveBrowse} size="sm">
                           <ArrowLeftIcon />
                           {t("home.back_to_home")}
@@ -76,7 +74,7 @@ function Index() {
           )}
         </ListLayout>
       </ListLayoutContextProvider>
-      {browsing && <LeaveBrowseHint onLeave={leaveBrowse} />}
+      {browsing && !classic && <LeaveBrowseHint onLeave={leaveBrowse} />}
     </CardModalProvider>
   );
 }
@@ -84,7 +82,8 @@ function Index() {
 function useBrowseMode(ready: boolean) {
   const [, navigate] = useLocation();
   const [searchParams] = useSearchParams();
-  const browsing = searchParams.get("view") === "browse";
+  const classic = useStore((state) => state.settings.homeView === "classic");
+  const browsing = classic || searchParams.get("view") === "browse";
 
   const resetFilters = useStore((state) => state.resetFilters);
   const setSearchValue = useStore((state) => state.setSearchValue);
@@ -109,7 +108,7 @@ function useBrowseMode(ready: boolean) {
     navigate("/");
   };
 
-  return { browsing, enterBrowse, leaveBrowse };
+  return { browsing, classic, enterBrowse, leaveBrowse };
 }
 
 function usePasteDeckImport() {
@@ -161,42 +160,6 @@ function parsePastedDeck(text: string): Deck | undefined {
   } catch {
     return undefined;
   }
-}
-
-// oxlint-disable-next-line no-unused-vars -- unused
-function PreviewBanner() {
-  const seen = useStore(
-    (state) => state.settings.flags?.["seen-core-2026-val-reveal"],
-  );
-
-  const toggleFlag = useStore((state) => state.toggleFlag);
-  if (seen) return null;
-
-  return (
-    <div className={cx(css["banner"], "background-mystic")}>
-      <MegaphoneIcon />
-      <p>
-        Check out{" "}
-        <a
-          href="https://arkham.build/deck/view/mythYWGvtWuSfhh"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => toggleFlag("seen-core-2026-val-reveal")}
-        >
-          Valentin1331's <i className="icon-mystic" /> reveal
-        </a>{" "}
-        for this year's preview season.
-      </p>
-      <Button
-        iconOnly
-        variant="bare"
-        onClick={() => toggleFlag("seen-core-2026-val-reveal")}
-        size="sm"
-      >
-        <XIcon />
-      </Button>
-    </div>
-  );
 }
 
 export default Index;

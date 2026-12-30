@@ -119,6 +119,7 @@ export function getInitialSettings(): Settings {
     flags: {},
     fontSize: 100,
     hideWeaknessesByDefault: false,
+    homeView: "hub",
     lists: getInitialListsSetting(),
     locale: "en",
     notesEditor: {
