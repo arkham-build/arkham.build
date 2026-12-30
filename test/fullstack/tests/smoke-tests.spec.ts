@@ -15,6 +15,7 @@ async function checkDeckVisible(page: Page) {
 test.describe("smoke tests", () => {
   test("card list loads", { tag: "@smoke" }, async ({ page }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "Browse all cards" }).click();
 
     await expect(page.getByTestId("listcard-title").first()).toBeVisible();
 

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import investigators from "../../fixtures/stubs/fan_made_investigator_project.json" with { type: "json" };
 import { fillSearch, importPackFromFile } from "../../shared/actions";
 import { mockApiCalls } from "./mocks";
 
@@ -63,12 +64,14 @@ test.describe("fan-made content", () => {
   test("a fan-made-content filter is shown once content is installed", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/?view=browse");
+    await expect(page.getByTestId("filters-type-shortcut")).toBeVisible();
     await expect(page.getByTestId("filter-fan-made-content")).not.toBeVisible();
     await page.getByTestId("masthead-settings").click();
     await page.getByTestId("tab-fan-made").click();
     await importPackFromFile(page, "fan_made_investigator_project.json");
     await page.getByTestId("masthead-logo").click();
+    await page.getByRole("button", { name: "Browse all cards" }).click();
     await expect(page.getByTestId("filter-fan-made-content")).toBeVisible();
   });
 
@@ -115,34 +118,11 @@ test.describe("fan-made content", () => {
   test("fan-made packs can be quick-installed via their id", async ({
     page,
   }) => {
-    await page.goto(
-      "/install-fan-made-content?id=84b08ede-8129-4914-b0e3-f48ec649af9f",
-    );
-    await page.getByTestId("quick-install").click();
-
-    const collectionItems = page
-      .getByTestId("collection")
-      .getByTestId("collection-project-title");
-
-    expect(await collectionItems.all()).toHaveLength(1);
-    await expect(collectionItems).toHaveText("Dark Matter");
+    await quickInstall(page, investigators);
   });
 
   test("fan-made cards are shown in card relations", async ({ page }) => {
-    await page.goto(
-      "/install-fan-made-content?id=530aa058-2450-4ef6-acad-1c99a0e89a8c",
-    );
-
-    await page.getByTestId("quick-install").click();
-
-    const collectionItems = page
-      .getByTestId("collection")
-      .getByTestId("collection-project-title");
-
-    expect(await collectionItems.all()).toHaveLength(1);
-    await expect(collectionItems).toHaveText(
-      "Forget Me Not Investigator Expansion",
-    );
+    await quickInstall(page, snipeProject);
     await page.getByTestId("masthead-logo").click();
     await fillSearch(page, "Snipe");
     await expect(
@@ -179,20 +159,7 @@ test.describe("fan-made content", () => {
   test("fan-made cards are not shown in card relations when setting is off", async ({
     page,
   }) => {
-    await page.goto(
-      "/install-fan-made-content?id=530aa058-2450-4ef6-acad-1c99a0e89a8c",
-    );
-
-    await page.getByTestId("quick-install").click();
-
-    const collectionItems = page
-      .getByTestId("collection")
-      .getByTestId("collection-project-title");
-
-    expect(await collectionItems.all()).toHaveLength(1);
-    await expect(collectionItems).toHaveText(
-      "Forget Me Not Investigator Expansion",
-    );
+    await quickInstall(page, snipeProject);
 
     await page.getByLabel("Card lists").selectOption("official");
     await page.getByTestId("settings-save").click();
@@ -232,6 +199,49 @@ test.describe("fan-made content", () => {
     await expect(page.getByTestId("listcard-01029")).not.toBeVisible();
   });
 });
+
+async function quickInstall(
+  page: Page,
+  project: { meta: { code: string; name: string } },
+) {
+  const id = project.meta.code;
+  await page.route(`**/fan_made_content/${id}/project.json*`, (route) =>
+    route.fulfill({ json: project }),
+  );
+  await page.goto(`/install-fan-made-content?id=${id}`);
+  await page.getByTestId("quick-install").click();
+  await expect(
+    page.getByTestId("collection").getByTestId("collection-project-title"),
+  ).toHaveText([project.meta.name]);
+}
+
+const snipePack = {
+  code: "530aa058-2450-4ef6-acad-1c99a0e89a8c",
+  name: "Forget Me Not Investigator Expansion",
+};
+
+const snipeProject = {
+  meta: { ...snipePack, author: "Test", language: "en" },
+  data: {
+    packs: [snipePack],
+    encounter_sets: [],
+    cards: [
+      { code: "cd00bc7f-398e-4f3b-885f-1048cd840086", xp: 0 },
+      { code: "4342f012-9ead-4009-9cb5-76bdda711521", xp: 2 },
+    ].map((card, index) => ({
+      ...card,
+      name: "Snipe",
+      faction_code: "guardian",
+      faction2_code: "rogue",
+      type_code: "event",
+      pack_code: snipePack.code,
+      position: index + 1,
+      quantity: 2,
+      deck_limit: 2,
+      cost: 0,
+    })),
+  },
+};
 
 async function createDeckWithFanMadeCard(page: Page) {
   await page.goto("/settings?tab=fan-made-content");
