@@ -1,7 +1,7 @@
 .container > * + * {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--palette-1);
+  border-top: 1px solid var(--color-divider);
 }
 
 .section > * + * {
@@ -39,7 +39,7 @@
 
 .project-content {
   flex: 1 1 auto;
-  border-bottom: 1px solid var(--palette-1);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .project-content > * {

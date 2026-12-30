@@ -6,7 +6,7 @@
 
 .filter + .filter {
   margin-top: 0;
-  border-top: 1px solid var(--palette-1);
+  border-top: 1px solid var(--color-divider);
 }
 
 .trigger > :first-child {

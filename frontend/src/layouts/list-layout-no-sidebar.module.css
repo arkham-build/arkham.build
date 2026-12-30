@@ -49,11 +49,11 @@
 .filters {
   position: relative;
   transform: translateX(0);
-  background: var(--palette-point-two-five);
+  background: var(--palette-point-two-five) padding-box;
   z-index: 2;
   height: 100%;
-  border: 1px solid var(--palette-1);
-  border-top: none;
+  border: 1px solid var(--color-divider);
+  border-top-width: 0;
   contain: size layout style;
 
   & > * {
@@ -83,7 +83,7 @@
   top: calc(0.25rem + var(--safe-area-top));
   z-index: 3;
   background: var(--palette-point-two-five);
-  border-top: 1px solid var(--palette-1);
+  border-top-width: 1px;
   box-shadow: var(--shadow-md);
   &[data-state="open"] {
     transform: translateX(0);

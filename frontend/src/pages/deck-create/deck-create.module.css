@@ -52,7 +52,7 @@
 
 .layout-sidebar {
   grid-area: sidebar;
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
   overflow-y: auto;
   height: 100%;
@@ -96,7 +96,7 @@
 .create-options {
   margin-top: 1rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--palette-1);
+  border-top: 1px solid var(--color-divider);
 }
 
 .create-options > * + *,

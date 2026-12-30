@@ -233,6 +233,7 @@
 
     --color-focus: light-dark(var(--one-light-focus), var(--text));
     --color-inverted: light-dark(var(--white), var(--nord-6));
+    --color-divider: var(--palette-1);
     --color-control-border: var(--palette-2);
     --color-control-border-strong: var(--palette-3);
     --color-link: light-dark(var(--one-light-accent), var(--nord-9));
@@ -357,6 +358,7 @@
     --color-success: light-dark(#104325, #9fe2ac);
     --color-warning: light-dark(#583000, #ffdb86);
     --color-status-contrast: var(--palette-0);
+    --color-divider: light-dark(rgb(0 0 0 / 32.5%), rgb(175 215 255 / 31%));
     --color-control-border: light-dark(#666666, #8198af);
     --color-control-border-strong: var(--palette-4);
     --hint-opacity: 1;
@@ -366,7 +368,7 @@
     --color-guardian: #0038aa;
     --color-mystic: #6d0087;
     --color-rogue: #004f04;
-    --color-seeker: #603000;
+    --color-seeker: #726300;
     --color-survivor: #90001c;
     --color-multiclass: #454800;
     --color-neutral: var(--text);
@@ -1019,7 +1021,7 @@
 
   .longform hr {
     height: 0;
-    border-bottom: 1px solid var(--palette-1);
+    border-bottom: 1px solid var(--color-divider);
   }
 
   .longform :where(.icon-rogue) {

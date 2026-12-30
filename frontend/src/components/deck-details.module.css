@@ -20,7 +20,7 @@
   gap: 0.375rem;
   font-size: var(--text-sm);
   font-family: var(--font-family-ui);
-  border-bottom: 1px solid var(--palette-1);
+  border-bottom: 1px solid var(--color-divider);
   padding: 0.25rem 0;
   font-weight: 700;
 }

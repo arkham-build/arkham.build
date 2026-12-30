@@ -158,7 +158,7 @@
 
 .printings > * + * .printings-item {
   border-top-width: 1px;
-  border-top-color: var(--palette-1);
+  border-top-color: var(--color-divider);
 }
 
 .printings :where(:first-child) .printings-item {
