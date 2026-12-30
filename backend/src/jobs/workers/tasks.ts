@@ -39,7 +39,7 @@ export async function registerTaskWorkers(boss: PgBoss) {
     TASK_PURGE_CLOUDFLARE_CACHE_QUEUE,
     async (jobs) => {
       for (const job of jobs) {
-        await runPurgeCloudflareCache(job.data.tags);
+        await runPurgeCloudflareCache(job.data?.tags);
       }
     },
   );
