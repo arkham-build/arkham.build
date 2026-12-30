@@ -1,21 +1,11 @@
 import type { Card } from "@arkham-build/shared";
 
 export function useAccentColor(card?: Card) {
-  const cssVariables = card ? getAccentColorsForFaction(card) : {};
-
-  return cssVariables;
+  return card ? getAccentColorsForFaction(card) : {};
 }
 
 export function getAccentColorsForFaction(card: Card): React.CSSProperties {
-  let accent: string;
-
-  if (card.faction2_code) {
-    accent = "multiclass";
-  } else if (card.faction_code === "neutral") {
-    accent = "neutral";
-  } else {
-    accent = card.faction_code;
-  }
+  const accent = card.faction2_code ? "multiclass" : card.faction_code;
 
   return {
     "--accent-color": `var(--color-${accent})`,

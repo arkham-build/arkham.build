@@ -250,10 +250,7 @@
       ),
       var(--nord-13)
     );
-    --color-warning-contrast: light-dark(
-      var(--one-light-canvas),
-      var(--nord-0)
-    );
+    --color-warning-contrast: var(--color-primary-contrast);
     --color-status-contrast: var(--color-inverted);
     --color-primary: light-dark(
       color-mix(
@@ -359,7 +356,6 @@
     --color-error: light-dark(#72122b, #ffa9af);
     --color-success: light-dark(#104325, #9fe2ac);
     --color-warning: light-dark(#583000, #ffdb86);
-    --color-warning-contrast: var(--palette-0);
     --color-status-contrast: var(--palette-0);
     --color-control-border: light-dark(#666666, #8198af);
     --color-control-border-strong: var(--palette-4);
@@ -388,17 +384,6 @@
     .longform .icon-multiclass {
       color: var(--color-multiclass);
     }
-  }
-
-  :root[data-theme="light"],
-  :root[data-theme="light-high-contrast"] {
-    --shadow-sm: var(--light-shadow-sm);
-    --shadow: var(--light-shadow);
-    --shadow-md: var(--light-shadow-md);
-    --shadow-lg: var(--light-shadow-lg);
-    --shadow-xl: var(--light-shadow-xl);
-    --background-select: var(--light-background-select);
-    --external-icon-filter: invert(0.25);
   }
 
   @media (prefers-color-scheme: light) {
@@ -446,6 +431,13 @@
   html[data-theme="light"],
   html[data-theme="light-high-contrast"] {
     color-scheme: only light;
+    --shadow-sm: var(--light-shadow-sm);
+    --shadow: var(--light-shadow);
+    --shadow-md: var(--light-shadow-md);
+    --shadow-lg: var(--light-shadow-lg);
+    --shadow-xl: var(--light-shadow-xl);
+    --background-select: var(--light-background-select);
+    --external-icon-filter: invert(0.25);
   }
 
   body {
