@@ -2,7 +2,7 @@
   display: flex;
   flex-flow: column nowrap;
   gap: 1.25rem;
-  padding-block: 0.625rem 1.5rem;
+  padding-block: 0.375rem 1.5rem;
 
   @media screen and (min-width: 45rem) {
     padding-inline: var(--scrollbar-padding);
