@@ -7,6 +7,7 @@ import { Button } from "./ui/button";
 
 type Props = {
   children: React.ReactNode;
+  fallback?: React.ReactNode;
 };
 
 type State = {
@@ -33,6 +34,10 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   render() {
+    if (this.state.hasError && this.props.fallback !== undefined) {
+      return this.props.fallback;
+    }
+
     if (this.state.hasError) {
       return (
         <main style={{ height: "100dvh", width: "100%" }}>

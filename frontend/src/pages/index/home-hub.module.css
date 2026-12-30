@@ -43,3 +43,8 @@
 .hub .classes {
   padding-top: 0;
 }
+
+.hub .loader {
+  position: relative;
+  min-height: 12rem;
+}

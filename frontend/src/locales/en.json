@@ -1584,6 +1584,10 @@
     "home": {
       "back_to_home": "Back to home",
       "browse_all": "Browse all cards",
+      "fan_made_content": {
+        "see_all": "See all",
+        "title": "New fan-made content"
+      },
       "leave_browse_hint": "Press <key></key> again to go back to home",
       "resources": {
         "buildql_subtitle": "Write advanced card searches",

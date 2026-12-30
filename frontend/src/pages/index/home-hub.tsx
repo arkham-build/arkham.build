@@ -1,10 +1,14 @@
 import { FACTION_ORDER } from "@arkham-build/shared";
+import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
+import { ErrorBoundary } from "@/components/error-boundary";
 import { FactionToggle } from "@/components/faction-toggle";
 import { Button } from "@/components/ui/button";
+import { Loader } from "@/components/ui/loader";
 import { useStore } from "@/store";
 import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
+import { HomeFanMadeContent } from "./home-fan-made-content";
 import { HomeResources } from "./home-resources";
 
 const CLASS_OPTIONS = FACTION_ORDER.slice(0, 5).map((code) => ({ code }));
@@ -41,12 +45,19 @@ export function HomeHub(props: Props) {
           {t("home.browse_all")}
         </Button>
       </div>
-      <div className={css["columns"]}>
-        <div className={css["main-column"]} />
-        <div className={css["side-column"]}>
-          <HomeResources />
+      <Suspense
+        fallback={<Loader className={css["loader"]} delay={300} show />}
+      >
+        <div className={css["columns"]}>
+          <div className={css["main-column"]} />
+          <div className={css["side-column"]}>
+            <HomeResources />
+            <ErrorBoundary fallback={null}>
+              <HomeFanMadeContent />
+            </ErrorBoundary>
+          </div>
         </div>
-      </div>
+      </Suspense>
     </div>
   );
 }
