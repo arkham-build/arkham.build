@@ -3,15 +3,25 @@
 exports[`formatDeckAsText() > formats customizable 1`] = `
 "# The Adventures of Carolyn Fern
 
-Investigator: Carolyn Fern  
+Investigator:
+: Carolyn Fern
 
-XP: 47  
-Taboo list†: 2.1 (Aug 30, 2023)  
+XP:
+: 47
+
+Taboo list:
+: 2.1 (Aug 30, 2023)
+
+Tags:
+: \`guardian\`
+
 
 ## Deck
 
-**Asset** (13)  
-_Hand_ (2)  
+### Asset (13)
+
+#### Hand (2)
+
 - Alchemical Distillation (C) x2
   - Mending Distillate.
   - Calming Distillate.
@@ -19,12 +29,14 @@ _Hand_ (2)
   - Empowered.
   - Perfected.
 
-_Hand x2_ (2)  
+#### Hand x2 (2)
+
 - Runic Axe† (C) x2
   - Heirloom.
   - Inscription of Glory.
 
-_Arcane_ (4)  
+#### Arcane (4)
+
 - Hunter's Armor (C) x2
   - Enchanted.
   - Durable.
@@ -34,20 +46,23 @@ _Arcane_ (4)
   - Claws that Catch.
   - Dominance. => Ally
 
-_Body_ (2)  
+#### Body (2)
+
 - Living Ink (C) x2
   - Chosen skill: Willpower
   - Shifting Ink.
   - Eldritch Ink. => Intellect
   - Eldritch Ink. => Agility
 
-_No Slot_ (3)  
+#### No Slot (3)
+
 - Empirical Hypothesis (C) x2
   - Trial and Error.
   - Research Grant.
 - Hypnotic Therapy
 
-**Event** (7)  
+### Event (7)
+
 - Friends in Low Places (C) x2
   - Chosen Trait: Innate
   - Versatile. => Illicit
@@ -60,12 +75,14 @@ _No Slot_ (3)
   - Spectral Binding.
   - Endless Inkwell. => Abyssal Tome, Old Book of Lore
 
-**Skill** (2)  
+### Skill (2)
+
 - Grizzled (C) x2
   - Traits chosen: Innate, Expert
   - Specialist. => Practiced
 
-**Treachery** (2)  
+### Treachery (2)
+
 - Random Basic Weakness
 - Rational Thought
 "
@@ -74,60 +91,81 @@ _No Slot_ (3)
 exports[`formatDeckAsText() > formats multi-faction decks 1`] = `
 "# Benchmark Charlie (Quick Guide)
 
-Investigator: Charlie Kane  
-Class Choice: Guardian  
-Class Choice: Survivor  
+Investigator:
+: Charlie Kane
 
-XP: 33  
-Taboo list†: 2.0 (Aug 26, 2022)  
+Class Choice:
+: Guardian
+
+Class Choice:
+: Survivor
+
+XP:
+: 33
+
+Taboo list:
+: 2.0 (Aug 26, 2022)
+
 
 ## Deck
 
-**Asset** (18)  
-_Hand_ (2)  
+### Asset (18)
+
+#### Hand (2)
+
 - Fire Axe x2
 
-_Accessory_ (1)  
+#### Accessory (1)
+
 - Hallowed Mirror
 
-_Ally_ (6)  
+#### Ally (6)
+
 - Bonnie Walsh
 - Laboratory Assistant x2
 - Leo De Luca (1)
 - Michael Leigh (5)
 - Miss Doyle (1)
 
-_Ally. Arcane._ (2)  
+#### Ally. Arcane. (2)
+
 - Summoned Hound (1) x2
 
-_No Slot_ (4)  
+#### No Slot (4)
+
 - Drawing Thin† x2
 - Safeguard (2) x2
 
-_Permanent_ (3)  
+#### Permanent (3)
+
 - Charisma (3) x2
 - In the Thick of It
 
-**Event** (8)  
+### Event (8)
+
 - A Chance Encounter (2) x2
 - Calling in Favors x2
 - Gang Up (1) x2
 - Motivational Speech x2
 
-**Skill** (8)  
+### Skill (8)
+
 - Inspiring Presence x2
 - Strength in Numbers (1) x2
 - Take Heart x2
 - Vicious Blow x2
 
-**Treachery** (2)  
+### Treachery (2)
+
 - Burden of Leadership
 - Random Basic Weakness
 
 ## Side deck
 
-**Asset** (1)  
-_Ally_ (1)  
+### Asset (1)
+
+#### Ally (1)
+
 - The Black Cat (5)
 "
 `;
@@ -135,47 +173,64 @@ _Ally_ (1)
 exports[`formatDeckAsText() > formats the spirit deck 1`] = `
 "# The Jim Culver Mysteries
 
-Investigator: Jim Culver  
-Parallel: Original front, Parallel back  
+Investigator:
+: Jim Culver
 
-XP: 0  
+Parallel:
+: Original front, Parallel back
+
+XP:
+: 0
+
+Tags:
+: \`mystic\`
+
 
 ## Deck
 
-**Asset** (21)  
-_Hand_ (7)  
+### Asset (21)
+
+#### Hand (7)
+
 - Gravedigger's Shovel x2
 - Hallowed Chalice
 - Jim's Trumpet
 - Knife
 - Ritual Candles x2
 
-_Hand. Arcane._ (1)  
+#### Hand. Arcane. (1)
+
 - Enchanted Blade
 
-_Accessory_ (1)  
+#### Accessory (1)
+
 - Grisly Totem
 
-_Ally_ (1)  
+#### Ally (1)
+
 - Sled Dog
 
-_Arcane_ (6)  
+#### Arcane (6)
+
 - Armageddon
 - Clarity of Mind
 - Eye of Chaos
 - Obfuscation x2
 - Scrying
 
-_No Slot_ (3)  
+#### No Slot (3)
+
 - Arcane Studies
 - Blood Pact
 - Forbidden Knowledge
 
-_Permanent_ (2)  
+#### Permanent (2)
+
 - Down the Rabbit Hole
 - The Beyond
 
-**Event** (9)  
+### Event (9)
+
 - Delve Too Deep
 - Deny Existence
 - Drawn to the Flame
@@ -186,18 +241,23 @@ _Permanent_ (2)
 - Ward of Radiance
 - Waylay
 
-**Skill** (3)  
+### Skill (3)
+
 - Enraptured
 - Grizzled (C)
 - Reckless Assault
 
-**Treachery** (2)  
+### Treachery (2)
+
 - Final Rhapsody
 - Random Basic Weakness
+
 ## Extra deck
 
-**Asset** (9)  
-_Ally_ (9)  
+### Asset (9)
+
+#### Ally (9)
+
 - Arcane Initiate
 - Beat Cop
 - Eldritch Sophist
@@ -208,7 +268,8 @@ _Ally_ (9)
 - Madame Labranche
 - Medical Student
 
-**Enemy** (1)  
+### Enemy (1)
+
 - Vengeful Shade
 "
 `;

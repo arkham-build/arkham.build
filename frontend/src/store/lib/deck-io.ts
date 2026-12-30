@@ -146,7 +146,7 @@ export function formatDeckAsText(state: StoreState, deck: ResolvedDeck) {
   );
 
   text += `# ${deck.name}\n\n`;
-  text += `${t("common.type.investigator")}: ${investigatorName}  \n`;
+  text += fmtKeyValue(t("common.type.investigator"), investigatorName);
 
   if (deck.hasParallel) {
     const front =
@@ -159,7 +159,7 @@ export function formatDeckAsText(state: StoreState, deck: ResolvedDeck) {
         ? t("deck_edit.config.sides.original_back")
         : t("deck_edit.config.sides.parallel_back");
 
-    text += `${t("common.parallel")}: ${front}, ${back}  \n`;
+    text += fmtKeyValue(t("common.parallel"), `${front}, ${back}`);
   }
 
   if (deck.selections) {
@@ -178,14 +178,18 @@ export function formatDeckAsText(state: StoreState, deck: ResolvedDeck) {
         }
       }
 
-      text += `${formatDeckOptionString(selection.name)}: ${str}  \n`;
+      text += fmtKeyValue(formatDeckOptionString(selection.name), str);
     }
   }
 
-  text += `\n${t("common.xp")}: ${deck.stats.xpRequired}  \n`;
+  text += fmtKeyValue(t("common.xp"), `${deck.stats.xpRequired}`);
 
   if (deck.tabooSet) {
-    text += `${t("common.taboo")}†: ${formatTabooSet(deck.tabooSet)}  \n`;
+    text += fmtKeyValue(t("common.taboo"), formatTabooSet(deck.tabooSet));
+  }
+
+  if (deck.tags) {
+    text += fmtKeyValue(t("common.tags"), formatTagsSet(deck.tags));
   }
 
   const groups = groupDeckCards(
@@ -204,7 +208,7 @@ export function formatDeckAsText(state: StoreState, deck: ResolvedDeck) {
   }
 
   if (groups.extraSlots && deck.extraSlots) {
-    text += `## ${t("common.decks.extraSlots")}\n\n${formatGrouping(state, groups.extraSlots, deck.extraSlots, {})}`;
+    text += `\n## ${t("common.decks.extraSlots")}\n\n${formatGrouping(state, groups.extraSlots, deck.extraSlots, {})}`;
   }
 
   return text;
@@ -232,13 +236,13 @@ function formatGrouping(
       seenParents.add(parent.key);
       const key = parent.key.split("|").at(-1) as string;
       const type = parent.type.split("|").at(-1) as string;
-      text += `**${getGroupingKeyLabel(type, key, metadata)}** (${quantities.get(parent.key) ?? 0})  \n`;
+      text += `### ${getGroupingKeyLabel(type, key, metadata)} (${quantities.get(parent.key) ?? 0})\n\n`;
     });
 
     if (!isGroupCollapsed(group)) {
       const key = group.key.split("|").at(-1) as string;
       const type = group.type.split("|").at(-1) as string;
-      text += `_${getGroupingKeyLabel(type, key, metadata)}_ (${quantities.get(group.key) ?? 0})  \n`;
+      text += `#### ${getGroupingKeyLabel(type, key, metadata)} (${quantities.get(group.key) ?? 0})\n\n`;
     }
 
     text += formatGroupAsText(state, group.cards, slots, customizations);
@@ -379,6 +383,17 @@ function formatCustomizableSelection(
       return i18n.exists(key) ? i18n.t(key) : t;
     })
     .join(", ");
+}
+
+function formatTagsSet(tags: string) {
+  return tags
+    .split(" ")
+    .map((s) => `\`${s.trim()}\``)
+    .join(", ");
+}
+
+function fmtKeyValue(key: string, val: string) {
+  return `${key}:\n: ${val}\n\n`;
 }
 
 function isApiDeckKey(key: string): key is keyof Deck {
