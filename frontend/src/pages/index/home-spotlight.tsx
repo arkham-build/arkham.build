@@ -23,7 +23,10 @@ export function HomeSpotlight() {
 
   const onScroll = (evt: React.UIEvent<HTMLUListElement>) => {
     const track = evt.currentTarget;
-    setActiveIndex(Math.round(track.scrollLeft / track.clientWidth));
+    if (!track.clientWidth) return;
+
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    setActiveIndex(Math.min(Math.max(index, 0), items.length - 1));
   };
 
   return (

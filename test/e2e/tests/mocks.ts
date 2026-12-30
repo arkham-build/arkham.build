@@ -22,6 +22,9 @@ export async function mockApiCalls(page: Page) {
     page.route(`${apiUrl}/v2/public/fan-made-project-info`, async (route) => {
       await route.fulfill({ json: { data: [] } });
     }),
+    page.route(`${apiUrl}/v2/public/spotlight`, async (route) => {
+      await route.fulfill({ json: { data: [] } });
+    }),
     page.route(`${apiUrl}/v2/account/auth/me`, async (route) => {
       await route.fulfill({ status: 401, json: { message: "Unauthorized" } });
     }),
