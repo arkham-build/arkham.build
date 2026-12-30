@@ -41,17 +41,24 @@
 
   <script>
     (() => {
+      const colors = {
+        dark: "#2e3440",
+        light: "#fafafa",
+        "dark-high-contrast": "#10151d",
+        "light-high-contrast": "#ffffff",
+      };
+
       let theme = "dark";
       try {
         const preference = localStorage.getItem("color-scheme-preference");
-        if (["dark", "light", "system"].includes(preference)) theme = preference;
+        if (preference === "system" || Object.hasOwn(colors, preference)) theme = preference;
       } catch {}
 
       document.documentElement.dataset.theme = theme;
 
       if (theme !== "system") {
         for (const themeColor of document.querySelectorAll('meta[name="theme-color"]')) {
-          themeColor.content = theme === "dark" ? "#2e3440" : "#fafafa";
+          themeColor.content = colors[theme];
         }
       }
     })();

@@ -36,7 +36,7 @@
     height: 100%;
     background: var(--palette-1);
     border-radius: var(--rounded);
-    border: 1px solid var(--palette-3);
+    border: 1px solid var(--color-control-border-strong);
 
     & svg {
       width: var(--checkbox-icon-size);
@@ -48,7 +48,6 @@
 
   .input:is(:checked, :indeterminate) + .box {
     background: var(--palette-2);
-    border: 1px solid var(--palette-3);
 
     & svg {
       visibility: visible;

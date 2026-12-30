@@ -96,7 +96,7 @@
 }
 
 .buildql-tag {
-  opacity: 0.4;
+  opacity: var(--hint-opacity, 0.4);
   cursor: help;
   display: inline-flex;
   text-decoration: none;

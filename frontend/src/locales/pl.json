@@ -1833,7 +1833,9 @@
         "sort_ignore_punctuation_help": "Jeśli ta opcja jest zaznaczona, lista kart ignoruje cudzysłowy i inne znaki interpunkcyjne przy sortowaniu.",
         "theme": "Motyw",
         "theme_dark": "Ciemny",
+        "theme_dark_high_contrast": "Ciemny (wysoki kontrast)",
         "theme_light": "Jasny",
+        "theme_light_high_contrast": "Jasny (wysoki kontrast)",
         "theme_system": "Systemowy",
         "title": "Wyświetlanie"
       },

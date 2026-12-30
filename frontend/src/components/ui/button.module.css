@@ -7,7 +7,7 @@
     border-radius: var(--rounded);
     background: var(--palette-1);
     color: var(--text);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-control-border);
     font-family: var(--font-family-ui);
     font-size: inherit;
     touch-action: manipulation;
@@ -26,7 +26,7 @@
     @media (hover: hover) and (pointer: fine) {
       &:not([disabled]):hover {
         background: var(--palette-2);
-        border-color: var(--palette-3);
+        border-color: var(--color-control-border-strong);
       }
     }
 
@@ -81,7 +81,7 @@
   .button.danger {
     background: var(--color-error);
     border-color: transparent;
-    color: var(--color-inverted);
+    color: var(--color-status-contrast);
 
     @media (hover: hover) and (pointer: fine) {
       &:not([disabled]):hover {

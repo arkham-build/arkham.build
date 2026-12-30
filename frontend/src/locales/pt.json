@@ -1806,7 +1806,9 @@
         "sort_ignore_punctuation_help": "Quando marcado, a lista de cartas ignorará aspas e outras pontuações ao ordenar.",
         "theme": "Tema",
         "theme_dark": "Escuro",
+        "theme_dark_high_contrast": "Escuro (alto contraste)",
         "theme_light": "Claro",
+        "theme_light_high_contrast": "Claro (alto contraste)",
         "theme_system": "Sistema",
         "title": "Exibição"
       },

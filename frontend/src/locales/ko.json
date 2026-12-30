@@ -1798,7 +1798,9 @@
         "sort_ignore_punctuation_help": "이 항목이 체크되어 있다면, 카드 목록은 따옴표 등 모든 문장 부호들을 무시하고 정렬됩니다.",
         "theme": "테마",
         "theme_dark": "어두움",
+        "theme_dark_high_contrast": "어두움 (고대비)",
         "theme_light": "밝음",
+        "theme_light_high_contrast": "밝음 (고대비)",
         "theme_system": "시스템",
         "title": "화면"
       },

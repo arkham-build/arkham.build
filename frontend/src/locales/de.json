@@ -1865,7 +1865,9 @@
         "sort_ignore_punctuation_help": "Wenn dies aktiviert ist, werden Satzzeichen in Kartennamen bei der Sortierung ignoriert.",
         "theme": "Anzeigemodus",
         "theme_dark": "Dunkel",
+        "theme_dark_high_contrast": "Dunkel (hoher Kontrast)",
         "theme_light": "Hell",
+        "theme_light_high_contrast": "Hell (hoher Kontrast)",
         "theme_system": "Systemeinstellung",
         "title": "Anzeige"
       },

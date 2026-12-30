@@ -20,7 +20,7 @@
   width: 1.25em;
   height: 1.25em;
   background: var(--palette-1);
-  border: 1px solid var(--palette-3);
+  border: 1px solid var(--color-control-border-strong);
   color: currentColor;
   border-radius: 50%;
   position: relative;

@@ -163,6 +163,7 @@
     --color-survivor: light-dark(var(--survivor-dark), var(--survivor));
     --color-multiclass: light-dark(var(--multiclass-dark), var(--multiclass));
     --color-neutral: light-dark(var(--neutral-dark), var(--neutral));
+    --color-mythos: light-dark(var(--mythos-dark), var(--mythos));
 
     --accent-interaction-target: light-dark(
       var(--one-light-foreground),
@@ -170,8 +171,6 @@
     );
 
     --text: light-dark(var(--one-light-strong), var(--palette-5));
-    --text-mythos: light-dark(var(--mythos-dark), var(--mythos));
-    --text-neutral: light-dark(var(--neutral-dark), var(--neutral));
 
     --willpower: light-dark(
       color-mix(
@@ -232,6 +231,16 @@
       #9869f5
     );
 
+    --color-focus: light-dark(var(--one-light-focus), var(--text));
+    --color-inverted: light-dark(var(--white), var(--nord-6));
+    --color-control-border: var(--palette-2);
+    --color-control-border-strong: var(--palette-3);
+    --color-link: light-dark(var(--one-light-accent), var(--nord-9));
+  }
+
+  :root,
+  :root[data-theme="light-high-contrast"] [data-sync-status] {
+    --color-success: light-dark(var(--one-light-success), var(--nord-14));
     --color-error: light-dark(var(--one-light-red), var(--nord-11));
     --color-warning: light-dark(
       color-mix(
@@ -245,9 +254,7 @@
       var(--one-light-canvas),
       var(--nord-0)
     );
-    --color-focus: light-dark(var(--one-light-focus), var(--text));
-    --color-inverted: light-dark(var(--white), var(--nord-6));
-    --color-link: light-dark(var(--one-light-accent), var(--nord-9));
+    --color-status-contrast: var(--color-inverted);
     --color-primary: light-dark(
       color-mix(
         in srgb,
@@ -256,6 +263,13 @@
       ),
       var(--nord-9)
     );
+    --color-primary-contrast: light-dark(
+      var(--one-light-canvas),
+      var(--nord-0)
+    );
+  }
+
+  :root {
     --color-primary-hover: light-dark(
       color-mix(
         in srgb,
@@ -272,16 +286,11 @@
       ),
       color-mix(in srgb, var(--nord-8) 80%, var(--nord-6) 20%)
     );
-    --color-primary-contrast: light-dark(
-      var(--one-light-canvas),
-      var(--nord-0)
-    );
     --color-scrollbar-thumb: light-dark(
       color-mix(in srgb, var(--one-light-shadow) 30%, transparent),
       #969ba5
     );
     --color-scrollbar: light-dark(transparent, rgba(0, 0, 0, 0.05));
-    --color-success: light-dark(var(--one-light-success), var(--nord-14));
 
     /* light-dark() only takes colors. The light values of these tokens are set below. */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -318,7 +327,71 @@
     --light-background-select: url(data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0LjkgMTAiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDQuOSAxMDsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMyZTM0NDA7fQo8L3N0eWxlPgo8dGl0bGU+YXJyb3dzPC90aXRsZT4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxLjQsNC43IDIuNSwzLjIgMy41LDQuNyAiLz4KPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIzLjUsNS4zIDIuNSw2LjggMS40LDUuMyAiLz4KPC9zdmc+);
   }
 
-  :root[data-theme="light"] {
+  :root[data-theme="dark-high-contrast"],
+  :root[data-theme="light-high-contrast"] {
+    --palette-0: light-dark(#ffffff, #10151d);
+    --palette-point-two-five: light-dark(#fafafa, #141b25);
+    --palette-point-five: light-dark(#f5f5f5, #18212d);
+    --palette-1: light-dark(#eeeeee, #202b39);
+    --palette-2: light-dark(#e6e6e6, #3c4d61);
+    --palette-3: light-dark(#dedede, #52667d);
+    --palette-4: light-dark(#3d3d3d, #c0d2e6);
+    --palette-5: light-dark(#242424, #e6effa);
+    --palette-6: light-dark(#242424, #ffffff);
+    --text: var(--palette-6);
+
+    --color-link: light-dark(
+      color-mix(in srgb, var(--one-light-accent) 50%, black),
+      #9edaff
+    );
+    --color-primary: var(--color-link);
+    --color-primary-hover: light-dark(
+      color-mix(in srgb, var(--one-light-accent) 40%, black),
+      #c5ecff
+    );
+    --color-primary-active: light-dark(
+      color-mix(in srgb, var(--one-light-accent) 30%, black),
+      #e4f6ff
+    );
+    --color-primary-contrast: var(--palette-0);
+    --color-focus: var(--text);
+    --color-scrollbar-thumb: var(--palette-4);
+    --color-error: light-dark(#72122b, #ffa9af);
+    --color-success: light-dark(#104325, #9fe2ac);
+    --color-warning: light-dark(#583000, #ffdb86);
+    --color-warning-contrast: var(--palette-0);
+    --color-status-contrast: var(--palette-0);
+    --color-control-border: light-dark(#666666, #8198af);
+    --color-control-border-strong: var(--palette-4);
+    --hint-opacity: 1;
+  }
+
+  :root[data-theme="light-high-contrast"] {
+    --color-guardian: #0038aa;
+    --color-mystic: #6d0087;
+    --color-rogue: #004f04;
+    --color-seeker: #603000;
+    --color-survivor: #90001c;
+    --color-multiclass: #454800;
+    --color-neutral: var(--text);
+    --color-mythos: var(--text);
+
+    --willpower: #00436f;
+    --intellect: #582960;
+    --agility: #005026;
+    --combat: #721d18;
+    --wild: #483f25;
+    --health: #84001e;
+    --sanity: #00446c;
+    --taboo: #5f2065;
+
+    .longform .icon-multiclass {
+      color: var(--color-multiclass);
+    }
+  }
+
+  :root[data-theme="light"],
+  :root[data-theme="light-high-contrast"] {
     --shadow-sm: var(--light-shadow-sm);
     --shadow: var(--light-shadow);
     --shadow-md: var(--light-shadow-md);
@@ -365,11 +438,13 @@
     overscroll-behavior: none;
   }
 
-  html[data-theme="dark"] {
+  html[data-theme="dark"],
+  html[data-theme="dark-high-contrast"] {
     color-scheme: only dark;
   }
 
-  html[data-theme="light"] {
+  html[data-theme="light"],
+  html[data-theme="light-high-contrast"] {
     color-scheme: only light;
   }
 
@@ -495,13 +570,13 @@
     font-size: var(--text-sm);
     background-color: var(--palette-1);
     color: var(--palette-5);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-control-border);
     border-radius: var(--rounded);
     padding: 0.375rem;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        border-color: var(--palette-3);
+        border-color: var(--color-control-border-strong);
       }
     }
 
@@ -627,11 +702,11 @@
   }
 
   .color-mythos {
-    color: var(--text-mythos);
+    color: var(--color-mythos);
   }
 
   .color-neutral {
-    color: var(--text-neutral);
+    color: var(--color-neutral);
   }
 
   .background-guardian,
@@ -672,7 +747,7 @@
   }
 
   .background-guardian {
-    background-color: var(--guardian-dark);
+    background-color: light-dark(var(--color-guardian), var(--guardian-dark));
     &::after {
       background: rgba(0, 0, 0, 0.025);
       mask-image: url("../assets/patterns/guardian.svg");
@@ -680,7 +755,7 @@
   }
 
   .background-mystic {
-    background: var(--mystic-dark);
+    background: light-dark(var(--color-mystic), var(--mystic-dark));
     &::after {
       background: rgba(0, 0, 0, 0.035);
       mask-image: url("../assets/patterns/mystic.svg");
@@ -688,7 +763,7 @@
   }
 
   .background-rogue {
-    background: var(--rogue-dark);
+    background: light-dark(var(--color-rogue), var(--rogue-dark));
     &::after {
       background: rgba(0, 0, 0, 0.025);
       mask-image: url("../assets/patterns/rogue.svg");
@@ -696,7 +771,7 @@
   }
 
   .background-seeker {
-    background: var(--seeker-dark);
+    background: light-dark(var(--color-seeker), var(--seeker-dark));
 
     &::after {
       background: rgba(0, 0, 0, 0.0275);
@@ -705,7 +780,7 @@
   }
 
   .background-survivor {
-    background: var(--survivor-dark);
+    background: light-dark(var(--color-survivor), var(--survivor-dark));
     &::after {
       background: rgba(0, 0, 0, 0.0375);
       mask-image: url("../assets/patterns/survivor.svg");
@@ -713,7 +788,7 @@
   }
 
   .background-multiclass {
-    background: var(--multiclass-dark);
+    background: light-dark(var(--color-multiclass), var(--multiclass-dark));
     &::after {
       background: rgba(0, 0, 0, 0.025);
       mask-image: url("../assets/patterns/multiclass.svg");
