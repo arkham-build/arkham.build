@@ -11,7 +11,7 @@ const CACHE_TAG = "cache";
 
 type PurgeConfig = z.infer<typeof purgeConfigSchema>;
 
-export async function runPurgeCloudflareCache() {
+export async function runPurgeCloudflareCache(tags = [CACHE_TAG]) {
   const purgeConfig = purgeConfigSchema.safeParse(process.env);
 
   if (!purgeConfig.success) {
@@ -19,7 +19,7 @@ export async function runPurgeCloudflareCache() {
     return;
   }
 
-  await purgeTags(purgeConfig.data, [CACHE_TAG]);
+  await purgeTags(purgeConfig.data, tags);
 }
 
 type CloudflarePurgeResponse = {
