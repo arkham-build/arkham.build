@@ -6,7 +6,7 @@
   transition: border 150ms ease-in-out;
 
   &:focus-within {
-    border-color: 1px solid var(--color-focus);
+    border-color: var(--color-focus);
   }
 }
 

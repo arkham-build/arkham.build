@@ -3,10 +3,6 @@
   font-size: var(--text-sm);
 }
 
-.forgot-link a {
-  color: var(--focus);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .forgot-link a:hover {
     text-decoration: underline;

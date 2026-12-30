@@ -95,7 +95,6 @@ body.auth-background {
 
 @media (hover: hover) and (pointer: fine) {
   .footer a:hover {
-    color: var(--focus);
     text-decoration: underline;
   }
 }

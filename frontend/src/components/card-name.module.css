@@ -11,7 +11,7 @@
   border-radius: var(--rounded);
 
   &.invert {
-    color: var(--invert);
+    color: var(--color-inverted);
   }
 }
 
