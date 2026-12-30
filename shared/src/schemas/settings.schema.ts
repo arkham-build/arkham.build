@@ -92,7 +92,7 @@ export const SettingsSchema = z.object({
     criteria: "date_updated",
     order: "desc",
   }),
-  defaultEnvironment: z.enum(["current", "legacy"]),
+  defaultEnvironment: z.enum(["current", "legacy", "digital"]),
   defaultStorageProvider: StorageProviderSchema,
   devModeEnabled: z.boolean(),
   flags: z.optional(z.record(z.string(), z.boolean())),

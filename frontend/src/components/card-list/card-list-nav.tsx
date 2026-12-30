@@ -233,7 +233,6 @@ function DisplaySettings({
           data-testid="card-list-config"
           variant="bare"
           iconOnly
-          size="lg"
         >
           <SlidersVerticalIcon />
         </Button>

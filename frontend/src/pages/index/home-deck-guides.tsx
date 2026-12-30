@@ -14,7 +14,7 @@ import css from "./home-deck-guides.module.css";
 const CARD_POOLS = {
   legacy: undefined,
   chapter_2: environments.current(),
-  digital: ["rcore", "dwlp", "cycle:investigator", "rtnotz", "rtdwl"],
+  digital: environments.digital(),
 };
 
 type CardPool = keyof typeof CARD_POOLS;
@@ -76,7 +76,7 @@ export function HomeDeckGuides() {
           )}
           value={cardPool}
         >
-          <PopularDecksList collapsedHeight="21.5rem" decklists={data.data} />
+          <PopularDecksList collapsedHeight="28rem" decklists={data.data} />
         </TabsContent>
       </Tabs>
     </section>

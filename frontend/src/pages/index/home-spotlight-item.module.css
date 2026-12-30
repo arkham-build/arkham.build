@@ -13,8 +13,9 @@
 
   & .image {
     flex: 0 0 auto;
-    width: 5.25rem;
-    height: 5.25rem;
+    align-self: flex-start;
+    width: var(--side-image-width, 5.25rem);
+    aspect-ratio: 1;
     border-radius: var(--rounded);
   }
 }

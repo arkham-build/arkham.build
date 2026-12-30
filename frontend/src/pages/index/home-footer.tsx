@@ -2,11 +2,11 @@ import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import css from "./home-footer.module.css";
-import { useSaveClassicHomeView } from "./use-save-classic-home-view";
+import { useSaveHomeView } from "./use-save-home-view";
 
 export function HomeFooter() {
   const { t } = useTranslation();
-  const saveClassicHomeView = useSaveClassicHomeView();
+  const saveClassicHomeView = useSaveHomeView("classic");
 
   return (
     <footer className={css["footer"]}>

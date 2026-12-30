@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useDismissBannerMutation } from "@/queries/mutations/app";
 import { useStore } from "@/store";
 import css from "./home-notice.module.css";
-import { useSaveClassicHomeView } from "./use-save-classic-home-view";
+import { useSaveHomeView } from "./use-save-home-view";
 
 const BANNER_ID = "home-hub";
 
@@ -18,7 +18,7 @@ export function HomeNotice() {
   );
 
   const dismissBannerMutation = useDismissBannerMutation();
-  const saveClassicHomeView = useSaveClassicHomeView();
+  const saveClassicHomeView = useSaveHomeView("classic");
 
   if (!authenticated || dismissed) return null;
 

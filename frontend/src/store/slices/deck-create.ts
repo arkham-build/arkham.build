@@ -48,11 +48,11 @@ export const createDeckCreateSlice: StateCreator<
         settings.defaultStorageProvider,
       );
 
-      // Apply current environment packs if default environment is set to "current"
+      const { defaultEnvironment } = settings;
       const cardPool =
-        settings.defaultEnvironment === "current"
-          ? environments.current()
-          : undefined;
+        defaultEnvironment === "legacy"
+          ? undefined
+          : environments[defaultEnvironment]();
 
       return {
         deckCreate: {

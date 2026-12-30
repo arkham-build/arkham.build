@@ -7,13 +7,15 @@ export function HomeNews() {
   const { t } = useTranslation();
   const { data: items } = useSpotlightSuspenseQuery("news");
 
-  if (!items.length) return null;
+  const [latest] = items.toSorted(
+    (a, b) => Date.parse(b.starts_at) - Date.parse(a.starts_at),
+  );
+
+  if (!latest) return null;
 
   return (
     <section aria-label={t("home.news.title")} className={css["news"]}>
-      {items.map((item) => (
-        <HomeSpotlightItem item={item} key={item.id} />
-      ))}
+      <HomeSpotlightItem item={latest} />
     </section>
   );
 }

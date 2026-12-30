@@ -1,5 +1,5 @@
 import type { Deck } from "@arkham-build/shared";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, HouseIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "wouter";
@@ -19,6 +19,7 @@ import { selectIsInitialized } from "@/store/selectors/shared";
 import { HomeHub } from "./index/home-hub";
 import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
+import { useSaveHomeView } from "./index/use-save-home-view";
 
 function Index() {
   const { t } = useTranslation();
@@ -61,7 +62,9 @@ function Index() {
               searchProps={
                 browsing
                   ? {
-                      slotFlagsEnd: !classic && (
+                      slotFlagsEnd: classic ? (
+                        <SwitchToHubButton onSwitch={leaveBrowse} />
+                      ) : (
                         <Button onClick={leaveBrowse} size="sm">
                           <ArrowLeftIcon />
                           {t("home.back_to_home")}
@@ -76,6 +79,27 @@ function Index() {
       </ListLayoutContextProvider>
       {browsing && !classic && <LeaveBrowseHint onLeave={leaveBrowse} />}
     </CardModalProvider>
+  );
+}
+
+function SwitchToHubButton({ onSwitch }: { onSwitch: () => void }) {
+  const { t } = useTranslation();
+  const saveHub = useSaveHomeView("hub");
+  const label = t("home.switch_to_hub");
+
+  return (
+    <Button
+      aria-label={label}
+      iconOnly
+      onClick={() => {
+        onSwitch();
+        return saveHub();
+      }}
+      tooltip={label}
+      variant="bare"
+    >
+      <HouseIcon />
+    </Button>
   );
 }
 

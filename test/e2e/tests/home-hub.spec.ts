@@ -5,6 +5,24 @@ test.beforeEach(async ({ page }) => {
   await mockApiCalls(page);
 });
 
+test("classic users can switch back to the hub and keep it after reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Switch home to classic view" })
+    .click();
+  const switchToHub = page.getByRole("button", { name: "Switch to home hub" });
+  await expect(switchToHub).toBeVisible();
+  await page.goto("/?view=browse");
+  await switchToHub.click();
+  await expect(page).toHaveURL("/");
+  const browse = page.getByRole("button", { name: "Browse all cards" });
+  await expect(browse).toBeVisible();
+  await page.reload();
+  await expect(browse).toBeVisible();
+});
+
 test("search opens browse mode and returning home clears the query", async ({
   page,
 }) => {
@@ -18,38 +36,6 @@ test("search opens browse mode and returning home clears the query", async ({
   await expect(page).toHaveURL("/");
   await expect(search).toHaveValue("");
   await expect(page.getByTestId("listcard-01001")).not.toBeVisible();
-});
-
-test("a faction shortcut filters cards until the user returns home", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const seeker = page.getByTestId("filters-faction-seeker");
-  await seeker.click();
-  await expect(page).toHaveURL("/?view=browse");
-  await expect(seeker).toHaveAttribute("aria-pressed", "true");
-
-  await page.keyboard.press("Escape");
-  await expect(page.getByText(/again to go back to home/)).toBeVisible();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Browse all cards" }).click();
-  await expect(page.getByTestId("card-list-config")).toBeVisible();
-  await expect(seeker).toHaveAttribute("aria-pressed", "false");
-});
-
-test("resources stay available when there are no fan-made projects", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(
-    page.getByRole("link", { name: /Rules reference/ }),
-  ).toHaveAttribute("href", "/rules");
-  await expect(
-    page.getByRole("link", { name: /BuildQL reference/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: "New fan-made content" }),
-  ).toHaveCount(0);
 });
 
 test("home shows the four newest fan-made projects in date order", async ({

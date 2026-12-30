@@ -1123,6 +1123,8 @@
           "current_faq25_help": "When deckbuilding in the Current Environment, players may only deckbuild with core cards, the five starter decks and the three most recent investigator expansions.",
           "current_help": "When deckbuilding in the the Current environment, players may use the following products: The 2026 core set, the five investigator decks, the two most recently released deckbuilding expansions and the two most recently released investigator expansions after the 2026 core set.",
           "custom": "Custom pool",
+          "digital": "Digital Edition",
+          "digital_help": "Build decks for the Digital Edition of Arkham Horror: The Card Game™.",
           "help": "Investigators, signature cards and story assets are not affected by this selection.",
           "help_chapter_1": "This is a Chapter 1 environment.",
           "legacy": "Legacy",
@@ -1626,7 +1628,8 @@
         "position": "{{index}} of {{count}}",
         "previous": "Previous",
         "title": "Community spotlight"
-      }
+      },
+      "switch_to_hub": "Switch to home hub"
     },
     "lists": {
       "actions": {
@@ -1930,8 +1933,8 @@
         "home_view": "Home page",
         "home_view_classic": "Classic",
         "home_view_classic_help": "The home page opens the card list directly.",
-        "home_view_hub": "Home",
-        "home_view_hub_help": "The home page shows decks, deck guides and news. Search or pick a class to browse cards.",
+        "home_view_hub": "Hub",
+        "home_view_hub_help": "The hub shows news, community content and popular deck guides while retaining the same quick way to search for cards.",
         "latest_taboo": "Latest",
         "title": "General",
         "weakness_limited_card_pool": "Use limited card pool for random basic weakness draws",

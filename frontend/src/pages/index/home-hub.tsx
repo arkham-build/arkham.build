@@ -16,7 +16,7 @@ import { HomeNotice } from "./home-notice";
 import { HomeResources } from "./home-resources";
 import { HomeSpotlight } from "./home-spotlight";
 
-const CLASS_OPTIONS = FACTION_ORDER.slice(0, 5).map((code) => ({ code }));
+const CLASS_OPTIONS = FACTION_ORDER.slice(0, 6).map((code) => ({ code }));
 
 type Props = {
   onBrowse: () => void;

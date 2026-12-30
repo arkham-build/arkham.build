@@ -60,6 +60,9 @@ export const environments = {
   current() {
     return ["cycle:core_ch2", "cycle:investigator_decks_ch2"];
   },
+  digital() {
+    return ["rcore", "dwlp", "cycle:investigator", "rtnotz", "rtdwl"];
+  },
   limited(packs: string[]) {
     return [
       ...packs.flatMap((code) => {
