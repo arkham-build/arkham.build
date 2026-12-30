@@ -1,9 +1,12 @@
 import {
   keepPreviousData,
+  queryOptions,
   type UseQueryResult,
   useQuery,
+  useSuspenseQuery,
 } from "@tanstack/react-query";
 import { decklistKeys } from "@/queries/keys";
+import type { HttpClient } from "@/store/services/http-client";
 import { useHttpClient } from "@/store/services/http-client.context";
 import { fetchArkhamDBDecklistMeta } from "@/store/services/requests/decklist-meta";
 import {
@@ -29,19 +32,43 @@ export function useDecklistsSearchQuery(
   });
 }
 
+type PopularDecklistsParams = Parameters<typeof deckSearchQuery>[0];
+
+function popularDecklistsQueryOptions(
+  client: HttpClient,
+  scopeCode: string,
+  params: PopularDecklistsParams,
+) {
+  const search = deckSearchQuery(params, 10);
+
+  return queryOptions({
+    queryKey: decklistKeys.popular(scopeCode, search.toString()),
+    queryFn: () => searchDecklists(client, search),
+  });
+}
+
 export function usePopularDecklistsQuery(
   scopeCode: string,
-  params: Parameters<typeof deckSearchQuery>[0],
+  params: PopularDecklistsParams,
   enabled: boolean,
 ): UseQueryResult<DecklistsSearchResult> {
   const client = useHttpClient();
-  const search = deckSearchQuery(params, 10);
 
   return useQuery({
-    queryKey: decklistKeys.popular(scopeCode, search.toString()),
-    queryFn: () => searchDecklists(client, search),
+    ...popularDecklistsQueryOptions(client, scopeCode, params),
     enabled,
   });
+}
+
+export function usePopularDecklistsSuspenseQuery(
+  scopeCode: string,
+  params: PopularDecklistsParams,
+) {
+  const client = useHttpClient();
+
+  return useSuspenseQuery(
+    popularDecklistsQueryOptions(client, scopeCode, params),
+  );
 }
 
 export function useArkhamDbDecklistMetaQuery(id: number, enabled: boolean) {

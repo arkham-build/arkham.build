@@ -1,4 +1,10 @@
-import type { Cycle, Pack } from "@arkham-build/shared";
+import {
+  type Cycle,
+  createPackCodeBitPositions,
+  encodePackCodes,
+  type Pack,
+  sortPacksByReleaseDate,
+} from "@arkham-build/shared";
 import type { CycleWithPacks } from "@/store/selectors/lists";
 import type { Metadata } from "@/store/slices/metadata.types";
 import { inferChapterNumber } from "./chapters";
@@ -324,4 +330,23 @@ export function resolveLimitedPoolPacks(
   }
 
   return selectedPacks;
+}
+
+export function createPackCodesEncoder(metadata: Metadata) {
+  const orderedPacks = sortPacksByReleaseDate(
+    Object.values(metadata.packs).filter((pack) => pack.official !== false),
+  );
+  const bitPositions = createPackCodeBitPositions(orderedPacks);
+
+  const encode = (cardPool: string[] | undefined) => {
+    const packCodes = resolveLimitedPoolPacks(metadata, cardPool)
+      .map((pack) => pack.code)
+      .filter((code) => bitPositions.has(code));
+
+    return packCodes.length
+      ? encodePackCodes(packCodes, bitPositions)
+      : undefined;
+  };
+
+  return { encode, orderedPacks };
 }

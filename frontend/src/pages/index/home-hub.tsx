@@ -8,6 +8,7 @@ import { Loader } from "@/components/ui/loader";
 import { useStore } from "@/store";
 import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
+import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
 import { HomeResources } from "./home-resources";
 
@@ -49,7 +50,11 @@ export function HomeHub(props: Props) {
         fallback={<Loader className={css["loader"]} delay={300} show />}
       >
         <div className={css["columns"]}>
-          <div className={css["main-column"]} />
+          <div className={css["main-column"]}>
+            <ErrorBoundary fallback={null}>
+              <HomeDeckGuides />
+            </ErrorBoundary>
+          </div>
           <div className={css["side-column"]}>
             <HomeResources />
             <ErrorBoundary fallback={null}>

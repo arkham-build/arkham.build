@@ -1584,6 +1584,16 @@
     "home": {
       "back_to_home": "Back to home",
       "browse_all": "Browse all cards",
+      "deck_guides": {
+        "card_pool": "Show deck guides compatible with",
+        "card_pools": {
+          "chapter_2": "Chapter 2",
+          "digital": "Digital Edition",
+          "legacy": "Legacy"
+        },
+        "see_all": "All deck guides",
+        "title": "Popular deck guides"
+      },
       "fan_made_content": {
         "see_all": "See all",
         "title": "New fan-made content"
