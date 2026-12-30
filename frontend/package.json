@@ -11,6 +11,7 @@
     "build": "vite build",
     "check": "tsc --noEmit",
     "dev": "vite",
+    "dev:tailscale": "node ./scripts/dev-tailscale.ts",
     "fmt:rules": "npx prettier src/assets/rules.html --write",
     "i18n:sync": "node ./scripts/i18n-sync.ts && cd .. && npm run fmt && cd frontend",
     "i18n:pull": "npx tsx ./scripts/i18n-pull.ts && cd .. && npm run fmt && cd frontend",
