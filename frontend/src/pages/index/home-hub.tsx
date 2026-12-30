@@ -10,8 +10,10 @@ import { selectActiveList } from "@/store/selectors/shared";
 import css from "./home-hub.module.css";
 import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
+import { HomeNews } from "./home-news";
 import { HomeNotice } from "./home-notice";
 import { HomeResources } from "./home-resources";
+import { HomeSpotlight } from "./home-spotlight";
 
 const CLASS_OPTIONS = FACTION_ORDER.slice(0, 5).map((code) => ({ code }));
 
@@ -54,11 +56,17 @@ export function HomeHub(props: Props) {
         <div className={css["columns"]}>
           <div className={css["main-column"]}>
             <ErrorBoundary fallback={null}>
+              <HomeNews />
+            </ErrorBoundary>
+            <ErrorBoundary fallback={null}>
               <HomeDeckGuides />
             </ErrorBoundary>
           </div>
           <div className={css["side-column"]}>
             <HomeResources />
+            <ErrorBoundary fallback={null}>
+              <HomeSpotlight />
+            </ErrorBoundary>
             <ErrorBoundary fallback={null}>
               <HomeFanMadeContent />
             </ErrorBoundary>

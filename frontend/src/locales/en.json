@@ -1599,6 +1599,9 @@
         "title": "New fan-made content"
       },
       "leave_browse_hint": "Press <key></key> again to go back to home",
+      "news": {
+        "title": "News"
+      },
       "notice": {
         "dismiss": "Got it",
         "keep_classic": "Keep the classic view",
@@ -1610,6 +1613,12 @@
         "rules_subtitle": "Read the latest Grimoire",
         "rules_title": "Rules reference",
         "title": "Resources"
+      },
+      "spotlight": {
+        "next": "Next",
+        "position": "{{index}} of {{count}}",
+        "previous": "Previous",
+        "title": "Community spotlight"
       }
     },
     "lists": {

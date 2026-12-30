@@ -33,6 +33,7 @@ import {
 } from "./features/scans/storage.ts";
 import sealedDeckRouter from "./features/sealed-decks/routes.ts";
 import settingsRouter from "./features/settings/routes.ts";
+import spotlightRouter from "./features/spotlight/routes.ts";
 import v1PublicRouter from "./features/v1-public/routes.ts";
 import type { JobDispatcher } from "./jobs/dispatcher.ts";
 import { bodyLimitMiddleware } from "./lib/body-limit.ts";
@@ -106,6 +107,7 @@ export function appFactory(
   v2Public.route("/preview", previewsRouter);
   v2Public.route("/recommendations", recommendationsRouter);
   v2Public.route("/sealed-deck", sealedDeckRouter);
+  v2Public.route("/spotlight", spotlightRouter);
   app.route("/v2/public", v2Public);
 
   app.use("/v2/oauth/*", publicCors);

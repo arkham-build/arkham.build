@@ -3,6 +3,7 @@ import {
   type Deck,
   DeckSchema,
   FanMadeProjectInfoSchema,
+  SpotlightItemSchema,
 } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
@@ -16,6 +17,12 @@ import {
 } from "../../lib/deck-mapping.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
 import { zodValidator } from "../../lib/validation.ts";
+import {
+  createSpotlightItem,
+  deleteSpotlightItem,
+  listSpotlightItems,
+  updateSpotlightItem,
+} from "../spotlight/queries.ts";
 import { adminKeyMiddleware } from "./admin-key.ts";
 import {
   createAccountModerationAction,
@@ -55,6 +62,68 @@ routes.post(
     return c.body(null);
   },
 );
+
+const SpotlightItemWriteSchema = z.omit(SpotlightItemSchema, {
+  created_at: true,
+  id: true,
+});
+
+const { shape } = SpotlightItemSchema;
+
+const CreateSpotlightItemRequestSchema = z.extend(SpotlightItemWriteSchema, {
+  ends_at: z._default(shape.ends_at, null),
+  image_alt: z._default(shape.image_alt, null),
+  image_layout: z._default(shape.image_layout, "side"),
+  image_url: z._default(shape.image_url, null),
+  position: z._default(shape.position, 0),
+  starts_at: z._default(shape.starts_at, () => new Date().toISOString()),
+  subtitle: z._default(shape.subtitle, null),
+});
+
+routes.get("/spotlight_items", adminKeyMiddleware, async (c) => {
+  return c.json({ data: await listSpotlightItems(c.get("db")) });
+});
+
+routes.post(
+  "/spotlight_items",
+  adminKeyMiddleware,
+  zodValidator("json", CreateSpotlightItemRequestSchema),
+  async (c) => {
+    const item = await createSpotlightItem(c.get("db"), c.req.valid("json"));
+
+    c.status(201);
+    return c.json(item);
+  },
+);
+
+routes.patch(
+  "/spotlight_items/:id",
+  adminKeyMiddleware,
+  zodValidator("json", z.partial(SpotlightItemWriteSchema)),
+  async (c) => {
+    const item = await updateSpotlightItem(
+      c.get("db"),
+      c.req.param("id"),
+      c.req.valid("json"),
+    );
+
+    if (!item) {
+      throw new HTTPException(404, { message: "Spotlight item not found" });
+    }
+
+    return c.json(item);
+  },
+);
+
+routes.delete("/spotlight_items/:id", adminKeyMiddleware, async (c) => {
+  const deleted = await deleteSpotlightItem(c.get("db"), c.req.param("id"));
+
+  if (!deleted) {
+    throw new HTTPException(404, { message: "Spotlight item not found" });
+  }
+
+  return c.body(null, 204);
+});
 
 const ImportAccountBackupDecksQuerySchema = z.object({
   username: z.string().check(z.minLength(1), z.maxLength(64)),

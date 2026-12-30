@@ -100,6 +100,26 @@ CREATE DOMAIN public.oauth_scopes AS text[]
 
 
 --
+-- Name: spotlight_item_image_layout; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.spotlight_item_image_layout AS ENUM (
+    'banner',
+    'side'
+);
+
+
+--
+-- Name: spotlight_item_placement; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.spotlight_item_placement AS ENUM (
+    'news',
+    'spotlight'
+);
+
+
+--
 -- Name: create_queue(text, jsonb); Type: FUNCTION; Schema: pgboss; Owner: -
 --
 
@@ -1544,6 +1564,29 @@ CREATE TABLE public.slots_pack_mask (
 
 
 --
+-- Name: spotlight_item; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.spotlight_item (
+    id uuid DEFAULT uuidv7() NOT NULL,
+    placement public.spotlight_item_placement NOT NULL,
+    title text NOT NULL,
+    subtitle text,
+    description text NOT NULL,
+    link_url text NOT NULL,
+    link_label text NOT NULL,
+    image_url text,
+    image_alt text,
+    image_layout public.spotlight_item_image_layout DEFAULT 'side'::public.spotlight_item_image_layout NOT NULL,
+    "position" integer DEFAULT 0 NOT NULL,
+    starts_at timestamp with time zone DEFAULT now() NOT NULL,
+    ends_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT chk_spotlight_item_ends_after_starts CHECK (((ends_at IS NULL) OR (ends_at > starts_at)))
+);
+
+
+--
 -- Name: subtype; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2227,6 +2270,14 @@ ALTER TABLE ONLY public.session
 
 ALTER TABLE ONLY public.slots_pack_mask
     ADD CONSTRAINT slots_pack_mask_pkey PRIMARY KEY (decklist_id, is_side_deck, pack_mask);
+
+
+--
+-- Name: spotlight_item spotlight_item_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spotlight_item
+    ADD CONSTRAINT spotlight_item_pkey PRIMARY KEY (id);
 
 
 --
@@ -3639,4 +3690,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261017140000'),
     ('20261022181500'),
     ('20261120123000'),
-    ('20261229140000');
+    ('20261229140000'),
+    ('20261230123333');
