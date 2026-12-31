@@ -1628,7 +1628,9 @@
       "resources": {
         "buildql_subtitle": "Write advanced card searches",
         "buildql_title": "BuildQL reference",
-        "rules_subtitle": "Read the latest Grimoire",
+        "content_subtitle": "Browse guides and cards by scenario",
+        "content_title": "Campaign reference",
+        "rules_subtitle": "Read the Grimoire",
         "rules_title": "Rules reference",
         "title": "Resources"
       },

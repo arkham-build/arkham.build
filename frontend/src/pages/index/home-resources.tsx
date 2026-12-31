@@ -1,4 +1,9 @@
-import { BookOpenIcon, ChevronRightIcon, TerminalIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  ChevronRightIcon,
+  MapIcon,
+  TerminalIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { BUILDQL_DOCS_URL } from "@/utils/constants";
@@ -12,6 +17,13 @@ export function HomeResources() {
       aria-label={t("home.resources.title")}
       className={css["resources"]}
     >
+      <Link className={css["resource"]} href="~/content">
+        <ResourceContent
+          icon={<MapIcon />}
+          subtitle={t("home.resources.content_subtitle")}
+          title={t("home.resources.content_title")}
+        />
+      </Link>
       <Link className={css["resource"]} href="~/rules">
         <ResourceContent
           icon={<BookOpenIcon />}
