@@ -40,6 +40,7 @@ export function HomeDeckGuides() {
   const { data } = usePopularDecklistsSuspenseQuery(
     `home-${deferredCardPool}`,
     params,
+    7,
   );
 
   return (

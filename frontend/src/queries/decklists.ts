@@ -38,8 +38,9 @@ function popularDecklistsQueryOptions(
   client: HttpClient,
   scopeCode: string,
   params: PopularDecklistsParams,
+  limit = 10,
 ) {
-  const search = deckSearchQuery(params, 10);
+  const search = deckSearchQuery(params, limit);
 
   return queryOptions({
     queryKey: decklistKeys.popular(scopeCode, search.toString()),
@@ -63,11 +64,12 @@ export function usePopularDecklistsQuery(
 export function usePopularDecklistsSuspenseQuery(
   scopeCode: string,
   params: PopularDecklistsParams,
+  limit?: number,
 ) {
   const client = useHttpClient();
 
   return useSuspenseQuery(
-    popularDecklistsQueryOptions(client, scopeCode, params),
+    popularDecklistsQueryOptions(client, scopeCode, params, limit),
   );
 }
 

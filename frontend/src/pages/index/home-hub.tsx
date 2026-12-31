@@ -52,7 +52,11 @@ export function HomeHub(props: Props) {
       </div>
       <HomeNotice />
       <Suspense
-        fallback={<Loader className={css["loader"]} delay={300} show />}
+        fallback={
+          <div className={css["placeholder"]}>
+            <Loader delay={500} show />
+          </div>
+        }
       >
         <div className={css["columns"]}>
           <div className={css["main-column"]}>

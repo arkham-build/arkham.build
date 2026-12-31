@@ -1,6 +1,7 @@
 .hub {
   display: flex;
   flex-flow: column nowrap;
+  min-height: 100%;
   gap: 1.25rem;
   padding-block: 0.375rem 1.5rem;
 
@@ -44,7 +45,8 @@
   padding-top: 0;
 }
 
-.hub .loader {
+.placeholder {
   position: relative;
+  flex: 1 1 auto;
   min-height: 12rem;
 }
