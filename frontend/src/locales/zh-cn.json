@@ -427,6 +427,7 @@
       "taboo_none": "无",
       "taboo_original_text": "原始卡牌文本",
       "taboo_unchained": "费用减少{{xp}}点经验值。",
+      "tags": "标签",
       "total": "总计",
       "trait_one": "特性",
       "trait_other": "特性",
@@ -999,9 +1000,14 @@
       "delete_all_confirm": "确定要删除收藏中的所有本地卡组吗？",
       "delete_all_error": "删除本地卡组失败：{{error}}",
       "delete_all_loading": "正在删除本地卡组...",
+      "empty": {
+        "starters": "或从第二季的一名基础调查员开始"
+      },
       "folder": {
         "color": "颜色",
         "color_default": "默认",
+        "create": "新建文件夹",
+        "create_error": "创建文件夹失败：{{error}}",
         "delete": "删除文件夹",
         "delete_confirm": "删除文件夹“{{name}}”？其中的卡组和子文件夹将上移一级。",
         "delete_error": "删除文件夹失败：{{error}}",
@@ -1016,7 +1022,7 @@
       "import_arkhamdb": "从ArkhamDB导入",
       "import_arkhamdb_help": "输入公开的ArkhamDB卡组ID、卡组网址或卡组指南网址。卡组将被<strong>复制</strong>过来，但不会导入卡组历史记录和升级状态。若需同步ArkhamDB卡组与本应用，请<settings_link>关联你的ArkhamDB账户</settings_link>。",
       "import_error": "导入卡组失败：{{error}}",
-      "import_json": "从JSON文件导入",
+      "import_json": "从JSON导入",
       "import_loading": "正在导入卡组...",
       "more_filters": "更多筛选条件",
       "move": {
@@ -1104,10 +1110,10 @@
           "apply_environment": "应用 {{environment}} 环境",
           "campaign_playalong": "战役同步模式",
           "campaign_playalong_help": "\"战役同步模式\"是由Mythos Busters Discord服务器主办的持续性活动。该模式旨在让玩家共同体验《诡镇奇谈》战役，分享故事并营造社群氛围。",
-          "chapter_1": "第一章",
-          "chapter_1_help": "将卡牌池设为第一章的所有扩展包。",
-          "chapter_2": "第二章",
-          "chapter_2_help": "将卡牌池设为第二章的所有扩展包。",
+          "chapter_1": "第一季",
+          "chapter_1_help": "将卡牌池设为第一季的所有扩展包。",
+          "chapter_2": "第二季",
+          "chapter_2_help": "将卡牌池设为第二季的所有扩展包。",
           "choose_cycle_placeholder": "选择战役循环...",
           "choose_progression_target_placeholder": "选择战役或独立剧本...",
           "collection": "收藏",
@@ -1118,8 +1124,10 @@
           "current_faq25_help": "在标准环境下进行牌库构建时，玩家只能使用核心卡牌、五套初始牌组以及最近发布的三部调查员扩展包。",
           "current_help": "在当前环境下构筑卡组时，玩家可使用以下产品：2026 核心套装、五副调查员卡组，以及 2026 核心套装之后最近发布的两个构筑扩展和最近发布的两个调查员扩展。",
           "custom": "自定义卡池",
+          "digital": "数字版",
+          "digital_help": "为《诡镇奇谈：卡牌游戏™》数字版构建卡组。",
           "help": "调查员、专属卡牌及剧情资产不受此选项影响。",
-          "help_chapter_1": "这是第一章环境。",
+          "help_chapter_1": "这是第一季环境。",
           "legacy": "经典环境",
           "legacy_help": "在经典环境中进行牌库构筑时，玩家可以使用《诡镇奇谈：卡牌版》所有扩展产品的调查员、玩家卡牌和弱点卡来组建牌库。此模式下没有任何限制规则。",
           "limited": "限制环境",
@@ -1132,7 +1140,7 @@
           "progression_target": "战役或独立剧本",
           "section_title": "卡牌池设置",
           "selected_cards": "已选择卡牌",
-          "substitute_chapter_2_with_chapter_1": "用第一章的对应产品替代第二章核心套装和调查员卡组",
+          "substitute_chapter_2_with_chapter_1": "用第一季的对应产品替代第二季核心套装和调查员卡组",
           "title": "限定牌池"
         },
         "name": "卡组名称",
@@ -1576,6 +1584,54 @@
         "title": "键盘快捷键"
       }
     },
+    "home": {
+      "back_to_home": "返回首页",
+      "browse_all": "浏览全部卡牌",
+      "deck_guides": {
+        "card_pool": "显示兼容以下卡池的卡组指南",
+        "card_pools": {
+          "chapter_2": "第二季",
+          "digital": "数字版",
+          "legacy": "经典环境"
+        },
+        "see_all": "全部卡组指南",
+        "title": "热门卡组指南"
+      },
+      "fan_made_content": {
+        "see_all": "查看全部",
+        "title": "最新玩家自制内容"
+      },
+      "footer": {
+        "about": "关于",
+        "classic_view": "将首页切换为经典视图",
+        "github": "GitHub",
+        "links": "社区链接",
+        "patreon": "在 Patreon 上支持"
+      },
+      "leave_browse_hint": "再次按下 <key></key> 返回首页",
+      "news": {
+        "title": "新闻"
+      },
+      "notice": {
+        "dismiss": "知道了",
+        "keep_classic": "保留经典视图",
+        "title": "首页改版了。"
+      },
+      "resources": {
+        "buildql_subtitle": "编写高级卡牌搜索",
+        "buildql_title": "BuildQL 参考",
+        "rules_subtitle": "阅读最新版魔典",
+        "rules_title": "规则参考",
+        "title": "资源"
+      },
+      "spotlight": {
+        "next": "下一个",
+        "position": "第 {{index}} 个，共 {{count}} 个",
+        "previous": "上一个",
+        "title": "社区精选"
+      },
+      "switch_to_hub": "切换到总览视图"
+    },
     "lists": {
       "actions": {
         "blur_search": "取消搜索框聚焦",
@@ -1819,7 +1875,7 @@
       "collection": {
         "card_collection": "卡牌收藏",
         "card_count": "卡牌数量",
-        "chapter": "第 {{number}} 章",
+        "chapter": "第 {{number}} 季",
         "new_format": "新格式",
         "old_format": "旧格式",
         "show_all_cards_owned": "将所有卡牌显示为已拥有",
@@ -1877,6 +1933,11 @@
       "general": {
         "default_environment": "默认环境",
         "default_taboo": "默认禁卡表",
+        "home_view": "首页",
+        "home_view_classic": "经典视图",
+        "home_view_classic_help": "首页将直接打开卡牌列表。",
+        "home_view_hub": "总览视图",
+        "home_view_hub_help": "总览视图会显示新闻、社区内容和热门卡组指南，同时保留同样快捷的卡牌搜索方式。",
         "latest_taboo": "最新",
         "title": "通用",
         "weakness_limited_card_pool": "随机抽取基础弱点时使用限定牌池",
