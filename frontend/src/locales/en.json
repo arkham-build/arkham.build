@@ -1589,7 +1589,6 @@
     },
     "home": {
       "back_to_home": "Back to home",
-      "browse_all": "Browse all cards",
       "deck_guides": {
         "card_pool": "Show deck guides compatible with",
         "card_pools": {

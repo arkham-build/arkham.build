@@ -16,9 +16,7 @@ test("classic users can open the hub without leaving classic view", async ({
   await expect(switchToHub).toBeVisible();
   await switchToHub.click();
   await expect(page).toHaveURL("/?view=home");
-  await expect(
-    page.getByRole("button", { name: "Browse all cards" }),
-  ).toBeVisible();
+  await expect(page.getByTestId("toggle-card-type")).toBeVisible();
   await page.goto("/");
   await expect(switchToHub).toBeVisible();
 });
@@ -34,7 +32,7 @@ test("classic users can make the hub their start page", async ({ page }) => {
     .getByRole("button", { name: "Make this my start page" })
     .click();
   await expect(page).toHaveURL("/");
-  const browse = page.getByRole("button", { name: "Browse all cards" });
+  const browse = page.getByTestId("toggle-card-type");
   await expect(browse).toBeVisible();
   await page.reload();
   await expect(browse).toBeVisible();
@@ -48,6 +46,9 @@ test("search opens browse mode and returning home clears the query", async ({
   await search.fill("Roland Banks");
   await expect(page).toHaveURL("/?view=browse");
   await expect(page.getByTestId("listcard-01001")).toBeVisible();
+  await expect(
+    page.getByTestId("toggle-card-type").locator('[aria-pressed="true"]'),
+  ).toHaveCount(0);
 
   await page.getByRole("button", { name: "Back to home" }).click();
   await expect(page).toHaveURL("/");

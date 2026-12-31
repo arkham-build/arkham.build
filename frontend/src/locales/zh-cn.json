@@ -1588,7 +1588,6 @@
     },
     "home": {
       "back_to_home": "返回首页",
-      "browse_all": "浏览全部卡牌",
       "deck_guides": {
         "card_pool": "显示兼容以下卡池的卡组指南",
         "card_pools": {

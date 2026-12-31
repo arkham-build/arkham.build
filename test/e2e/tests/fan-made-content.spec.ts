@@ -71,7 +71,7 @@ test.describe("fan-made content", () => {
     await page.getByTestId("tab-fan-made").click();
     await importPackFromFile(page, "fan_made_investigator_project.json");
     await page.getByTestId("masthead-logo").click();
-    await page.getByRole("button", { name: "Browse all cards" }).click();
+    await page.getByTestId("card-type-player").click();
     await expect(page.getByTestId("filter-fan-made-content")).toBeVisible();
   });
 

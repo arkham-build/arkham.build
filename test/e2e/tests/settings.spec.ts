@@ -267,7 +267,7 @@ test.describe("settings", () => {
     await page.getByTestId("player-sort-position").click();
     await page.getByTestId("settings-save").click();
     await page.getByTestId("masthead-logo").click();
-    await page.getByRole("button", { name: "Browse all cards" }).click();
+    await page.getByTestId("card-type-player").click();
     await expect(page.getByTestId("card-list-scroller")).toBeVisible();
   });
 

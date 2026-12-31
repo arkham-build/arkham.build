@@ -16,7 +16,11 @@ import { ListLayoutContextProvider } from "@/layouts/list-layout-context-provide
 import { useImportDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { parseDeckJson } from "@/store/lib/deck-io";
-import { selectIsInitialized } from "@/store/selectors/shared";
+import {
+  selectActiveList,
+  selectIsInitialized,
+} from "@/store/selectors/shared";
+import type { CardTypeFilter } from "@/store/slices/lists.types";
 import { useHotkey } from "@/utils/use-hotkey";
 import { BROWSE_HOTKEY } from "@/utils/constants";
 import { HomeHub } from "./index/home-hub";
@@ -38,6 +42,10 @@ function Index() {
 
   const ready = isInitalized && !!activeListId?.startsWith("index");
   const { browsing, classic, enterBrowse, leaveBrowse } = useBrowseMode(ready);
+  const cardTypeFilterId = useStore(
+    (state) => selectActiveList(state)?.filters.indexOf("card_type") ?? -1,
+  );
+  const setFilterValue = useStore((state) => state.setFilterValue);
 
   useHotkey(BROWSE_HOTKEY, browsing ? leaveBrowse : enterBrowse, {
     disabled: !ready || classic,
@@ -45,8 +53,13 @@ function Index() {
 
   if (!ready) return null;
 
+  const browseCardType = (cardType: CardTypeFilter) => {
+    setFilterValue(cardTypeFilterId, cardType);
+    enterBrowse();
+  };
+
   const onSearchValueChange = (value: string) => {
-    if (value) enterBrowse();
+    if (value) browseCardType("");
   };
 
   return (
@@ -74,7 +87,7 @@ function Index() {
               }
               replacementContent={
                 browsing ? undefined : (
-                  <HomeHub classic={classic} onBrowse={enterBrowse} />
+                  <HomeHub classic={classic} onBrowse={browseCardType} />
                 )
               }
               searchProps={

@@ -6,12 +6,12 @@
   padding-block: 0.375rem 1.5rem;
 }
 
-.actions {
-  display: flex;
-  flex-flow: row wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+.card-type {
+  align-self: flex-start;
+
+  & > button {
+    padding: 0.4375rem 0.75rem;
+  }
 }
 
 .columns {
@@ -38,8 +38,32 @@
   flex: 3 1 18.75rem;
 }
 
-/* When the columns stack, the news card sets the position of the side column. */
+/* When the columns stack, show the resources between the news and the deck guides. */
 @container (width < 49rem) {
+  .main-column,
+  .side-column {
+    display: contents;
+  }
+
+  .main-column > *,
+  .side-column > * {
+    flex: 1 1 100%;
+    min-width: 0;
+    order: 2;
+  }
+
+  .main-column > :first-child {
+    order: 0;
+  }
+
+  .side-column > :first-child {
+    order: 1;
+  }
+
+  .side-column > :nth-child(n + 2) {
+    order: 3;
+  }
+
   .main-column:has(> .placeholder) + .side-column {
     display: none;
   }
@@ -47,10 +71,6 @@
 
 .columns:has(.placeholder) ~ * {
   display: none;
-}
-
-.hub .classes {
-  padding-top: 0;
 }
 
 .main-column .placeholder {
