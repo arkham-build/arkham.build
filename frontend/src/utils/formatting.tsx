@@ -19,11 +19,17 @@ export function capitalize(s: string | number) {
   return `${str[0].toUpperCase()}${str.slice(1)}`;
 }
 
+function dateLocale() {
+  const locale = LOCALES[i18n.language.toLocaleLowerCase()];
+  return locale?.displayValue ?? locale?.value ?? i18n.language;
+}
+
 // `toLocaleDateString()` is slow, memoize it.
 export const formatDate = createSelector(
   (date: string | number) => date,
-  (date) =>
-    new Date(date).toLocaleDateString(navigator.language, {
+  () => dateLocale(),
+  (date, locale) =>
+    new Date(date).toLocaleDateString(locale, {
       dateStyle: "medium",
     }),
 );
@@ -31,7 +37,7 @@ export const formatDate = createSelector(
 export function formatRecentDate(date: string | number, now = new Date()) {
   const value = new Date(date);
 
-  return new Intl.DateTimeFormat(navigator.language, {
+  return new Intl.DateTimeFormat(dateLocale(), {
     day: "numeric",
     month: "short",
     year: value.getFullYear() === now.getFullYear() ? undefined : "numeric",
@@ -41,8 +47,9 @@ export function formatRecentDate(date: string | number, now = new Date()) {
 // `toLocaleString()` is slow, memoize it.
 export const formatDateTime = createSelector(
   (date: string | number) => date,
-  (date) =>
-    new Date(date).toLocaleString(navigator.language, {
+  () => dateLocale(),
+  (date, locale) =>
+    new Date(date).toLocaleString(locale, {
       dateStyle: "short",
       timeStyle: "short",
     }),
