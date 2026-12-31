@@ -8,6 +8,7 @@ import { CardModalProvider } from "@/components/card-modal/card-modal-provider";
 import { DeckCollection } from "@/components/deck-collection/deck-collection";
 import { Filters } from "@/components/filters/filters";
 import { Button } from "@/components/ui/button";
+import { HotkeyTooltip } from "@/components/ui/hotkey";
 import { PageTitle } from "@/components/ui/page-title";
 import { useToast } from "@/components/ui/toast.hooks";
 import { ListLayout } from "@/layouts/list-layout";
@@ -16,6 +17,8 @@ import { useImportDecksMutation } from "@/queries/mutations/decks";
 import { useStore } from "@/store";
 import { parseDeckJson } from "@/store/lib/deck-io";
 import { selectIsInitialized } from "@/store/selectors/shared";
+import { useHotkey } from "@/utils/use-hotkey";
+import { BROWSE_HOTKEY } from "@/utils/constants";
 import { HomeHub } from "./index/home-hub";
 import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
@@ -36,6 +39,10 @@ function Index() {
 
   const ready = isInitalized && !!activeListId?.startsWith("index");
   const { browsing, classic, enterBrowse, leaveBrowse } = useBrowseMode(ready);
+
+  useHotkey(BROWSE_HOTKEY, browsing ? leaveBrowse : enterBrowse, {
+    disabled: !ready || classic,
+  });
 
   if (!ready) return null;
 
@@ -65,10 +72,15 @@ function Index() {
                       slotFlagsEnd: classic ? (
                         <SwitchToHubButton onSwitch={leaveBrowse} />
                       ) : (
-                        <Button onClick={leaveBrowse} size="sm">
-                          <ArrowLeftIcon />
-                          {t("home.back_to_home")}
-                        </Button>
+                        <HotkeyTooltip
+                          keybind={BROWSE_HOTKEY}
+                          description={t("home.back_to_home")}
+                        >
+                          <Button onClick={leaveBrowse} size="sm">
+                            <ArrowLeftIcon />
+                            {t("home.back_to_home")}
+                          </Button>
+                        </HotkeyTooltip>
                       ),
                     }
                   : { hideFlags: true, onValueChange: onSearchValueChange }

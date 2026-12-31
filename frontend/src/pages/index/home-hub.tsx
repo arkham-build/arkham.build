@@ -5,9 +5,11 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { Footer } from "@/components/footer";
 import { FactionToggle } from "@/components/faction-toggle";
 import { Button } from "@/components/ui/button";
+import { HotkeyTooltip } from "@/components/ui/hotkey";
 import { Loader } from "@/components/ui/loader";
 import { useStore } from "@/store";
 import { selectActiveList } from "@/store/selectors/shared";
+import { BROWSE_HOTKEY } from "@/utils/constants";
 import css from "./home-hub.module.css";
 import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
@@ -47,9 +49,14 @@ export function HomeHub(props: Props) {
           value={[]}
           onValueChange={onPickClass}
         />
-        <Button onClick={onBrowse} size="sm">
-          {t("home.browse_all")}
-        </Button>
+        <HotkeyTooltip
+          keybind={BROWSE_HOTKEY}
+          description={t("home.browse_all")}
+        >
+          <Button onClick={onBrowse} size="sm">
+            {t("home.browse_all")}
+          </Button>
+        </HotkeyTooltip>
       </div>
       <HomeNotice />
       <Suspense

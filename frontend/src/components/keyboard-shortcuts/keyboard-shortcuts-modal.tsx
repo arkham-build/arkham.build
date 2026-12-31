@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
+import { BROWSE_HOTKEY } from "@/utils/constants";
 import { useHotkey } from "@/utils/use-hotkey";
 import { Dialog, DialogContent } from "../ui/dialog";
 import { Keybind } from "../ui/hotkey";
@@ -26,6 +27,13 @@ export function KeyboardShortcutsModal() {
           keybind: "escape",
           description: t("app.actions.close_modal"),
         },
+      ],
+    ],
+    [
+      t("help.shortcuts.group_home"),
+      [
+        { keybind: BROWSE_HOTKEY, description: t("home.toggle_browse") },
+        { keybind: "escape", description: t("home.leave_browse_shortcut") },
       ],
     ],
     [

@@ -124,3 +124,5 @@ export const TAG_REGEX_FALLBACKS: Record<string, RegExp> = {
 export const ARCHIVE_FOLDER_ID = "archive";
 
 export const DEFAULT_LIST_SORT_ID = "list_default";
+
+export const BROWSE_HOTKEY = "b";

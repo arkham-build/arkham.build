@@ -1582,6 +1582,7 @@
         "group_deck_editor": "Deck editor",
         "group_deck_view": "Deck view",
         "group_general": "General",
+        "group_home": "Home",
         "group_upgrade_modal": "Upgrade modal",
         "title": "Keyboard shortcuts"
       }
@@ -1611,6 +1612,7 @@
         "patreon": "Support on Patreon"
       },
       "leave_browse_hint": "Press <key></key> again to go back to home",
+      "leave_browse_shortcut": "Go back to home (press twice)",
       "news": {
         "title": "News"
       },
@@ -1632,7 +1634,8 @@
         "previous": "Previous",
         "title": "Community spotlight"
       },
-      "switch_to_hub": "Switch to home hub"
+      "switch_to_hub": "Switch to home hub",
+      "toggle_browse": "Toggle browse mode"
     },
     "lists": {
       "actions": {
