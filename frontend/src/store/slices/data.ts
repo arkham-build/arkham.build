@@ -1,8 +1,7 @@
-import type { Deck, Id } from "@arkham-build/shared";
+import { type Deck, type Id, randomId } from "@arkham-build/shared";
 import type { StateCreator } from "zustand";
 import { assert } from "@/utils/assert";
 import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
-import { randomId } from "@/utils/crypto";
 import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";

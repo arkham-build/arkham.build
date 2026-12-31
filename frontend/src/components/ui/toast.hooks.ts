@@ -1,6 +1,6 @@
+import { randomId } from "@arkham-build/shared";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
-import { randomId } from "@/utils/crypto";
 
 export type ToastPayload = {
   children: ReactNode | ((props: { onClose: () => void }) => ReactNode);

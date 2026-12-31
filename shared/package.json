@@ -18,5 +18,8 @@
   },
   "devDependencies": {
     "@tsconfig/strictest": "2.0.9"
+  },
+  "dependencies": {
+    "nanoid": "6.0.2"
   }
 }

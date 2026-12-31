@@ -4,12 +4,12 @@ import {
   type DeckMeta,
   SPECIAL_CARD_CODES,
   type StorageProvider,
+  randomId,
 } from "@arkham-build/shared";
 import type { StoreApi } from "zustand";
 import { incrementVersion } from "@/utils/arkhamdb";
 import { assert } from "@/utils/assert";
 import { decodeExileSlots } from "@/utils/card-utils";
-import { randomId } from "@/utils/crypto";
 import { isEmpty } from "@/utils/is-empty";
 import { dehydrate } from "../persist";
 import { selectDeckCreateCardSets } from "../selectors/deck-create";

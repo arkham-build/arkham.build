@@ -1,5 +1,4 @@
-import type { Deck } from "@arkham-build/shared";
-import { randomId } from "@/utils/crypto";
+import { type Deck, randomId } from "@arkham-build/shared";
 import i18n from "@/utils/i18n";
 
 type Payload = {

@@ -191,6 +191,7 @@ export {
   OAUTH_FLOW_ERROR_CODES,
   type OAuthFlowErrorCode,
 } from "./lib/oauth-flow-errors.ts";
+export { randomId } from "./lib/random-id.ts";
 export { decodeSearch, encodeSearch } from "./lib/search-params.ts";
 export {
   ACCOUNT_PERMISSIONS,

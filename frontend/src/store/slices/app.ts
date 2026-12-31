@@ -1,11 +1,10 @@
-import { type Card, type Deck, isDeck } from "@arkham-build/shared";
+import { type Card, type Deck, isDeck, randomId } from "@arkham-build/shared";
 import type { StateCreator } from "zustand";
 import factions from "@/store/services/data/factions.json";
 import subTypes from "@/store/services/data/subtypes.json";
 import types from "@/store/services/data/types.json";
 import { assert } from "@/utils/assert";
 import { inferChapterNumber } from "@/utils/chapters";
-import { randomId } from "@/utils/crypto";
 import { download } from "@/utils/download";
 import { time, timeEnd } from "@/utils/time";
 import { prepareBackup } from "../lib/backup";

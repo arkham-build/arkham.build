@@ -6,6 +6,7 @@ import {
   DeckSchema,
   type Id,
   type OptionSelect,
+  randomId,
 } from "@arkham-build/shared";
 import {
   type DeckValidationResult,
@@ -13,7 +14,6 @@ import {
 } from "@/store/lib/deck-validation";
 import type { StoreState } from "@/store/slices";
 import { displayAttribute, splitMultiValue } from "@/utils/card-utils";
-import { randomId } from "@/utils/crypto";
 import { formatDeckOptionString, formatTabooSet } from "@/utils/formatting";
 import i18n from "@/utils/i18n";
 import { isEmpty } from "@/utils/is-empty";

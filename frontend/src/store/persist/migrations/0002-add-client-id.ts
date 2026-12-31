@@ -1,5 +1,5 @@
+import { randomId } from "@arkham-build/shared";
 import type { StoreState } from "@/store/slices";
-import { randomId } from "@/utils/crypto";
 
 function migrate(_state: unknown, version: number) {
   const state = _state as StoreState;

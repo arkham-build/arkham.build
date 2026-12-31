@@ -1,6 +1,6 @@
 import assert from "node:assert";
-import { createHash, randomUUID } from "node:crypto";
-import type { Deck } from "@arkham-build/shared";
+import { createHash } from "node:crypto";
+import { type Deck, randomId } from "@arkham-build/shared";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { Transaction } from "kysely";
@@ -206,7 +206,7 @@ export async function createOAuthDeck(
       ...mutableDeckValues(payload, null, null),
       account_id: accountId,
       created_at: now,
-      id: randomUUID(),
+      id: randomId(),
       provider_type: ACCOUNT_PROVIDER_TYPE,
       updated_at: now,
       version: "0.1",
@@ -276,7 +276,7 @@ export async function upgradeOAuthDeck(
       calculateDeckUpgradeXp(mapDeckRowToDto(current), payload);
 
       const now = new Date();
-      const childId = randomUUID();
+      const childId = randomId();
       const child = await tx
         .insertInto("deck")
         .values({

@@ -131,7 +131,7 @@ describe("OAuth user deck routes", () => {
       source: "account",
       version: "0.1",
     });
-    expect(created.id).not.toBe(supplied.id);
+    expect(created.id).toMatch(/^[0-9A-Za-z]{15}$/);
     expect(created.date_creation).not.toBe(supplied.date_creation);
 
     const updateResponse = await bearerRequest(
@@ -179,6 +179,7 @@ describe("OAuth user deck routes", () => {
       source: "account",
       version: "0.1",
     });
+    expect(upgraded.id).toMatch(/^[0-9A-Za-z]{15}$/);
     expect(upgraded.id).not.toBe(created.id);
 
     const parentResponse = await bearerRequest(
