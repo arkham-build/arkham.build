@@ -5,6 +5,7 @@ import css from "./scroller.module.css";
 type ScrollType = "always" | "auto" | "hover" | "scroll";
 
 interface Props extends React.HTMLAttributes<HTMLDivElement> {
+  bleed?: boolean;
   children: React.ReactNode;
   padded?: boolean;
   ref?: React.Ref<HTMLDivElement>;
@@ -13,8 +14,16 @@ interface Props extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export function Scroller(props: Props) {
-  const { children, className, padded, ref, type, viewportClassName, ...rest } =
-    props;
+  const {
+    bleed,
+    children,
+    className,
+    padded,
+    ref,
+    type,
+    viewportClassName,
+    ...rest
+  } = props;
 
   const touchDevice = useMedia("(hover: none)");
   const scrollerType =
@@ -23,7 +32,12 @@ export function Scroller(props: Props) {
   return (
     <div
       {...rest}
-      className={cx(css["scroller"], padded && css["padded"], className)}
+      className={cx(
+        css["scroller"],
+        padded && css["padded"],
+        bleed && css["bleed"],
+        className,
+      )}
     >
       <div
         ref={ref}

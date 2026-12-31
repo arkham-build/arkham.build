@@ -5,11 +5,15 @@
   container-type: inline-size;
 }
 
+.main {
+  overflow: visible;
+  min-height: 0;
+}
+
 .replacement {
   flex: 1 1 auto;
   min-height: 0;
   margin-top: 0.25rem;
-  overflow-y: auto;
 }
 
 .footer {

@@ -4,10 +4,6 @@
   min-height: 100%;
   gap: 1.25rem;
   padding-block: 0.375rem 1.5rem;
-
-  @media screen and (min-width: 45rem) {
-    padding-inline: var(--scrollbar-padding);
-  }
 }
 
 .actions {

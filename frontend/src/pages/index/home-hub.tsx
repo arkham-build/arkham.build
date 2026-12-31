@@ -2,6 +2,7 @@ import { FACTION_ORDER } from "@arkham-build/shared";
 import { Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorBoundary } from "@/components/error-boundary";
+import { Footer } from "@/components/footer";
 import { FactionToggle } from "@/components/faction-toggle";
 import { Button } from "@/components/ui/button";
 import { Loader } from "@/components/ui/loader";
@@ -54,7 +55,7 @@ export function HomeHub(props: Props) {
       <Suspense
         fallback={
           <div className={css["placeholder"]}>
-            <Loader delay={500} show />
+            <Loader delay={300} show />
           </div>
         }
       >
@@ -79,6 +80,7 @@ export function HomeHub(props: Props) {
         </div>
       </Suspense>
       <HomeFooter />
+      <Footer />
     </div>
   );
 }

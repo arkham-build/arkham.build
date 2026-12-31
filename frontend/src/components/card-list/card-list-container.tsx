@@ -20,6 +20,7 @@ import { CardlistCount } from "./card-list-count";
 import { CardListNav } from "./card-list-nav";
 import { CardSearch, type CardSearchProps } from "./card-search";
 import { PreviewCardsEmptyState } from "./preview-cards-empty-state";
+import { Scroller } from "../ui/scroller";
 import type { CardListProps } from "./types";
 
 const LIST_SCAN_MAX_COLUMNS_KEY = "list-scan-max-columns";
@@ -142,6 +143,7 @@ export function CardListContainer(props: Props) {
   return (
     <CenterLayout
       className={className}
+      mainClassName={css["main"]}
       ref={ref}
       top={
         <>
@@ -159,7 +161,9 @@ export function CardListContainer(props: Props) {
     >
       <div className={css["container"]}>
         {replacementContent ? (
-          <div className={css["replacement"]}>{replacementContent}</div>
+          <Scroller bleed className={css["replacement"]}>
+            {replacementContent}
+          </Scroller>
         ) : (
           <>
             <CardListNav
@@ -219,7 +223,7 @@ export function CardListContainer(props: Props) {
             )}
           </>
         )}
-        <Footer className={css["footer"]} />
+        {!replacementContent && <Footer className={css["footer"]} />}
       </div>
     </CenterLayout>
   );

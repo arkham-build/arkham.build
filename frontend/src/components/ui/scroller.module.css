@@ -16,6 +16,20 @@
   overflow-y: scroll;
 }
 
+.scroller.bleed {
+  @media screen and (max-width: 45rem) {
+    margin-inline: calc(-1 * var(--layout-padding));
+  }
+}
+
+.scroller.bleed .viewport {
+  padding-inline: var(--scrollbar-padding);
+
+  @media screen and (max-width: 45rem) {
+    padding-inline: var(--layout-padding);
+  }
+}
+
 @supports (scrollbar-color: auto) {
   .viewport {
     scrollbar-width: thin;
