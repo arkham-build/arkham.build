@@ -919,6 +919,8 @@
           "limited_faq25_help": "En el entorno Limitado, los jugadores solo pueden construir sus mazos con cartas del set básico, los cinco mazos iniciales y tres expansiones de investigador diferentes a su elección.",
           "limited_help": "Al construir mazos en el entorno Limitado, los jugadores pueden usar los siguientes productos: La caja básica de 2026, los cinco mazos de investigador y tres expansiones de cartas de jugador diferentes a su elección.",
           "placeholder": "Seleccionar packs...",
+          "section_custom": "Personalizado",
+          "section_faq25": "FAQ 2.5",
           "section_title": "Ajustes del conjunto de cartas",
           "selected_cards": "Cartas seleccionadas",
           "substitute_chapter_2_with_chapter_1": "Sustituir la caja básica y los mazos de investigador del capítulo 2 por sus equivalentes del capítulo 1",

@@ -85,22 +85,25 @@ export function ConfigureEnvironmentModal(props: Props) {
             <div className={css["container"]}>
               <TabsList className={css["nav"]} vertical>
                 <div className={css["nav-section"]}>
-                  <h4>Grimoire</h4>
+                  <h4>{t("deck_edit.config.card_pool.section_grimoire")}</h4>
                 </div>
                 <EnvironmentsTabTrigger value="legacy" />
                 <EnvironmentsTabTrigger value="current" />
                 <EnvironmentsTabTrigger value="limited" />
                 <div className={css["nav-section"]}>
-                  <h4>Custom</h4>
+                  <h4>{t("deck_edit.config.card_pool.digital")}</h4>
+                </div>
+                <EnvironmentsTabTrigger value="digital" />
+                <div className={css["nav-section"]}>
+                  <h4>{t("deck_edit.config.card_pool.section_custom")}</h4>
                 </div>
                 <EnvironmentsTabTrigger value="campaign_playalong" />
                 <EnvironmentsTabTrigger value="collection" />
                 <EnvironmentsTabTrigger value="chapter_1" />
                 <EnvironmentsTabTrigger value="chapter_2" />
-                <EnvironmentsTabTrigger value="digital" />
                 <EnvironmentsTabTrigger value="progression" />
                 <div className={css["nav-section"]}>
-                  <h4>FAQ 2.5</h4>
+                  <h4>{t("deck_edit.config.card_pool.section_faq25")}</h4>
                 </div>
                 <EnvironmentsTabTrigger value="current_faq25" />
                 <EnvironmentsTabTrigger value="limited_faq25" />

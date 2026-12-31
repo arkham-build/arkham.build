@@ -1077,6 +1077,8 @@
           "progression": "발매 순서",
           "progression_help": "선택한 캠페인 또는 독립 시나리오가 출시되었을 때 사용 가능했던 제품으로 카드 풀을 설정합니다.",
           "progression_target": "캠페인 또는 독립 시나리오",
+          "section_custom": "커스텀",
+          "section_faq25": "FAQ 2.5",
           "section_title": "카드 구성 환경 설정",
           "selected_cards": "선택된 카드",
           "substitute_chapter_2_with_chapter_1": "챕터 2의 핵심 덱과 조사자 덱을 챕터 1장의 해당 덱으로 대체하십시오.",

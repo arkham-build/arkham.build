@@ -1138,6 +1138,8 @@
           "progression": "按发行顺序",
           "progression_help": "将卡牌池设为所选战役或独立剧本发行时已推出的产品。",
           "progression_target": "战役或独立剧本",
+          "section_custom": "自定义",
+          "section_faq25": "FAQ 2.5",
           "section_title": "卡牌池设置",
           "selected_cards": "已选择卡牌",
           "substitute_chapter_2_with_chapter_1": "用第一季的对应产品替代第二季核心套装和调查员卡组",

@@ -1073,6 +1073,8 @@
           "progression": "依發行順序",
           "progression_help": "將卡牌池設為所選戰役或獨立劇本發行時已推出的產品。",
           "progression_target": "戰役或獨立劇本",
+          "section_custom": "自訂",
+          "section_faq25": "FAQ 2.5",
           "section_title": "卡牌池設定",
           "selected_cards": "已選擇卡牌",
           "substitute_chapter_2_with_chapter_1": "用第一章的對應產品替代第二章核心套裝和調查員牌組",
