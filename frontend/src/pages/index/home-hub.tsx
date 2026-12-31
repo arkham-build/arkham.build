@@ -6,7 +6,6 @@ import { Footer } from "@/components/footer";
 import { FactionToggle } from "@/components/faction-toggle";
 import { Button } from "@/components/ui/button";
 import { HotkeyTooltip } from "@/components/ui/hotkey";
-import { Loader } from "@/components/ui/loader";
 import { useStore } from "@/store";
 import { selectActiveList } from "@/store/selectors/shared";
 import { BROWSE_HOTKEY } from "@/utils/constants";
@@ -59,35 +58,42 @@ export function HomeHub(props: Props) {
         </HotkeyTooltip>
       </div>
       <HomeNotice />
-      <Suspense
-        fallback={
-          <div className={css["placeholder"]}>
-            <Loader delay={300} show />
-          </div>
-        }
-      >
-        <div className={css["columns"]}>
-          <div className={css["main-column"]}>
+      <div className={css["columns"]}>
+        <div className={css["main-column"]}>
+          <Suspense fallback={<ColumnPlaceholder />}>
             <ErrorBoundary fallback={null}>
               <HomeNews />
             </ErrorBoundary>
             <ErrorBoundary fallback={null}>
               <HomeDeckGuides />
             </ErrorBoundary>
-          </div>
-          <div className={css["side-column"]}>
-            <HomeResources />
+          </Suspense>
+        </div>
+        <div className={css["side-column"]}>
+          <HomeResources />
+          <Suspense fallback={<ColumnPlaceholder />}>
             <ErrorBoundary fallback={null}>
               <HomeSpotlight />
             </ErrorBoundary>
             <ErrorBoundary fallback={null}>
               <HomeFanMadeContent />
             </ErrorBoundary>
-          </div>
+          </Suspense>
         </div>
-      </Suspense>
+      </div>
       <HomeFooter />
       <Footer />
+    </div>
+  );
+}
+
+function ColumnPlaceholder() {
+  return (
+    <div aria-hidden="true" className={css["placeholder"]}>
+      <div />
+      <div />
+      <div />
+      <div />
     </div>
   );
 }

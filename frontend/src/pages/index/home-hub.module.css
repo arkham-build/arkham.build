@@ -15,6 +15,7 @@
 }
 
 .columns {
+  container-type: inline-size;
   display: flex;
   flex-flow: row wrap;
   align-items: flex-start;
@@ -37,12 +38,42 @@
   flex: 3 1 18.75rem;
 }
 
+/* When the columns stack, the news card sets the position of the side column. */
+@container (width < 49rem) {
+  .main-column:has(> .placeholder) + .side-column {
+    display: none;
+  }
+}
+
+.columns:has(.placeholder) ~ * {
+  display: none;
+}
+
 .hub .classes {
   padding-top: 0;
 }
 
+.main-column .placeholder {
+  min-height: 33.5rem;
+}
+
+.side-column .placeholder {
+  min-height: 20rem;
+}
+
 .placeholder {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 12rem;
+  display: grid;
+  grid-template-rows: 1.25rem repeat(4, 1fr);
+  gap: 0.5rem;
+
+  &::before {
+    content: "";
+    width: 45%;
+  }
+
+  &::before,
+  & > div {
+    border-radius: var(--rounded);
+    background: var(--palette-1);
+  }
 }
