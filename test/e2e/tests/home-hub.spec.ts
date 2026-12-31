@@ -5,17 +5,34 @@ test.beforeEach(async ({ page }) => {
   await mockApiCalls(page);
 });
 
-test("classic users can switch back to the hub and keep it after reload", async ({
+test("classic users can open the hub without leaving classic view", async ({
   page,
 }) => {
   await page.goto("/");
   await page
     .getByRole("button", { name: "Switch home to classic view" })
     .click();
-  const switchToHub = page.getByRole("button", { name: "Switch to home hub" });
+  const switchToHub = page.getByRole("button", { name: "Back to home" });
   await expect(switchToHub).toBeVisible();
-  await page.goto("/?view=browse");
   await switchToHub.click();
+  await expect(page).toHaveURL("/?view=home");
+  await expect(
+    page.getByRole("button", { name: "Browse all cards" }),
+  ).toBeVisible();
+  await page.goto("/");
+  await expect(switchToHub).toBeVisible();
+});
+
+test("classic users can make the hub their start page", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Switch home to classic view" })
+    .click();
+  await page.getByRole("button", { name: "Back to home" }).click();
+  await page
+    .getByRole("complementary")
+    .getByRole("button", { name: "Make this my start page" })
+    .click();
   await expect(page).toHaveURL("/");
   const browse = page.getByRole("button", { name: "Browse all cards" });
   await expect(browse).toBeVisible();

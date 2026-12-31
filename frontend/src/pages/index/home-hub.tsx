@@ -14,18 +14,19 @@ import { HomeDeckGuides } from "./home-deck-guides";
 import { HomeFanMadeContent } from "./home-fan-made-content";
 import { HomeFooter } from "./home-footer";
 import { HomeNews } from "./home-news";
-import { HomeNotice } from "./home-notice";
+import { HomeNotice, HomePreviewNotice } from "./home-notice";
 import { HomeResources } from "./home-resources";
 import { HomeSpotlight } from "./home-spotlight";
 
 const CLASS_OPTIONS = FACTION_ORDER.slice(0, 6).map((code) => ({ code }));
 
 type Props = {
+  classic: boolean;
   onBrowse: () => void;
 };
 
 export function HomeHub(props: Props) {
-  const { onBrowse } = props;
+  const { classic, onBrowse } = props;
   const { t } = useTranslation();
 
   const factionFilterId = useStore(
@@ -57,7 +58,7 @@ export function HomeHub(props: Props) {
           </Button>
         </HotkeyTooltip>
       </div>
-      <HomeNotice />
+      {classic ? <HomePreviewNotice /> : <HomeNotice />}
       <div className={css["columns"]}>
         <div className={css["main-column"]}>
           <Suspense fallback={<ColumnPlaceholder />}>
@@ -81,7 +82,7 @@ export function HomeHub(props: Props) {
           </Suspense>
         </div>
       </div>
-      <HomeFooter />
+      <HomeFooter classic={classic} />
       <Footer />
     </div>
   );

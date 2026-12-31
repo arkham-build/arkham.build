@@ -1631,8 +1631,7 @@
         "position": "第 {{index}} 个，共 {{count}} 个",
         "previous": "上一个",
         "title": "社区精选"
-      },
-      "switch_to_hub": "切换到总览视图"
+      }
     },
     "lists": {
       "actions": {

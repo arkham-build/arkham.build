@@ -2,11 +2,16 @@ import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import css from "./home-footer.module.css";
-import { useSaveHomeView } from "./use-save-home-view";
+import { useSwitchHomeView } from "./use-switch-home-view";
 
-export function HomeFooter() {
+type Props = {
+  classic: boolean;
+};
+
+export function HomeFooter(props: Props) {
+  const { classic } = props;
   const { t } = useTranslation();
-  const saveClassicHomeView = useSaveHomeView("classic");
+  const switchHomeView = useSwitchHomeView(classic ? "hub" : "classic");
 
   return (
     <footer className={css["footer"]}>
@@ -29,11 +34,11 @@ export function HomeFooter() {
       </nav>
       <Button
         className={css["classic"]}
-        onClick={() => saveClassicHomeView()}
+        onClick={switchHomeView}
         size="none"
         variant="link"
       >
-        {t("home.footer.classic_view")}
+        {classic ? t("home.make_start_page") : t("home.footer.classic_view")}
       </Button>
     </footer>
   );

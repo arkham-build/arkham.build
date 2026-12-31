@@ -31,10 +31,7 @@ const LIST_SCAN_MAX_COLUMNS_DEFAULT = 6;
 interface Props extends CardListProps {
   ref?: React.Ref<HTMLDivElement>;
   replacementContent?: React.ReactNode;
-  searchProps?: Pick<
-    CardSearchProps,
-    "hideFlags" | "onValueChange" | "slotFlagsEnd"
-  >;
+  searchProps?: Pick<CardSearchProps, "hideFlags" | "onValueChange">;
   topContent?: React.ReactNode;
   hasPreviewContent?: boolean;
 }

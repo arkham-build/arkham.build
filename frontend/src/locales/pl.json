@@ -1660,8 +1660,7 @@
         "position": "{{index}} z {{count}}",
         "previous": "Poprzedni",
         "title": "Z życia społeczności"
-      },
-      "switch_to_hub": "Przełącz na widok Hub"
+      }
     },
     "lists": {
       "actions": {

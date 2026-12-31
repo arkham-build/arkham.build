@@ -41,7 +41,6 @@ export type CardSearchProps = {
   slotLeft?: React.ReactNode;
   slotRight?: React.ReactNode;
   slotFlags?: React.ReactNode;
-  slotFlagsEnd?: React.ReactNode;
 };
 
 export function CardSearch(props: CardSearchProps) {
@@ -51,7 +50,6 @@ export function CardSearch(props: CardSearchProps) {
     onValueChange: onValueChangeProp,
     mode = "dynamic",
     slotFlags,
-    slotFlagsEnd,
     slotLeft,
     slotRight,
   } = props;
@@ -276,48 +274,41 @@ export function CardSearch(props: CardSearchProps) {
         </div>
         {slotRight}
       </div>
-      {(!hideFlags || slotFlagsEnd) && (
-        <div className={css["flags-row"]}>
-          {!hideFlags && (
-            <div className={css["flags"]}>
-              <div className={css["buildql-flags-tag"]}>{iconSlotNode}</div>
-              <div className={css["flags-slot"]}>{slotFlags}</div>
-              {}
-              {search.mode === "simple" && (
-                <>
-                  <Checkbox
-                    checked={search.includeName}
-                    data-testid="search-card-name"
-                    id="search-card-name"
-                    label={t("lists.search.include_name")}
-                    onCheckedChange={onToggleCardName}
-                  />
-                  <Checkbox
-                    checked={search.includeGameText}
-                    data-testid="search-game-text"
-                    id="search-game-text"
-                    label={t("lists.search.include_game_text")}
-                    onCheckedChange={onToggleGameText}
-                  />
-                  <Checkbox
-                    checked={search.includeFlavor}
-                    id="search-game-flavor"
-                    label={t("lists.search.include_flavor")}
-                    onCheckedChange={onToggleFlavor}
-                  />
-                </>
-              )}
+      {!hideFlags && (
+        <div className={css["flags"]}>
+          <div className={css["buildql-flags-tag"]}>{iconSlotNode}</div>
+          <div className={css["flags-slot"]}>{slotFlags}</div>
+          {}
+          {search.mode === "simple" && (
+            <>
               <Checkbox
-                checked={search.includeBacks}
-                id="search-back"
-                label={t("lists.search.include_backs")}
-                onCheckedChange={onToggleBacks}
+                checked={search.includeName}
+                data-testid="search-card-name"
+                id="search-card-name"
+                label={t("lists.search.include_name")}
+                onCheckedChange={onToggleCardName}
               />
-            </div>
+              <Checkbox
+                checked={search.includeGameText}
+                data-testid="search-game-text"
+                id="search-game-text"
+                label={t("lists.search.include_game_text")}
+                onCheckedChange={onToggleGameText}
+              />
+              <Checkbox
+                checked={search.includeFlavor}
+                id="search-game-flavor"
+                label={t("lists.search.include_flavor")}
+                onCheckedChange={onToggleFlavor}
+              />
+            </>
           )}
-          {slotFlagsEnd && (
-            <div className={css["flags-end"]}>{slotFlagsEnd}</div>
-          )}
+          <Checkbox
+            checked={search.includeBacks}
+            id="search-back"
+            label={t("lists.search.include_backs")}
+            onCheckedChange={onToggleBacks}
+          />
         </div>
       )}
     </search>

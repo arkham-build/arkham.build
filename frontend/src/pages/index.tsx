@@ -1,5 +1,5 @@
 import type { Deck } from "@arkham-build/shared";
-import { ArrowLeftIcon, HouseIcon } from "lucide-react";
+import { HouseIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "wouter";
@@ -22,7 +22,6 @@ import { BROWSE_HOTKEY } from "@/utils/constants";
 import { HomeHub } from "./index/home-hub";
 import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
-import { useSaveHomeView } from "./index/use-save-home-view";
 
 function Index() {
   const { t } = useTranslation();
@@ -63,26 +62,24 @@ function Index() {
           {(props) => (
             <CardListContainer
               {...props}
+              slotLeft={
+                browsing ? (
+                  <>
+                    {props.slotLeft}
+                    <BackToHomeButton hotkey={!classic} onClick={leaveBrowse} />
+                  </>
+                ) : (
+                  props.slotLeft
+                )
+              }
               replacementContent={
-                browsing ? undefined : <HomeHub onBrowse={enterBrowse} />
+                browsing ? undefined : (
+                  <HomeHub classic={classic} onBrowse={enterBrowse} />
+                )
               }
               searchProps={
                 browsing
-                  ? {
-                      slotFlagsEnd: classic ? (
-                        <SwitchToHubButton onSwitch={leaveBrowse} />
-                      ) : (
-                        <HotkeyTooltip
-                          keybind={BROWSE_HOTKEY}
-                          description={t("home.back_to_home")}
-                        >
-                          <Button onClick={leaveBrowse} size="sm">
-                            <ArrowLeftIcon />
-                            {t("home.back_to_home")}
-                          </Button>
-                        </HotkeyTooltip>
-                      ),
-                    }
+                  ? undefined
                   : { hideFlags: true, onValueChange: onSearchValueChange }
               }
             />
@@ -94,24 +91,29 @@ function Index() {
   );
 }
 
-function SwitchToHubButton({ onSwitch }: { onSwitch: () => void }) {
+function BackToHomeButton(props: { hotkey: boolean; onClick: () => void }) {
+  const { hotkey, onClick } = props;
   const { t } = useTranslation();
-  const saveHub = useSaveHomeView("hub");
-  const label = t("home.switch_to_hub");
+  const label = t("home.back_to_home");
 
-  return (
+  const button = (
     <Button
       aria-label={label}
       iconOnly
-      onClick={() => {
-        onSwitch();
-        return saveHub();
-      }}
-      tooltip={label}
-      variant="bare"
+      onClick={onClick}
+      size="lg"
+      tooltip={hotkey ? undefined : label}
     >
       <HouseIcon />
     </Button>
+  );
+
+  if (!hotkey) return button;
+
+  return (
+    <HotkeyTooltip keybind={BROWSE_HOTKEY} description={label}>
+      {button}
+    </HotkeyTooltip>
   );
 }
 
@@ -119,7 +121,8 @@ function useBrowseMode(ready: boolean) {
   const [, navigate] = useLocation();
   const [searchParams] = useSearchParams();
   const classic = useStore((state) => state.settings.homeView === "classic");
-  const browsing = classic || searchParams.get("view") === "browse";
+  const view = searchParams.get("view");
+  const browsing = view === "browse" || (classic && view !== "home");
 
   const resetFilters = useStore((state) => state.resetFilters);
   const setSearchValue = useStore((state) => state.setSearchValue);
@@ -141,7 +144,7 @@ function useBrowseMode(ready: boolean) {
   };
 
   const leaveBrowse = () => {
-    navigate("/");
+    navigate(classic ? "/?view=home" : "/");
   };
 
   return { browsing, classic, enterBrowse, leaveBrowse };

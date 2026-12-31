@@ -1613,6 +1613,7 @@
       },
       "leave_browse_hint": "Press <key></key> again to go back to home",
       "leave_browse_shortcut": "Go back to home (press twice)",
+      "make_start_page": "Make this my start page",
       "news": {
         "title": "News"
       },
@@ -1620,6 +1621,10 @@
         "dismiss": "Got it",
         "keep_classic": "Keep the classic view",
         "title": "Home has a new look."
+      },
+      "preview_notice": {
+        "back_to_classic": "Back to classic",
+        "title": "You're viewing the new home."
       },
       "resources": {
         "buildql_subtitle": "Write advanced card searches",
@@ -1634,7 +1639,6 @@
         "previous": "Previous",
         "title": "Community spotlight"
       },
-      "switch_to_hub": "Switch to home hub",
       "toggle_browse": "Toggle browse mode"
     },
     "lists": {
