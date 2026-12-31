@@ -1,6 +1,6 @@
 .item {
   overflow: hidden;
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
   background: var(--palette-point-five);
   font-size: var(--text-sm);

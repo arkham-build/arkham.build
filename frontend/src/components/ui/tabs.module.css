@@ -2,7 +2,7 @@
   .list {
     --background-active: light-dark(transparent, var(--palette-1));
     --background-inactive: transparent;
-    --color-border: var(--palette-1);
+    --color-border: var(--color-divider);
 
     display: flex;
     flex-flow: row wrap;

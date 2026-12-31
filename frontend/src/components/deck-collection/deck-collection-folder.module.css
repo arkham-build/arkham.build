@@ -26,6 +26,10 @@
   }
 }
 
+:global(:where([data-theme$="high-contrast"])) .folder {
+  border-color: var(--color-divider);
+}
+
 .folder.drop-target {
   --folder-background: color-mix(in srgb, var(--folder-tint) 32%, transparent);
   border-color: var(--folder-tint);

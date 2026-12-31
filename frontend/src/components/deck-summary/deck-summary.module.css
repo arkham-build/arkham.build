@@ -158,7 +158,7 @@
 .summary.interactive {
   @media (hover: hover) and (pointer: fine) {
     &:not(:hover):not(:focus-within) {
-      border-color: var(--palette-2);
+      border-color: var(--color-divider);
     }
   }
 
@@ -167,7 +167,7 @@
       background: var(--palette-1);
       color: var(--text);
       text-shadow: none;
-      border-bottom: 1px solid var(--palette-2);
+      border-bottom: 1px solid var(--color-divider);
     }
   }
 }
@@ -175,14 +175,14 @@
 .summary.interactive.elevated {
   @media (hover: hover) and (pointer: fine) {
     &:not(:hover):not(:focus-within) {
-      border-color: var(--palette-2);
+      border-color: var(--color-divider);
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
     &:not(:hover) .header {
       background: var(--palette-1);
-      border-bottom: 1px solid var(--palette-2);
+      border-bottom: 1px solid var(--color-divider);
     }
   }
 }
