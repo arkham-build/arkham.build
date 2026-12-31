@@ -133,20 +133,18 @@ async function cachedResponse<T>(
   }
 
   const etag = etagParts.join(":");
+  const body = requestHasMatchingEtag(c, etag)
+    ? null
+    : await getCachedResponseBody(db, {
+        cacheKey: `${options.resource}:${options.locale}`,
+        etag,
+        buildResponse: () => options.buildResponse(db, options.locale, version),
+      });
 
   applyCacheHeaders(c, { etag, resource: options.resource });
-
-  if (requestHasMatchingEtag(c, etag)) {
-    return c.body(null, 304);
-  }
-
-  const body = await getCachedResponseBody(db, {
-    cacheKey: `${options.resource}:${options.locale}`,
-    etag,
-    buildResponse: () => options.buildResponse(db, options.locale, version),
-  });
-
-  return c.body(body, 200, { "Content-Type": "application/json" });
+  return body == null
+    ? c.body(null, 304)
+    : c.body(body, 200, { "Content-Type": "application/json" });
 }
 
 async function cardsResponse(db: Database, locale: string) {

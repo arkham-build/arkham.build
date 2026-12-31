@@ -4,14 +4,23 @@ import type { HonoEnv } from "./hono-env.ts";
 export type CacheResource =
   | "cards"
   | "decklists"
+  | "fan_made_project_info"
   | "grimoire"
   | "metadata"
   | "spotlight"
   | "taboo_sets_with_cards"
   | "version";
 
+const SHORT_LIVED_CACHE_SECONDS = 15 * 60;
+const shortLivedResources: CacheResource[] = [
+  "fan_made_project_info",
+  "grimoire",
+  "spotlight",
+  "version",
+];
+
 type ApplyCacheHeadersOptions = {
-  etag: string;
+  etag?: string;
   resource: CacheResource;
 };
 
@@ -21,7 +30,7 @@ export function applyCacheHeaders(
 ) {
   c.header("Cache-Control", browserCacheControlHeader(options.resource));
   applyEdgeCacheHeaders(c, options.resource);
-  c.header("ETag", formatWeakEtag(options.etag));
+  if (options.etag != null) c.header("ETag", formatWeakEtag(options.etag));
 }
 
 export function applyEdgeCacheHeaders(
@@ -76,13 +85,15 @@ export function publicCacheControlHeader(maxAge = 86400, immutable = false) {
   return directives.join(", ");
 }
 
-function browserCacheControlHeader(_resource: CacheResource) {
-  return ["public", "max-age=0", "must-revalidate"].join(", ");
+function browserCacheControlHeader(resource: CacheResource) {
+  return shortLivedResources.includes(resource)
+    ? publicCacheControlHeader(SHORT_LIVED_CACHE_SECONDS)
+    : "public, max-age=0, must-revalidate";
 }
 
 function cloudflareCacheControlHeader(resource: CacheResource) {
-  const maxAge = ["grimoire", "spotlight", "version"].includes(resource)
-    ? 300
+  const maxAge = shortLivedResources.includes(resource)
+    ? SHORT_LIVED_CACHE_SECONDS
     : 86400;
   return ["public", `s-maxage=${maxAge}`, "stale-while-revalidate=0"].join(
     ", ",

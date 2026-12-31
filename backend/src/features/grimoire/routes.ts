@@ -4,6 +4,7 @@ import {
   GrimoireResponseSchema,
 } from "@arkham-build/shared";
 import { Hono } from "hono";
+import type { Database } from "../../db/db.ts";
 import {
   getAllErrata,
   getAllFaq,
@@ -41,13 +42,13 @@ grimoireRoutes.get("/", async (c) => {
   const db = c.get("db");
   const dataVersion = await getDataVersionByLocale(db, "en");
   const etag = `grimoire:${dataVersion.cards_updated_at.valueOf()}`;
+  const data = requestHasMatchingEtag(c, etag) ? null : await getGrimoire(db);
 
   applyCacheHeaders(c, { etag, resource: "grimoire" });
+  return data == null ? c.body(null, 304) : c.json(data);
+});
 
-  if (requestHasMatchingEtag(c, etag)) {
-    return c.body(null, 304);
-  }
-
+async function getGrimoire(db: Database) {
   const [entries, errata, faq, sections] = await Promise.all([
     getAllGrimoireEntries(db),
     getAllErrata(db),
@@ -55,12 +56,10 @@ grimoireRoutes.get("/", async (c) => {
     getAllGrimoireSections(db),
   ]);
 
-  const data = GrimoireResponseSchema.parse({
+  return GrimoireResponseSchema.parse({
     entries,
     errata,
     faq,
     sections,
   });
-
-  return c.json(data);
-});
+}

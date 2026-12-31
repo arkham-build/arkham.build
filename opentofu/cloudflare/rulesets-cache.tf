@@ -207,8 +207,8 @@ resource "cloudflare_ruleset" "cache" {
     },
     {
       action      = "set_cache_settings"
-      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path eq \"/v2/public/spotlight\")"
-      description = "[API] Spotlight cache"
+      expression  = "(http.host eq \"api.arkham.build\" and http.request.uri.path in {\"/v2/public/spotlight\" \"/v2/public/fan-made-project-info\"})"
+      description = "[API] Spotlight and fan-made project list cache"
       enabled     = true
 
       action_parameters = {

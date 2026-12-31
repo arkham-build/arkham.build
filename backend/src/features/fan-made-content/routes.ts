@@ -1,6 +1,7 @@
 import { FanMadeProjectInfoSchema } from "@arkham-build/shared";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { applyCacheHeaders } from "../../lib/cache-headers.ts";
 import type { HonoEnv } from "../../lib/hono-env.ts";
 import {
   findFanMadeProjectInfoById,
@@ -12,6 +13,8 @@ const routes = new Hono<HonoEnv>();
 routes.get("/", async (c) => {
   const projects = await listFanMadeProjectInfos(c.get("db"));
   const data = projects.map(parseFanMadeProjectInfo);
+
+  applyCacheHeaders(c, { resource: "fan_made_project_info" });
   return c.json({ data });
 });
 
