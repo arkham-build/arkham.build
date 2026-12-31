@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { CardModalProvider } from "@/components/card-modal/card-modal-provider";
 import { DeckCollectionActionsMenu } from "@/components/deck-collection/deck-collection-actions-menu";
+import { DeckCollectionDnd } from "@/components/deck-collection/deck-collection-dnd";
 import { DeckCollectionEmpty } from "@/components/deck-collection/deck-collection-empty";
 import {
   DeckCollectionFilters,
@@ -88,14 +89,15 @@ function MyDecks() {
                 />
               )}
               <DeckCollectionSelectionBar />
-              <Scroller
-                className={css["scroller"]}
-                padded
-                ref={setScrollParent as unknown as React.Ref<HTMLDivElement>}
-                type="hover"
-              >
-                <DeckCollectionGrid scrollParent={scrollParent} />
-              </Scroller>
+              <DeckCollectionDnd className={css["scroller"]}>
+                <Scroller
+                  padded
+                  ref={setScrollParent as unknown as React.Ref<HTMLDivElement>}
+                  type="hover"
+                >
+                  <DeckCollectionGrid scrollParent={scrollParent} />
+                </Scroller>
+              </DeckCollectionDnd>
             </>
           ) : (
             <>

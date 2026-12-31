@@ -11,6 +11,11 @@ import { cx } from "@/utils/cx";
 import { useLongPress } from "@/utils/use-long-press";
 import { getFolderTint } from "../folders/folder-colors";
 import css from "./deck-collection.module.css";
+import {
+  type FolderDroppableOptions,
+  useDeckDraggable,
+  useFolderDroppable,
+} from "./deck-collection-dnd.hooks";
 import { DeckCollectionFolder } from "./deck-collection-folder";
 import { EntrySelectCheckbox } from "./deck-collection-selection";
 
@@ -18,21 +23,32 @@ type SelectableEntry = Exclude<DecklistEntry, { type: "folder-end" }>;
 
 type CollectionRowProps = {
   ancestors: Folder[];
+  drop: FolderDroppableOptions;
 } & React.ComponentProps<"div">;
 
 export function CollectionRow(props: CollectionRowProps) {
-  const { ancestors, children, className, ...rest } = props;
+  const { ancestors, children, className, drop, ...rest } = props;
+
+  const droppable = useFolderDroppable(drop);
 
   return (
     <div
       {...rest}
-      className={cx(css["collection-entry"], className)}
+      className={cx(
+        css["collection-entry"],
+        droppable.target && css["drop-target"],
+        className,
+      )}
+      ref={droppable.ref}
       style={{ "--depth": ancestors.length } as React.CSSProperties}
     >
       {ancestors.map((folder, index) => (
         <span
           aria-hidden="true"
-          className={css["rail"]}
+          className={cx(
+            css["rail"],
+            droppable.target && folder.id === drop.folderId && css["target"],
+          )}
           key={folder.id}
           style={
             {
@@ -51,7 +67,11 @@ export function FolderEndRow(props: { ancestors: Folder[]; folder: Folder }) {
   const { ancestors, folder } = props;
 
   return (
-    <CollectionRow ancestors={ancestors} className={css["folder-end"]}>
+    <CollectionRow
+      ancestors={ancestors}
+      className={css["folder-end"]}
+      drop={{ folderId: folder.id, id: `folder-end:${folder.id}` }}
+    >
       <div
         aria-hidden="true"
         className={css["folder-end-cap"]}
@@ -125,6 +145,8 @@ function DeckEntry(
   );
   const setEntrySelected = useStore((state) => state.setEntrySelected);
 
+  const draggable = useDeckDraggable(deck);
+
   const onClick = (evt: React.MouseEvent) => {
     if (!selecting) return;
     evt.preventDefault();
@@ -134,9 +156,11 @@ function DeckEntry(
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the select checkbox handles keyboard input.
     <div
-      className={css["deck"]}
+      {...draggable.listeners}
+      className={cx(css["deck"], draggable.dragging && css["dragging"])}
       data-testid={`collection-deck-${deck.name}`}
       onClick={onClick}
+      ref={draggable.ref}
     >
       <DeckSummary
         className={cx(css["deck-summary"], selected && css["selected"])}

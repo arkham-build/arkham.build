@@ -31,6 +31,11 @@
   pointer-events: none;
 }
 
+.rail.target,
+.drop-target > .folder-end-cap {
+  border-color: var(--folder-tint);
+}
+
 .folder-end {
   padding-top: 0;
 }
@@ -74,6 +79,10 @@
 .deck {
   height: 100%;
   text-decoration: none;
+}
+
+.dragging {
+  opacity: 0.4;
 }
 
 .deck-summary {

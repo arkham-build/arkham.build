@@ -89,7 +89,14 @@ export function DeckCollectionGrid(props: Props) {
 
           if (row.type === "folder") {
             return (
-              <CollectionRow ancestors={row.ancestors}>
+              <CollectionRow
+                ancestors={row.ancestors}
+                drop={{
+                  expanded: row.expanded,
+                  folderId: row.folder.id,
+                  id: row.key,
+                }}
+              >
                 <CollectionEntry
                   deleteDeck={deleteDeck}
                   moveDeck={setMoveDeckId}
@@ -101,7 +108,13 @@ export function DeckCollectionGrid(props: Props) {
           }
 
           return (
-            <CollectionRow ancestors={row.ancestors}>
+            <CollectionRow
+              ancestors={row.ancestors}
+              drop={{
+                folderId: row.ancestors.at(-1)?.id ?? null,
+                id: row.key,
+              }}
+            >
               <div
                 className={css["deck-row"]}
                 style={

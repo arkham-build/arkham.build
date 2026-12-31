@@ -34,6 +34,8 @@ export function FolderFields(props: Props) {
           {t("deck_collection.folder.name")}
         </FieldLabel>
         <input
+          // oxlint-disable-next-line jsx-a11y/no-autofocus -- the field is the first input of a dialog the user just opened.
+          autoFocus
           defaultValue={folder?.name}
           id={`${fieldId}-name`}
           maxLength={FOLDER_NAME_MAX_LENGTH}

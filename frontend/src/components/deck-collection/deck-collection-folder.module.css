@@ -26,6 +26,11 @@
   }
 }
 
+.folder.drop-target {
+  --folder-background: color-mix(in srgb, var(--folder-tint) 32%, transparent);
+  border-color: var(--folder-tint);
+}
+
 .toggle {
   position: absolute;
   inset: 0;

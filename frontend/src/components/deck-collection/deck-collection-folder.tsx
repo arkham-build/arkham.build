@@ -18,6 +18,7 @@ import { Button } from "../ui/button";
 import { DropdownButton, DropdownMenu } from "../ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { useToast } from "../ui/toast.hooks";
+import { useIsFolderDropTarget } from "./deck-collection-dnd.hooks";
 import css from "./deck-collection-folder.module.css";
 
 type Props = {
@@ -41,6 +42,8 @@ export function DeckCollectionFolder(props: Props) {
   const toggleFolderExpanded = useStore((state) => state.toggleFolderExpanded);
   const deleteFolder = useStore((state) => state.deleteFolder);
 
+  const dropTarget = useIsFolderDropTarget(folder.id);
+
   const onDelete = async () => {
     setActionsOpen(false);
     const confirmed = confirm(
@@ -62,7 +65,7 @@ export function DeckCollectionFolder(props: Props) {
 
   return (
     <div
-      className={css["folder"]}
+      className={cx(css["folder"], dropTarget && css["drop-target"])}
       data-testid={`collection-folder-${folder.name}`}
       style={{ "--folder-tint": getFolderTint(folder) } as React.CSSProperties}
     >
