@@ -16,6 +16,7 @@
           "fr": "francuski",
           "ko": "koreański",
           "pl": "polski",
+          "pt": "portugalski",
           "ru": "rosyjski",
           "title": "Aplikacja dostępna jest w wielu językach dzięki następującym kontrybutorom",
           "zh": "chiński (uproszczony)"
@@ -303,6 +304,7 @@
         "sideSlots_short": "Poboczna",
         "slots": "Talia"
       },
+      "delete": "Usuń",
       "doom": "Zagłada",
       "encounter_cards": "Karty kampanii",
       "encounter_cards_short": "Kampania",
@@ -435,6 +437,7 @@
       "taboo_none": "żadna",
       "taboo_original_text": "Oryginalny tekst karty",
       "taboo_unchained": "Kosztuje o {{xp}} pkt doświadczenia mniej.",
+      "tags": "Tagi",
       "total": "łącznie",
       "trait_few": "Cechy",
       "trait_many": "Cech",
@@ -475,7 +478,7 @@
         "Blight": "Zaraza",
         "Blunder": "Wpadka",
         "Boat": "Łódź",
-        "Bog": "Bog",
+        "Bog": "Moczary",
         "Bold": "Zuchwały",
         "Boon": "Dobrodziejstwo",
         "Bridge": "Most",
@@ -535,7 +538,7 @@
         "Dilemma": "Dylemat",
         "Dinosaur": "Dinozaur",
         "Distortion": "Wypaczenie",
-        "Dormant": "Dormant",
+        "Dormant": "Uśpiony",
         "Double": "Podwójny",
         "Dreamer": "Śniący",
         "Dreamlands": "Krainy Snów",
@@ -544,7 +547,7 @@
         "Dusk": "Zmierzch",
         "Eidolon": "Złuda",
         "Elder Thing": "Starsza Istota",
-        "Eldritch": "Eldritch",
+        "Eldritch": "Nadprzyrodzony",
         "Elite": "Elitarny",
         "Emissary": "Wysłannik",
         "Enclave": "Enklawa",
@@ -560,7 +563,7 @@
         "Eztli": "Eztli",
         "Falcon Point": "Sokoli Przylądek",
         "Familiar": "Chowaniec",
-        "Farm": "Farm",
+        "Farm": "Farma",
         "Fated": "Przeznaczony",
         "Favor": "Przysługa",
         "Field": "Pole",
@@ -710,10 +713,10 @@
         "Ritual Site": "Miejsce rytuału",
         "Rival": "Rywal",
         "River": "Rzeka",
-        "Riverside": "Riverside",
+        "Riverside": "Brzeg rzeki",
         "Road": "Droga",
         "Role": "Rola",
-        "Rooftop": "Rooftop",
+        "Rooftop": "Dachy",
         "Room": "Pomieszczenie",
         "Rot": "Zgnilizna",
         "Ruined": "W ruinie",
@@ -839,33 +842,33 @@
         "ammo": "Amunicja",
         "arrow": "Strzała",
         "bounties": "Nagrody",
-        "brilliance": "Brilliance",
-        "chances": "Chances",
+        "brilliance": "Blask",
+        "chances": "Szanse",
         "charges": "Ładunki",
-        "discoveries": "Discoveries",
-        "durability": "Durability",
+        "discoveries": "Odkrycia",
+        "durability": "Trwałości",
         "evidence": "Dowód",
         "inspiration": "Inspiracja",
         "keys": "Klucze",
         "leylines": "Linie geomantyczne",
-        "obligations": "Obligations",
-        "obsessions": "Obsessions",
+        "obligations": "Obowiązki",
+        "obsessions": "Obsesje",
         "offerings": "Ofiary",
-        "portents": "Portents",
+        "portents": "Znaki",
         "renown": "Rozgłosy",
         "resources": "Zasoby",
         "rumors": "Plotki",
         "secrets": "Sekrety",
         "shards": "Odłamki",
         "shell": "Łuska",
-        "signs": "Signs",
+        "signs": "Znaki",
         "supplies": "Ekwipunek",
         "tickets": "Bilety",
-        "time": "Time",
+        "time": "Czas",
         "tries": "Próby",
-        "truths": "Truths",
+        "truths": "Prawdy",
         "whistles": "Gwizdki",
-        "wishes": "Wishes"
+        "wishes": "Prośby"
       },
       "vengeance": "Zemsta",
       "victory": "Zwycięstwo",
@@ -901,6 +904,7 @@
         "edit_short": "Edytuj",
         "export_json": "Eksportuj JSON",
         "export_text": "Eksportuj tekst",
+        "move": "Przenieś do folderu",
         "unarchive": "Przywróć talię",
         "upgrade": "Ulepsz talię",
         "upgrade_short": "Ulepsz"
@@ -974,6 +978,8 @@
           "add": "Dodaj losowe podstawowe osłabienie",
           "draft": "Wybierz losowe podstawowe osłabienie w drafcie",
           "equal_probability": "Jednakowe prawdopodobieństwo dla każdego osłabienia",
+          "exclude_campaign_only": "Wyklucz osłabienia tylko do trybu kampanii",
+          "exclude_multiplayer_only": "Wyklucz osłabienia tylko do gry wieloosobowej",
           "ignore_deck_card_pool": "Ignoruj pulę kart talii",
           "replace_random_basic_weakness": "Zastąp kartę zastępczą losowego podstawowego osłabienia",
           "require_trait": "Wymagaj cechy",
@@ -987,8 +993,10 @@
         "resource_costs": "Koszty zasobów",
         "skill_icons": "Ikony umiejętności",
         "skill_icons_tooltip": "{{skill}} - {{count}} {{icons}}",
-        "trait_modal_title_one": "{{trait}}: {{count}} card",
-        "trait_modal_title_other": "{{trait}}: {{count}} cards"
+        "trait_modal_title_few": "{{trait}}: {{count}} karty",
+        "trait_modal_title_many": "{{trait}}: {{count}} kart",
+        "trait_modal_title_one": "{{trait}}: {{count}} karta",
+        "trait_modal_title_other": "{{trait}}: {{count}} karty"
       },
       "validation": {
         "card_not_in_limited_pool": "Poniższe karty nie są częścią dozwolonej puli kart dla tej talii:",
@@ -1010,14 +1018,61 @@
       "delete_all_confirm": "Czy jesteś pewien, że chcesz usunąć wszystkie talie lokalne ze swojej kolekcji?",
       "delete_all_error": "Nie udało się usunąć lokalnych talii: {{error}}",
       "delete_all_loading": "Usuwanie lokalnych talii...",
+      "empty": {
+        "starters": "Lub zacznij od badacza z zestawu podstawowego z rozdziału 2"
+      },
+      "folder": {
+        "color": "Kolor",
+        "color_default": "Domyślny",
+        "create": "Nowy folder",
+        "create_error": "Nie udało się utworzyć folderu: {{error}}",
+        "delete": "Usuń folder",
+        "delete_confirm": "Usunąć folder „{{name}}”? Znajdujące się w nim talie i podfoldery zostaną przeniesione poziom wyżej.",
+        "delete_error": "Nie udało się usunąć folderu: {{error}}",
+        "edit": "Edytuj folder",
+        "edit_error": "Nie udało się zaktualizować folderu: {{error}}",
+        "name": "Nazwa folderu",
+        "none": "Brak folderu",
+        "parent": "Folder nadrzędny",
+        "save": "Zapisz folder"
+      },
       "import": "Zaimportuj",
       "import_arkhamdb": "Importuj z ArkhamDB",
-      "import_arkhamdb_help": "Wprowadź ID publicznej talii, jej URL lub URL przewodnika talii. Talia zostanie <strong>skopiowana</strong> bez jej historii i stanu ulepszenia. Jeśli zamierzasz zsynchronizować swoje talie z ArkhamDB z tą aplikacją, <settings_link>połącz swoje konto ArkhamDB.</settings_link>",
+      "import_arkhamdb_help": "Wprowadź ID publicznej talii, jej URL lub URL poradnika do talii. Talia zostanie <strong>skopiowana</strong> bez jej historii i stanu ulepszenia. Jeśli zamierzasz zsynchronizować swoje talie z ArkhamDB z tą aplikacją, <settings_link>połącz swoje konto ArkhamDB.</settings_link>",
       "import_error": "Błąd importowania talii: {{error}}",
       "import_json": "Importuj z plików JSON",
       "import_loading": "Importowanie talii...",
       "more_filters": "Więcej filtrów",
+      "move": {
+        "action": "Przenieś",
+        "create": "Utwórz folder i przenieś",
+        "error": "Nie udało się przenieść talii: {{error}}",
+        "new_folder": "Nowy folder",
+        "title_few": "Przenieś {{count}} talie",
+        "title_many": "Przenieś {{count}} talii",
+        "title_one": "Przenieś {{count}} talię",
+        "title_other": "Przenieś {{count}} talii"
+      },
       "search_placeholder": "Szukaj talii...",
+      "selection": {
+        "clear": "Wyczyść zaznaczenie",
+        "count": "Zaznaczono: {{count}}",
+        "count_hidden": "Zaznaczono: {{count}} (ukryte: {{hidden}})",
+        "delete_confirm_few": "Czy na pewno chcesz usunąć {{count}} talie?",
+        "delete_confirm_hidden_few": "{{count}} z nich są ukryte przez bieżące filtry.",
+        "delete_confirm_hidden_many": "{{count}} z nich jest ukrytych przez bieżące filtry.",
+        "delete_confirm_hidden_one": "{{count}} z nich jest ukryta przez bieżące filtry.",
+        "delete_confirm_hidden_other": "{{count}} z nich jest ukrytych przez bieżące filtry.",
+        "delete_confirm_many": "Czy na pewno chcesz usunąć {{count}} talii?",
+        "delete_confirm_one": "Czy na pewno chcesz usunąć {{count}} talię?",
+        "delete_confirm_other": "Czy na pewno chcesz usunąć {{count}} talii?",
+        "delete_error": "Nie udało się usunąć talii: {{error}}",
+        "delete_loading_few": "Usuwanie {{count}} talii...",
+        "delete_loading_many": "Usuwanie {{count}} talii...",
+        "delete_loading_one": "Usuwanie {{count}} talii...",
+        "delete_loading_other": "Usuwanie {{count}} talii...",
+        "select_all": "Zaznacz wszystko"
+      },
       "sorting": {
         "alphabetical_asc": "Alfabetycznie (A -> Z)",
         "alphabetical_desc": "Alfabetycznie (Z -> A)",
@@ -1051,7 +1106,8 @@
         "loading": "Wgrywanie zapieczętowanej talii..."
       },
       "title": "Stwórz talię {{name}}",
-      "use_starter_deck": "Użyj oficjalnej talii badacza"
+      "use_starter_deck": "Użyj oficjalnej talii badacza",
+      "use_ultimatum_of_chaos": "Zastosuj Ultimatum Chaosu"
     },
     "deck_edit": {
       "actions": {
@@ -1094,6 +1150,8 @@
           "current_faq25_help": "Podczas budowania talii w środowisku Aktualnym gracze mogą budować talię wyłącznie przy użyciu kart z zestawu podstawowego, pięciu talii początkowych badaczy i trzech najnowszych rozszerzeń badaczy.",
           "current_help": "Podczas budowania talii w środowisku Aktualnym gracze mogą budować talię wyłącznie przy użyciu kart z Zestawu Podstawowego 2026, pięciu talii badaczy, dwóch najnowszych rozszerzeń deckbuildingowych oraz dwóch najnowszych rozszerzeń badaczy wydanych po Zestawie Podstawowym 2026.",
           "custom": "Własna pula",
+          "digital": "Edycja cyfrowa",
+          "digital_help": "Buduj talie do cyfrowej edycji Horror w Arkham: Gra karciana™.",
           "help": "Ten wybór nie ma wpływu na badaczy, ich wymagane karty i atuty fabularne.",
           "help_chapter_1": "To jest środowisko rozdziału 1.",
           "legacy": "Legacy",
@@ -1106,7 +1164,9 @@
           "progression": "Progresja",
           "progression_help": "Stwórz pulę kart z produktów, które były dostępne w momencie premiery wybranej kampanii lub scenariusza.",
           "progression_target": "Kampania lub scenariusz",
+          "section_custom": "Własne",
           "section_faq25": "FAQ 2.5",
+          "section_grimoire": "Grymuar",
           "section_title": "Ustawienia puli kart",
           "selected_cards": "Wybrane karty",
           "substitute_chapter_2_with_chapter_1": "Zastąp karty z zestawu podstawowego oraz talii badaczy z rozdziału 2 odpowiednikami z rozdziału 1.",
@@ -1309,23 +1369,23 @@
     },
     "decklists": {
       "browse": {
-        "loading": "Ładowanie przewodników talii...",
+        "loading": "Ładowanie poradników do talii...",
         "no_results": "Brak wyników",
         "results_count": "Wynik: {{count}}",
-        "title": "Przewodniki talii"
+        "title": "Poradniki do talii"
       },
       "filters": {
         "allowed_packs": "Wybrane zestawy",
         "author": "Autor",
         "author_placeholder": "Wprowadź nazwę autora (np. Valentin1331)...",
-        "description_length": "Minimalna długość przewodnika talii",
+        "description_length": "Minimalna długość poradnika do talii",
         "description_length_long": "Długi",
         "description_length_medium": "Średni",
         "description_length_short": "Krótki",
         "excluded_cards": "Wykluczone karty",
         "investigator_factions": "Klasy badacza",
         "name": "Nazwa talii",
-        "name_placeholder": "Wprowadź nazwę (np. Przewodnik talii...)...",
+        "name_placeholder": "Wprowadź nazwę (np. Poradnik do talii...)...",
         "required_cards": "Wymagane karty",
         "submit": "Zastosuj",
         "title": "Kryteria filtrowania",
@@ -1447,6 +1507,9 @@
         "placeholder": "Wybierz zestawy spotkań...",
         "title": "Zestaw spotkań"
       },
+      "faction": {
+        "title": "Klasa"
+      },
       "fan_made_content": {
         "all": "Pokaż wszystko",
         "fan_made": "Tylko zawartość fanowska",
@@ -1475,6 +1538,12 @@
       "level": {
         "no_level": "Brak",
         "title": "Poziom"
+      },
+      "limited_access": {
+        "hidden": "Ukryte: {{options}}",
+        "title": "Dostęp do kart",
+        "unlimited": "Nieograniczony dostęp",
+        "unusable": "Niedozwolone karty"
       },
       "ownership": {
         "owned": "Posiadane",
@@ -1546,6 +1615,54 @@
         "title": "Skróty klawiszowe"
       }
     },
+    "home": {
+      "back_to_home": "Wróć na stronę główną",
+      "browse_all": "Przeglądaj wszystkie karty",
+      "deck_guides": {
+        "card_pool": "Pokaż poradniki do talii zgodne z",
+        "card_pools": {
+          "chapter_2": "Rozdział 2",
+          "digital": "Edycja cyfrowa",
+          "legacy": "Legacy"
+        },
+        "see_all": "Wszystkie poradniki do talii",
+        "title": "Popularne poradniki do talii"
+      },
+      "fan_made_content": {
+        "see_all": "Zobacz wszystko",
+        "title": "Nowa zawartość fanowska"
+      },
+      "footer": {
+        "about": "O aplikacji",
+        "classic_view": "Przełącz stronę główną na widok klasyczny",
+        "github": "GitHub",
+        "links": "Linki społeczności",
+        "patreon": "Wesprzyj na Patreonie"
+      },
+      "leave_browse_hint": "Naciśnij ponownie <key></key>, aby wrócić na stronę główną",
+      "news": {
+        "title": "Aktualności"
+      },
+      "notice": {
+        "dismiss": "Rozumiem",
+        "keep_classic": "Zachowaj widok klasyczny",
+        "title": "Strona główna ma nowy wygląd."
+      },
+      "resources": {
+        "buildql_subtitle": "Pisz zaawansowane formuły wyszukiwania kart",
+        "buildql_title": "Dokumentacja BuildQL",
+        "rules_subtitle": "Przeczytaj najnowszy Grymuar",
+        "rules_title": "Zasady",
+        "title": "Materiały"
+      },
+      "spotlight": {
+        "next": "Następny",
+        "position": "{{index}} z {{count}}",
+        "previous": "Poprzedni",
+        "title": "Z życia społeczności"
+      },
+      "switch_to_hub": "Przełącz na widok Hub"
+    },
     "lists": {
       "actions": {
         "blur_search": "Anuluj skupienie na wyszukiwaniu",
@@ -1562,9 +1679,10 @@
         "open_card_modal": "Otwórz okno karty dla zaznaczonej karty",
         "previous_card": "Poprzednia karta",
         "reset_filters": "Resetuj filtry",
-        "show_unusable_cards": "Pokaż nieużyteczne karty",
+        "show_unusable_cards": "Pokaż niedozwolone karty",
         "toggle_filter_menu": "Przełącz menu filtrów",
         "toggle_filters": "Przełącz filtry",
+        "toggle_limited_access": "Przełącz ograniczony dostęp",
         "toggle_sidebar": "Przełącz pasek boczny"
       },
       "all_cards": "Wszystkie karty",
@@ -1581,6 +1699,10 @@
         "slot": "Strefa",
         "subtype": "Podtyp",
         "type": "Typ"
+      },
+      "empty_previews": {
+        "description": "Zapowiedzi kart są wyłączone w ustawieniach Twojej kolekcji. Włącz ich wyświetlanie, aby zobaczyć tę zawartość.",
+        "enable": "Pokazuj zapowiedzi kart"
       },
       "group_by": "Grupuj według",
       "nav": {
@@ -1655,11 +1777,11 @@
       "title": "Autoryzacja aplikacji"
     },
     "popular_decks": {
-      "decklists_link": "Przeglądaj wszystkie przewodniki talii",
-      "error": "Popularne przewodniki talii nie mogły zostać załadowane: {{error}}",
-      "no_results": "Nie znaleziono przewodników talii",
-      "title_card": "Popularne przewodniki talii zawierające <tooltip>{{name}}</tooltip>",
-      "title_investigator": "Popularne przewodniki talii badacza <tooltip>{{name}}</tooltip>"
+      "decklists_link": "Przeglądaj wszystkie poradniki do talii",
+      "error": "Popularne poradniki do talii nie mogły zostać załadowane: {{error}}",
+      "no_results": "Nie znaleziono poradników do talii",
+      "title_card": "Popularne poradniki do talii zawierające <tooltip>{{name}}</tooltip>",
+      "title_investigator": "Popularne poradniki do talii badacza <tooltip>{{name}}</tooltip>"
     },
     "preview_banner": {
       "actions": {
@@ -1791,8 +1913,8 @@
         "old_format": "Stary format",
         "show_all_cards_owned": "Zaznacz wszystkie karty jako posiadane",
         "show_all_cards_owned_help": "Jeśli ta opcja jest zaznaczona, ustawienia kolekcji poniżej są ignorowane przy sprawdzaniu posiadania karty w listach kart oraz talii.",
-        "show_previews": "Pokazuj nieopublikowane karty",
-        "show_previews_help": "Jeśli ta opcja jest zaznaczona, nieopublikowane karty będą wyświetlane w aplikacji i będzie je można dodać do talii.",
+        "show_previews": "Pokazuj zapowiedzi kart",
+        "show_previews_help": "Jeśli ta opcja jest zaznaczona, zapowiedziane karty będą wyświetlane w aplikacji i będzie je można dodać do talii.",
         "title": "Kolekcja"
       },
       "conflict": {
@@ -1844,6 +1966,11 @@
       "general": {
         "default_environment": "Domyślne środowisko gry",
         "default_taboo": "Domyślna lista tabu",
+        "home_view": "Strona główna",
+        "home_view_classic": "Klasyczna",
+        "home_view_classic_help": "Strona główna od razu otwiera listę kart.",
+        "home_view_hub": "Hub",
+        "home_view_hub_help": "Hub pokazuje aktualności, treści społeczności i popularne poradniki do talii, zachowując ten sam szybki sposób wyszukiwania kart.",
         "latest_taboo": "Najnowsza",
         "title": "Ogólne",
         "weakness_limited_card_pool": "Użyj ograniczonej puli kart do losowego dobierania podstawowych osłabień",
