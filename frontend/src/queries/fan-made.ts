@@ -12,10 +12,11 @@ import {
   queryFanMadeProjects,
 } from "@/store/services/requests/fan-made-projects";
 
-function fanMadeProjectsQueryOptions(client: HttpClient) {
+export function fanMadeProjectsQueryOptions(client: HttpClient) {
   return queryOptions({
     queryKey: fanMadeKeys.listings(),
     queryFn: () => queryFanMadeProjects(client),
+    staleTime: 5 * 60 * 1000,
   });
 }
 

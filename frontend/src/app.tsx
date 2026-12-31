@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -116,30 +116,22 @@ const VerifyEmail = lazy(() => import("./pages/auth/verify-email"));
 const ResetPassword = lazy(() => import("./pages/auth/reset-password"));
 const OAuthConsent = lazy(() => import("./pages/oauth-consent/oauth-consent"));
 
-function App(props: { httpClient: HttpClient }) {
+function App(props: { httpClient: HttpClient; queryClient: QueryClient }) {
   return (
-    <Providers httpClient={props.httpClient}>
+    <Providers httpClient={props.httpClient} queryClient={props.queryClient}>
       <AppInner />
     </Providers>
   );
 }
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: 1,
-    },
-  },
-});
-
 function Providers(props: {
   children: React.ReactNode;
   httpClient: HttpClient;
+  queryClient: QueryClient;
 }) {
   return (
     <HttpClientProvider client={props.httpClient}>
-      <QueryClientProvider client={queryClient}>
+      <QueryClientProvider client={props.queryClient}>
         <ErrorBoundary>
           <Suspense>{props.children}</Suspense>
           <Toaster />

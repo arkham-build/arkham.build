@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { PopularDecksList } from "@/components/arkhamdb-decklists/popular-decks";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { usePopularDecklistsSuspenseQuery } from "@/queries/decklists";
+import { useHomeDeckGuidesSuspenseQuery } from "@/queries/decklists";
 import { useStore } from "@/store";
 import { selectMetadata } from "@/store/selectors/shared";
 import { deckSearchQuery } from "@/store/services/requests/decklists-search";
@@ -31,17 +31,8 @@ export function HomeDeckGuides() {
     [metadata],
   );
 
-  const params = {
-    filters: {
-      packCodes: packCodesEncoder.encode(CARD_POOLS[deferredCardPool]),
-    },
-  };
-
-  const { data } = usePopularDecklistsSuspenseQuery(
-    `home-${deferredCardPool}`,
-    params,
-    7,
-  );
+  const packCodes = packCodesEncoder.encode(CARD_POOLS[deferredCardPool]);
+  const { data } = useHomeDeckGuidesSuspenseQuery(deferredCardPool, packCodes);
 
   return (
     <section
@@ -54,7 +45,7 @@ export function HomeDeckGuides() {
         </h2>
         <Link
           className={css["see-all"]}
-          href={`~/decklists?${deckSearchQuery(params, 30).toString()}`}
+          href={`~/decklists?${deckSearchQuery({ filters: { packCodes } }, 30).toString()}`}
         >
           {t("home.deck_guides.see_all")}
         </Link>

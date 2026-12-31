@@ -45,6 +45,7 @@ function popularDecklistsQueryOptions(
   return queryOptions({
     queryKey: decklistKeys.popular(scopeCode, search.toString()),
     queryFn: () => searchDecklists(client, search),
+    staleTime: 5 * 60 * 1000,
   });
 }
 
@@ -61,15 +62,25 @@ export function usePopularDecklistsQuery(
   });
 }
 
-export function usePopularDecklistsSuspenseQuery(
-  scopeCode: string,
-  params: PopularDecklistsParams,
-  limit?: number,
+export function homeDeckGuidesQueryOptions(
+  client: HttpClient,
+  cardPool: string,
+  packCodes: string | undefined,
 ) {
-  const client = useHttpClient();
+  return popularDecklistsQueryOptions(
+    client,
+    `home-${cardPool}`,
+    { filters: { packCodes } },
+    7,
+  );
+}
 
+export function useHomeDeckGuidesSuspenseQuery(
+  cardPool: string,
+  packCodes: string | undefined,
+) {
   return useSuspenseQuery(
-    popularDecklistsQueryOptions(client, scopeCode, params, limit),
+    homeDeckGuidesQueryOptions(useHttpClient(), cardPool, packCodes),
   );
 }
 

@@ -6,10 +6,12 @@ import "@fontsource-variable/noto-serif/wght-italic.css";
 import "./styles/icons-encounters.css";
 import "./styles/icons-icon.css";
 
+import { QueryClient } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import i18n, { changeLanguage } from "@/utils/i18n";
 import App from "./app";
+import { prefetchHomeHub } from "./queries/home-hub";
 import { useStore } from "./store";
 import { tabSync } from "./store/persist";
 import type { TabSyncEvent } from "./store/persist/tab-sync";
@@ -31,9 +33,25 @@ const httpClient = createHttpClient({
   onUnauthorized: () => useStore.getState().handleUnauthorized(),
 });
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
+
+if (
+  window.location.pathname === "/" &&
+  new URLSearchParams(window.location.search).get("view") !== "browse"
+) {
+  prefetchHomeHub(queryClient, httpClient);
+}
+
 ReactDOM.createRoot(rootNode).render(
   <React.StrictMode>
-    <App httpClient={httpClient} />
+    <App httpClient={httpClient} queryClient={queryClient} />
   </React.StrictMode>,
 );
 
