@@ -95,10 +95,7 @@ test.describe("card view: display", () => {
   test("renders investigators", async ({ page }) => {
     await page.goto("/card/02005");
     await screenshotCardSection(page, "main", {
-      mask: [
-        ...defaultScreenshotMask(page),
-        page.getByText("Errata (23 Apr 2019)", { exact: true }),
-      ],
+      mask: defaultScreenshotMask(page),
     });
   });
 

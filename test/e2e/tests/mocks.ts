@@ -14,39 +14,33 @@ import metadataResponse from "../../fixtures/stubs/metadata.json" with { type: "
 import sealedDeckResponse from "../../fixtures/stubs/sealed_deck_pbg_limited_season1.json" with { type: "json" };
 
 export async function mockApiCalls(page: Page) {
-  const apiUrl = process.env.VITE_API_URL ?? "https://api.arkham.build";
-
-  const baseUrl = `${apiUrl}/v1`;
-
+  // A reused dev server can have a different API origin from the test runner.
   await Promise.all([
-    page.route(`${apiUrl}/v2/public/fan-made-project-info`, async (route) => {
+    page.route("**/v2/public/fan-made-project-info", async (route) => {
       await route.fulfill({ json: { data: [] } });
     }),
-    page.route(`${apiUrl}/v2/public/spotlight`, async (route) => {
+    page.route("**/v2/public/spotlight", async (route) => {
       await route.fulfill({ json: { data: [] } });
     }),
-    page.route(`${apiUrl}/v2/account/auth/me`, async (route) => {
+    page.route("**/v2/account/auth/me", async (route) => {
       await route.fulfill({ status: 401, json: { message: "Unauthorized" } });
     }),
-    page.route(`${apiUrl}/v2/public/faq/card/*`, async (route) => {
+    page.route("**/v2/public/faq/card/*", async (route) => {
       await route.fulfill({ json: [] });
     }),
-    page.route(
-      `${apiUrl}/v2/public/arkhamdb-decklists/search?*`,
-      async (route) => {
-        await route.fulfill({
-          json: { data: [], meta: { limit: 10, offset: 0, total: 0 } },
-        });
-      },
-    ),
+    page.route("**/v2/public/arkhamdb-decklists/search?*", async (route) => {
+      await route.fulfill({
+        json: { data: [], meta: { limit: 10, offset: 0, total: 0 } },
+      });
+    }),
     // Keep the errata notice fallback fixed. Do not use live errata data.
-    page.route(`${apiUrl}/v2/public/errata/card/*`, async (route) => {
+    page.route("**/v2/public/errata/card/*", async (route) => {
       await route.fulfill({
         status: 503,
         json: { message: "Errata unavailable" },
       });
     }),
-    page.route(`${baseUrl}/cache/cards/en*`, async (route) => {
+    page.route("**/v1/cache/cards/en*", async (route) => {
       const json: any = structuredClone(allCardsResponse);
       json.data.all_card.push({
         code: "99999",
@@ -62,7 +56,7 @@ export async function mockApiCalls(page: Page) {
       });
       await route.fulfill({ json });
     }),
-    page.route(`${baseUrl}/cache/metadata/en*`, async (route) => {
+    page.route("**/v1/cache/metadata/en*", async (route) => {
       const json = {
         ...metadataResponse,
         data: {
@@ -72,16 +66,16 @@ export async function mockApiCalls(page: Page) {
       };
       await route.fulfill({ json });
     }),
-    page.route(`${baseUrl}/cache/version/en`, async (route) => {
+    page.route("**/v1/cache/version/en", async (route) => {
       const json = versionsResponse;
       await route.fulfill({ json });
     }),
-    page.route(/\/v1\/public\/import/, async (route) => {
+    page.route("**/v1/public/import?*", async (route) => {
       const json = deckResponse;
       await route.fulfill({ json });
     }),
     page.route(
-      `${apiUrl}/v2/public/sealed-deck/pbg-limited-season1`,
+      "**/v2/public/sealed-deck/pbg-limited-season1",
       async (route) => {
         await route.fulfill({ json: sealedDeckResponse });
       },

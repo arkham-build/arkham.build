@@ -25,7 +25,6 @@ test.describe("settings", () => {
   test("restores the language when the card data request times out", async ({
     page,
   }) => {
-    const apiUrl = process.env.VITE_API_URL ?? "https://api.arkham.build";
     const version = structuredClone(versionsResponse);
     version.data.all_card_updated[0].locale = "de";
 
@@ -42,13 +41,13 @@ test.describe("settings", () => {
     });
 
     await Promise.all([
-      page.route(`${apiUrl}/v1/cache/version/de`, async (route) => {
+      page.route("**/v1/cache/version/de", async (route) => {
         await route.fulfill({ json: version });
       }),
-      page.route(`${apiUrl}/v1/cache/metadata/de*`, async (route) => {
+      page.route("**/v1/cache/metadata/de*", async (route) => {
         await route.fulfill({ json: metadataResponse });
       }),
-      page.route(`${apiUrl}/v1/cache/cards/de*`, async (route) => {
+      page.route("**/v1/cache/cards/de*", async (route) => {
         markCardRequestStarted();
         await cardRequestCanTimeout;
         await route.abort("timedout");

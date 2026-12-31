@@ -32,6 +32,7 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: process.env.E2E_BASE_URL || "http://localhost:3000",
+    timezoneId: "UTC",
 
     /* Keep the trace of failed tests. See https://playwright.dev/docs/trace-viewer */
     trace: "retain-on-failure",

@@ -878,22 +878,23 @@ test.describe("deck edit", () => {
   });
 
   test("undo history", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-04-23T12:34:00Z"));
     await page.goto("/deck/create/01001");
     await page.getByTestId("create-save").click();
     await fillSearch(page, ".45 automatic");
     await adjustListCardQuantity(page, "01016", "increment");
     await adjustListCardQuantity(page, "01016", "increment");
     await page.getByTestId("editor-versions").click();
-    await waitForImagesLoaded(page.getByTestId("undo-history"));
-    await expect(page.getByTestId("undo-history")).toHaveScreenshot();
+    const history = page.getByTestId("undo-history");
+    await waitForImagesLoaded(history);
+    await expect(history).toHaveScreenshot();
+
     await page.getByTestId("editor-save").click();
     await page.getByTestId("view-edit").click();
     await adjustDeckCardQuantity(page, "01016", "decrement");
     await page.getByTestId("editor-versions").click();
-    await waitForImagesLoaded(page.getByTestId("undo-history"));
-    await expect(page.getByTestId("undo-history")).toHaveScreenshot({
-      mask: [page.getByTestId("entry-timestamp")],
-    });
+    await waitForImagesLoaded(history);
+    await expect(history).toHaveScreenshot();
   });
 
   test("completing Task.", async ({ page }) => {
