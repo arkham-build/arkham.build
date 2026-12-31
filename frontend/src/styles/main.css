@@ -234,6 +234,9 @@
     --color-focus: light-dark(var(--one-light-focus), var(--text));
     --color-inverted: light-dark(var(--white), var(--nord-6));
     --color-divider: var(--palette-1);
+    --color-divider-strong: var(--palette-2);
+    --color-surface-border: var(--palette-2);
+    --color-overlay-border: var(--palette-2);
     --color-control-border: var(--palette-2);
     --color-control-border-strong: var(--palette-3);
     --color-link: light-dark(var(--one-light-accent), var(--nord-9));
@@ -359,7 +362,13 @@
     --color-warning: light-dark(#583000, #ffdb86);
     --color-status-contrast: var(--palette-0);
     --color-divider: light-dark(rgb(0 0 0 / 32.5%), rgb(175 215 255 / 31%));
+    --color-divider-strong: light-dark(
+      rgb(0 0 0 / 46%),
+      rgb(175 215 255 / 50%)
+    );
+    --color-surface-border: var(--color-divider-strong);
     --color-control-border: light-dark(#666666, #8198af);
+    --color-overlay-border: var(--color-control-border);
     --color-control-border-strong: var(--palette-4);
     --hint-opacity: 1;
   }
@@ -644,7 +653,7 @@
 
   kbd {
     background-color: var(--palette-point-five);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-control-border);
     color: var(--palette-5);
     padding: 0.125rem 0.25rem;
     border-radius: var(--rounded);
@@ -1007,7 +1016,7 @@
     }
 
     &:has(.fg-mythos) {
-      text-decoration-color: var(--mythos);
+      text-decoration-color: var(--color-mythos);
     }
   }
 
@@ -1049,14 +1058,14 @@
   }
 
   .longform :where(.icon-mythos) {
-    color: var(--mythos);
+    color: var(--color-mythos);
   }
 
   .longform .thumbnail {
     display: inline-block;
     padding: 0.375rem;
     background-color: var(--palette-1);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-surface-border);
     border-radius: var(--rounded);
   }
 

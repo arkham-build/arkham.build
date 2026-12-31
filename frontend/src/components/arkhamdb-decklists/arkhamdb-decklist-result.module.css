@@ -1,13 +1,13 @@
 .decklist-container {
   padding: 0.25rem;
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
   margin-block: 0.5rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .decklist-container:hover {
-    border-color: var(--palette-2);
+    border-color: var(--color-surface-border);
   }
 }
 

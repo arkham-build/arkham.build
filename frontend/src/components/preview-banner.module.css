@@ -1,6 +1,6 @@
 .preview {
   font-size: var(--text-sm);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-surface-border);
   border-radius: var(--rounded);
   background-image: url("/assets/content/banners/core_ch2.avif");
   background-size: cover;

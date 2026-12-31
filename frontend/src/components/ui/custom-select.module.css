@@ -38,7 +38,7 @@
 
   .menu {
     border-radius: var(--rounded);
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-overlay-border);
     width: min(13rem, 50dvw);
     max-height: 95dvh;
     overflow: hidden;
@@ -51,7 +51,7 @@
   .menu:focus-visible,
   .menu:focus,
   .menu:active {
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-overlay-border);
     outline: none;
   }
 

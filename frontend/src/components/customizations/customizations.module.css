@@ -1,5 +1,5 @@
 .customizations {
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   background: var(--palette-point-five);
   border-radius: var(--rounded);
   margin-top: var(--card-spacing);

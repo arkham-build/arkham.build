@@ -25,7 +25,7 @@
 
 .grouphead.alt {
   background: var(--palette-0);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
 }
 
 .grouphead .icon {

@@ -83,7 +83,7 @@ body.auth-background {
 
 .footer {
   padding-top: 1rem;
-  border-top: 1px solid var(--palette-2);
+  border-top: 1px solid var(--color-divider-strong);
   text-align: center;
   font-size: var(--text-sm);
   color: var(--palette-5);

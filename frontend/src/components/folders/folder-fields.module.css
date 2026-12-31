@@ -37,7 +37,7 @@
   width: 1.25rem;
   height: 1.25rem;
   border-radius: var(--rounded-full);
-  border: 1px solid var(--palette-3);
+  border: 1px solid var(--color-control-border-strong);
   background: var(--folder-color);
   cursor: pointer;
 

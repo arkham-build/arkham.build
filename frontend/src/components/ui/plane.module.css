@@ -1,6 +1,6 @@
 .plane {
   border-radius: var(--rounded);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   background-color: var(--palette-point-five);
 }
 

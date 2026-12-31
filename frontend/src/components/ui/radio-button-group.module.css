@@ -12,7 +12,7 @@
 .item {
   border-width: 1px;
   border-style: solid;
-  border-color: var(--palette-2);
+  border-color: var(--color-control-border);
   line-height: 1;
   padding: 0.5rem 0.5rem;
   user-select: none;

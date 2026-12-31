@@ -1,7 +1,7 @@
 @layer ui-components {
   .collapsible {
     &.active {
-      border-color: var(--palette-3);
+      border-color: var(--color-control-border-strong);
     }
 
     &.padded {
@@ -18,7 +18,7 @@
     border: 1px solid var(--palette-point-five);
 
     &.active {
-      border-color: var(--palette-3);
+      border-color: var(--color-control-border-strong);
     }
   }
 

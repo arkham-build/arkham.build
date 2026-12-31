@@ -3,7 +3,7 @@
   border-radius: var(--rounded);
   background-color: var(--palette-point-five);
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-overlay-border);
 }
 
 .dropdown-item,
@@ -43,7 +43,7 @@
 
 .dropdown hr {
   height: 0;
-  border-bottom-color: var(--palette-2);
+  border-bottom-color: var(--color-divider-strong);
 }
 
 .dropdown > :where(.dropdown-item, .dropdown-button) {
@@ -62,7 +62,7 @@
 
 .section + .section {
   padding-top: 0.5rem;
-  border-top: 1px solid var(--palette-2);
+  border-top: 1px solid var(--color-divider-strong);
   margin-top: 0.5rem;
 }
 

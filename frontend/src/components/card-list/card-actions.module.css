@@ -11,7 +11,7 @@
 .actions > * {
   border-radius: var(--rounded);
   background: var(--palette-1);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-control-border);
   color: var(--text);
   display: flex;
   flex-flow: column nowrap;

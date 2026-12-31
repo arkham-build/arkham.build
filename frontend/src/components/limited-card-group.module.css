@@ -2,7 +2,7 @@
   background: var(--palette-point-five);
   font-family: var(--font-family-ui);
   border-radius: var(--rounded);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-surface-border);
 }
 
 .header {

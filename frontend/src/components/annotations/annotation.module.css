@@ -47,5 +47,5 @@
 
 .content textarea {
   width: 100%;
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-control-border);
 }

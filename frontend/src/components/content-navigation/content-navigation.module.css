@@ -1,7 +1,7 @@
 @layer ui-components {
   .navigation {
     align-items: stretch;
-    border: 1px solid var(--palette-2);
+    border: 1px solid var(--color-control-border);
     border-radius: var(--rounded);
     display: flex;
     flex: 0 1 auto;
@@ -25,7 +25,7 @@
   }
 
   .link + .link {
-    border-left: 1px solid var(--palette-2);
+    border-left: 1px solid var(--color-control-border);
   }
 
   @media (hover: hover) and (pointer: fine) {

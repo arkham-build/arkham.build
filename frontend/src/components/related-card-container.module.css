@@ -1,12 +1,12 @@
 .container {
   background: var(--palette-point-five);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
   padding: 0.5rem;
 }
 
 .container.selected {
-  border-color: var(--accent-color-dark, var(--palette-2));
+  border-color: var(--accent-color-dark, var(--color-control-border));
 }
 
 .header {

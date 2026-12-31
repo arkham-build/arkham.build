@@ -7,7 +7,7 @@
 
 .container.has-value {
   background: var(--palette-point-five);
-  border-color: var(--palette-1);
+  border-color: var(--color-divider);
   border-radius: var(--rounded);
 }
 

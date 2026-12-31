@@ -12,13 +12,13 @@
 
 .entries > * {
   border: none;
-  border-color: var(--palette-2);
+  border-color: var(--color-divider-strong);
 }
 
 .entries > * + * {
   padding-top: 0.5rem;
   margin-top: 0.5rem;
-  border-top: 1px solid var(--palette-3);
+  border-top: 1px solid var(--color-divider-strong);
   border-radius: 0;
 }
 

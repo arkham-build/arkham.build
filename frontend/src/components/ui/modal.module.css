@@ -60,7 +60,7 @@
   padding: 1rem;
   border-radius: var(--rounded);
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
 }
 
 .content-title {

@@ -14,7 +14,7 @@
 
 .field.bordered {
   background: var(--palette-point-five);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   padding: 0.5rem;
 }
 

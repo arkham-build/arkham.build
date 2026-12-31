@@ -55,7 +55,7 @@
   background: var(--palette-point-five);
   color: var(--palette-5);
   padding: 0.25rem;
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-overlay-border);
   border-radius: var(--rounded);
   box-shadow: var(--shadow);
   font-family: var(--font-family-ui);

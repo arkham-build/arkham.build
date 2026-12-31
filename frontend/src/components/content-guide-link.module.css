@@ -1,6 +1,6 @@
 .pdf-icon {
   background-color: var(--palette-point-five);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-surface-border);
   border-radius: var(--rounded);
   color: var(--palette-5);
   font-size: 75%;

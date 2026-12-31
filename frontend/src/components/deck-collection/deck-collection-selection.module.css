@@ -44,7 +44,7 @@
   gap: 0.25rem;
   padding-inline: 0.5rem 0.25rem;
   margin-right: 0.25rem;
-  border-right: 1px solid var(--palette-2);
+  border-right: 1px solid var(--color-divider-strong);
   font-size: var(--text-sm);
   white-space: nowrap;
 }

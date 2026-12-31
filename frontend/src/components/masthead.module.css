@@ -81,7 +81,7 @@
 .icon-link.active,
 .menu-link-active {
   background: var(--palette-1);
-  border-color: var(--palette-2);
+  border-color: var(--color-control-border);
   font-weight: 700;
 }
 

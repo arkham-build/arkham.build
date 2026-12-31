@@ -152,7 +152,7 @@
   gap: 1rem;
   background: var(--palette-point-five);
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-overlay-border);
   border-radius: var(--rounded);
   width: 20rem;
   padding: 1rem;

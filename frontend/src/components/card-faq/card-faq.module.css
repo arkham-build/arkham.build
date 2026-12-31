@@ -22,7 +22,7 @@
 }
 
 .item + .item {
-  border-top: 1px solid var(--palette-2);
+  border-top: 1px solid var(--color-divider-strong);
   margin-top: 1rem;
   padding-top: 1rem;
 }

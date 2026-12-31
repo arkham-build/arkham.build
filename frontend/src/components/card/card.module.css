@@ -24,7 +24,7 @@
       "content";
     width: 100%;
     background: var(--palette-point-five);
-    border: 1px solid var(--palette-1);
+    border: 1px solid var(--color-divider);
     border-radius: var(--rounded);
     padding-bottom: var(--card-spacing);
     text-align: left;
@@ -403,7 +403,7 @@
 
   .meta-printing-group + .meta-printing-group {
     margin-top: 0.25rem;
-    border-top: 1px dotted var(--palette-2);
+    border-top: 1px dotted var(--color-divider-strong);
   }
 
   .meta-printing-group > * + * {
@@ -436,7 +436,7 @@
   .meta-divider {
     margin: 0.25rem 0;
     border-style: dotted;
-    border-color: var(--palette-2);
+    border-color: var(--color-divider-strong);
   }
 
   .details {

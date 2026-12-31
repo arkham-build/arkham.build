@@ -86,7 +86,7 @@
   margin-top: 0.125rem;
   padding: 0.125rem;
   background: var(--palette-point-five);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
 }
 
@@ -101,7 +101,7 @@
 .include-side-deck-filter {
   padding: 0.25rem;
   background: var(--palette-point-five);
-  border: 1px solid var(--palette-1);
+  border: 1px solid var(--color-divider);
   border-radius: var(--rounded);
 }
 

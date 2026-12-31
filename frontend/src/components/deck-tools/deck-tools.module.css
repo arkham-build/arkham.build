@@ -53,7 +53,7 @@
 
 .chart-tooltip {
   background-color: var(--palette-1);
-  border: 1px solid var(--palette-2);
+  border: 1px solid var(--color-overlay-border);
   padding: 0.375rem;
   font-family: var(--font-family-ui);
   font-size: var(--text-sm);
@@ -75,9 +75,10 @@
 
 .table {
   width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--palette-2);
-  padding: 0.375rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-divider-strong);
+  border-top: none;
 }
 
 .table :where(th, td) {
@@ -89,7 +90,8 @@
   background-color: var(--palette-1);
   color: var(--text);
   font-weight: bold;
-  border-bottom: 1px solid var(--palette-2);
+  border-top: 1px solid var(--color-divider-strong);
+  border-bottom: 1px solid var(--color-divider-strong);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -99,11 +101,11 @@
 }
 
 .table :where(th, td):not(:last-child) {
-  border-right: 1px solid var(--palette-2);
+  border-right: 1px solid var(--color-divider-strong);
 }
 
-.table tr:not(:last-child) {
-  border-bottom: 1px solid var(--palette-2);
+.table tr:not(:last-child) > td {
+  border-bottom: 1px solid var(--color-divider-strong);
 }
 
 .trait-chart-column-trait {

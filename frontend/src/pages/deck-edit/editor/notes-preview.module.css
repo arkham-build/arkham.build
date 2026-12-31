@@ -1,7 +1,7 @@
 .preview {
   height: 100%;
   min-height: 0;
-  border-left: 1px solid var(--palette-1);
+  border-left: 1px solid var(--color-divider);
   padding-block: 0.625rem;
 }
 
