@@ -12,11 +12,11 @@ export type CacheResource =
   | "version";
 
 const SHORT_LIVED_CACHE_SECONDS = 15 * 60;
+const VERSION_EDGE_CACHE_SECONDS = 5 * 60;
 const shortLivedResources: CacheResource[] = [
   "fan_made_project_info",
   "grimoire",
   "spotlight",
-  "version",
 ];
 
 type ApplyCacheHeadersOptions = {
@@ -92,12 +92,18 @@ function browserCacheControlHeader(resource: CacheResource) {
 }
 
 function cloudflareCacheControlHeader(resource: CacheResource) {
-  const maxAge = shortLivedResources.includes(resource)
+  return [
+    "public",
+    `s-maxage=${edgeCacheSeconds(resource)}`,
+    "stale-while-revalidate=0",
+  ].join(", ");
+}
+
+function edgeCacheSeconds(resource: CacheResource) {
+  if (resource === "version") return VERSION_EDGE_CACHE_SECONDS;
+  return shortLivedResources.includes(resource)
     ? SHORT_LIVED_CACHE_SECONDS
     : 86400;
-  return ["public", `s-maxage=${maxAge}`, "stale-while-revalidate=0"].join(
-    ", ",
-  );
 }
 
 function formatWeakEtag(etag: string) {

@@ -317,11 +317,9 @@ describe("GET /v2/public/grimoire", () => {
     const initialEtag = initialRes.headers.get("ETag");
 
     expect(initialEtag).toMatch(/^W\/"grimoire:/);
-    expect(initialRes.headers.get("Cache-Control")).toBe(
-      "public, max-age=0, must-revalidate",
-    );
+    expect(initialRes.headers.get("Cache-Control")).toBe("public, max-age=900");
     expect(initialRes.headers.get("Cloudflare-CDN-Cache-Control")).toBe(
-      "public, s-maxage=300, stale-while-revalidate=0",
+      "public, s-maxage=900, stale-while-revalidate=0",
     );
     expect(initialRes.headers.get("Cache-Tag")).toBe("cache,grimoire");
 
