@@ -2,6 +2,7 @@ import { tryEnablePersistence } from "@/utils/persistence";
 import { time, timeEnd } from "@/utils/time";
 import type { StoreState } from "../slices";
 import { migrate } from "./migrate";
+import { saveStartupPreferences } from "./startup-preferences";
 import { makeStorageAdapter, VERSION } from "./storage";
 import { TabSync } from "./tab-sync";
 
@@ -114,8 +115,11 @@ export async function dehydrate(
       ),
     );
 
+    const changes: Partial<StoreState> = Object.assign({}, ...partials);
+    if (changes.settings) saveStartupPreferences(changes.settings);
+
     try {
-      tabSync.send(Object.assign({}, ...partials));
+      tabSync.send(changes);
     } catch (err) {
       console.error("[tab-sync] failed:", err);
     }

@@ -126,3 +126,5 @@ export const ARCHIVE_FOLDER_ID = "archive";
 export const DEFAULT_LIST_SORT_ID = "list_default";
 
 export const BROWSE_HOTKEY = "b";
+
+export const FONT_SIZE_RANGE = { min: 85, max: 125 } as const;

@@ -14,6 +14,10 @@ import App from "./app";
 import { prefetchHomeHub } from "./queries/home-hub";
 import { useStore } from "./store";
 import { tabSync } from "./store/persist";
+import {
+  readStartupPreferences,
+  saveStartupPreferences,
+} from "./store/persist/startup-preferences";
 import type { TabSyncEvent } from "./store/persist/tab-sync";
 import { createHttpClient } from "./store/services/http-client";
 import {
@@ -42,8 +46,14 @@ const queryClient = new QueryClient({
   },
 });
 
+const startupPreferences = readStartupPreferences();
+if (startupPreferences) {
+  document.documentElement.style.fontSize = `${startupPreferences.fontSize}%`;
+}
+
 if (
   window.location.pathname === "/" &&
+  startupPreferences?.homeView !== "classic" &&
   new URLSearchParams(window.location.search).get("view") !== "browse"
 ) {
   prefetchHomeHub(queryClient, httpClient);
@@ -75,6 +85,7 @@ async function init() {
       refresh: false,
     },
   );
+  saveStartupPreferences(useStore.getState().settings);
   await store.initSession(httpClient);
 
   let pendingTabSync = Promise.resolve();

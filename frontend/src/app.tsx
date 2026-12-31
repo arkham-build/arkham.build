@@ -1,5 +1,5 @@
 import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Redirect,
@@ -146,7 +146,7 @@ function AppInner() {
   const storeInitialized = useStore(selectIsInitialized);
   const fontSize = useStore((state) => state.settings.fontSize);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (storeInitialized) {
       document.documentElement.style.fontSize = `${fontSize}%`;
     }

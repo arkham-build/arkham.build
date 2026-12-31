@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Slider } from "@/components/ui/slider";
+import { FONT_SIZE_RANGE } from "@/utils/constants";
 import css from "./font-size.module.css";
 import type { SettingProps } from "./types";
 
@@ -10,9 +11,6 @@ export function FontSizeSetting(props: SettingProps) {
   const { settings, setSettings } = props;
 
   const { t } = useTranslation();
-
-  const min = 85;
-  const max = 125;
 
   const value = [settings.fontSize];
 
@@ -48,8 +46,8 @@ export function FontSizeSetting(props: SettingProps) {
           onLostPointerCapture={onLostPointerCapture}
           onValueChange={onLiveValueChange}
           onValueCommit={onValueChange}
-          min={min}
-          max={max}
+          min={FONT_SIZE_RANGE.min}
+          max={FONT_SIZE_RANGE.max}
           step={5}
           value={liveValue}
         />
