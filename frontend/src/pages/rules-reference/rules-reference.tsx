@@ -8,6 +8,7 @@ import { RulesChapterTwo } from "./rules-chapter-two";
 import "./rules-reference.css";
 
 const RulesChapterOne = lazy(() => import("./rules-chapter-one"));
+const RulesFaq = lazy(() => import("./rules-faq"));
 
 function RulesReference() {
   const { t } = useTranslation();
@@ -33,6 +34,9 @@ function RulesReference() {
           <TabsTrigger value="chapter_2" onTabChange={onTabChange}>
             {t("settings.collection.chapter", { number: 2 })}
           </TabsTrigger>
+          <TabsTrigger value="faq" onTabChange={onTabChange}>
+            {t("card_view.faq.title")}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="chapter_1">
           <Suspense fallback={<Loader delay={300} show />}>
@@ -41,6 +45,11 @@ function RulesReference() {
         </TabsContent>
         <TabsContent value="chapter_2">
           <RulesChapterTwo />
+        </TabsContent>
+        <TabsContent value="faq">
+          <Suspense fallback={<Loader delay={300} show />}>
+            <RulesFaq />
+          </Suspense>
         </TabsContent>
       </Tabs>
     </AppLayout>
