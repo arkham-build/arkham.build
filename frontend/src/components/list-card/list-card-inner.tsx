@@ -79,6 +79,7 @@ export type Props = {
   size?: "xs" | "sm" | "investigator" | "standard";
   showCardText?: boolean;
   style?: React.CSSProperties;
+  tabbableLink?: boolean;
   showInvestigatorIcons?: boolean;
   titleOpens?: "card-modal" | "dialog";
 };
@@ -124,6 +125,7 @@ export function ListCardInner(props: Props) {
     showInvestigatorIcons,
     size,
     style,
+    tabbableLink,
     titleOpens = "card-modal",
   } = props;
 
@@ -228,6 +230,7 @@ export function ListCardInner(props: Props) {
                     disableModalOpen={disableModalOpen}
                     openModal={openModal}
                     referenceProps={cardLinkProps}
+                    tabbable={tabbableLink}
                   >
                     <CardName
                       card={card}
@@ -391,6 +394,7 @@ function ListCardLink({
   disableModalOpen,
   openModal,
   referenceProps,
+  tabbable,
   ...rest
 }: {
   card: Card;
@@ -398,6 +402,7 @@ function ListCardLink({
   disableModalOpen?: boolean;
   openModal?: (evt: React.MouseEvent) => void;
   referenceProps?: React.HTMLAttributes<HTMLElement>;
+  tabbable?: boolean;
   className?: string;
   "data-testid"?: string;
 }) {
@@ -419,7 +424,7 @@ function ListCardLink({
       {...rest}
       href={`~/card/${card.code}`}
       onClick={openModal}
-      tabIndex={-1}
+      tabIndex={tabbable ? undefined : -1}
     >
       {children}
     </Link>

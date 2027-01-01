@@ -6,82 +6,12 @@
 }
 
 .list {
-  font-family: var(--font-family-content);
   list-style: none;
   padding: 0;
 }
 
-.list a {
-  text-decoration: none;
-}
-
-.item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.item + .item {
+.list > * + * {
   border-top: 1px solid var(--color-divider-strong);
   margin-top: 1rem;
   padding-top: 1rem;
-}
-
-.question,
-.ruling {
-  position: relative;
-  width: fit-content;
-  margin-bottom: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  background-color: var(--palette-1);
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
-}
-
-.question::after,
-.ruling::after {
-  content: "";
-  position: absolute;
-  bottom: -0.5rem;
-  border-top: 0.5rem solid var(--palette-1);
-}
-
-.question {
-  margin-right: 1.5rem;
-  font-style: italic;
-}
-
-.question::after {
-  left: 1rem;
-  border-right: 0.5rem solid transparent;
-}
-
-.ruling {
-  align-self: flex-end;
-  margin-left: 1.5rem;
-}
-
-.ruling::after {
-  right: 1rem;
-  border-left: 0.5rem solid transparent;
-}
-
-.ruling :global(.break) {
-  height: 0.5rem;
-}
-
-.ruling > :global(.break):last-child {
-  display: none;
-}
-
-.meta {
-  align-self: flex-end;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.meta .citation {
-  background-color: var(--palette-1);
-  padding: 0.25rem;
 }

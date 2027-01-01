@@ -1,47 +1,79 @@
-import { ChevronLeftIcon, ChevronUpIcon, ListIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Scroller } from "@/components/ui/scroller";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { SearchInput } from "@/components/ui/search-input";
 import { cx } from "@/utils/cx";
-import { useGoBack } from "@/utils/use-go-back";
 import { useHotkey } from "@/utils/use-hotkey";
+import { useMedia } from "@/utils/use-media";
+import css from "./rules-document.module.css";
+import { isRulesSearchActive } from "./rules-search";
+
+type RulesDocumentView = {
+  content: React.ReactNode;
+  panel: React.ReactNode;
+  status?: React.ReactNode;
+};
 
 type Props = {
-  renderContent: (search: string) => React.ReactNode;
-  renderToc: (search: string) => React.ReactNode;
-  searchEnabled?: boolean;
+  panelActive?: boolean;
+  panelIcon: React.ReactNode;
+  panelLabel: string;
+  render: (search: string) => RulesDocumentView;
+  searchPlaceholder?: string;
 };
 
 export function RulesDocument({
-  renderContent,
-  renderToc,
-  searchEnabled = true,
+  panelActive,
+  panelIcon,
+  panelLabel,
+  render,
+  searchPlaceholder,
 }: Props) {
   const { t } = useTranslation();
-  const goBack = useGoBack();
 
   const [searchInput, setSearchInput] = useState("");
-  const [tocOpen, setTocOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [returnFocus, setReturnFocus] = useState(true);
+
+  const floatingPanel = useMedia("(width < 52rem)");
+  if (panelOpen && !floatingPanel) setPanelOpen(false);
 
   const search = useDeferredValue(searchInput);
+  const searchEnabled = !!searchPlaceholder;
+  const view = render(search);
 
-  const tocTriggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const tocRef = useRef<HTMLDivElement>(null);
 
-  const onToggleToc = () => {
-    setTocOpen((prev) => !prev);
+  const onPanelOpenChange = (open: boolean) => {
+    if (open) setReturnFocus(true);
+    setPanelOpen(open);
   };
 
-  const onCloseToc = () => {
-    setTocOpen(false);
+  const onClosePanel = () => {
+    setPanelOpen(false);
+  };
+
+  const onDrawerClick = (evt: React.MouseEvent) => {
+    if (evt.target instanceof Element && evt.target.closest('a[href^="#"]')) {
+      setReturnFocus(false);
+      setPanelOpen(false);
+    }
+  };
+
+  const onSearchChange = (value: string) => {
+    if (isRulesSearchActive(value) || isRulesSearchActive(searchInput)) {
+      window.scrollTo({ top: 0 });
+    }
+
+    setSearchInput(value);
   };
 
   useEffect(() => {
     const onHashChange = () => {
-      setTocOpen(false);
+      setReturnFocus(false);
+      setPanelOpen(false);
       setTimeout(() => {
         const hash = window.location.hash.slice(1);
         const el = document.getElementById(hash);
@@ -56,107 +88,78 @@ export function RulesDocument({
     };
   }, []);
 
-  useHotkey("/", () => {
-    if (!searchEnabled) return;
-    searchRef.current?.focus();
+  useHotkey("/", () => searchRef.current?.focus(), {
+    disabled: !searchEnabled,
   });
 
-  useClickOutside(tocRef, tocTriggerRef, onCloseToc, tocOpen);
-
   return (
-    <div className="container">
-      <Button
-        className="toc-toggle"
-        onClick={onToggleToc}
-        ref={tocTriggerRef}
-        size="xl"
-        variant="primary"
-      >
-        {tocOpen ? <XIcon /> : <ListIcon />} {t("rules.toc")}
-      </Button>
-      <div className={cx("toc-container", tocOpen && "open")} ref={tocRef}>
-        <h1 className="toc-title">{t("rules.toc")}</h1>
-
-        {searchEnabled && (
-          <div className="toc-search">
-            <SearchInput
-              className="rules-search"
-              id="rules-search"
-              keybind="/"
-              onValueChange={setSearchInput}
-              placeholder={t("rules.search_placeholder")}
-              ref={searchRef}
-              value={searchInput}
-            />
-          </div>
+    <Dialog onOpenChange={onPanelOpenChange} open={panelOpen}>
+      <div className={css["document"]}>
+        {!floatingPanel && (
+          <aside aria-label={panelLabel} className={css["panel"]}>
+            <div className={css["panel-scroll"]}>{view.panel}</div>
+          </aside>
         )}
 
-        <nav className="toc-nav">
-          <Button size="sm" onClick={goBack}>
-            <ChevronLeftIcon />
-            {t("common.back")}
-          </Button>
-          <Button size="sm" as="a" href="#">
-            <ChevronUpIcon />
-            {t("rules.back_to_top")}
-          </Button>
-        </nav>
+        <main className={css["main"]}>
+          <div
+            className={cx(css["toolbar"], !searchEnabled && css["panel-only"])}
+          >
+            {searchEnabled && (
+              <SearchInput
+                className={css["search"]}
+                id="rules-search"
+                inputClassName={css["search-input"]}
+                keybind="/"
+                label={searchPlaceholder}
+                onValueChange={onSearchChange}
+                placeholder={searchPlaceholder}
+                ref={searchRef}
+                value={searchInput}
+              />
+            )}
+            <DialogTrigger asChild>
+              <Button
+                aria-expanded={panelOpen}
+                aria-label={panelLabel}
+                className={css["panel-toggle"]}
+                iconOnly
+                size="lg"
+                tooltip={panelLabel}
+              >
+                {panelIcon}
+                {panelActive && <span className={css["panel-active"]} />}
+              </Button>
+            </DialogTrigger>
+          </div>
 
-        <Scroller className="toc-inner" padded>
-          <RulesToc renderToc={renderToc} search={search} />
-        </Scroller>
-      </div>
+          {searchEnabled && <div className={css["status"]}>{view.status}</div>}
 
-      <div className="rules-container">
-        <RulesContent renderContent={renderContent} search={search} />
+          <div className={css["content"]}>{view.content}</div>
+        </main>
+
+        {floatingPanel && (
+          <DialogContent
+            aria-label={panelLabel}
+            className={css["drawer"]}
+            onClick={onDrawerClick}
+            overlayClassName={css["overlay"]}
+            returnFocus={returnFocus}
+          >
+            <div className={css["panel-header"]}>
+              <Button
+                aria-label={t("rules.close_panel")}
+                iconOnly
+                onClick={onClosePanel}
+                variant="bare"
+              >
+                <XIcon />
+              </Button>
+            </div>
+            <div className={css["panel-scroll"]}>{view.panel}</div>
+          </DialogContent>
+        )}
       </div>
-    </div>
+    </Dialog>
   );
-}
-
-const RulesToc = function RulesToc({
-  renderToc,
-  search,
-}: {
-  renderToc: (search: string) => React.ReactNode;
-  search: string;
-}) {
-  return renderToc(search);
-};
-
-const RulesContent = function RulesContent({
-  renderContent,
-  search,
-}: {
-  renderContent: (search: string) => React.ReactNode;
-  search: string;
-}) {
-  return renderContent(search);
-};
-
-function useClickOutside(
-  ref: React.RefObject<HTMLElement | null>,
-  triggerRef: React.RefObject<HTMLElement | null>,
-  onClickOutside: () => void,
-  enabled: boolean,
-) {
-  useEffect(() => {
-    function handleClickOutside(evt: MouseEvent) {
-      if (
-        enabled &&
-        ref.current &&
-        !ref.current.contains(evt.target as Node) &&
-        evt.target !== triggerRef.current &&
-        !triggerRef.current?.contains(evt.target as Node)
-      ) {
-        evt.preventDefault();
-        onClickOutside();
-      }
-    }
-
-    document.addEventListener("pointerdown", handleClickOutside);
-    return () => {
-      document.removeEventListener("pointerdown", handleClickOutside);
-    };
-  }, [enabled, onClickOutside, ref, triggerRef]);
 }

@@ -5,7 +5,7 @@ import type {
 } from "@arkham-build/shared";
 import { getPackIcon } from "@/components/icons/pack-icon.helpers";
 import { cycleOrPack, displayAttribute } from "@/utils/card-utils";
-import { prepareNeedle, prepareSearchText } from "@/utils/fuzzy";
+import { prepareSearchText } from "@/utils/fuzzy";
 import { Metadata } from "@/store/slices/metadata.types";
 
 const GRIMOIRE_CITATION_PREFIX = "grimoire-";
@@ -20,6 +20,13 @@ export type FilteredGrimoire = {
   entryIds: Set<string>;
   sectionIds: Set<string>;
 };
+
+export type GrimoireTocNode = {
+  children: GrimoireTocNode[];
+  entry: GrimoireEntry;
+};
+
+const NUMBERED_TITLE = /^(\d+(?:\.\d+)*)\.?\s/;
 
 export function getGrimoireCardTitle(code: string, metadata: Metadata) {
   const card = metadata.cards[code];
@@ -69,6 +76,32 @@ export function getLatestGrimoireVersion(
   return latest;
 }
 
+export function getGrimoireCitationVersion(citation: string) {
+  return citation.startsWith(GRIMOIRE_CITATION_PREFIX)
+    ? `v${citation.slice(GRIMOIRE_CITATION_PREFIX.length)}`
+    : citation;
+}
+
+export function buildGrimoireTocTree(entries: GrimoireEntry[]) {
+  const roots: GrimoireTocNode[] = [];
+  const nodesByNumber = new Map<string, GrimoireTocNode>();
+
+  for (const entry of entries) {
+    const node: GrimoireTocNode = { children: [], entry };
+    const number = NUMBERED_TITLE.exec(entry.title)?.[1];
+    const parent = number
+      ? nodesByNumber.get(number.split(".").slice(0, -1).join("."))
+      : undefined;
+
+    if (number) nodesByNumber.set(number, node);
+
+    if (parent) parent.children.push(node);
+    else roots.push(node);
+  }
+
+  return roots;
+}
+
 export function buildGrimoireMaps(
   entries: GrimoireEntry[],
   sections: GrimoireSection[],
@@ -84,11 +117,9 @@ export function filterGrimoire(
   entries: GrimoireEntry[],
   sections: GrimoireSection[],
   grimoireMaps: GrimoireMaps,
-  search: string,
+  needle: RegExp | null,
 ) {
-  const needle = prepareNeedle(search);
-
-  if (!needle || search.length <= 2) {
+  if (!needle) {
     return {
       entryIds: new Set(entries.map((entry) => entry.id)),
       sectionIds: new Set(sections.map((section) => section.id)),

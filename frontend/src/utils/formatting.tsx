@@ -24,6 +24,13 @@ function dateLocale() {
   return locale?.displayValue ?? locale?.value ?? i18n.language;
 }
 
+// Date-only ISO strings are parsed as UTC midnight. Format them in UTC to keep the calendar day.
+function dateTimeZone(date: string | number) {
+  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? "UTC"
+    : undefined;
+}
+
 // `toLocaleDateString()` is slow, memoize it.
 export const formatDate = createSelector(
   (date: string | number) => date,
@@ -31,6 +38,7 @@ export const formatDate = createSelector(
   (date, locale) =>
     new Date(date).toLocaleDateString(locale, {
       dateStyle: "medium",
+      timeZone: dateTimeZone(date),
     }),
 );
 
@@ -42,6 +50,14 @@ export function formatRecentDate(date: string | number, now = new Date()) {
     month: "short",
     year: value.getFullYear() === now.getFullYear() ? undefined : "numeric",
   }).format(value);
+}
+
+export function formatMonth(date: string | number) {
+  return new Intl.DateTimeFormat(dateLocale(), {
+    month: "short",
+    timeZone: dateTimeZone(date),
+    year: "numeric",
+  }).format(new Date(date));
 }
 
 // `toLocaleString()` is slow, memoize it.

@@ -2,6 +2,7 @@ import {
   BookOpenIcon,
   ChevronRightIcon,
   MapIcon,
+  MessageCircleQuestionMarkIcon,
   TerminalIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -29,6 +30,13 @@ export function HomeResources() {
           icon={<BookOpenIcon />}
           subtitle={t("home.resources.rules_subtitle")}
           title={t("home.resources.rules_title")}
+        />
+      </Link>
+      <Link className={css["resource"]} href="~/rules?tab=faq">
+        <ResourceContent
+          icon={<MessageCircleQuestionMarkIcon />}
+          subtitle={t("home.resources.faq_subtitle")}
+          title={t("home.resources.faq_title")}
         />
       </Link>
       <a

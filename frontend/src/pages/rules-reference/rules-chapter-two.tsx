@@ -1,7 +1,12 @@
 /* oxlint-disable react/no-danger -- trusted content. */
 import type { GrimoireEntry, GrimoireSection } from "@arkham-build/shared";
-import { ExternalLinkIcon, LoaderCircleIcon } from "lucide-react";
-import { Fragment, useEffect } from "react";
+import {
+  ChevronDownIcon,
+  ExternalLinkIcon,
+  ListIcon,
+  LoaderCircleIcon,
+} from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCardLinkTooltip } from "@/components/card-tooltip/use-card-link-tooltip";
 import { Button } from "@/components/ui/button";
@@ -11,18 +16,23 @@ import { useGrimoireQuery } from "@/queries/grimoire";
 import { useStore } from "@/store";
 import { selectMetadata } from "@/store/selectors/shared";
 import { parseCardTextHtml } from "@/utils/card-utils";
+import { cx } from "@/utils/cx";
 import { getGrimoireMarkdownHtml } from "@/utils/grimoire-markdown";
 import type {
   FilteredGrimoire,
   GrimoireMaps,
+  GrimoireTocNode,
 } from "./rules-chapter-two.helpers";
 import {
   buildGrimoireMaps,
+  buildGrimoireTocTree,
   filterGrimoire,
   getGrimoireCardTitle,
+  getGrimoireCitationVersion,
   getLatestGrimoireVersion,
 } from "./rules-chapter-two.helpers";
 import { RulesDocument } from "./rules-document";
+import { getRulesSearchNeedle } from "./rules-search";
 
 const CARD_ERRATA_ENTRY_ID = "10.003";
 const FAQ_ENTRY_ID = "11.000";
@@ -103,97 +113,98 @@ export function RulesChapterTwo() {
 
   const grimoireHtmlMaps = buildGrimoireHtmlMaps(entries, sections);
 
-  const getFilteredGrimoire = (search: string) =>
-    filterGrimoire(entries, sections, grimoireMaps, search);
-
   return (
     <RulesDocument
-      renderContent={(search) => {
-        const filteredGrimoire = getFilteredGrimoire(search);
+      panelIcon={<ListIcon />}
+      panelLabel={t("rules.toc")}
+      searchPlaceholder={t("rules.search_placeholder")}
+      render={(search) => {
+        const needle = getRulesSearchNeedle(search);
+        const searchActive = !!needle;
+        const filteredGrimoire = filterGrimoire(
+          entries,
+          sections,
+          grimoireMaps,
+          needle,
+        );
         const hasContent = !!filteredGrimoire.sectionIds.size;
 
-        return (
-          <div className="grimoire longform" {...referenceProps}>
-            <div className="grimoire-header">
-              <h1 className="grimoire-title">
-                <span>{t("rules.grimoire.intro_title")}</span>
-                {grimoireVersion && <Tag size="sm">v{grimoireVersion}</Tag>}
-              </h1>
-              <p>{t("rules.grimoire.intro_description")}</p>
-              <Button
-                as="a"
-                href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/12/Arkham-Grimoire-v1.2-web.pdf"
-                rel="noreferrer"
-                full
-                target="_blank"
-                variant="primary"
-              >
-                <ExternalLinkIcon />
-                {t("rules.grimoire.open_link")}
-              </Button>
+        return {
+          status: grimoire.data && searchActive && (
+            <output>
+              {t("rules.grimoire.search_summary", {
+                count: filteredGrimoire.entryIds.size,
+                query: search.trim(),
+              })}
+            </output>
+          ),
+          content: (
+            <div className="grimoire longform" {...referenceProps}>
+              {!searchActive && (
+                <header className="grimoire-header">
+                  <h1 className="grimoire-title">
+                    <span>{t("rules.grimoire.intro_title")}</span>
+                    {grimoireVersion && <Tag size="xs">v{grimoireVersion}</Tag>}
+                  </h1>
+                  <p>{t("rules.grimoire.intro_description")}</p>
+                  <Button
+                    as="a"
+                    href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/12/Arkham-Grimoire-v1.2-web.pdf"
+                    rel="noreferrer"
+                    size="lg"
+                    target="_blank"
+                  >
+                    <ExternalLinkIcon />
+                    {t("rules.grimoire.open_link")}
+                  </Button>
+                </header>
+              )}
+
+              {grimoire.isPending && (
+                <GrimoireStatus>
+                  <LoaderCircleIcon className="spin" />
+                  {t("rules.grimoire.loading")}
+                </GrimoireStatus>
+              )}
+
+              {grimoire.error && (
+                <GrimoireStatus>{t("rules.grimoire.error")}</GrimoireStatus>
+              )}
+
+              {hasContent && (
+                <div className="grimoire-list">
+                  {sections
+                    .filter((section) =>
+                      filteredGrimoire.sectionIds.has(section.id),
+                    )
+                    .map((section) => (
+                      <GrimoireSectionBlock
+                        filteredGrimoire={filteredGrimoire}
+                        grimoireHtmlMaps={grimoireHtmlMaps}
+                        grimoireMaps={grimoireMaps}
+                        key={section.id}
+                        section={section}
+                      />
+                    ))}
+                </div>
+              )}
+
+              {!hasContent && !grimoire.isPending && !grimoire.error && (
+                <GrimoireStatus>{t("rules.grimoire.empty")}</GrimoireStatus>
+              )}
+
+              {cardLinkTooltip}
             </div>
-            {grimoire.isPending && (
-              <GrimoireStatus>
-                <LoaderCircleIcon className="spin" />
-                {t("rules.grimoire.loading")}
-              </GrimoireStatus>
-            )}
-
-            {grimoire.error && (
-              <GrimoireStatus>{t("rules.grimoire.error")}</GrimoireStatus>
-            )}
-
-            {hasContent && (
-              <div className="grimoire-list">
-                {sections
-                  .filter((section) =>
-                    filteredGrimoire.sectionIds.has(section.id),
-                  )
-                  .map((section) => (
-                    <GrimoireSectionBlock
-                      filteredGrimoire={filteredGrimoire}
-                      grimoireHtmlMaps={grimoireHtmlMaps}
-                      grimoireMaps={grimoireMaps}
-                      key={section.id}
-                      section={section}
-                    />
-                  ))}
-              </div>
-            )}
-
-            {!hasContent && !grimoire.isPending && !grimoire.error && (
-              <GrimoireStatus>{t("rules.grimoire.empty")}</GrimoireStatus>
-            )}
-
-            {cardLinkTooltip}
-          </div>
-        );
-      }}
-      renderToc={(search) => {
-        const filteredGrimoire = getFilteredGrimoire(search);
-        const hasContent = filteredGrimoire.sectionIds.size;
-
-        if (!hasContent) return null;
-
-        return (
-          <nav className="toc">
-            <ol>
-              {sections
-                .filter((section) =>
-                  filteredGrimoire.sectionIds.has(section.id),
-                )
-                .map((section) => (
-                  <GrimoireTocItem
-                    filteredGrimoire={filteredGrimoire}
-                    grimoireHtmlMaps={grimoireHtmlMaps}
-                    grimoireMaps={grimoireMaps}
-                    key={section.id}
-                    section={section}
-                  />
-                ))}
-            </ol>
-          </nav>
-        );
+          ),
+          panel: (
+            <GrimoireToc
+              filteredGrimoire={filteredGrimoire}
+              grimoireHtmlMaps={grimoireHtmlMaps}
+              grimoireMaps={grimoireMaps}
+              sections={sections}
+            />
+          ),
+        };
       }}
     />
   );
@@ -204,37 +215,132 @@ function GrimoireStatus(props: { children: React.ReactNode }) {
   return <output className="grimoire-status">{children}</output>;
 }
 
-function GrimoireTocItem(props: {
+function GrimoireToc(props: {
   filteredGrimoire: FilteredGrimoire;
   grimoireHtmlMaps: GrimoireHtmlMaps;
   grimoireMaps: GrimoireMaps;
+  sections: GrimoireSection[];
+}) {
+  const { filteredGrimoire, grimoireHtmlMaps, grimoireMaps, sections } = props;
+
+  const [collapsedIds, setCollapsedIds] = useState<string[]>([]);
+
+  const onToggleSection = (id: string) => {
+    setCollapsedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const visibleSections = sections.filter((section) =>
+    filteredGrimoire.sectionIds.has(section.id),
+  );
+
+  if (!visibleSections.length) return null;
+
+  return (
+    <nav className="grimoire-toc">
+      <ol>
+        {visibleSections.map((section) => (
+          <GrimoireTocSection
+            entries={(
+              grimoireMaps.entriesBySectionId.get(section.id) ?? []
+            ).filter((entry) => filteredGrimoire.entryIds.has(entry.id))}
+            grimoireHtmlMaps={grimoireHtmlMaps}
+            key={section.id}
+            onToggle={() => onToggleSection(section.id)}
+            open={!collapsedIds.includes(section.id)}
+            section={section}
+          />
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function GrimoireTocSection(props: {
+  entries: GrimoireEntry[];
+  grimoireHtmlMaps: GrimoireHtmlMaps;
+  onToggle: () => void;
+  open: boolean;
   section: GrimoireSection;
 }) {
-  const { filteredGrimoire, grimoireHtmlMaps, grimoireMaps, section } = props;
+  const { t } = useTranslation();
+  const { entries, grimoireHtmlMaps, onToggle, open, section } = props;
 
-  const entries = (
-    grimoireMaps.entriesBySectionId.get(section.id) ?? []
-  ).filter((entry) => filteredGrimoire.entryIds.has(entry.id));
+  const tree = buildGrimoireTocTree(entries);
 
   return (
     <li>
-      <GrimoireHtmlLink
-        href={`#${getGrimoireSectionAnchorId(section.id)}`}
-        html={grimoireHtmlMaps.sectionTitleById.get(section.id) ?? ""}
-      />
-      {!!entries.length && (
-        <ul>
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <GrimoireHtmlLink
-                href={`#${getGrimoireEntryAnchorId(entry.id)}`}
-                html={grimoireHtmlMaps.entryTitleById.get(entry.id) ?? ""}
-              />
-            </li>
-          ))}
-        </ul>
+      <div className="grimoire-toc-section">
+        <GrimoireHtmlLink
+          href={`#${getGrimoireSectionAnchorId(section.id)}`}
+          html={grimoireHtmlMaps.sectionTitleById.get(section.id) ?? ""}
+        />
+        {!!tree.length && (
+          <Button
+            aria-expanded={open}
+            aria-label={t(
+              open ? "rules.collapse_section" : "rules.expand_section",
+              { title: section.title },
+            )}
+            iconOnly
+            onClick={onToggle}
+            size="sm"
+            variant="bare"
+          >
+            <ChevronDownIcon
+              className={cx("grimoire-toc-caret", open && "open")}
+            />
+          </Button>
+        )}
+      </div>
+      {open && !!tree.length && (
+        <GrimoireTocList grimoireHtmlMaps={grimoireHtmlMaps} nodes={tree} />
       )}
     </li>
+  );
+}
+
+function GrimoireTocList(props: {
+  grimoireHtmlMaps: GrimoireHtmlMaps;
+  nodes: GrimoireTocNode[];
+}) {
+  const { grimoireHtmlMaps, nodes } = props;
+
+  return (
+    <ul>
+      {nodes.map((node) => (
+        <li key={node.entry.id}>
+          <GrimoireTocLink
+            entryId={node.entry.id}
+            html={grimoireHtmlMaps.entryTitleById.get(node.entry.id) ?? ""}
+            parent={!!node.children.length}
+          />
+          {!!node.children.length && (
+            <GrimoireTocList
+              grimoireHtmlMaps={grimoireHtmlMaps}
+              nodes={node.children}
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function GrimoireTocLink(props: {
+  entryId: string;
+  html: string;
+  parent: boolean;
+}) {
+  const { entryId, html, parent } = props;
+
+  return (
+    <a
+      className={cx("grimoire-toc-link", parent && "parent")}
+      dangerouslySetInnerHTML={{ __html: html }}
+      href={`#${getGrimoireEntryAnchorId(entryId)}`}
+    />
   );
 }
 
@@ -254,50 +360,37 @@ function GrimoireSectionBlock(props: {
 
   return (
     <section
-      className="grimoire-entry"
+      className="grimoire-section"
       id={getGrimoireSectionAnchorId(section.id)}
     >
-      <GrimoireHeading
-        html={grimoireHtmlMaps.sectionTitleById.get(section.id) ?? ""}
-        section={section}
-      />
+      <h2 className="grimoire-section-title">
+        <GrimoireHtmlLink
+          href={`#${getGrimoireSectionAnchorId(section.id)}`}
+          html={grimoireHtmlMaps.sectionTitleById.get(section.id) ?? ""}
+        />
+      </h2>
 
-      <div className="grimoire-entry-copy">
-        {sectionText?.__html && (
-          <div
-            className="grimoire-text longform"
-            dangerouslySetInnerHTML={sectionText}
-          />
-        )}
+      {sectionText?.__html && (
+        <div
+          className="grimoire-text longform"
+          dangerouslySetInnerHTML={sectionText}
+        />
+      )}
 
-        {section.citation && (
-          <p>
-            <Tag size="sm">{section.citation}</Tag>
-          </p>
-        )}
+      {section.citation && (
+        <p>
+          <Tag size="xs">{getGrimoireCitationVersion(section.citation)}</Tag>
+        </p>
+      )}
 
-        {entries.map((entry) => (
-          <GrimoireEntryBlock
-            entry={entry}
-            grimoireHtmlMaps={grimoireHtmlMaps}
-            key={entry.id}
-          />
-        ))}
-      </div>
+      {entries.map((entry) => (
+        <GrimoireEntryBlock
+          entry={entry}
+          grimoireHtmlMaps={grimoireHtmlMaps}
+          key={entry.id}
+        />
+      ))}
     </section>
-  );
-}
-
-function GrimoireHeading(props: { html: string; section: GrimoireSection }) {
-  const { html, section } = props;
-
-  return (
-    <h2 className="grimoire-entry-title">
-      <GrimoireHtmlLink
-        href={`#${getGrimoireSectionAnchorId(section.id)}`}
-        html={html}
-      />
-    </h2>
   );
 }
 
@@ -315,45 +408,40 @@ function GrimoireEntryBlock(props: {
       className="grimoire-entry"
       id={getGrimoireEntryAnchorId(entry.id)}
     >
-      <h3 className="grimoire-entry-title">
-        <GrimoireHtmlLink
-          href={`#${getGrimoireEntryAnchorId(entry.id)}`}
-          html={grimoireHtmlMaps.entryTitleById.get(entry.id) ?? ""}
-        />
-      </h3>
-
-      <div className="grimoire-entry-copy">
-        {entryText?.__html && (
-          <div
-            className="grimoire-text longform"
-            dangerouslySetInnerHTML={entryText}
+      <header className="grimoire-entry-header">
+        <h3 className="grimoire-entry-title">
+          <GrimoireHtmlLink
+            href={`#${getGrimoireEntryAnchorId(entry.id)}`}
+            html={grimoireHtmlMaps.entryTitleById.get(entry.id) ?? ""}
           />
-        )}
+        </h3>
+        <Tag size="xs">{getGrimoireCitationVersion(entry.citation)}</Tag>
+      </header>
 
-        {!!entry.references?.length && (
-          <p className="grimoire-references">
-            <strong>{t("rules.grimoire.references")}:</strong>{" "}
-            <span>
-              {entry.references.map((referenceId, index) => (
-                <Fragment key={referenceId}>
-                  {index > 0 ? ", " : null}
-                  <GrimoireHtmlLink
-                    href={`#${getGrimoireEntryAnchorId(referenceId)}`}
-                    html={
-                      grimoireHtmlMaps.entryTitleById.get(referenceId) ??
-                      getGrimoireHtml(referenceId)
-                    }
-                  />
-                </Fragment>
-              ))}
-            </span>
-          </p>
-        )}
+      {entryText?.__html && (
+        <div
+          className="grimoire-text longform"
+          dangerouslySetInnerHTML={entryText}
+        />
+      )}
 
-        <p>
-          <Tag size="xs">{entry.citation}</Tag>
-        </p>
-      </div>
+      {!!entry.references?.length && (
+        <footer className="grimoire-references">
+          <span className="grimoire-references-label">
+            {t("rules.grimoire.references")}
+          </span>
+          {entry.references.map((referenceId) => (
+            <GrimoireHtmlLink
+              href={`#${getGrimoireEntryAnchorId(referenceId)}`}
+              html={
+                grimoireHtmlMaps.entryTitleById.get(referenceId) ??
+                getGrimoireHtml(referenceId)
+              }
+              key={referenceId}
+            />
+          ))}
+        </footer>
+      )}
     </Plane>
   );
 }

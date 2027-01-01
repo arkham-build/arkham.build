@@ -5,9 +5,10 @@ export function getFaqForCard(db: Database, cardCode: string) {
   return db
     .selectFrom("faq")
     .innerJoin("faq_card", "faq.id", "faq_card.faq_id")
+    .leftJoin("rules_version", "rules_version.citation", "faq.citation")
     .select([
       "faq.citation",
-      sql<string | null>`faq.date::text`.as("date"),
+      faqEffectiveDate().as("date"),
       "faq.id",
       "faq.position",
       "faq.question",
@@ -73,9 +74,10 @@ export async function getAllFaq(db: Database) {
   const [faq, faqCards, faqCycles, faqScenarios] = await Promise.all([
     db
       .selectFrom("faq")
-      .selectAll()
-      .select(sql<string | null>`faq.date::text`.as("date"))
-      .orderBy("position")
+      .leftJoin("rules_version", "rules_version.citation", "faq.citation")
+      .selectAll("faq")
+      .select(faqEffectiveDate().as("date"))
+      .orderBy("faq.position")
       .execute(),
     db
       .selectFrom("faq_card")
@@ -111,6 +113,18 @@ export async function getAllFaq(db: Database) {
     ...withOptionalArray("cycles", cyclesByFaqId.get(entry.id)),
     ...withOptionalArray("scenario_codes", scenarioCodesByFaqId.get(entry.id)),
   }));
+}
+
+export function getAllRulesVersions(db: Database) {
+  return db
+    .selectFrom("rules_version")
+    .select(["citation", sql<string>`date::text`.as("date")])
+    .orderBy("date")
+    .execute();
+}
+
+function faqEffectiveDate() {
+  return sql<string | null>`coalesce(faq.date, rules_version.date)::text`;
 }
 
 export async function getAllErrata(db: Database) {
