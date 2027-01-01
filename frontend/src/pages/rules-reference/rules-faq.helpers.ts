@@ -48,7 +48,7 @@ export function countByType(faqs: Faq[]) {
 }
 
 const FAQ_SOURCE_FAMILIES = [
-  { family: "rules-form", prefix: "rules-form", versioned: false },
+  { family: "rules_form", prefix: "rules-form", versioned: false },
   { family: "grimoire", prefix: "grimoire-", versioned: true },
   { family: "faq", prefix: "faq-", versioned: true },
 ] as const;

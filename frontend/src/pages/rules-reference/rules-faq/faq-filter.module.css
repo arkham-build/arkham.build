@@ -1,0 +1,58 @@
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 1.875rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.count {
+  margin-left: 0.25rem;
+  color: var(--palette-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  margin-left: 0.25rem;
+  color: var(--palette-4);
+  font-size: var(--text-sm);
+}
+
+.tree,
+.versions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions {
+  margin-top: 0.375rem;
+  padding-left: 1.5rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chevron {
+  transition: transform 0.15s;
+}
+
+.chevron.expanded {
+  transform: rotate(180deg);
+}
