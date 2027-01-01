@@ -427,6 +427,7 @@
       "taboo_none": "Keine Tabuliste",
       "taboo_original_text": "Ursprünglicher Kartentext",
       "taboo_unchained": "Kostet {{xp}} Erfahrungspunkte weniger.",
+      "tags": "Schlagwörter",
       "total": "insgesamt",
       "trait_one": "Merkmal",
       "trait_other": "Merkmale",
@@ -970,7 +971,8 @@
           "trait_placeholder": "Merkmal wählen"
         },
         "resource_cost": "Ressourcenkosten",
-        "resource_cost_tooltip": "{{count}} {{cards}}, die {{cost}} kosten",
+        "resource_cost_tooltip_one": "{{count}} {{cards}}, die {{cost}} kostet",
+        "resource_cost_tooltip_other": "{{count}} {{cards}}, die {{cost}} kosten",
         "resource_costs": "Ressourcenkosten",
         "skill_icons": "Fertigkeitssymbole",
         "skill_icons_tooltip": "{{count}} \"{{skill}}\" {{icons}}",
@@ -997,9 +999,14 @@
       "delete_all_confirm": "Bist du sicher, dass du alle lokalen Decks löschen möchtest?",
       "delete_all_error": "Löschen der privaten Decks fehlgeschlagen: {{error}}",
       "delete_all_loading": "Lokale Decks werden gelöscht...",
+      "empty": {
+        "starters": "Oder beginne mit einem Ermittler aus dem Kapitel 2 Grundspiel"
+      },
       "folder": {
         "color": "Farbe",
         "color_default": "Standard",
+        "create": "Neuer Ordner",
+        "create_error": "Ordner konnte nicht erstellt werden: {{error}}",
         "delete": "Ordner löschen",
         "delete_confirm": "Ordner \"{{name}}\" wirklich löschen? Alle Inhalte werden in den übergeordneten Ordner verschoben.",
         "delete_error": "Ordner konnte nicht gelöscht werden: {{error}}",
@@ -1047,6 +1054,7 @@
         "xp_asc": "Wenigste Erfahrung",
         "xp_desc": "Meiste Erfahrung"
       },
+      "syncing": "Synchronisieren...",
       "tags_filter": {
         "placeholder": "Schlagwörter auswählen...",
         "title": "Schlagwörter"
@@ -1116,6 +1124,8 @@
           "current_faq25_help": "In der \"aktuellen\" Umgebung dürfen Decks Karten aus dem Basisspiel, den Starter-Decks und den drei neuesten Ermittlererweiterungen verwenden.",
           "current_help": "In der \"aktuellen\" Umgebung dürfen Decks Karten der folgenden Produkte enthalten: Grundspiel (2026), 5 Ermittlerdecks, die 2 neuesten Deckbau-Erweiterungen und die 2 neuesten Ermittler-Erweiterungen nach dem Grundspiel (2026).",
           "custom": "Benutzerdefinierte Umgebung",
+          "digital": "Digitale Edition",
+          "digital_help": "Erstelle Decks für die Digitale Edition von Arkham Horror: Das Kartenspiel™.",
           "help": "Auswahl gilt nicht für Ermittler, Signaturkarten und Schwächen.",
           "help_chapter_1": "Diese Umgebung ist auf Kapitel 1 beschränkt.",
           "legacy": "Legacy",
@@ -1573,9 +1583,67 @@
         "group_deck_editor": "Deck Builder",
         "group_deck_view": "Deckansicht",
         "group_general": "Allgemein",
+        "group_home": "Startseite",
         "group_upgrade_modal": "Verbesserungsdialog",
         "title": "Tastenkürzel"
       }
+    },
+    "home": {
+      "back_to_home": "Zurück zur Startseite",
+      "deck_guides": {
+        "card_pool": "Zeige Deck-Guides kompatibel mit",
+        "card_pools": {
+          "chapter_2": "Kapitel 2",
+          "digital": "Digitale Edition",
+          "legacy": "Legacy"
+        },
+        "see_all": "Alle Deck-Guides",
+        "title": "Beliebte Deck-Guides"
+      },
+      "fan_made_content": {
+        "see_all": "Alle anzeigen",
+        "title": "Neue Fan-Inhalte"
+      },
+      "footer": {
+        "about": "Über",
+        "classic_view": "Zur klassischen Ansicht wechseln",
+        "github": "GitHub",
+        "links": "Community-Links",
+        "patreon": "Patreon"
+      },
+      "leave_browse_hint": "Drücke <key></key> erneut, um zur Startseite zurückzukehren",
+      "leave_browse_shortcut": "Zurück zur Startseite (zweimal drücken)",
+      "make_start_page": "Als Startseite festlegen",
+      "news": {
+        "title": "Neuigkeiten"
+      },
+      "notice": {
+        "dismiss": "Verstanden",
+        "keep_classic": "Klassische Ansicht beibehalten",
+        "title": "Die Startseite hat ein neues Design."
+      },
+      "preview_notice": {
+        "back_to_classic": "Zurück zur klassischen Ansicht",
+        "title": "Du siehst die neue Startseite."
+      },
+      "resources": {
+        "buildql_subtitle": "Such-Syntax lernen",
+        "buildql_title": "BuildQL-Referenz",
+        "content_subtitle": "Leitfäden und Karten für Szenarien ansehen",
+        "content_title": "Kampagnenreferenz",
+        "faq_subtitle": "Regelentscheidungen ansehen",
+        "faq_title": "Häufig gestellte Fragen",
+        "rules_subtitle": "Das Grimoire ansehen",
+        "rules_title": "Regelreferenz",
+        "title": "Ressourcen"
+      },
+      "spotlight": {
+        "next": "Weiter",
+        "position": "{{index}} von {{count}}",
+        "previous": "Zurück",
+        "title": "Community-Highlights"
+      },
+      "toggle_browse": "Kartenliste umschalten"
     },
     "lists": {
       "actions": {
@@ -1704,7 +1772,26 @@
       "title": "Kartenvorschau"
     },
     "rules": {
-      "back_to_top": "Zum Seitenanfang",
+      "close_panel": "Seitenleiste schließen",
+      "collapse_section": "{{title}} einklappen",
+      "expand_section": "{{title}} ausklappen",
+      "faq": {
+        "newest_first": "Neueste zuerst",
+        "search_placeholder": "FAQ durchsuchen...",
+        "source": "Quelle",
+        "sources": {
+          "faq": "FAQ",
+          "grimoire": "Arkham Grimoire",
+          "rules_form": "Regelformular"
+        },
+        "summary_one": "{{count}} Eintrag",
+        "summary_other": "{{count}} Einträge",
+        "types": {
+          "cards": "Karten",
+          "general": "Allgemeine Regeln",
+          "scenarios": "Kampagnen & Szenarien"
+        }
+      },
       "grimoire": {
         "empty": "Keine Inhalte.",
         "error": "Arkham Grimoire konnte nicht geladen werden.",
@@ -1712,7 +1799,9 @@
         "intro_title": "Das Arkham Grimoire",
         "loading": "Arkham Grimoire wird geladen...",
         "open_link": "Arkham Grimoire öffnen",
-        "references": "Referenzen"
+        "references": "Referenzen",
+        "search_summary_one": "{{count}} Eintrag für „{{query}}“",
+        "search_summary_other": "{{count}} Einträge für „{{query}}“"
       },
       "search_placeholder": "Stichwort suchen...",
       "title": "Spielregeln",
@@ -1878,6 +1967,11 @@
       "general": {
         "default_environment": "Standardumgebung",
         "default_taboo": "Voreingestellte Tabuliste",
+        "home_view": "Startseite",
+        "home_view_classic": "Klassisch",
+        "home_view_classic_help": "Die Startseite öffnet direkt die Kartenliste.",
+        "home_view_hub": "Hub",
+        "home_view_hub_help": "Der Hub zeigt Neuigkeiten, Community-Inhalte und beliebte Deck-Guides. Karten lassen sich weiterhin durchsuchen.",
         "latest_taboo": "Aktuelle Tabuliste",
         "title": "Allgemein",
         "weakness_limited_card_pool": "Zufällige Grundschwäche aus eingeschränktem Kartenpool ziehen",
