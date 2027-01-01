@@ -1,43 +1,13 @@
 import type { Attachments, Card } from "@arkham-build/shared";
 import type { i18n, TFunction } from "i18next";
 import { useStore } from "@/store";
-import { filterAttribute } from "@/store/lib/filtering";
+import {
+  attachmentDefinitionLimit,
+  attachmentLimit,
+  canAttach,
+} from "@/store/lib/attachments";
 import type { ResolvedDeck } from "@/store/lib/types";
-import { cardLimit } from "@/utils/card-utils";
 import { useResolvedDeckChecked } from "../resolved-deck-context";
-
-export function canAttach(card: Card, definition: Attachments) {
-  const traitsMatch =
-    !definition.traits?.length ||
-    definition.traits.some((trait) => card.real_traits?.includes(trait));
-
-  const filtersMatch =
-    definition.filters?.every((attributeFilter) =>
-      filterAttribute(attributeFilter)(card),
-    ) ?? true;
-
-  return (
-    definition.code !== card.code &&
-    traitsMatch &&
-    filtersMatch &&
-    !card.permanent
-  );
-}
-
-function attachmentLimit(card: Card, quantityInDeck: number) {
-  return Math.min(quantityInDeck, cardLimit(card));
-}
-
-export function attachmentDefinitionLimit(
-  card: Card,
-  quantityInDeck: number,
-  attachmentDefinitionLimit: number | undefined | null,
-) {
-  return Math.min(
-    attachmentLimit(card, quantityInDeck),
-    attachmentDefinitionLimit ?? Number.MAX_SAFE_INTEGER,
-  );
-}
 
 export function getAttachedQuantity(
   card: Card,

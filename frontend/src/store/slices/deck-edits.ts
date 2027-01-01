@@ -4,7 +4,8 @@ import { assert } from "@/utils/assert";
 import { cardLimit, displayAttribute } from "@/utils/card-utils";
 import { capitalize } from "@/utils/formatting";
 import { range } from "@/utils/range";
-import { clampAttachmentQuantity } from "../lib/attachments";
+import { clampAttachmentQuantity, moveAttachments } from "../lib/attachments";
+import { applyCardChanges } from "../lib/card-edits";
 import { parseCardTagNames, resolveCardTagCardCode } from "../lib/card-tags";
 import { randomBasicWeaknessForDeck } from "../lib/random-basic-weakness";
 import { getDeckLimitOverride } from "../lib/resolve-deck";
@@ -565,6 +566,22 @@ function getCardUpgrade(
     }, 0) <= cardLimit(metadata.cards[code]);
 
   if (shouldUpdateSourceQuantity) {
+    const edits = nextState.deckEdits?.[deckId];
+
+    // Move attachments before reducing the number of original copies.
+    if (slots === "slots" && deck.attachments && edits) {
+      const [from, to] = delta > 0 ? [code, upgradeCode] : [upgradeCode, code];
+      const target = metadata.cards[to];
+
+      edits.attachments = moveAttachments(
+        edits.attachments,
+        deck,
+        from,
+        applyCardChanges(target, metadata, deck.taboo_id, deck.customizations),
+        delta,
+      );
+    }
+
     nextState = getCardQuantityUpdate(
       { ...state, ...nextState },
       deckId,

@@ -1,9 +1,8 @@
 import type { Attachments, Card } from "@arkham-build/shared";
 import { useTranslation } from "react-i18next";
+import { attachmentDefinitionLimit, canAttach } from "@/store/lib/attachments";
 import type { ResolvedDeck } from "@/store/lib/types";
 import {
-  attachmentDefinitionLimit,
-  canAttach,
   canUpdateAttachment,
   getAttachedQuantity,
   getAttachmentName,

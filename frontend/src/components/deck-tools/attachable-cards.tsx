@@ -1,6 +1,7 @@
 import type { Attachments, Card } from "@arkham-build/shared";
 import { useTranslation } from "react-i18next";
 import { useStore } from "@/store";
+import { attachmentDefinitionLimit, canAttach } from "@/store/lib/attachments";
 import { makeSortFunction } from "@/store/lib/sorting";
 import type { ResolvedDeck } from "@/store/lib/types";
 import {
@@ -9,8 +10,6 @@ import {
 } from "@/store/selectors/shared";
 import { getCardColor } from "@/utils/card-utils";
 import {
-  attachmentDefinitionLimit,
-  canAttach,
   getAttachedQuantity,
   getAttachmentName,
   useAttachmentsChangeHandler,
