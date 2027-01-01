@@ -36,7 +36,7 @@ export const createFanMadeDataSlice: StateCreator<
       },
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
 
     return project.meta.code;
   },

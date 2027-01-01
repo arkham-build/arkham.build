@@ -40,7 +40,7 @@ export const createCardTagsSlice: StateCreator<
       },
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
     return tagName;
   },
 
@@ -60,7 +60,7 @@ export const createCardTagsSlice: StateCreator<
       ),
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
     return tagName;
   },
 
@@ -92,7 +92,7 @@ export const createCardTagsSlice: StateCreator<
       };
     });
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
   },
 
   async deleteCardTag(name) {
@@ -139,7 +139,7 @@ export const createCardTagsSlice: StateCreator<
       ),
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
   },
 
   async toggleFavorite(cardCode) {

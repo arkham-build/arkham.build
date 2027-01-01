@@ -5,7 +5,7 @@ import { ARCHIVE_FOLDER_ID } from "@/utils/constants";
 import i18n from "@/utils/i18n";
 import { duplicateAdapter } from "../lib/deck-crud";
 import { formatDeckImport, parseDeckJson } from "../lib/deck-io";
-import { dehydrate } from "../persist";
+import { dehydrate, type DehydrateOptions } from "../persist";
 import { selectDeckHistoryIdsLookup } from "../selectors/decks";
 import type { HttpClient } from "../services/http-client";
 import { importDeck } from "../services/requests/public-decks";
@@ -49,10 +49,12 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       };
     });
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
   },
 
   async importDecks(decks) {
+    if (!decks.length) return;
+
     get().cacheFanMadeContent(decks);
 
     const formatted = decks.map((deck) =>
@@ -79,7 +81,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       },
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
   },
 
   async importFromFiles(files) {
@@ -104,7 +106,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       },
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
 
     return newDeck.id;
   },
@@ -121,7 +123,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       ),
     );
 
-    await persistFolderState(get, client);
+    await persistFolderState(get, client, { requestPersistence: true });
 
     return id;
   },
@@ -141,7 +143,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       };
     });
 
-    await persistFolderState(get, client);
+    await persistFolderState(get, client, { requestPersistence: true });
   },
 
   async deleteFolder(client, folderId) {
@@ -175,7 +177,7 @@ export const createDataSlice: StateCreator<StoreState, [], [], DataSlice> = (
       assignDecksToFolder(state, state.data.folders, deckIds, folderId),
     );
 
-    await persistFolderState(get, client);
+    await persistFolderState(get, client, { requestPersistence: true });
   },
 
   async removeDeckFromFolder(client, deckId) {
@@ -236,16 +238,20 @@ function assignDecksToFolder(
 async function persistFolderState(
   get: () => StoreState,
   client: HttpClient | undefined,
+  options?: DehydrateOptions,
 ) {
   const state = get();
   if (state.auth.status !== "authenticated") {
-    await dehydrate(state, "app");
+    await dehydrate(state, "app", options);
     return;
   }
 
   assert(client, "Cannot sync folders without a client.");
 
-  await Promise.all([state.saveFolders(client), dehydrate(state, "app")]);
+  await Promise.all([
+    state.saveFolders(client),
+    dehydrate(state, "app", options),
+  ]);
 }
 
 async function parseDeckFile(file: File): Promise<Deck> {

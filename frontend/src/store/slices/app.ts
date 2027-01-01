@@ -20,7 +20,7 @@ import { buildCacheFromDecks } from "../lib/fan-made-content";
 import { mappedByCode, mappedById } from "../lib/metadata-utils";
 import { getCurrentAccountId } from "../lib/revision-sync";
 import { isSyncedStorageProvider, settlePersistedSync } from "../lib/sync";
-import { dehydrate, hydrate } from "../persist";
+import { dehydrate, type DehydrateOptions, hydrate } from "../persist";
 import type { StoreState } from ".";
 import type { AppSlice } from "./app.types";
 import { makeLists } from "./lists";
@@ -222,7 +222,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       createAdapter.format(state),
     );
     createAdapter.transition(set, deck);
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
     return deck.id;
   },
   async importSharedDeck(importDeck, type) {
@@ -250,7 +250,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       },
     }));
 
-    await dehydrate(get(), "app");
+    await dehydrate(get(), "app", { requestPersistence: true });
 
     return deck.id;
   },
@@ -276,7 +276,9 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
     );
 
     uploadAdapter.transition(set, decks, canonicalDecks);
-    await persistDeckChange(get, client, shouldSyncFolders);
+    await persistDeckChange(get, client, shouldSyncFolders, {
+      requestPersistence: true,
+    });
 
     return canonicalDeck.id;
   },
@@ -420,7 +422,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       return nextEdits;
     });
 
-    await dehydrate(get(), "app", "edits");
+    await dehydrate(get(), ["app", "edits"], { requestPersistence: true });
 
     return deck;
   },
@@ -442,7 +444,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       return nextEdits;
     });
 
-    await dehydrate(get(), "app", "edits");
+    await dehydrate(get(), ["app", "edits"], { requestPersistence: true });
     return deck.id;
   },
   async upgradeDeck(client, payload) {
@@ -462,7 +464,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
 
     upgradeAdapter.transition(set, deck, upgrade);
 
-    await dehydrate(get(), "app", "edits");
+    await dehydrate(get(), ["app", "edits"], { requestPersistence: true });
     return upgrade;
   },
   backup() {
@@ -523,7 +525,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       };
     });
 
-    await dehydrate(get(), "app", "edits");
+    await dehydrate(get(), ["app", "edits"]);
   },
 });
 
@@ -531,6 +533,7 @@ async function persistDeckChange(
   get: () => StoreState,
   client: Parameters<StoreState["saveFolders"]>[0],
   shouldSyncFolders: boolean,
+  options?: DehydrateOptions,
 ) {
   const state = get();
 
@@ -539,7 +542,7 @@ async function persistDeckChange(
       ? state.saveFolders(client)
       : undefined;
 
-  await Promise.all([folderSync, dehydrate(state, "app", "edits")]);
+  await Promise.all([folderSync, dehydrate(state, ["app", "edits"], options)]);
 }
 
 function cacheRevision(dataVersion: NonNullable<Metadata["dataVersion"]>) {

@@ -281,7 +281,7 @@ export function useDisconnectOAuthIdentityMutation() {
           removeRemoteAccountDecks(state, { providers: ["arkhamdb"] }),
         );
 
-        await dehydrate(useStore.getState(), "app", "edits");
+        await dehydrate(useStore.getState(), ["app", "edits"]);
       }
 
       await initSession(client);

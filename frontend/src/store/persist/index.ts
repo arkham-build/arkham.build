@@ -1,4 +1,4 @@
-import { tryEnablePersistence } from "@/utils/persistence";
+import { requestPersistenceOnce } from "@/utils/persistence";
 import { time, timeEnd } from "@/utils/time";
 import type { StoreState } from "../slices";
 import { migrate } from "./migrate";
@@ -12,6 +12,10 @@ type AppState = Pick<
 >;
 
 type StorageType = "app" | "edits" | "metadata";
+
+export type DehydrateOptions = {
+  requestPersistence?: boolean;
+};
 
 type EditsState = Pick<StoreState, "deckEdits">;
 
@@ -84,14 +88,12 @@ export async function hydrate() {
 
 export async function dehydrate(
   state: StoreState,
-  ...types: ("all" | StorageType)[]
+  storage: "all" | StorageType | StorageType[],
+  options?: DehydrateOptions,
 ) {
   time("dehydration");
 
-  // Only ask for persistence when saving app data
-  if (types.includes("app")) {
-    void tryEnablePersistence()?.catch(console.error);
-  }
+  const types = Array.isArray(storage) ? storage : [storage];
 
   try {
     const partials = await Promise.all(
@@ -117,6 +119,7 @@ export async function dehydrate(
 
     const changes: Partial<StoreState> = Object.assign({}, ...partials);
     if (changes.settings) saveStartupPreferences(changes.settings);
+    if (options?.requestPersistence) void requestPersistenceOnce();
 
     try {
       tabSync.send(changes);

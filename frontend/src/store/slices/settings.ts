@@ -259,7 +259,7 @@ export const createSettingsSlice: StateCreator<
         const state = get();
 
         if (!accountId) {
-          await dehydrate(get(), "app");
+          await dehydrate(get(), "app", { requestPersistence: true });
           return;
         }
 
@@ -298,7 +298,7 @@ export const createSettingsSlice: StateCreator<
             "settings",
             revisionSyncSucceeded(accountId, response.revision),
           );
-          await dehydrate(get(), "app");
+          await dehydrate(get(), "app", { requestPersistence: true });
         } catch (error) {
           if (!isCurrentAccount(get(), accountId)) {
             return;
@@ -322,7 +322,7 @@ export const createSettingsSlice: StateCreator<
         },
       }));
 
-      await dehydrate(get(), "app");
+      await dehydrate(get(), "app", { requestPersistence: true });
     },
     async setFlag(key, value) {
       set((state) => ({

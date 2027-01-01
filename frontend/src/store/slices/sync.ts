@@ -483,7 +483,7 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
           },
         }));
 
-        await dehydrate(get(), "app", "edits");
+        await dehydrate(get(), ["app", "edits"]);
       } catch (error) {
         if (!isCurrentAccount(get(), accountId)) return;
 
@@ -527,14 +527,14 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
 
         get().cacheFanMadeContent([remoteDeck]);
         applyRemoteDeck(set, remoteDeck);
-        await dehydrate(get(), "app", "edits");
+        await dehydrate(get(), ["app", "edits"]);
 
         return { kind: conflict.kind };
       } catch (error) {
         set((prev) => ({
           sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
         }));
-        await dehydrate(get(), "app", "edits");
+        await dehydrate(get(), ["app", "edits"]);
         throw error;
       }
     },
@@ -555,14 +555,14 @@ export const createSyncSlice: StateCreator<StoreState, [], [], SyncSlice> = (
         const deck = deleteAdapter.format(state, id);
 
         deleteAdapter.transition(set, deck.id, deck.previous_deck ?? undefined);
-        await dehydrate(get(), "app", "edits");
+        await dehydrate(get(), ["app", "edits"]);
 
         return { kind: conflict.kind };
       } catch (error) {
         set((prev) => ({
           sync: updateDeckSyncConflictError(prev.sync, id, error, conflict),
         }));
-        await dehydrate(get(), "app", "edits");
+        await dehydrate(get(), ["app", "edits"]);
         throw error;
       }
     },
