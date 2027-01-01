@@ -107,9 +107,21 @@
   padding-inline: var(--scrollbar-padding);
 }
 
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+
 .title {
   font-size: var(--text-base);
   font-family: var(--font-family-ui);
+}
+
+.skeleton {
+  padding-top: 0.625rem;
 }
 
 .empty {

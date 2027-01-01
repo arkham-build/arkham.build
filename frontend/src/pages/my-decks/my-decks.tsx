@@ -11,6 +11,8 @@ import {
   DeckFilterFields,
 } from "@/components/deck-collection/deck-collection-filters";
 import { DeckCollectionGrid } from "@/components/deck-collection/deck-collection-grid";
+import { DeckCollectionSkeleton } from "@/components/deck-collection/deck-collection-skeleton";
+import { DeckCollectionSyncStatus } from "@/components/deck-collection/deck-collection-sync-status";
 import {
   DeckCollectionSelectionBar,
   DeckSelectionActions,
@@ -24,6 +26,7 @@ import { PageTitle } from "@/components/ui/page-title";
 import { Scroller } from "@/components/ui/scroller";
 import { useStore } from "@/store";
 import { selectDecksDisplayList } from "@/store/selectors/deck-collection";
+import { selectIsSyncingDecks } from "@/store/selectors/sync";
 import { MQ_FLOATING_SIDEBAR } from "@/utils/constants";
 import { cx } from "@/utils/cx";
 import { useMedia } from "@/utils/use-media";
@@ -36,13 +39,18 @@ function MyDecks() {
   const [scrollParent, setScrollParent] = useState<HTMLElement | undefined>();
 
   const deckCollection = useStore(selectDecksDisplayList);
+  const syncing = useStore(selectIsSyncingDecks);
 
   const floatingFilters = useMedia(MQ_FLOATING_SIDEBAR);
 
   useCreateDeckHotkey();
 
+  const firstSync = syncing && !deckCollection.total;
+
   const showFilters =
-    deckCollection.total > 1 || deckCollection.deckCount < deckCollection.total;
+    firstSync ||
+    deckCollection.total > 1 ||
+    deckCollection.deckCount < deckCollection.total;
 
   const showSidebar = showFilters && !floatingFilters;
 
@@ -52,10 +60,13 @@ function MyDecks() {
         <PageTitle>{t("deck_collection.title")}</PageTitle>
         <Masthead className={css["masthead"]} />
         <main className={css["main"]}>
-          {deckCollection.total ? (
+          {deckCollection.total || firstSync ? (
             <>
               <header className={css["header"]}>
-                <h1 className={css["title"]}>{t("deck_collection.title")}</h1>
+                <div className={css["title-row"]}>
+                  <h1 className={css["title"]}>{t("deck_collection.title")}</h1>
+                  <DeckCollectionSyncStatus />
+                </div>
                 <div className={css["actions"]}>
                   <Button
                     data-testid="my-decks-new-folder"
@@ -83,6 +94,7 @@ function MyDecks() {
                 <DeckCollectionFilters
                   bindSlashKey
                   className={css["filters"]}
+                  disabled={firstSync}
                   filteredCount={deckCollection.deckCount}
                   filtersPopover={floatingFilters}
                   totalCount={deckCollection.total}
@@ -95,7 +107,11 @@ function MyDecks() {
                   ref={setScrollParent as unknown as React.Ref<HTMLDivElement>}
                   type="hover"
                 >
-                  <DeckCollectionGrid scrollParent={scrollParent} />
+                  {firstSync ? (
+                    <DeckCollectionSkeleton />
+                  ) : (
+                    <DeckCollectionGrid scrollParent={scrollParent} />
+                  )}
                 </Scroller>
               </DeckCollectionDnd>
             </>
@@ -115,8 +131,9 @@ function MyDecks() {
         {showSidebar && (
           <aside
             aria-label={t("filters.title")}
-            className={css["sidebar"]}
+            className={cx(css["sidebar"], firstSync && css["disabled"])}
             data-testid="my-decks-filters"
+            inert={firstSync}
           >
             <Scroller type="hover" viewportClassName={css["sidebar-content"]}>
               <DeckFilterFields />

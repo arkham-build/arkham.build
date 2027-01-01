@@ -1054,6 +1054,7 @@
         "xp_asc": "Least XP spent",
         "xp_desc": "Most XP spent"
       },
+      "syncing": "Syncing...",
       "tags_filter": {
         "placeholder": "Select tags...",
         "title": "Tags"

@@ -28,6 +28,7 @@ import { MQ_FLOATING_SIDEBAR } from "@/utils/constants";
 type Props = {
   bindSlashKey?: boolean;
   className?: string;
+  disabled?: boolean;
   filteredCount: number;
   filtersPopover?: boolean;
   totalCount: number;
@@ -37,6 +38,7 @@ export function DeckCollectionFilters(props: Props) {
   const {
     bindSlashKey,
     className,
+    disabled,
     filteredCount,
     filtersPopover = true,
     totalCount,
@@ -61,7 +63,7 @@ export function DeckCollectionFilters(props: Props) {
       searchRef.current?.focus();
       searchRef.current?.select();
     },
-    { disabled: !bindSlashKey },
+    { disabled: !bindSlashKey || disabled },
   );
 
   return (
@@ -69,9 +71,10 @@ export function DeckCollectionFilters(props: Props) {
       className={cx(css["filters-wrap"], className)}
       data-testid="deck-filters-container"
     >
-      <div className={css["search-container"]}>
+      <div className={cx(css["search-container"], disabled && css["disabled"])}>
         <SearchInput
           data-testid="deck-search-input"
+          disabled={disabled}
           id="deck-search-input"
           inputClassName={css["search-input"]}
           keybind={bindSlashKey ? "/" : undefined}
@@ -93,6 +96,7 @@ export function DeckCollectionFilters(props: Props) {
                 className={css["expand-filters"]}
                 data-testid="expand-deck-filters"
                 aria-label={t("deck_collection.more_filters")}
+                disabled={disabled}
                 variant="bare"
               >
                 {hasChanges && <CircleIcon className={css["active"]} />}
@@ -113,6 +117,7 @@ export function DeckCollectionFilters(props: Props) {
         )}
       </div>
       <DeckSortingOptions
+        disabled={disabled}
         filteredCount={filteredCount}
         totalCount={totalCount}
       />

@@ -3,16 +3,18 @@ import { ArrowDownNarrowWideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSaveSettingsMutation } from "@/queries/mutations/settings";
 import { useStore } from "@/store";
+import { cx } from "@/utils/cx";
 import { Select } from "../ui/select";
 import css from "./deck-sorting-options.module.css";
 
 type Props = {
+  disabled?: boolean;
   filteredCount: number;
   totalCount: number;
 };
 
 export function DeckSortingOptions(props: Props) {
-  const { filteredCount, totalCount } = props;
+  const { disabled, filteredCount, totalCount } = props;
   const { t } = useTranslation();
 
   const settings = useStore((state) => state.settings);
@@ -68,17 +70,22 @@ export function DeckSortingOptions(props: Props) {
   return (
     <div className={css["options-container"]}>
       <p className={css["results-label"]}>
-        {t("deck_collection.count", { count: filteredCount })}
-        {diff > 0 && (
-          <em>{t("deck_collection.count_hidden", { count: diff })}</em>
+        {!disabled && (
+          <>
+            {t("deck_collection.count", { count: filteredCount })}
+            {diff > 0 && (
+              <em>{t("deck_collection.count_hidden", { count: diff })}</em>
+            )}
+          </>
         )}
       </p>
-      <div className={css["options-input"]}>
+      <div className={cx(css["options-input"], disabled && css["disabled"])}>
         <ArrowDownNarrowWideIcon />
         <Select
           emptyLabel="Sort by"
           variant="compressed"
           data-testid="deck-sorting-options"
+          disabled={disabled}
           name="sorting-options"
           onChange={handleValueChange}
           required

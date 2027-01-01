@@ -31,3 +31,7 @@ export const selectDeckHasConflict = createSelector(
   (state: StoreState) => state.sync.decks.items,
   (id, items) => items[id]?.status === "conflict",
 );
+
+export function selectIsSyncingDecks(state: StoreState) {
+  return state.sync.decks.status === "loading";
+}

@@ -13,3 +13,7 @@
 .results-label {
   font-size: var(--text-sm);
 }
+
+.disabled {
+  opacity: 0.5;
+}
