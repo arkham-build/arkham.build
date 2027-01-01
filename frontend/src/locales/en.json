@@ -1771,6 +1771,22 @@
     },
     "rules": {
       "back_to_top": "Back to top",
+      "faq": {
+        "show_all_cards": "Show all {{count}} cards",
+        "source": "Source",
+        "sources": {
+          "faq": "Chapter 1 FAQ",
+          "grimoire": "Arkham Grimoire",
+          "rules_form": "Rules form"
+        },
+        "summary_one": "{{count}} entry",
+        "summary_other": "{{count}} entries",
+        "types": {
+          "cards": "Cards",
+          "general": "General rules",
+          "scenarios": "Campaigns & scenarios"
+        }
+      },
       "grimoire": {
         "empty": "No grimoire content found.",
         "error": "Failed to load grimoire content.",
