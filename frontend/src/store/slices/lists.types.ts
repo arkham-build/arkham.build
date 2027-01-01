@@ -246,6 +246,13 @@ export type ListsSlice = {
     deck?: ResolvedDeck,
     opts?: { clearMode?: boolean },
   ): void;
+  setFilterAndSearchValue<T>(
+    id: number,
+    payload: T,
+    value: string,
+    deck?: ResolvedDeck,
+    opts?: { clearMode?: boolean },
+  ): void;
   setSearchFlag(flag: SearchFlag, value: boolean, deck?: ResolvedDeck): void;
 
   resetFilter(id: number): void;

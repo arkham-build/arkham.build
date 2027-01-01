@@ -121,13 +121,16 @@ export function DeckCollectionDnd(props: Props) {
 function RootDropZone() {
   const { t } = useTranslation();
 
-  const droppable = useFolderDroppable({ folderId: null, id: "folder-root" });
+  const { setNodeRef, target } = useFolderDroppable({
+    folderId: null,
+    id: "folder-root",
+  });
 
   return (
     <div
-      className={cx(css["root-drop-zone"], droppable.target && css["target"])}
+      className={cx(css["root-drop-zone"], target && css["target"])}
       data-testid="collection-drop-root"
-      ref={droppable.ref}
+      ref={setNodeRef}
     >
       <FolderXIcon />
       {t("deck_collection.folder.none")}

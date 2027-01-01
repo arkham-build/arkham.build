@@ -1,6 +1,6 @@
 import type { Deck } from "@arkham-build/shared";
 import { HouseIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useDeferredValue, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "wouter";
 import { CardListContainer } from "@/components/card-list/card-list-container";
@@ -27,6 +27,8 @@ import { HomeHub } from "./index/home-hub";
 import { LeaveBrowseHint } from "./index/leave-browse-hint";
 import { RandomCardButton } from "./index/random-card-button";
 
+const SEARCH_BROWSE_DELAY_MS = 50;
+
 function Index() {
   const { t } = useTranslation();
 
@@ -42,10 +44,21 @@ function Index() {
 
   const ready = isInitalized && !!activeListId?.startsWith("index");
   const { browsing, classic, enterBrowse, leaveBrowse } = useBrowseMode(ready);
+  const showBrowse = useDeferredValue(browsing);
+
   const cardTypeFilterId = useStore(
     (state) => selectActiveList(state)?.filters.indexOf("card_type") ?? -1,
   );
   const setFilterValue = useStore((state) => state.setFilterValue);
+  const setFilterAndSearchValue = useStore(
+    (state) => state.setFilterAndSearchValue,
+  );
+
+  const searchBrowseTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => {
+    return () => clearTimeout(searchBrowseTimerRef.current);
+  }, []);
 
   useHotkey(BROWSE_HOTKEY, browsing ? leaveBrowse : enterBrowse, {
     disabled: !ready || classic,
@@ -54,12 +67,30 @@ function Index() {
   if (!ready) return null;
 
   const browseCardType = (cardType: CardTypeFilter) => {
+    clearTimeout(searchBrowseTimerRef.current);
     setFilterValue(cardTypeFilterId, cardType);
     enterBrowse();
   };
 
-  const onSearchValueChange = (value: string) => {
-    if (value) browseCardType("");
+  const onSearchValueChange = (
+    value: string,
+    changeOpts: { clearMode: boolean },
+  ) => {
+    clearTimeout(searchBrowseTimerRef.current);
+    if (!value) return false;
+
+    searchBrowseTimerRef.current = setTimeout(() => {
+      setFilterAndSearchValue(
+        cardTypeFilterId,
+        "",
+        value,
+        undefined,
+        changeOpts,
+      );
+      enterBrowse();
+    }, SEARCH_BROWSE_DELAY_MS);
+
+    return true;
   };
 
   return (
@@ -67,7 +98,7 @@ function Index() {
       <PageTitle>{t("browse.title")}</PageTitle>
       <ListLayoutContextProvider>
         <ListLayout
-          filters={browsing ? <Filters targetDeck={undefined} /> : undefined}
+          filters={showBrowse ? <Filters targetDeck={undefined} /> : undefined}
           mastheadNav={<RandomCardButton />}
           sidebar={<DeckCollection />}
           sidebarWidthMax="var(--sidebar-width-one-col)"
@@ -76,7 +107,7 @@ function Index() {
             <CardListContainer
               {...props}
               slotLeft={
-                browsing ? (
+                showBrowse ? (
                   <>
                     {props.slotLeft}
                     <BackToHomeButton hotkey={!classic} onClick={leaveBrowse} />
@@ -86,7 +117,7 @@ function Index() {
                 )
               }
               replacementContent={
-                browsing ? undefined : (
+                showBrowse ? undefined : (
                   <HomeHub classic={classic} onBrowse={browseCardType} />
                 )
               }
@@ -99,7 +130,7 @@ function Index() {
           )}
         </ListLayout>
       </ListLayoutContextProvider>
-      {browsing && !classic && <LeaveBrowseHint onLeave={leaveBrowse} />}
+      {showBrowse && !classic && <LeaveBrowseHint onLeave={leaveBrowse} />}
     </CardModalProvider>
   );
 }

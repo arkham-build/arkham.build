@@ -29,17 +29,17 @@ type CollectionRowProps = {
 export function CollectionRow(props: CollectionRowProps) {
   const { ancestors, children, className, drop, ...rest } = props;
 
-  const droppable = useFolderDroppable(drop);
+  const { setNodeRef, target } = useFolderDroppable(drop);
 
   return (
     <div
       {...rest}
       className={cx(
         css["collection-entry"],
-        droppable.target && css["drop-target"],
+        target && css["drop-target"],
         className,
       )}
-      ref={droppable.ref}
+      ref={setNodeRef}
       style={{ "--depth": ancestors.length } as React.CSSProperties}
     >
       {ancestors.map((folder, index) => (
@@ -47,7 +47,7 @@ export function CollectionRow(props: CollectionRowProps) {
           aria-hidden="true"
           className={cx(
             css["rail"],
-            droppable.target && folder.id === drop.folderId && css["target"],
+            target && folder.id === drop.folderId && css["target"],
           )}
           key={folder.id}
           style={
@@ -145,7 +145,7 @@ function DeckEntry(
   );
   const setEntrySelected = useStore((state) => state.setEntrySelected);
 
-  const draggable = useDeckDraggable(deck);
+  const { dragging, listeners, setNodeRef } = useDeckDraggable(deck);
 
   const onClick = (evt: React.MouseEvent) => {
     if (!selecting) return;
@@ -156,11 +156,11 @@ function DeckEntry(
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the select checkbox handles keyboard input.
     <div
-      {...draggable.listeners}
-      className={cx(css["deck"], draggable.dragging && css["dragging"])}
+      {...listeners}
+      className={cx(css["deck"], dragging && css["dragging"])}
       data-testid={`collection-deck-${deck.name}`}
       onClick={onClick}
-      ref={draggable.ref}
+      ref={setNodeRef}
     >
       <DeckSummary
         className={cx(css["deck-summary"], selected && css["selected"])}

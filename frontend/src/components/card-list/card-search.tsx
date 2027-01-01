@@ -36,7 +36,11 @@ import css from "./card-search.module.css";
 export type CardSearchProps = {
   hideFlags?: boolean;
   onInputKeyDown?: (evt: React.KeyboardEvent) => void;
-  onValueChange?: (value: string) => void;
+  /** Return true if the callback does the store update for the value. Then the debounced store update does not occur. */
+  onValueChange?: (
+    value: string,
+    changeOpts: { clearMode: boolean },
+  ) => boolean | undefined;
   mode?: "force-hover" | "dynamic";
   slotLeft?: React.ReactNode;
   slotRight?: React.ReactNode;
@@ -180,8 +184,13 @@ export function CardSearch(props: CardSearchProps) {
 
     pasted.current = false;
     setInputValue(val);
-    debouncedSetSearchValue(val, changeOpts);
-    onValueChangeProp?.(val);
+
+    if (onValueChangeProp?.(val, changeOpts)) {
+      clearTimeout(searchValueTimerRef.current);
+      submittedValueRef.current = val;
+    } else {
+      debouncedSetSearchValue(val, changeOpts);
+    }
 
     if (easterEggHandler(val)) {
       setInputValue("");

@@ -166,210 +166,10 @@ export const createListsSlice: StateCreator<StoreState, [], [], ListsSlice> = (
 
   setFilterValue(id, payload) {
     set((state) => {
-      const list = { ...getActiveList(state) };
+      const list = getActiveList(state);
+      const nextList = applyFilterValue(state, list, id, payload);
 
-      const filterValues = { ...list.filterValues };
-      assert(filterValues[id], `${list.key} has not filter ${id}.`);
-
-      if (filterValues[id].locked) return state;
-
-      switch (filterValues[id].type) {
-        case "illustrator":
-        case "action":
-        case "card_tags":
-        case "cycle":
-        case "encounter_set":
-        case "trait":
-        case "type":
-        case "pack":
-        case "faction": {
-          assert(
-            isMultiSelectFilter(payload),
-            `filter ${id} value must be an array.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "card_type": {
-          assert(
-            isCardTypeFilter(payload),
-            `filter ${id} value must be a string.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-
-          const nextDisplaySettings = getDisplaySettings(
-            Object.fromEntries(
-              list.filters.map(
-                (filter, i) => [filter, filterValues[i].value] as const,
-              ),
-            ),
-            state.settings,
-          );
-
-          list.initialState.display = nextDisplaySettings;
-
-          if (list.displaySortSelection === DEFAULT_LIST_SORT_ID) {
-            list.displaySortSelection = DEFAULT_LIST_SORT_ID;
-
-            list.display = {
-              ...list.display,
-              sorting: nextDisplaySettings.sorting,
-              grouping: nextDisplaySettings.grouping,
-            };
-          }
-
-          break;
-        }
-
-        case "cost": {
-          const currentValue = filterValues[id].value as CostFilter;
-          const value = { ...currentValue, ...payload };
-
-          assert(
-            isCostFilter(value),
-            `filter ${id} value must be a cost object.`,
-          );
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "fan_made_content": {
-          assert(
-            isFanMadeContentFilter(payload),
-            `filter ${id} value must be a string.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "level": {
-          const currentValue = filterValues[id].value as LevelFilter;
-          const value = { ...currentValue, ...payload };
-
-          assert(
-            isLevelFilter(value),
-            `filter ${id} value must be an level object.`,
-          );
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "limited_access": {
-          const currentValue = filterValues[id].value as LimitedAccessFilter;
-          const value = { ...currentValue, ...payload };
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "ownership": {
-          assert(
-            isOwnershipFilter(payload),
-            `filter ${id} value must be a string.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "investigator": {
-          assert(
-            typeof payload === "string",
-            `filter ${id} value must be a string.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "taboo_set": {
-          filterValues[id] = {
-            ...filterValues[id],
-            value: payload as number | undefined,
-          };
-          break;
-        }
-
-        case "subtype": {
-          const currentValue = filterValues[id].value as SubtypeFilter;
-          const value = { ...currentValue, ...payload };
-
-          assert(
-            isSubtypeFilter(value),
-            `filter ${id} value must be a map of booleans.`,
-          );
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "properties": {
-          const currentValue = filterValues[id].value as PropertiesFilter;
-          const value = { ...currentValue, ...payload };
-
-          assert(
-            isPropertiesFilter(value),
-            `filter ${id} value must be a map of booleans.`,
-          );
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "asset": {
-          const currentValue = filterValues[id].value as AssetFilter;
-          const value = { ...currentValue, ...payload };
-          assert(
-            isAssetFilter(value),
-            `filter ${id} value must be an asset object.`,
-          );
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "health":
-        case "sanity": {
-          assert(
-            isRangeFilter(payload),
-            `filter ${id} value must be an array of two numbers.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "skill_icons": {
-          assert(
-            isSkillIconsFilter(payload),
-            `filter ${id} value must be an object.`,
-          );
-          const currentValue = filterValues[id].value as SkillIconsFilter;
-          const value = { ...currentValue, ...payload };
-
-          filterValues[id] = { ...filterValues[id], value };
-          break;
-        }
-
-        case "investigator_skills": {
-          assert(
-            isInvestigatorSkillsFilter(payload),
-            `filter ${id} value must be an object.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-
-        case "investigator_card_access": {
-          assert(
-            isMultiSelectFilter(payload),
-            `filter ${id} value must be an array.`,
-          );
-          filterValues[id] = { ...filterValues[id], value: payload };
-          break;
-        }
-      }
-
-      return replaceList(state, { ...list, filterValues });
+      return nextList === list ? state : replaceList(state, nextList);
     });
   },
 
@@ -411,36 +211,23 @@ export const createListsSlice: StateCreator<StoreState, [], [], ListsSlice> = (
     }
   },
 
-  setSearchValue(value, deck, { clearMode } = { clearMode: false }) {
-    set((state) => {
-      const list = getActiveList(state);
-
-      const { filter: buildQlSearch, error: buildQlError } = evaluateBuildQl(
+  setSearchValue(value, deck, opts) {
+    set((state) =>
+      replaceList(
         state,
-        value,
-        deck,
+        applySearchValue(state, getActiveList(state), value, deck, opts),
+      ),
+    );
+  },
+
+  setFilterAndSearchValue(id, payload, value, deck, opts) {
+    set((state) => {
+      const list = applyFilterValue(state, getActiveList(state), id, payload);
+
+      return replaceList(
+        state,
+        applySearchValue(state, list, value, deck, opts),
       );
-
-      const inBuildQlMode = clearMode ? false : list.search.mode === "buildql";
-
-      const isBuildQl = Boolean(value && (inBuildQlMode || buildQlSearch));
-      const mode = isBuildQl ? "buildql" : "simple";
-      const buildQlSearchValue = buildQlSearch
-        ? value
-        : isBuildQl
-          ? list.search.buildQlSearchValue
-          : undefined;
-
-      return replaceList(state, {
-        ...list,
-        search: {
-          ...list.search,
-          mode,
-          buildQlError: isBuildQl ? buildQlError : undefined,
-          buildQlSearchValue,
-          value,
-        },
-      });
     });
   },
 
@@ -611,6 +398,247 @@ function getActiveList(state: StoreState) {
   assert(list, `list ${state.activeList} not defined.`);
 
   return list;
+}
+
+function applyFilterValue<T>(
+  state: StoreState,
+  currentList: List,
+  id: number,
+  payload: T,
+): List {
+  const list = { ...currentList };
+
+  const filterValues = { ...list.filterValues };
+  assert(filterValues[id], `${list.key} has not filter ${id}.`);
+
+  if (filterValues[id].locked) return currentList;
+
+  switch (filterValues[id].type) {
+    case "illustrator":
+    case "action":
+    case "card_tags":
+    case "cycle":
+    case "encounter_set":
+    case "trait":
+    case "type":
+    case "pack":
+    case "faction": {
+      assert(
+        isMultiSelectFilter(payload),
+        `filter ${id} value must be an array.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "card_type": {
+      assert(isCardTypeFilter(payload), `filter ${id} value must be a string.`);
+      filterValues[id] = { ...filterValues[id], value: payload };
+
+      const nextDisplaySettings = getDisplaySettings(
+        Object.fromEntries(
+          list.filters.map(
+            (filter, i) => [filter, filterValues[i].value] as const,
+          ),
+        ),
+        state.settings,
+      );
+
+      list.initialState.display = nextDisplaySettings;
+
+      if (list.displaySortSelection === DEFAULT_LIST_SORT_ID) {
+        list.displaySortSelection = DEFAULT_LIST_SORT_ID;
+
+        list.display = {
+          ...list.display,
+          sorting: nextDisplaySettings.sorting,
+          grouping: nextDisplaySettings.grouping,
+        };
+      }
+
+      break;
+    }
+
+    case "cost": {
+      const currentValue = filterValues[id].value as CostFilter;
+      const value = { ...currentValue, ...payload };
+
+      assert(isCostFilter(value), `filter ${id} value must be a cost object.`);
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "fan_made_content": {
+      assert(
+        isFanMadeContentFilter(payload),
+        `filter ${id} value must be a string.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "level": {
+      const currentValue = filterValues[id].value as LevelFilter;
+      const value = { ...currentValue, ...payload };
+
+      assert(
+        isLevelFilter(value),
+        `filter ${id} value must be an level object.`,
+      );
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "limited_access": {
+      const currentValue = filterValues[id].value as LimitedAccessFilter;
+      const value = { ...currentValue, ...payload };
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "ownership": {
+      assert(
+        isOwnershipFilter(payload),
+        `filter ${id} value must be a string.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "investigator": {
+      assert(
+        typeof payload === "string",
+        `filter ${id} value must be a string.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "taboo_set": {
+      filterValues[id] = {
+        ...filterValues[id],
+        value: payload as number | undefined,
+      };
+      break;
+    }
+
+    case "subtype": {
+      const currentValue = filterValues[id].value as SubtypeFilter;
+      const value = { ...currentValue, ...payload };
+
+      assert(
+        isSubtypeFilter(value),
+        `filter ${id} value must be a map of booleans.`,
+      );
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "properties": {
+      const currentValue = filterValues[id].value as PropertiesFilter;
+      const value = { ...currentValue, ...payload };
+
+      assert(
+        isPropertiesFilter(value),
+        `filter ${id} value must be a map of booleans.`,
+      );
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "asset": {
+      const currentValue = filterValues[id].value as AssetFilter;
+      const value = { ...currentValue, ...payload };
+      assert(
+        isAssetFilter(value),
+        `filter ${id} value must be an asset object.`,
+      );
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "health":
+    case "sanity": {
+      assert(
+        isRangeFilter(payload),
+        `filter ${id} value must be an array of two numbers.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "skill_icons": {
+      assert(
+        isSkillIconsFilter(payload),
+        `filter ${id} value must be an object.`,
+      );
+      const currentValue = filterValues[id].value as SkillIconsFilter;
+      const value = { ...currentValue, ...payload };
+
+      filterValues[id] = { ...filterValues[id], value };
+      break;
+    }
+
+    case "investigator_skills": {
+      assert(
+        isInvestigatorSkillsFilter(payload),
+        `filter ${id} value must be an object.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+
+    case "investigator_card_access": {
+      assert(
+        isMultiSelectFilter(payload),
+        `filter ${id} value must be an array.`,
+      );
+      filterValues[id] = { ...filterValues[id], value: payload };
+      break;
+    }
+  }
+
+  return { ...list, filterValues };
+}
+
+function applySearchValue(
+  state: StoreState,
+  list: List,
+  value: string,
+  deck: ResolvedDeck | undefined,
+  { clearMode }: { clearMode?: boolean } = { clearMode: false },
+): List {
+  const { filter: buildQlSearch, error: buildQlError } = evaluateBuildQl(
+    state,
+    value,
+    deck,
+  );
+
+  const inBuildQlMode = clearMode ? false : list.search.mode === "buildql";
+
+  const isBuildQl = Boolean(value && (inBuildQlMode || buildQlSearch));
+  const mode = isBuildQl ? "buildql" : "simple";
+  const buildQlSearchValue = buildQlSearch
+    ? value
+    : isBuildQl
+      ? list.search.buildQlSearchValue
+      : undefined;
+
+  return {
+    ...list,
+    search: {
+      ...list.search,
+      mode,
+      buildQlError: isBuildQl ? buildQlError : undefined,
+      buildQlSearchValue,
+      value,
+    },
+  };
 }
 
 function replaceList(state: StoreState, list: List) {

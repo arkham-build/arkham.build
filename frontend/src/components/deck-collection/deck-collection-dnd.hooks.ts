@@ -26,7 +26,7 @@ export function useDeckDraggable(deck: DraggedDeck) {
     id: deck.id,
   });
 
-  return { dragging: isDragging, listeners, ref: setNodeRef };
+  return { dragging: isDragging, listeners, setNodeRef };
 }
 
 export type FolderDroppableOptions = {
@@ -58,7 +58,7 @@ export function useFolderDroppable(options: FolderDroppableOptions) {
     return () => clearTimeout(timer);
   }, [expanded, folderId, isOver, toggleFolderExpanded]);
 
-  return { ref: setNodeRef, target };
+  return { setNodeRef, target };
 }
 
 export function useIsFolderDropTarget(folderId: string | null) {
