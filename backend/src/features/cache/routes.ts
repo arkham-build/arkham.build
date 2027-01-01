@@ -28,7 +28,7 @@ import {
 
 const router = new Hono<HonoEnv>();
 
-const METADATA_VERSION = 6;
+const METADATA_VERSION = 7;
 
 const textEncoder = new TextEncoder();
 
