@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ListCard } from "@/components/list-card/list-card";
 import { Button } from "@/components/ui/button";
@@ -10,13 +9,14 @@ const PREVIEW_COUNT = 4;
 
 type Props = {
   codes: string[];
+  expanded: boolean;
+  onExpand: () => void;
 };
 
 export function FaqEntryCards(props: Props) {
-  const { codes } = props;
+  const { codes, expanded, onExpand } = props;
   const { t } = useTranslation();
   const metadata = useStore(selectMetadata);
-  const [expanded, setExpanded] = useState(false);
 
   const shownCodes = expanded ? codes : codes.slice(0, PREVIEW_COUNT);
 
@@ -34,7 +34,7 @@ export function FaqEntryCards(props: Props) {
         ))}
       </ul>
       {shownCodes.length < codes.length && (
-        <Button onClick={() => setExpanded(true)} size="sm">
+        <Button onClick={onExpand} size="sm">
           {t("rules.faq.show_all_cards", { count: codes.length })}
         </Button>
       )}

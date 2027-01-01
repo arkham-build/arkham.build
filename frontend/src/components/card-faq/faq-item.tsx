@@ -5,16 +5,17 @@ import { getFaqHtml } from "@/utils/grimoire-markdown";
 import css from "./faq-item.module.css";
 
 type Props = {
+  as?: "li" | "div";
   children?: React.ReactNode;
   className?: string;
   faq: Faq;
 };
 
 export function FaqItem(props: Props) {
-  const { children, className, faq } = props;
+  const { as: Element = "li", children, className, faq } = props;
 
   return (
-    <li className={cx(css["item"], className)}>
+    <Element className={cx(css["item"], className)}>
       <div
         className={css["question"]}
         // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
@@ -36,6 +37,6 @@ export function FaqItem(props: Props) {
         )}
       </p>
       {children}
-    </li>
+    </Element>
   );
 }

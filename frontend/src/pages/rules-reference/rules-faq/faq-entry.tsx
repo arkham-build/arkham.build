@@ -6,21 +6,29 @@ import { FaqEntryPlaces } from "./faq-entry-places";
 import css from "./faq-entry.module.css";
 
 type Props = {
+  cardsExpanded: boolean;
   faq: Faq;
+  onExpandCards: () => void;
 };
 
 export function FaqEntry(props: Props) {
-  const { faq } = props;
+  const { cardsExpanded, faq, onExpandCards } = props;
 
   const types = classifyFaq(faq);
   const hasCards = types.includes("cards");
   const hasPlaces = types.includes("scenarios");
 
   return (
-    <FaqItem className={css["entry"]} faq={faq}>
+    <FaqItem as="div" className={css["entry"]} faq={faq}>
       {(hasCards || hasPlaces) && (
         <div className={css["related"]}>
-          {hasCards && <FaqEntryCards codes={faq.card_codes ?? []} />}
+          {hasCards && (
+            <FaqEntryCards
+              codes={faq.card_codes ?? []}
+              expanded={cardsExpanded}
+              onExpand={onExpandCards}
+            />
+          )}
           {hasPlaces && (
             <FaqEntryPlaces
               cycleCodes={faq.cycles ?? []}
