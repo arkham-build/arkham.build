@@ -1,5 +1,8 @@
 import type { Faq } from "@arkham-build/shared";
 import type { Metadata } from "@/store/slices/metadata.types";
+import { displayAttribute } from "@/utils/card-utils";
+import { displayPackName } from "@/utils/formatting";
+import { prepareNeedle, prepareSearchText } from "@/utils/fuzzy";
 
 type RulesVersions = Metadata["rulesVersions"];
 
@@ -128,4 +131,56 @@ export function toggleSourceCitations(citations: string[], selected: string[]) {
   }
 
   return [...new Set([...selected, ...citations])];
+}
+
+export type FaqFilters = {
+  query: string;
+  sources: string[];
+  types: FaqType[];
+};
+
+export function buildFaqSearchTextById(faqs: Faq[], metadata: Metadata) {
+  return new Map(
+    faqs.map((faq) => [faq.id, buildFaqSearchText(faq, metadata)]),
+  );
+}
+
+export function filterFaq(
+  faqs: Faq[],
+  searchTextById: Map<number, string>,
+  filters: FaqFilters,
+) {
+  const { query, sources, types } = filters;
+  const needle = query.trim().length > 2 ? prepareNeedle(query) : null;
+
+  return faqs.filter(
+    (faq) =>
+      (!sources.length || sources.includes(faq.citation)) &&
+      (!types.length ||
+        classifyFaq(faq).some((type) => types.includes(type))) &&
+      (!needle || needle.test(searchTextById.get(faq.id) ?? "")),
+  );
+}
+
+function buildFaqSearchText(faq: Faq, metadata: Metadata) {
+  const names = [
+    ...(faq.card_codes ?? []).flatMap((code) => {
+      const card = metadata.cards[code];
+      return [displayAttribute(card, "name"), card?.real_name];
+    }),
+    ...(faq.scenario_codes ?? []).flatMap((code) => {
+      const scenario = metadata.scenarios[code];
+      return [displayPackName(scenario), scenario?.real_name];
+    }),
+    ...(faq.cycles ?? []).flatMap((code) => {
+      const cycle = metadata.cycles[code];
+      return [displayPackName(cycle), cycle?.real_name];
+    }),
+  ];
+
+  return prepareSearchText(
+    [faq.question, faq.ruling, ...names]
+      .join(" ")
+      .replaceAll(/\]\([^)]*\)/g, "]"),
+  );
 }
