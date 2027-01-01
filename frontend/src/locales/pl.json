@@ -1081,6 +1081,7 @@
         "xp_asc": "Najmniej wydanych XP",
         "xp_desc": "Najwięcej wydanych XP"
       },
+      "syncing": "Synchronizacja...",
       "tags_filter": {
         "placeholder": "Wybierz tagi...",
         "title": "Tagi"
@@ -1115,7 +1116,7 @@
         "cycle_decks": "Przełączaj między listami talii",
         "decrement_quantity": "Zmniejsz ilość w talii",
         "decrement_side_quantity": "Zmniejsz ilość w talii pobocznej",
-        "draft_random_basic_weakness": "Draft podstawowego osłabienia",
+        "draft_random_basic_weakness": "Draft podstawowego osłabienia <em>(Dar Morrígan)</em>",
         "draft_random_basic_weakness_success": "Karta <strong>{{name}}</strong> została dodana do twojej talii.",
         "draw_random_basic_weakness": "Wylosuj podstawowe osłabienie",
         "draw_random_basic_weakness_success": "<strong>{{name}}</strong> jest twoim podstawowym osłabieniem.",
@@ -1217,7 +1218,7 @@
         "cancel_button": "Anuluj",
         "choice_title": "Wybierz osłabienie do odrzucenia",
         "confirm_button": "Akceptuj",
-        "explanation_body": "Powszechną regułą jest danie graczowi większej kontroli nad wyborem podstawowego osłabienia zamiast całkowitej losowości. Zostaną wylosowane trzy losowe podstawowe osłabienia - gracz ma możliwość odrzucenia jednego z nich, a następnie losowe osłabienie z dwóch pozostałych zostanie dodane do talii.",
+        "explanation_body": "<em>Dar Morrígan</em> daje graczom większą kontrolę nad wyborem podstawowego osłabienia niż całkowita losowość. Losowane są trzy podstawowe osłabienia, gracz odrzuca jedno z nich, a następnie jedno z dwóch pozostałych zostaje losowo dodane do talii.",
         "explanation_title": "Wyjaśnienie",
         "title": "Draft podstawowego osłabienia",
         "too_few_rbw": "Za mało podstawowych osłabień w puli kart, aby przeprowadzić draft."
@@ -1611,6 +1612,7 @@
         "group_deck_editor": "Edytor talii",
         "group_deck_view": "Widok talii",
         "group_general": "Ogólne",
+        "group_home": "Strona główna",
         "group_upgrade_modal": "Okno ulepszeń",
         "title": "Skróty klawiszowe"
       }
@@ -1639,6 +1641,8 @@
         "patreon": "Wesprzyj na Patreonie"
       },
       "leave_browse_hint": "Naciśnij ponownie <key></key>, aby wrócić na stronę główną",
+      "leave_browse_shortcut": "Wróć na stronę główną (naciśnij dwa razy)",
+      "make_start_page": "Ustaw jako stronę startową",
       "news": {
         "title": "Aktualności"
       },
@@ -1647,10 +1651,16 @@
         "keep_classic": "Zachowaj widok klasyczny",
         "title": "Strona główna ma nowy wygląd."
       },
+      "preview_notice": {
+        "back_to_classic": "Wróć do widoku klasycznego",
+        "title": "Oglądasz nową stronę główną."
+      },
       "resources": {
         "buildql_subtitle": "Pisz zaawansowane formuły wyszukiwania kart",
         "buildql_title": "Dokumentacja BuildQL",
-        "rules_subtitle": "Przeczytaj najnowszy Grymuar",
+        "content_subtitle": "Przeglądaj księgi kampanii i karty według scenariuszy",
+        "content_title": "Kampanie i scenariusze",
+        "rules_subtitle": "Przeczytaj Grymuar",
         "rules_title": "Zasady",
         "title": "Materiały"
       },
@@ -1659,7 +1669,8 @@
         "position": "{{index}} z {{count}}",
         "previous": "Poprzedni",
         "title": "Z życia społeczności"
-      }
+      },
+      "toggle_browse": "Przełącz tryb przeglądania kart"
     },
     "lists": {
       "actions": {
