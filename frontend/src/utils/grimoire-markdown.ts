@@ -9,6 +9,14 @@ export function getGrimoireMarkdownHtml(markdown: string) {
   );
 }
 
+export function getFaqHtml(markdown: string, omitNewLines?: boolean) {
+  return resolveGrimoireHtmlReferences(
+    parseCardTextHtml(parseMarkdown(markdown), {
+      newLines: omitNewLines ? "skip" : undefined,
+    }),
+  );
+}
+
 export function resolveGrimoireHtmlReferences(html: string) {
   const doc = new DOMParser().parseFromString(html, "text/html");
 

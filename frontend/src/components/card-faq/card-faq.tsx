@@ -4,9 +4,7 @@ import { useCardLinkTooltip } from "@/components/card-tooltip/use-card-link-tool
 import { PlaneContainer } from "@/components/ui/plane-container";
 import { Tag } from "@/components/ui/tag";
 import { useCardFaqQuery } from "@/queries/grimoire";
-import { resolveGrimoireHtmlReferences } from "@/utils/grimoire-markdown";
-import { parseCardTextHtml } from "@/utils/card-utils";
-import { parseMarkdown } from "@/utils/markdown";
+import { getFaqHtml } from "@/utils/grimoire-markdown";
 import css from "./card-faq.module.css";
 
 type Props = {
@@ -23,10 +21,10 @@ export function CardFaq(props: Props) {
   const faqMarkup = faq.data?.map((item) => ({
     ...item,
     questionMarkup: {
-      __html: getCardFaqHtml(item.question, true),
+      __html: getFaqHtml(item.question, true),
     },
     rulingMarkup: {
-      __html: getCardFaqHtml(item.ruling),
+      __html: getFaqHtml(item.ruling),
     },
   }));
 
@@ -85,13 +83,5 @@ export function CardFaq(props: Props) {
 
       {cardLinkTooltip}
     </PlaneContainer>
-  );
-}
-
-function getCardFaqHtml(markdown: string, omitNewLines?: boolean) {
-  return resolveGrimoireHtmlReferences(
-    parseCardTextHtml(parseMarkdown(markdown), {
-      newLines: omitNewLines ? "skip" : undefined,
-    }),
   );
 }
