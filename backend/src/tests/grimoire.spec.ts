@@ -261,6 +261,7 @@ describe("GET /v2/public/grimoire", () => {
         {
           citation: "test faq 1",
           cycles: ["test-grimoire-cycle-a"],
+          date: "2024-01-01",
           id: firstFaq.id,
           position: 1,
           question: "First question?",
@@ -271,6 +272,7 @@ describe("GET /v2/public/grimoire", () => {
           card_codes: ["01001"],
           citation: "test faq 2",
           cycles: ["test-grimoire-cycle-a", "test-grimoire-cycle-b"],
+          date: "2024-01-02",
           id: secondFaq.id,
           position: 2,
           question: "Second question?",
@@ -278,6 +280,13 @@ describe("GET /v2/public/grimoire", () => {
           scenario_codes: ["test-grimoire-scenario-a"],
           type: "faq",
         },
+      ],
+      rules_versions: [
+        { citation: "test faq 1", date: "2024-01-01" },
+        { citation: "test faq 2", date: "2024-01-02" },
+        { citation: "test errata 1", date: "2024-01-03" },
+        { citation: "test errata 2", date: "2024-01-04" },
+        { citation: "test rr 1", date: "2024-01-05" },
       ],
       sections: [
         {
@@ -306,6 +315,7 @@ describe("GET /v2/public/grimoire", () => {
       entries: [],
       errata: [],
       faq: [],
+      rules_versions: [],
       sections: [],
     });
   });
@@ -391,6 +401,7 @@ describe("GET /v2/public/faq/card", () => {
     expect(await res.json()).toEqual([
       {
         citation: "test faq card 2",
+        date: "2024-01-02",
         id: second.id,
         position: 1,
         question: "First question?",
@@ -399,6 +410,7 @@ describe("GET /v2/public/faq/card", () => {
       },
       {
         citation: "test faq card 1",
+        date: "2024-01-01",
         id: first.id,
         position: 2,
         question: "Second question?",

@@ -63,7 +63,12 @@ export function FaqSourceFilter(props: Props) {
                   {source.versions.length > 0 && (
                     <Button
                       aria-expanded={isExpanded}
-                      aria-label={label}
+                      aria-label={t(
+                        isExpanded
+                          ? "rules.collapse_section"
+                          : "rules.expand_section",
+                        { title: label },
+                      )}
                       iconOnly
                       onClick={() =>
                         setExpanded({

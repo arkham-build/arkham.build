@@ -6,7 +6,7 @@ import {
   ListIcon,
   LoaderCircleIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCardLinkTooltip } from "@/components/card-tooltip/use-card-link-tooltip";
 import { Button } from "@/components/ui/button";
@@ -29,14 +29,10 @@ import {
   filterGrimoire,
   getGrimoireCardTitle,
   getGrimoireCitationVersion,
-  getGrimoireSearchNeedle,
   getLatestGrimoireVersion,
 } from "./rules-chapter-two.helpers";
 import { RulesDocument } from "./rules-document";
-import {
-  useIsCurrentRulesEntry,
-  useTrackCurrentRulesEntry,
-} from "./use-current-rules-entry";
+import { getRulesSearchNeedle } from "./rules-search";
 
 const CARD_ERRATA_ENTRY_ID = "10.003";
 const FAQ_ENTRY_ID = "11.000";
@@ -117,15 +113,13 @@ export function RulesChapterTwo() {
 
   const grimoireHtmlMaps = buildGrimoireHtmlMaps(entries, sections);
 
-  useTrackCurrentRulesEntry();
-
   return (
     <RulesDocument
       panelIcon={<ListIcon />}
       panelLabel={t("rules.toc")}
       searchPlaceholder={t("rules.search_placeholder")}
       render={(search) => {
-        const needle = getGrimoireSearchNeedle(search);
+        const needle = getRulesSearchNeedle(search);
         const searchActive = !!needle;
         const filteredGrimoire = filterGrimoire(
           entries,
@@ -136,7 +130,7 @@ export function RulesChapterTwo() {
         const hasContent = !!filteredGrimoire.sectionIds.size;
 
         return {
-          status: searchActive && (
+          status: grimoire.data && searchActive && (
             <output>
               {t("rules.grimoire.search_summary", {
                 count: filteredGrimoire.entryIds.size,
@@ -207,7 +201,6 @@ export function RulesChapterTwo() {
               filteredGrimoire={filteredGrimoire}
               grimoireHtmlMaps={grimoireHtmlMaps}
               grimoireMaps={grimoireMaps}
-              searchActive={searchActive}
               sections={sections}
             />
           ),
@@ -226,16 +219,9 @@ function GrimoireToc(props: {
   filteredGrimoire: FilteredGrimoire;
   grimoireHtmlMaps: GrimoireHtmlMaps;
   grimoireMaps: GrimoireMaps;
-  searchActive: boolean;
   sections: GrimoireSection[];
 }) {
-  const {
-    filteredGrimoire,
-    grimoireHtmlMaps,
-    grimoireMaps,
-    searchActive,
-    sections,
-  } = props;
+  const { filteredGrimoire, grimoireHtmlMaps, grimoireMaps, sections } = props;
 
   const [collapsedIds, setCollapsedIds] = useState<string[]>([]);
 
@@ -245,23 +231,27 @@ function GrimoireToc(props: {
     );
   };
 
+  const visibleSections = sections.filter((section) =>
+    filteredGrimoire.sectionIds.has(section.id),
+  );
+
+  if (!visibleSections.length) return null;
+
   return (
     <nav className="grimoire-toc">
       <ol>
-        {sections
-          .filter((section) => filteredGrimoire.sectionIds.has(section.id))
-          .map((section) => (
-            <GrimoireTocSection
-              entries={(
-                grimoireMaps.entriesBySectionId.get(section.id) ?? []
-              ).filter((entry) => filteredGrimoire.entryIds.has(entry.id))}
-              grimoireHtmlMaps={grimoireHtmlMaps}
-              key={section.id}
-              onToggle={() => onToggleSection(section.id)}
-              open={searchActive || !collapsedIds.includes(section.id)}
-              section={section}
-            />
-          ))}
+        {visibleSections.map((section) => (
+          <GrimoireTocSection
+            entries={(
+              grimoireMaps.entriesBySectionId.get(section.id) ?? []
+            ).filter((entry) => filteredGrimoire.entryIds.has(entry.id))}
+            grimoireHtmlMaps={grimoireHtmlMaps}
+            key={section.id}
+            onToggle={() => onToggleSection(section.id)}
+            open={!collapsedIds.includes(section.id)}
+            section={section}
+          />
+        ))}
       </ol>
     </nav>
   );
@@ -344,24 +334,12 @@ function GrimoireTocLink(props: {
   parent: boolean;
 }) {
   const { entryId, html, parent } = props;
-  const current = useIsCurrentRulesEntry(entryId);
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    if (current) ref.current?.scrollIntoView({ block: "nearest" });
-  }, [current]);
 
   return (
     <a
-      aria-current={current ? "location" : undefined}
-      className={cx(
-        "grimoire-toc-link",
-        parent && "parent",
-        current && "current",
-      )}
+      className={cx("grimoire-toc-link", parent && "parent")}
       dangerouslySetInnerHTML={{ __html: html }}
       href={`#${getGrimoireEntryAnchorId(entryId)}`}
-      ref={ref}
     />
   );
 }
@@ -422,14 +400,12 @@ function GrimoireEntryBlock(props: {
 }) {
   const { t } = useTranslation();
   const { entry, grimoireHtmlMaps } = props;
-  const current = useIsCurrentRulesEntry(entry.id);
   const entryText = grimoireHtmlMaps.entryTextById.get(entry.id);
 
   return (
     <Plane
       as="article"
-      className={cx("grimoire-entry", current && "current")}
-      data-rules-entry={entry.id}
+      className="grimoire-entry"
       id={getGrimoireEntryAnchorId(entry.id)}
     >
       <header className="grimoire-entry-header">

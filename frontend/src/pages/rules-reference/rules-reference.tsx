@@ -16,6 +16,13 @@ function RulesReference() {
 
   const onTabChange = (value: string) => {
     onTabChangeUrl(value);
+    window.scrollTo({ top: 0 });
+
+    if (value !== activeTab && window.location.hash) {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url);
+    }
   };
 
   useEffect(() => {

@@ -13,4 +13,8 @@
   padding-top: 1rem;
   border-top: 1px solid var(--color-divider);
   font-family: var(--font-family-ui);
+
+  &:empty {
+    display: none;
+  }
 }

@@ -49,7 +49,7 @@
     text-decoration: none;
   }
 
-  @media screen and (max-width: 51.99rem) {
+  @media screen and (width < 52rem) {
     min-height: 2.75rem;
     padding-block: 0.75rem;
   }
@@ -68,17 +68,8 @@
   color: var(--palette-4);
 }
 
-.grimoire-toc-link {
-  scroll-margin-block: 3rem;
-}
-
 .grimoire-toc-link.parent {
   font-weight: 600;
-}
-
-.grimoire-toc .grimoire-toc-link.current {
-  background: var(--palette-2);
-  color: var(--text);
 }
 
 .grimoire-toc-section {
@@ -208,10 +199,6 @@
   padding: 1rem;
   border-color: var(--palette-2);
   text-wrap: pretty;
-
-  &.current {
-    border-color: var(--color-primary);
-  }
 }
 
 .grimoire-entry-header {

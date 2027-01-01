@@ -2,10 +2,13 @@ import { XIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { SearchInput } from "@/components/ui/search-input";
 import { cx } from "@/utils/cx";
 import { useHotkey } from "@/utils/use-hotkey";
+import { useMedia } from "@/utils/use-media";
 import css from "./rules-document.module.css";
+import { isRulesSearchActive } from "./rules-search";
 
 type RulesDocumentView = {
   content: React.ReactNode;
@@ -32,6 +35,10 @@ export function RulesDocument({
 
   const [searchInput, setSearchInput] = useState("");
   const [panelOpen, setPanelOpen] = useState(false);
+  const [returnFocus, setReturnFocus] = useState(true);
+
+  const floatingPanel = useMedia("(width < 52rem)");
+  if (panelOpen && !floatingPanel) setPanelOpen(false);
 
   const search = useDeferredValue(searchInput);
   const searchEnabled = !!searchPlaceholder;
@@ -39,17 +46,33 @@ export function RulesDocument({
 
   const searchRef = useRef<HTMLInputElement>(null);
 
+  const onPanelOpenChange = (open: boolean) => {
+    if (open) setReturnFocus(true);
+    setPanelOpen(open);
+  };
+
   const onClosePanel = () => {
     setPanelOpen(false);
   };
 
+  const onDrawerClick = (evt: React.MouseEvent) => {
+    if (evt.target instanceof Element && evt.target.closest('a[href^="#"]')) {
+      setReturnFocus(false);
+      setPanelOpen(false);
+    }
+  };
+
   const onSearchChange = (value: string) => {
+    if (isRulesSearchActive(value) || isRulesSearchActive(searchInput)) {
+      window.scrollTo({ top: 0 });
+    }
+
     setSearchInput(value);
-    window.scrollTo({ top: 0 });
   };
 
   useEffect(() => {
     const onHashChange = () => {
+      setReturnFocus(false);
       setPanelOpen(false);
       setTimeout(() => {
         const hash = window.location.hash.slice(1);
@@ -65,76 +88,78 @@ export function RulesDocument({
     };
   }, []);
 
-  useHotkey("/", () => {
-    if (!searchEnabled) return;
-    searchRef.current?.focus();
+  useHotkey("/", () => searchRef.current?.focus(), {
+    disabled: !searchEnabled,
   });
 
-  useHotkey("escape", onClosePanel, { disabled: !panelOpen });
-
   return (
-    <div className={css["document"]}>
-      <main className={css["main"]}>
-        <div
-          className={cx(css["toolbar"], !searchEnabled && css["panel-only"])}
-        >
-          {searchEnabled && (
-            <SearchInput
-              className={css["search"]}
-              id="rules-search"
-              inputClassName={css["search-input"]}
-              keybind="/"
-              label={searchPlaceholder}
-              onValueChange={onSearchChange}
-              placeholder={searchPlaceholder}
-              ref={searchRef}
-              value={searchInput}
-            />
-          )}
-          <Button
-            aria-expanded={panelOpen}
+    <Dialog onOpenChange={onPanelOpenChange} open={panelOpen}>
+      <div className={css["document"]}>
+        {!floatingPanel && (
+          <aside aria-label={panelLabel} className={css["panel"]}>
+            <div className={css["panel-scroll"]}>{view.panel}</div>
+          </aside>
+        )}
+
+        <main className={css["main"]}>
+          <div
+            className={cx(css["toolbar"], !searchEnabled && css["panel-only"])}
+          >
+            {searchEnabled && (
+              <SearchInput
+                className={css["search"]}
+                id="rules-search"
+                inputClassName={css["search-input"]}
+                keybind="/"
+                label={searchPlaceholder}
+                onValueChange={onSearchChange}
+                placeholder={searchPlaceholder}
+                ref={searchRef}
+                value={searchInput}
+              />
+            )}
+            <DialogTrigger asChild>
+              <Button
+                aria-expanded={panelOpen}
+                aria-label={panelLabel}
+                className={css["panel-toggle"]}
+                iconOnly
+                size="lg"
+                tooltip={panelLabel}
+              >
+                {panelIcon}
+                {panelActive && <span className={css["panel-active"]} />}
+              </Button>
+            </DialogTrigger>
+          </div>
+
+          {searchEnabled && <div className={css["status"]}>{view.status}</div>}
+
+          <div className={css["content"]}>{view.content}</div>
+        </main>
+
+        {floatingPanel && (
+          <DialogContent
             aria-label={panelLabel}
-            className={css["panel-toggle"]}
-            iconOnly
-            onClick={() => setPanelOpen(true)}
-            size="lg"
-            tooltip={panelLabel}
+            className={css["drawer"]}
+            onClick={onDrawerClick}
+            overlayClassName={css["overlay"]}
+            returnFocus={returnFocus}
           >
-            {panelIcon}
-            {panelActive && <span className={css["panel-active"]} />}
-          </Button>
-        </div>
-
-        {searchEnabled && <div className={css["status"]}>{view.status}</div>}
-
-        <div className={css["content"]}>{view.content}</div>
-      </main>
-
-      <aside
-        aria-label={panelLabel}
-        className={cx(css["panel"], panelOpen && css["open"])}
-      >
-        <div className={css["panel-header"]}>
-          <Button
-            aria-label={t("rules.close_panel")}
-            iconOnly
-            onClick={onClosePanel}
-            variant="bare"
-          >
-            <XIcon />
-          </Button>
-        </div>
-        <div className={css["panel-scroll"]}>{view.panel}</div>
-      </aside>
-
-      {panelOpen && (
-        <button
-          aria-label={t("rules.close_panel")}
-          className={css["backdrop"]}
-          onClick={onClosePanel}
-          type="button"
-        />
-      )}
-    </div>
+            <div className={css["panel-header"]}>
+              <Button
+                aria-label={t("rules.close_panel")}
+                iconOnly
+                onClick={onClosePanel}
+                variant="bare"
+              >
+                <XIcon />
+              </Button>
+            </div>
+            <div className={css["panel-scroll"]}>{view.panel}</div>
+          </DialogContent>
+        )}
+      </div>
+    </Dialog>
   );
 }

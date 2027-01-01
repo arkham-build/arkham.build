@@ -71,11 +71,18 @@ export function DialogTrigger({
   );
 }
 
+interface DialogContentProps extends React.HTMLProps<HTMLElement> {
+  overlayClassName?: string;
+  returnFocus?: boolean;
+}
+
 export function DialogContent({
   children,
+  overlayClassName,
   ref: propRef,
+  returnFocus,
   ...props
-}: React.HTMLProps<HTMLElement>) {
+}: DialogContentProps) {
   const { context: floatingContext, ...context } = useDialogContextChecked();
   const reducedMotion = useMedia(MQ_REDUCED_MOTION);
 
@@ -94,10 +101,17 @@ export function DialogContent({
   return (
     <FloatingPortal id={FLOATING_PORTAL_ID}>
       <FloatingOverlay
+        className={overlayClassName}
         lockScroll
-        style={{ pointerEvents: context.open ? undefined : "none" }}
+        style={{
+          ...(overlayClassName ? styles : undefined),
+          pointerEvents: context.open ? undefined : "none",
+        }}
       >
-        <FloatingFocusManager context={floatingContext}>
+        <FloatingFocusManager
+          context={floatingContext}
+          returnFocus={returnFocus}
+        >
           <div
             {...context.getFloatingProps(props)}
             aria-describedby={context.descriptionId}

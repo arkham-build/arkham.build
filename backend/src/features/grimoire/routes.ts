@@ -10,6 +10,7 @@ import {
   getAllFaq,
   getAllGrimoireEntries,
   getAllGrimoireSections,
+  getAllRulesVersions,
   getErrataForCard,
   getFaqForCard,
 } from "../../db/queries/grimoire.ts";
@@ -41,7 +42,7 @@ export const grimoireRoutes = new Hono<HonoEnv>();
 grimoireRoutes.get("/", async (c) => {
   const db = c.get("db");
   const dataVersion = await getDataVersionByLocale(db, "en");
-  const etag = `grimoire:${dataVersion.cards_updated_at.valueOf()}`;
+  const etag = `grimoire:v2:${dataVersion.cards_updated_at.valueOf()}`;
   const data = requestHasMatchingEtag(c, etag) ? null : await getGrimoire(db);
 
   applyCacheHeaders(c, { etag, resource: "grimoire" });
@@ -49,10 +50,11 @@ grimoireRoutes.get("/", async (c) => {
 });
 
 async function getGrimoire(db: Database) {
-  const [entries, errata, faq, sections] = await Promise.all([
+  const [entries, errata, faq, rulesVersions, sections] = await Promise.all([
     getAllGrimoireEntries(db),
     getAllErrata(db),
     getAllFaq(db),
+    getAllRulesVersions(db),
     getAllGrimoireSections(db),
   ]);
 
@@ -60,6 +62,7 @@ async function getGrimoire(db: Database) {
     entries,
     errata,
     faq,
+    rules_versions: rulesVersions,
     sections,
   });
 }

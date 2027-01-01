@@ -30,9 +30,9 @@ export function FaqTypeFilter(props: Props) {
         onClear={value.length ? () => onValueChange([]) : undefined}
         title={t("filters.type.title")}
       />
-      <div className={css["rows"]}>
+      <ul className={css["rows"]}>
         {FAQ_TYPES.map((type) => (
-          <div className={css["row"]} key={type}>
+          <li className={css["row"]} key={type}>
             <Checkbox
               checked={value.includes(type)}
               className={css["option"]}
@@ -44,9 +44,9 @@ export function FaqTypeFilter(props: Props) {
               {counts[type]}
             </label>
             <span aria-hidden="true" className={css["action"]} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </fieldset>
   );
 }

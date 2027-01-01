@@ -1,3 +1,4 @@
+import { RotateCcwIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import css from "./faq-filter.module.css";
@@ -16,7 +17,7 @@ export function FaqFilterLegend(props: Props) {
       {title}
       {onClear && (
         <Button onClick={onClear} size="sm" variant="bare">
-          {t("common.clear")}
+          <RotateCcwIcon /> {t("common.reset")}
         </Button>
       )}
     </legend>

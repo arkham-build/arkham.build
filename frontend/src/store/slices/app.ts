@@ -101,9 +101,6 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       campaigns: mappedByCode(metadataResponse.campaign ?? []),
       cycles: mappedByCode(metadataResponse.cycle),
       packs: mappedByCode(metadataResponse.pack),
-      rulesVersions: Object.fromEntries(
-        (metadataResponse.rules_versions ?? []).map((v) => [v.citation, v]),
-      ),
       encounterSets: mappedByCode(metadataResponse.card_encounter_set),
       factions: mappedByCode(factions),
       scenarios: mappedByCode(metadataResponse.scenario ?? []),

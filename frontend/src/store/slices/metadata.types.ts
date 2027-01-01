@@ -5,7 +5,6 @@ import type {
   DataVersion,
   EncounterSet,
   JsonDataFaction,
-  JsonDataRulesVersion,
   JsonDataSubtype,
   JsonDataType,
   Pack,
@@ -22,7 +21,6 @@ export type Metadata = {
   cycles: Record<string, Cycle>;
   factions: Record<string, JsonDataFaction>;
   packs: Record<string, Pack>;
-  rulesVersions: Record<string, JsonDataRulesVersion>;
   scenarios: Record<string, Scenario>;
   subtypes: Record<string, JsonDataSubtype>;
   types: Record<string, JsonDataType>;

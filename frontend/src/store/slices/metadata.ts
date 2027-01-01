@@ -10,7 +10,6 @@ export function getInitialMetadata(): Metadata {
     cycles: {},
     encounterSets: {},
     packs: {},
-    rulesVersions: {},
     factions: {},
     scenarios: {},
     subtypes: {},

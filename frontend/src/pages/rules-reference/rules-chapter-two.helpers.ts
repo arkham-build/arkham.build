@@ -5,7 +5,7 @@ import type {
 } from "@arkham-build/shared";
 import { getPackIcon } from "@/components/icons/pack-icon.helpers";
 import { cycleOrPack, displayAttribute } from "@/utils/card-utils";
-import { prepareNeedle, prepareSearchText } from "@/utils/fuzzy";
+import { prepareSearchText } from "@/utils/fuzzy";
 import { Metadata } from "@/store/slices/metadata.types";
 
 const GRIMOIRE_CITATION_PREFIX = "grimoire-";
@@ -77,11 +77,9 @@ export function getLatestGrimoireVersion(
 }
 
 export function getGrimoireCitationVersion(citation: string) {
-  return citation.replace(GRIMOIRE_CITATION_PREFIX, "v");
-}
-
-export function getGrimoireSearchNeedle(search: string) {
-  return search.trim().length > 2 ? prepareNeedle(search) : null;
+  return citation.startsWith(GRIMOIRE_CITATION_PREFIX)
+    ? `v${citation.slice(GRIMOIRE_CITATION_PREFIX.length)}`
+    : citation;
 }
 
 export function buildGrimoireTocTree(entries: GrimoireEntry[]) {

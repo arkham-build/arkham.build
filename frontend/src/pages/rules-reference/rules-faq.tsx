@@ -13,6 +13,7 @@ import { useCardLinkTooltip } from "@/components/card-tooltip/use-card-link-tool
 import { useGrimoireQuery } from "@/queries/grimoire";
 import { useStore } from "@/store";
 import { selectMetadata } from "@/store/selectors/shared";
+import { preventLeftClick } from "@/utils/prevent-links";
 import { RulesDocument } from "./rules-document";
 import { FaqEntry } from "./rules-faq/faq-entry";
 import { FaqSourceFilter } from "./rules-faq/faq-source-filter";
@@ -27,24 +28,52 @@ import {
 } from "./rules-faq.helpers";
 import css from "./rules-faq.module.css";
 
+const VIRTUOSO_COMPONENTS = { Item: FaqListItem, List: FaqList };
+
 function RulesFaq() {
   const { t } = useTranslation();
   const grimoire = useGrimoireQuery();
   const metadata = useStore(selectMetadata);
+  const openCardModal = useStore((state) => state.openCardModal);
   const { cardLinkTooltip, referenceProps } = useCardLinkTooltip();
 
   const [types, setTypes] = useState<FaqType[]>([]);
   const [sources, setSources] = useState<string[]>([]);
 
-  const faqs = sortFaqNewestFirst(
-    grimoire.data?.faq ?? [],
-    metadata.rulesVersions,
-  );
+  const faqs = sortFaqNewestFirst(grimoire.data?.faq ?? []);
   const searchTextById = buildFaqSearchTextById(faqs, metadata);
-  const sourceTree = buildFaqSourceTree(faqs, metadata.rulesVersions);
+  const sourceTree = buildFaqSourceTree(
+    faqs,
+    grimoire.data?.rules_versions ?? [],
+  );
   const typeCounts = countByType(faqs);
 
+  const onTextClick = (evt: React.MouseEvent) => {
+    if (!(evt.target instanceof Element)) return;
+
+    const anchor = evt.target.closest("a");
+    if (!anchor || anchor.origin !== window.location.origin) return;
+
+    const code = /\/card\/([^/]+)$/.exec(anchor.pathname)?.[1];
+
+    if (code && preventLeftClick(evt)) {
+      openCardModal(decodeURIComponent(code));
+    }
+  };
+
+  const textProps = { ...referenceProps, onClick: onTextClick };
+
   const hasFilters = types.length > 0 || sources.length > 0;
+
+  const onTypesChange = (value: FaqType[]) => {
+    setTypes(value);
+    window.scrollTo({ top: 0 });
+  };
+
+  const onSourcesChange = (value: string[]) => {
+    setSources(value);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <CardModalProvider>
@@ -76,6 +105,7 @@ function RulesFaq() {
                 {grimoire.isPending && (
                   <output className={css["status"]}>
                     <LoaderCircleIcon className="spin" />
+                    {t("rules.grimoire.loading")}
                   </output>
                 )}
 
@@ -89,16 +119,18 @@ function RulesFaq() {
                   <p className={css["status"]}>{t("card_view.faq.empty")}</p>
                 )}
 
-                <Virtuoso
-                  components={{ Item: FaqListItem, List: FaqList }}
-                  computeItemKey={(_, faq) => faq.id}
-                  data={entries}
-                  increaseViewportBy={400}
-                  itemContent={(_, faq) => (
-                    <FaqEntry faq={faq} linkTooltipProps={referenceProps} />
-                  )}
-                  useWindowScroll
-                />
+                {!!entries.length && (
+                  <Virtuoso
+                    components={VIRTUOSO_COMPONENTS}
+                    computeItemKey={(_, faq) => faq.id}
+                    data={entries}
+                    increaseViewportBy={400}
+                    itemContent={(_, faq) => (
+                      <FaqEntry faq={faq} textProps={textProps} />
+                    )}
+                    useWindowScroll
+                  />
+                )}
 
                 {cardLinkTooltip}
               </div>
@@ -107,11 +139,11 @@ function RulesFaq() {
               <div className={css["filters"]}>
                 <FaqTypeFilter
                   counts={typeCounts}
-                  onValueChange={setTypes}
+                  onValueChange={onTypesChange}
                   value={types}
                 />
                 <FaqSourceFilter
-                  onValueChange={setSources}
+                  onValueChange={onSourcesChange}
                   sources={sourceTree}
                   value={sources}
                 />

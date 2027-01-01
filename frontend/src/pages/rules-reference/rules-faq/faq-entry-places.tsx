@@ -4,6 +4,7 @@ import PackIcon from "@/components/icons/pack-icon";
 import { useStore } from "@/store";
 import { selectMetadata } from "@/store/selectors/shared";
 import { displayPackName } from "@/utils/formatting";
+import { getCycleCampaigns } from "../rules-faq.helpers";
 import css from "./faq-entry-places.module.css";
 
 type Props = {
@@ -23,7 +24,7 @@ export function FaqEntryPlaces(props: Props) {
   const { t } = useTranslation();
   const metadata = useStore(selectMetadata);
 
-  const scenarios = scenarioCodes.flatMap((code): Place[] => {
+  const scenarios = [...new Set(scenarioCodes)].flatMap((code): Place[] => {
     const scenario = metadata.scenarios[code];
     if (!scenario) return [];
 
@@ -43,20 +44,13 @@ export function FaqEntryPlaces(props: Props) {
     ];
   });
 
-  const campaigns = cycleCodes.flatMap((code): Place[] => {
-    const campaign = Object.values(metadata.campaigns).find(
-      (campaign) => campaign.cycle_code === code && !campaign.variant_of_code,
-    );
-    if (!campaign) return [];
-
-    return [
-      {
-        href: `/campaign/${campaign.code}`,
-        icon: <PackIcon code={campaign.code} />,
-        name: displayPackName(campaign),
-      },
-    ];
-  });
+  const campaigns = [...new Set(cycleCodes)].flatMap((code): Place[] =>
+    getCycleCampaigns(code, metadata).map((campaign) => ({
+      href: `/campaign/${campaign.code}`,
+      icon: <PackIcon code={campaign.code} />,
+      name: displayPackName(campaign),
+    })),
+  );
 
   const places = [...scenarios, ...campaigns];
 

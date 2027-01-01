@@ -1,26 +1,20 @@
-import type { Faq } from "@arkham-build/shared";
+import type { Faq, JsonDataRulesVersion } from "@arkham-build/shared";
 import type { Metadata } from "@/store/slices/metadata.types";
 import { displayAttribute } from "@/utils/card-utils";
-import {
-  FAQ_SOURCE_FAMILIES,
-  type FaqSourceFamily,
-  getFaqEntryDate,
-  type RulesVersions,
-} from "@/utils/faq";
+import { FAQ_SOURCE_FAMILIES, type FaqSourceFamily } from "@/utils/faq";
 import { displayPackName } from "@/utils/formatting";
-import { prepareNeedle, prepareSearchText } from "@/utils/fuzzy";
+import { prepareSearchText } from "@/utils/fuzzy";
+import { getRulesSearchNeedle } from "./rules-search";
 
 export const FAQ_TYPES = ["cards", "scenarios", "general"] as const;
 
 export type FaqType = (typeof FAQ_TYPES)[number];
 
-export function sortFaqNewestFirst(faqs: Faq[], rulesVersions: RulesVersions) {
-  return faqs
-    .map((faq) => ({ faq, date: getFaqEntryDate(faq, rulesVersions) ?? "" }))
-    .toSorted(
-      (a, b) => b.date.localeCompare(a.date) || a.faq.position - b.faq.position,
-    )
-    .map(({ faq }) => faq);
+export function sortFaqNewestFirst(faqs: Faq[]) {
+  return faqs.toSorted(
+    (a, b) =>
+      (b.date ?? "").localeCompare(a.date ?? "") || a.position - b.position,
+  );
 }
 
 export function classifyFaq(faq: Faq) {
@@ -47,7 +41,7 @@ export function countByType(faqs: Faq[]) {
   return counts;
 }
 
-export type FaqSourceVersion = {
+type FaqSourceVersion = {
   citation: string;
   count: number;
   date: string | undefined;
@@ -63,8 +57,11 @@ export type FaqSource = {
 
 export function buildFaqSourceTree(
   faqs: Faq[],
-  rulesVersions: RulesVersions,
+  rulesVersions: JsonDataRulesVersion[],
 ): FaqSource[] {
+  const dateByCitation = new Map(
+    rulesVersions.map((version) => [version.citation, version.date]),
+  );
   const countByCitation = new Map<string, number>();
 
   for (const faq of faqs) {
@@ -80,7 +77,7 @@ export function buildFaqSourceTree(
       .map(([citation, count]) => ({
         citation,
         count,
-        date: rulesVersions[citation]?.date,
+        date: dateByCitation.get(citation),
         version: citation.slice(prefix.length),
       }))
       .toSorted(compareVersionsNewestFirst);
@@ -103,7 +100,7 @@ function compareVersionsNewestFirst(a: FaqSourceVersion, b: FaqSourceVersion) {
   );
 }
 
-export type FaqSourceSelectionState = "checked" | "mixed" | "unchecked";
+type FaqSourceSelectionState = "checked" | "mixed" | "unchecked";
 
 export function getSourceSelectionState(
   citations: string[],
@@ -125,7 +122,7 @@ export function toggleSourceCitations(citations: string[], selected: string[]) {
   return [...new Set([...selected, ...citations])];
 }
 
-export type FaqFilters = {
+type FaqFilters = {
   query: string;
   sources: string[];
   types: FaqType[];
@@ -137,7 +134,7 @@ export function filterFaq(
   filters: FaqFilters,
 ) {
   const { query, sources, types } = filters;
-  const needle = query.trim().length > 2 ? prepareNeedle(query) : null;
+  const needle = getRulesSearchNeedle(query);
 
   return faqs.filter(
     (faq) =>
@@ -154,23 +151,56 @@ export function buildFaqSearchTextById(faqs: Faq[], metadata: Metadata) {
       const names = [
         ...(faq.card_codes ?? []).flatMap((code) => {
           const card = metadata.cards[code];
-          return [displayAttribute(card, "name"), card?.real_name];
+          return [
+            displayAttribute(card, "name"),
+            card?.real_name,
+            displayAttribute(card, "subname"),
+            card?.real_subname,
+          ];
         }),
         ...(faq.scenario_codes ?? []).flatMap((code) => {
           const scenario = metadata.scenarios[code];
-          return [displayPackName(scenario), scenario?.real_name];
+          if (!scenario) return [];
+
+          const campaign = scenario.campaign_code
+            ? metadata.campaigns[scenario.campaign_code]
+            : undefined;
+
+          return [
+            displayPackName(scenario),
+            scenario.real_name,
+            campaign?.name,
+            campaign?.real_name,
+          ];
         }),
         ...(faq.cycles ?? []).flatMap((code) => {
           const cycle = metadata.cycles[code];
-          return [displayPackName(cycle), cycle?.real_name];
+
+          return [
+            ...(cycle ? [displayPackName(cycle), cycle.real_name] : []),
+            ...getCycleCampaigns(code, metadata).flatMap((campaign) => [
+              displayPackName(campaign),
+              campaign.real_name,
+            ]),
+          ];
         }),
       ];
 
       const text = [faq.question, faq.ruling, ...names]
         .join(" ")
-        .replaceAll(/\]\([^)]*\)/g, "]");
+        .replaceAll(/<[^>]*>/g, " ")
+        .replaceAll(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replaceAll("**", "")
+        .replaceAll(/\s+/g, " ");
 
       return [faq.id, prepareSearchText(text)];
     }),
+  );
+}
+
+export function getCycleCampaigns(cycleCode: string, metadata: Metadata) {
+  return Object.values(metadata.campaigns).filter(
+    (campaign) =>
+      campaign.cycle_code === cycleCode && !campaign.variant_of_code,
   );
 }

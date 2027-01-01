@@ -15,7 +15,9 @@ export function FaqEntryCards(props: Props) {
     ...new Set(
       codes.map((code) => metadata.cards[code]?.duplicate_of_code ?? code),
     ),
-  ];
+  ].filter((code) => metadata.cards[code]);
+
+  if (!canonicalCodes.length) return null;
 
   return (
     <ul className={css["cards"]}>
@@ -26,6 +28,7 @@ export function FaqEntryCards(props: Props) {
           key={code}
           omitBorders
           size="sm"
+          tabbableLink
         />
       ))}
     </ul>
