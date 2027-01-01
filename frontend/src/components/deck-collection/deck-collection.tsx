@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, PlusIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
@@ -51,7 +51,6 @@ export function DeckCollection() {
               href="/decks"
             >
               {t("deck_collection.title")}
-              <ExternalLinkIcon />
             </Link>
           </h2>
           <DeckCollectionSyncStatus />
