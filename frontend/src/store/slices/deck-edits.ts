@@ -566,17 +566,9 @@ function getCardUpgrade(
     }, 0) <= cardLimit(metadata.cards[code]);
 
   if (shouldUpdateSourceQuantity) {
-    nextState = getCardQuantityUpdate(
-      { ...state, ...nextState },
-      deckId,
-      code,
-      delta * -1,
-      cardLimit(metadata.cards[code]),
-      slots,
-    );
-
     const edits = nextState.deckEdits?.[deckId];
 
+    // Move attachments before reducing the number of original copies.
     if (slots === "slots" && deck.attachments && edits) {
       const [from, to] = delta > 0 ? [code, upgradeCode] : [upgradeCode, code];
       const target = metadata.cards[to];
@@ -586,9 +578,18 @@ function getCardUpgrade(
         deck,
         from,
         applyCardChanges(target, metadata, deck.taboo_id, deck.customizations),
-        edits.quantities?.slots?.[to] ?? 0,
+        delta,
       );
     }
+
+    nextState = getCardQuantityUpdate(
+      { ...state, ...nextState },
+      deckId,
+      code,
+      delta * -1,
+      cardLimit(metadata.cards[code]),
+      slots,
+    );
   }
 
   return nextState;

@@ -86,38 +86,38 @@ export function clampAttachmentQuantity(
   return next;
 }
 
-/**
- * When copies of a card are swapped for another version of it, moves the
- * attachments these copies had to the new version where it can be attached.
- */
+/** Upgrade attached copies first and downgrade them last. */
 export function moveAttachments(
   edits: AttachmentQuantities | undefined,
   deck: ResolvedDeck,
   from: string,
   to: Card,
-  quantity: number,
+  delta: number,
 ) {
   const next = structuredClone(edits ?? {});
+  const current = deck.slots[to.code] ?? 0;
+  const quantity = attachmentLimit(to, current + Math.abs(delta));
 
   const attachedTo = (targetCode: string, code: string) =>
     next[targetCode]?.[code] ?? deck.attachments?.[targetCode]?.[code] ?? 0;
 
-  let available = Object.keys({ ...deck.attachments, ...next }).reduce(
+  const capacity = Object.keys({ ...deck.attachments, ...next }).reduce(
     (acc, targetCode) => acc - attachedTo(targetCode, to.code),
-    attachmentLimit(to, quantity),
+    quantity,
   );
+  let available = Math.min(quantity - current, capacity);
 
   for (const definition of deck.availableAttachments) {
     if (!canAttach(to, definition)) continue;
 
-    const removed =
-      (deck.attachments?.[definition.code]?.[from] ?? 0) -
-      attachedTo(definition.code, from);
+    const original = deck.attachments?.[definition.code]?.[from] ?? 0;
+    const movable =
+      delta > 0 ? original : original - attachedTo(definition.code, from);
 
     const attached = attachedTo(definition.code, to.code);
 
     const moved = Math.min(
-      removed,
+      movable,
       available,
       attachmentDefinitionLimit(to, quantity, definition.limit) - attached,
     );
@@ -125,6 +125,7 @@ export function moveAttachments(
     if (moved <= 0) continue;
 
     next[definition.code] ??= {};
+    if (delta > 0) next[definition.code][from] = original - moved;
     next[definition.code][to.code] = attached + moved;
     available -= moved;
   }
