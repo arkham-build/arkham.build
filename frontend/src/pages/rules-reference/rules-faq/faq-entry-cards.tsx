@@ -18,7 +18,15 @@ export function FaqEntryCards(props: Props) {
   const { t } = useTranslation();
   const metadata = useStore(selectMetadata);
 
-  const shownCodes = expanded ? codes : codes.slice(0, PREVIEW_COUNT);
+  const canonicalCodes = [
+    ...new Set(
+      codes.map((code) => metadata.cards[code]?.duplicate_of_code ?? code),
+    ),
+  ];
+
+  const shownCodes = expanded
+    ? canonicalCodes
+    : canonicalCodes.slice(0, PREVIEW_COUNT);
 
   return (
     <div className={css["container"]}>
@@ -33,9 +41,9 @@ export function FaqEntryCards(props: Props) {
           />
         ))}
       </ul>
-      {shownCodes.length < codes.length && (
+      {shownCodes.length < canonicalCodes.length && (
         <Button onClick={onExpand} size="sm">
-          {t("rules.faq.show_all_cards", { count: codes.length })}
+          {t("rules.faq.show_all_cards", { count: canonicalCodes.length })}
         </Button>
       )}
     </div>
