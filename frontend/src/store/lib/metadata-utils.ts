@@ -20,3 +20,10 @@ export function mappedById<T extends { id: number }>(arr: T[]) {
     return acc;
   }, {});
 }
+
+export function mappedByCitation<T extends { citation: string }>(arr: T[]) {
+  return arr.reduce<Record<string, T>>((acc, curr) => {
+    acc[curr.citation] = curr;
+    return acc;
+  }, {});
+}

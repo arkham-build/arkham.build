@@ -17,7 +17,11 @@ import {
 } from "../lib/deck-crud";
 import { formatDeckImport } from "../lib/deck-io";
 import { buildCacheFromDecks } from "../lib/fan-made-content";
-import { mappedByCode, mappedById } from "../lib/metadata-utils";
+import {
+  mappedByCitation,
+  mappedByCode,
+  mappedById,
+} from "../lib/metadata-utils";
 import { getCurrentAccountId } from "../lib/revision-sync";
 import { isSyncedStorageProvider, settlePersistedSync } from "../lib/sync";
 import { dehydrate, type DehydrateOptions, hydrate } from "../persist";
@@ -101,6 +105,7 @@ export const createAppSlice: StateCreator<StoreState, [], [], AppSlice> = (
       campaigns: mappedByCode(metadataResponse.campaign ?? []),
       cycles: mappedByCode(metadataResponse.cycle),
       packs: mappedByCode(metadataResponse.pack),
+      rulesVersions: mappedByCitation(metadataResponse.rules_versions ?? []),
       encounterSets: mappedByCode(metadataResponse.card_encounter_set),
       factions: mappedByCode(factions),
       scenarios: mappedByCode(metadataResponse.scenario ?? []),
