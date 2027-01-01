@@ -12,17 +12,12 @@ export function getFaqEntryDate(faq: Faq, rulesVersions: RulesVersions) {
 }
 
 export function sortFaqNewestFirst(faqs: Faq[], rulesVersions: RulesVersions) {
-  const dates = new Map(
-    faqs.map((faq) => [faq.id, getFaqEntryDate(faq, rulesVersions) ?? ""]),
-  );
-
-  return faqs.toSorted((a, b) => {
-    const dateA = dates.get(a.id) ?? "";
-    const dateB = dates.get(b.id) ?? "";
-
-    if (dateA !== dateB) return dateA < dateB ? 1 : -1;
-    return a.position - b.position;
-  });
+  return faqs
+    .map((faq) => ({ faq, date: getFaqEntryDate(faq, rulesVersions) ?? "" }))
+    .toSorted(
+      (a, b) => b.date.localeCompare(a.date) || a.faq.position - b.faq.position,
+    )
+    .map(({ faq }) => faq);
 }
 
 export function classifyFaq(faq: Faq) {
@@ -47,4 +42,68 @@ export function countByType(faqs: Faq[]) {
   }
 
   return counts;
+}
+
+const FAQ_SOURCE_FAMILIES = [
+  { family: "rules-form", prefix: "rules-form", versioned: false },
+  { family: "grimoire", prefix: "grimoire-", versioned: true },
+  { family: "faq", prefix: "faq-", versioned: true },
+] as const;
+
+export type FaqSourceFamily = (typeof FAQ_SOURCE_FAMILIES)[number]["family"];
+
+export type FaqSourceVersion = {
+  citation: string;
+  count: number;
+  date: string | undefined;
+  version: string;
+};
+
+export type FaqSource = {
+  citations: string[];
+  count: number;
+  family: FaqSourceFamily;
+  versions: FaqSourceVersion[];
+};
+
+export function buildFaqSourceTree(
+  faqs: Faq[],
+  rulesVersions: RulesVersions,
+): FaqSource[] {
+  const countByCitation = new Map<string, number>();
+
+  for (const faq of faqs) {
+    countByCitation.set(
+      faq.citation,
+      (countByCitation.get(faq.citation) ?? 0) + 1,
+    );
+  }
+
+  return FAQ_SOURCE_FAMILIES.flatMap(({ family, prefix, versioned }) => {
+    const versions = [...countByCitation]
+      .filter(([citation]) => citation.startsWith(prefix))
+      .map(([citation, count]) => ({
+        citation,
+        count,
+        date: rulesVersions[citation]?.date,
+        version: citation.slice(prefix.length),
+      }))
+      .toSorted(compareVersionsNewestFirst);
+
+    if (!versions.length) return [];
+
+    return {
+      citations: versions.map((version) => version.citation),
+      count: versions.reduce((sum, version) => sum + version.count, 0),
+      family,
+      versions: versioned ? versions : [],
+    };
+  });
+}
+
+function compareVersionsNewestFirst(a: FaqSourceVersion, b: FaqSourceVersion) {
+  return (
+    (b.date ?? "").localeCompare(a.date ?? "") ||
+    b.version.localeCompare(a.version, undefined, { numeric: true })
+  );
 }
