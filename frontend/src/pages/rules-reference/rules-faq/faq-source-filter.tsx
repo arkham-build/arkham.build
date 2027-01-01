@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -23,6 +23,7 @@ type Props = {
 export function FaqSourceFilter(props: Props) {
   const { onValueChange, sources, value } = props;
   const { t } = useTranslation();
+  const id = useId();
   const [expanded, setExpanded] = useState<
     Partial<Record<FaqSourceFamily, boolean>>
   >({});
@@ -34,10 +35,11 @@ export function FaqSourceFilter(props: Props) {
         title={t("rules.faq.source")}
       />
       <ul className={css["rows"]}>
-        {sources.map((source) => {
+        {sources.map((source, i) => {
           const state = getSourceSelectionState(source.citations, value);
-          const isExpanded = expanded[source.family] ?? source.family !== "faq";
+          const isExpanded = !!expanded[source.family];
           const label = formatFaqSourceFamily(source.family);
+          const familyId = `${id}-${i}`;
 
           return (
             <li key={source.family}>
@@ -45,6 +47,7 @@ export function FaqSourceFilter(props: Props) {
                 <Checkbox
                   checked={state === "checked"}
                   className={cx(css["option"], css["family"])}
+                  id={familyId}
                   indeterminate={state === "mixed"}
                   label={label}
                   onCheckedChange={() =>
@@ -53,7 +56,9 @@ export function FaqSourceFilter(props: Props) {
                     )
                   }
                 />
-                <span className={css["count"]}>{source.count}</span>
+                <label className={css["count"]} htmlFor={familyId}>
+                  {source.count}
+                </label>
                 <span className={css["action"]}>
                   {source.versions.length > 0 && (
                     <Button
@@ -79,13 +84,14 @@ export function FaqSourceFilter(props: Props) {
                   )}
                 </span>
               </div>
-              {isExpanded && source.versions.length > 0 && (
+              {isExpanded && (
                 <ul className={css["versions"]}>
-                  {source.versions.map((version) => (
+                  {source.versions.map((version, j) => (
                     <li className={css["row"]} key={version.citation}>
                       <Checkbox
                         checked={value.includes(version.citation)}
                         className={css["option"]}
+                        id={`${familyId}-${j}`}
                         label={
                           <>
                             v{version.version}
@@ -102,7 +108,12 @@ export function FaqSourceFilter(props: Props) {
                           )
                         }
                       />
-                      <span className={css["count"]}>{version.count}</span>
+                      <label
+                        className={css["count"]}
+                        htmlFor={`${familyId}-${j}`}
+                      >
+                        {version.count}
+                      </label>
                       <span aria-hidden="true" className={css["action"]} />
                     </li>
                   ))}

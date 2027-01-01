@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FAQ_TYPES, type FaqType } from "../rules-faq.helpers";
@@ -13,6 +14,7 @@ type Props = {
 export function FaqTypeFilter(props: Props) {
   const { counts, onValueChange, value } = props;
   const { t } = useTranslation();
+  const id = useId();
 
   const onToggle = (type: FaqType, checked: boolean) => {
     onValueChange(
@@ -34,10 +36,13 @@ export function FaqTypeFilter(props: Props) {
             <Checkbox
               checked={value.includes(type)}
               className={css["option"]}
+              id={`${id}-${type}`}
               label={t(`rules.faq.types.${type}`)}
               onCheckedChange={(checked) => onToggle(type, checked)}
             />
-            <span className={css["count"]}>{counts[type]}</span>
+            <label className={css["count"]} htmlFor={`${id}-${type}`}>
+              {counts[type]}
+            </label>
             <span aria-hidden="true" className={css["action"]} />
           </div>
         ))}

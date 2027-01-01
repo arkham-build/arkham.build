@@ -21,6 +21,13 @@ export type FilteredGrimoire = {
   sectionIds: Set<string>;
 };
 
+export type GrimoireTocNode = {
+  children: GrimoireTocNode[];
+  entry: GrimoireEntry;
+};
+
+const NUMBERED_TITLE = /^(\d+(?:\.\d+)*)\.?\s/;
+
 export function getGrimoireCardTitle(code: string, metadata: Metadata) {
   const card = metadata.cards[code];
   const name = displayAttribute(card, "name") || code;
@@ -69,6 +76,34 @@ export function getLatestGrimoireVersion(
   return latest;
 }
 
+export function getGrimoireCitationVersion(citation: string) {
+  return citation.replace(GRIMOIRE_CITATION_PREFIX, "v");
+}
+
+export function getGrimoireSearchNeedle(search: string) {
+  return search.trim().length > 2 ? prepareNeedle(search) : null;
+}
+
+export function buildGrimoireTocTree(entries: GrimoireEntry[]) {
+  const roots: GrimoireTocNode[] = [];
+  const nodesByNumber = new Map<string, GrimoireTocNode>();
+
+  for (const entry of entries) {
+    const node: GrimoireTocNode = { children: [], entry };
+    const number = NUMBERED_TITLE.exec(entry.title)?.[1];
+    const parent = number
+      ? nodesByNumber.get(number.split(".").slice(0, -1).join("."))
+      : undefined;
+
+    if (number) nodesByNumber.set(number, node);
+
+    if (parent) parent.children.push(node);
+    else roots.push(node);
+  }
+
+  return roots;
+}
+
 export function buildGrimoireMaps(
   entries: GrimoireEntry[],
   sections: GrimoireSection[],
@@ -84,11 +119,9 @@ export function filterGrimoire(
   entries: GrimoireEntry[],
   sections: GrimoireSection[],
   grimoireMaps: GrimoireMaps,
-  search: string,
+  needle: RegExp | null,
 ) {
-  const needle = prepareNeedle(search);
-
-  if (!needle || search.length <= 2) {
+  if (!needle) {
     return {
       entryIds: new Set(entries.map((entry) => entry.id)),
       sectionIds: new Set(sections.map((section) => section.id)),

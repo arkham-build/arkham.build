@@ -72,11 +72,11 @@
   font-family: var(--font-family-ui);
 }
 
-.date {
+.date,
+.source {
   font-size: var(--text-sm);
 }
 
 .source {
   margin-left: auto;
-  background-color: var(--palette-1);
 }

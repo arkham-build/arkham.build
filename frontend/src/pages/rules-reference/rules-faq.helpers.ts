@@ -131,12 +131,6 @@ export type FaqFilters = {
   types: FaqType[];
 };
 
-export function buildFaqSearchTextById(faqs: Faq[], metadata: Metadata) {
-  return new Map(
-    faqs.map((faq) => [faq.id, buildFaqSearchText(faq, metadata)]),
-  );
-}
-
 export function filterFaq(
   faqs: Faq[],
   searchTextById: Map<number, string>,
@@ -154,25 +148,29 @@ export function filterFaq(
   );
 }
 
-function buildFaqSearchText(faq: Faq, metadata: Metadata) {
-  const names = [
-    ...(faq.card_codes ?? []).flatMap((code) => {
-      const card = metadata.cards[code];
-      return [displayAttribute(card, "name"), card?.real_name];
-    }),
-    ...(faq.scenario_codes ?? []).flatMap((code) => {
-      const scenario = metadata.scenarios[code];
-      return [displayPackName(scenario), scenario?.real_name];
-    }),
-    ...(faq.cycles ?? []).flatMap((code) => {
-      const cycle = metadata.cycles[code];
-      return [displayPackName(cycle), cycle?.real_name];
-    }),
-  ];
+export function buildFaqSearchTextById(faqs: Faq[], metadata: Metadata) {
+  return new Map(
+    faqs.map((faq) => {
+      const names = [
+        ...(faq.card_codes ?? []).flatMap((code) => {
+          const card = metadata.cards[code];
+          return [displayAttribute(card, "name"), card?.real_name];
+        }),
+        ...(faq.scenario_codes ?? []).flatMap((code) => {
+          const scenario = metadata.scenarios[code];
+          return [displayPackName(scenario), scenario?.real_name];
+        }),
+        ...(faq.cycles ?? []).flatMap((code) => {
+          const cycle = metadata.cycles[code];
+          return [displayPackName(cycle), cycle?.real_name];
+        }),
+      ];
 
-  return prepareSearchText(
-    [faq.question, faq.ruling, ...names]
-      .join(" ")
-      .replaceAll(/\]\([^)]*\)/g, "]"),
+      const text = [faq.question, faq.ruling, ...names]
+        .join(" ")
+        .replaceAll(/\]\([^)]*\)/g, "]");
+
+      return [faq.id, prepareSearchText(text)];
+    }),
   );
 }

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "wouter";
 import EncounterIcon from "@/components/icons/encounter-icon";
 import PackIcon from "@/components/icons/pack-icon";
 import { useStore } from "@/store";
@@ -67,7 +66,12 @@ export function FaqEntryPlaces(props: Props) {
     <ul className={css["places"]}>
       {places.map((place) => (
         <li key={place.href}>
-          <Link className={css["place"]} href={place.href}>
+          <a
+            className={css["place"]}
+            href={place.href}
+            rel="noreferrer"
+            target="_blank"
+          >
             <span aria-hidden="true" className={css["icon"]}>
               {place.icon}
             </span>
@@ -77,7 +81,7 @@ export function FaqEntryPlaces(props: Props) {
                 <span className={css["subtitle"]}>{place.subtitle}</span>
               )}
             </span>
-          </Link>
+          </a>
         </li>
       ))}
     </ul>

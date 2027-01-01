@@ -3,129 +3,121 @@
   --blue: var(--color-primary);
 }
 
-.container {
-  position: relative;
-  padding: 1rem;
-
-  @media screen and (min-width: 58rem) {
-    display: grid;
-    grid-template-columns: 26rem 1fr;
-    gap: 2rem;
+.toc {
+  @media screen and (min-width: 52rem) {
+    padding-top: 0.5rem;
   }
 }
 
-.toc-toggle {
-  display: flex;
-  position: fixed;
-  bottom: calc(1rem + var(--safe-area-bottom));
-  right: calc(1rem + var(--safe-area-right));
-  z-index: 3;
-  box-shadow: var(--shadow-lg);
-
-  @media screen and (min-width: 58rem) {
-    display: none;
-  }
+.toc ul,
+.grimoire-toc :is(ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.toc-container {
-  background: var(--palette-point-five);
+.toc > ul > li,
+.grimoire-toc > ol > li {
+  padding-bottom: 0.75rem;
+}
+
+.toc ul ul,
+.grimoire-toc ul {
+  margin-left: 0.375rem;
+  padding-left: 0.625rem;
+  border-left: 1px solid var(--palette-3);
+}
+
+.toc ul ul ul,
+.grimoire-toc ul ul {
+  margin: 0 0 0.25rem 0.5625rem;
+}
+
+.toc a,
+.grimoire-toc-link {
+  display: block;
+  min-height: 2rem;
+  padding: 0.4375rem 0.5rem;
   border-radius: var(--rounded);
-  border: 1px solid var(--color-surface-border);
-  position: fixed;
-  padding-block: 0.625rem;
-  top: calc(0.25rem + var(--safe-area-top));
-  right: calc(0.25rem + var(--safe-area-right));
-  flex-flow: column nowrap;
-  height: 100%;
-  z-index: 2;
-  max-height: calc(90dvh - var(--safe-area-top) - var(--safe-area-bottom));
-  max-width: 26rem;
-  width: calc(100% - 0.5rem - var(--safe-area-left) - var(--safe-area-right));
-  box-shadow: var(--shadow);
-  display: none;
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: 1.38;
+  text-decoration: none;
 
-  &.open {
-    display: flex;
+  &:hover {
+    background: var(--palette-1);
+    text-decoration: none;
   }
 
-  @media screen and (min-width: 58rem) {
-    display: flex;
-    position: sticky;
-    inset: unset;
-    right: initial;
-    top: calc(var(--safe-area-top) + 2.875rem);
-
-    &.open {
-      display: flex;
-    }
+  @media screen and (max-width: 51.99rem) {
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
   }
 }
 
-.toc-title {
-  flex: 0 0 auto;
-  font-size: var(--text-xl);
-  text-align: center;
-  padding-inline: var(--scrollbar-padding);
-}
-
-.toc-search {
-  flex: 0 0 auto;
-  padding-inline: var(--scrollbar-padding);
-}
-
-.toc-nav {
-  flex: 0 0 auto;
-  display: flex;
-  flex-flow: row wrap;
-  gap: 0.375rem;
-  padding-inline: var(--scrollbar-padding);
-}
-
-.toc-inner {
-  flex: 1 1 auto;
-}
-
-.toc-container > * + * {
-  margin-top: 0.5rem;
-}
-
-.toc .rop {
-  position: relative;
-}
-
-.toc * + * {
-  margin-top: 0.5rem;
-}
-
-.toc ul {
-  list-style-type: disc;
-  padding-left: 1rem;
-}
-
-.toc ol {
-  list-style-type: decimal;
-  padding-left: 1.5rem;
-}
-
-.toc a {
+.toc > ul > li > a,
+.grimoire-toc-section > a {
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.rules-container {
-  padding-block: 1rem;
+.toc ul ul ul a,
+.grimoire-toc ul ul .grimoire-toc-link {
+  color: var(--palette-4);
 }
 
-.rules-container > * + * {
-  margin-top: 1rem;
+.grimoire-toc-link {
+  scroll-margin-block: 3rem;
 }
 
-.rules-container [id] {
-  scroll-margin-top: calc(var(--safe-area-top) + 2.875rem);
+.grimoire-toc-link.parent {
+  font-weight: 600;
+}
+
+.grimoire-toc .grimoire-toc-link.current {
+  background: var(--palette-2);
+  color: var(--text);
+}
+
+.grimoire-toc-section {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 0 0.25rem;
+  background: var(--palette-point-two-five);
+
+  @media screen and (min-width: 52rem) {
+    padding-top: 0.5rem;
+  }
+
+  & > a {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+    padding-left: 0.375rem;
+  }
+}
+
+.grimoire-toc-caret {
+  color: var(--palette-4);
+  transition: transform 0.15s;
+
+  &.open {
+    transform: rotate(180deg);
+  }
 }
 
 .rules {
-  max-width: 80ch;
+  max-width: 46rem;
   margin-inline: auto;
+  padding-top: 1.5rem;
   font-family: var(--font-family-content);
 }
 
@@ -169,39 +161,103 @@
 .grimoire-header,
 .grimoire-list,
 .grimoire-status {
-  max-width: 90ch;
+  max-width: 46rem;
   margin-inline: auto;
   font-family: var(--font-family-content);
 }
 
-.grimoire-entry-copy > * + *,
-.grimoire-entry > * + *,
-.grimoire-header > * + *,
-.grimoire-list > * + * {
-  margin-top: 1rem;
+.grimoire-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0 0.25rem;
+
+  & > * {
+    margin: 0;
+  }
 }
 
 .grimoire-title {
-  align-items: center;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.grimoire-list {
-  display: flex;
-  flex-flow: column nowrap;
-  gap: 1rem;
+.grimoire .grimoire-list {
+  margin-top: 0;
 }
 
-.grimoire-entry-title a {
+.grimoire-section {
+  padding-bottom: 0.75rem;
+
+  & > * + * {
+    margin-top: 0.75rem;
+  }
+}
+
+.grimoire-section-title {
+  margin: 0;
+  padding-block: 1rem 0.25rem;
+  font-size: var(--text-xl);
+  line-height: 1.25;
+}
+
+.grimoire .grimoire-entry {
+  padding: 1rem;
+  border-color: var(--palette-2);
+  text-wrap: pretty;
+
+  &.current {
+    border-color: var(--color-primary);
+  }
+}
+
+.grimoire-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  & > :last-child {
+    flex: none;
+  }
+}
+
+.grimoire-entry-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+:is(.grimoire-section-title, .grimoire-entry-title) a {
   color: currentColor;
   text-decoration: none;
   text-wrap: balance;
 }
 
+.grimoire-entry > .grimoire-text {
+  margin-top: 0.75rem;
+}
+
 .grimoire-references {
+  display: flex;
   flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--palette-2);
+  font-family: var(--font-family-ui);
+  font-size: var(--text-sm);
+
+  & a {
+    text-decoration: none;
+  }
+}
+
+.grimoire-references-label {
+  color: var(--palette-4);
 }
 
 .grimoire-status {
@@ -210,7 +266,7 @@
   gap: 0.75rem;
   justify-content: center;
   text-align: center;
-  height: 100%;
+  padding-block: 3rem;
   width: 100%;
 }
 
@@ -218,7 +274,7 @@
   font-family: var(--font-family-content);
 }
 
-:where(.grimoire-text, .grimoire-references) a {
+:where(.grimoire-text) a {
   text-decoration: none;
 }
 

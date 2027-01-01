@@ -8,7 +8,7 @@
 }
 
 .place {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2rem;
@@ -28,7 +28,9 @@
 
 .text {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-width: 0;
 }
 
 .name {

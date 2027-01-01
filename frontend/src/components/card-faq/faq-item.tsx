@@ -1,5 +1,4 @@
 import type { Faq } from "@arkham-build/shared";
-import { Tag } from "@/components/ui/tag";
 import { useStore } from "@/store";
 import { cx } from "@/utils/cx";
 import { formatFaqCitation, getFaqEntryDate } from "@/utils/faq";
@@ -29,9 +28,7 @@ export function FaqItem(props: Props) {
             {formatDate(date)}
           </time>
         )}
-        <Tag className={css["source"]} size="sm">
-          {formatFaqCitation(faq.citation)}
-        </Tag>
+        <span className={css["source"]}>{formatFaqCitation(faq.citation)}</span>
       </header>
       <div {...textProps} className={css["text"]}>
         <div

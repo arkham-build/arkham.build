@@ -1772,12 +1772,15 @@
       "title": "Preview season is here!"
     },
     "rules": {
-      "back_to_top": "Back to top",
+      "close_panel": "Close panel",
+      "collapse_section": "Collapse {{title}}",
+      "expand_section": "Expand {{title}}",
       "faq": {
-        "show_all_cards": "Show all {{count}} cards",
+        "newest_first": "Newest first",
+        "search_placeholder": "Search FAQ...",
         "source": "Source",
         "sources": {
-          "faq": "Chapter 1 FAQ",
+          "faq": "FAQ",
           "grimoire": "Arkham Grimoire",
           "rules_form": "Rules form"
         },
@@ -1796,9 +1799,11 @@
         "intro_title": "The Arkham Grimoire",
         "loading": "Loading grimoire content...",
         "open_link": "Open the Grimoire",
-        "references": "References"
+        "references": "References",
+        "search_summary_one": "{{count}} entry matching “{{query}}”",
+        "search_summary_other": "{{count}} entries matching “{{query}}”"
       },
-      "search_placeholder": "Search keywords...",
+      "search_placeholder": "Search rules...",
       "title": "Rules reference",
       "toc": "Table of contents"
     },
