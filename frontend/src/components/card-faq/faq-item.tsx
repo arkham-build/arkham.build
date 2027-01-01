@@ -12,10 +12,11 @@ type Props = {
   children?: React.ReactNode;
   className?: string;
   faq: Faq;
+  textProps?: React.HTMLAttributes<HTMLDivElement>;
 };
 
 export function FaqItem(props: Props) {
-  const { as: Element = "li", children, className, faq } = props;
+  const { as: Element = "li", children, className, faq, textProps } = props;
 
   const rulesVersions = useStore((state) => state.metadata.rulesVersions);
   const date = getFaqEntryDate(faq, rulesVersions);
@@ -32,16 +33,18 @@ export function FaqItem(props: Props) {
           {formatFaqCitation(faq.citation)}
         </Tag>
       </header>
-      <div
-        className={css["question"]}
-        // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
-        dangerouslySetInnerHTML={{ __html: getFaqHtml(faq.question, true) }}
-      />
-      <div
-        className={css["ruling"]}
-        // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
-        dangerouslySetInnerHTML={{ __html: getFaqHtml(faq.ruling) }}
-      />
+      <div {...textProps} className={css["text"]}>
+        <div
+          className={css["question"]}
+          // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
+          dangerouslySetInnerHTML={{ __html: getFaqHtml(faq.question, true) }}
+        />
+        <div
+          className={css["ruling"]}
+          // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
+          dangerouslySetInnerHTML={{ __html: getFaqHtml(faq.ruling) }}
+        />
+      </div>
       {children}
     </Element>
   );

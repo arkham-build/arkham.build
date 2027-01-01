@@ -5,6 +5,12 @@
   font-family: var(--font-family-content);
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .item a {
   text-decoration: none;
 }

@@ -77,7 +77,7 @@ function RulesFaq() {
         });
 
         return (
-          <div className={css["faq"]} {...referenceProps}>
+          <div className={css["faq"]}>
             <header className={css["header"]}>
               <h1 className={css["title"]}>{t("card_view.faq.title")}</h1>
               {grimoire.data && (
@@ -117,6 +117,7 @@ function RulesFaq() {
                 <FaqEntry
                   cardsExpanded={expandedIds.includes(faq.id)}
                   faq={faq}
+                  linkTooltipProps={referenceProps}
                   onExpandCards={() => setExpandedIds([...expandedIds, faq.id])}
                 />
               )}
