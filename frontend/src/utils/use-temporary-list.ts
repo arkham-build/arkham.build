@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { useSearchParams } from "wouter";
 import { useStore } from "@/store";
+import { parseSearchDisplayMode } from "@/store/lib/search-url";
 import type { ListsSlice } from "@/store/slices/lists.types";
 
 type AddListArgs = Parameters<ListsSlice["addList"]>;
@@ -19,16 +21,27 @@ export function useTemporaryList(
     (state) => state.activeList === key && state.lists[key] != null,
   );
 
-  const args = useRef({ initialValues, opts });
+  const [searchParams] = useSearchParams();
+  const displayMode = parseSearchDisplayMode(searchParams);
+
+  const resolvedOpts = displayMode
+    ? {
+        ...opts,
+        display: { ...opts?.display, viewMode: displayMode },
+        displaySettingsKey: undefined,
+      }
+    : opts;
+
+  const args = useRef({ initialValues, opts: resolvedOpts });
 
   useEffect(() => {
-    args.current = { initialValues, opts };
+    args.current = { initialValues, opts: resolvedOpts };
   });
 
   useEffect(() => {
     addList(key, args.current.initialValues, args.current.opts);
     setActiveList(key);
-  }, [addList, key, refreshKey, setActiveList]);
+  }, [addList, displayMode, key, refreshKey, setActiveList]);
 
   // Lists can be removed externally, e.g. when `applySettings()` resets them.
   useEffect(() => {
