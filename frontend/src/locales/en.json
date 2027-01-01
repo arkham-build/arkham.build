@@ -1631,6 +1631,8 @@
         "buildql_title": "BuildQL reference",
         "content_subtitle": "Browse guides and cards by scenario",
         "content_title": "Campaign reference",
+        "faq_subtitle": "Find rulings on cards and scenarios",
+        "faq_title": "Frequently asked questions",
         "rules_subtitle": "Read the Grimoire",
         "rules_title": "Rules reference",
         "title": "Resources"
