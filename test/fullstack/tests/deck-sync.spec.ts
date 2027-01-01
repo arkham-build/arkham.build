@@ -514,6 +514,10 @@ async function saveConflictingEdit(page: Page) {
   );
   await page.getByTestId("editor-save").click();
   expect((await response).status()).toBe(409);
+
+  await expectSyncStatus(page, "conflict");
+  // The editor hides the save message after it stores the conflict.
+  await expect(page.getByText("Saving deck...")).toBeHidden();
 }
 
 async function expectSyncStatus(page: Page, status: string) {
