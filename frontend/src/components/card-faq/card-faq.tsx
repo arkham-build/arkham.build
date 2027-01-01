@@ -2,10 +2,9 @@ import { LoaderCircleIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCardLinkTooltip } from "@/components/card-tooltip/use-card-link-tooltip";
 import { PlaneContainer } from "@/components/ui/plane-container";
-import { Tag } from "@/components/ui/tag";
 import { useCardFaqQuery } from "@/queries/grimoire";
-import { getFaqHtml } from "@/utils/grimoire-markdown";
 import css from "./card-faq.module.css";
+import { FaqItem } from "./faq-item";
 
 type Props = {
   className?: string;
@@ -18,15 +17,6 @@ export function CardFaq(props: Props) {
   const { t } = useTranslation();
   const faq = useCardFaqQuery(code);
   const { cardLinkTooltip, referenceProps } = useCardLinkTooltip();
-  const faqMarkup = faq.data?.map((item) => ({
-    ...item,
-    questionMarkup: {
-      __html: getFaqHtml(item.question, true),
-    },
-    rulingMarkup: {
-      __html: getFaqHtml(item.ruling),
-    },
-  }));
 
   if (hideEmpty && (faq.isPending || faq.data?.length === 0)) {
     return null;
@@ -52,31 +42,10 @@ export function CardFaq(props: Props) {
         <output className={css["status"]}>{t("card_view.faq.empty")}</output>
       )}
 
-      {!!faqMarkup?.length && (
+      {!!faq.data?.length && (
         <ul className={css["list"]} {...referenceProps}>
-          {faqMarkup.map((item) => (
-            <li className={css["item"]} key={item.id}>
-              <div
-                className={css["question"]}
-                // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
-                dangerouslySetInnerHTML={item.questionMarkup}
-              />
-              <div
-                className={css["ruling"]}
-                // oxlint-disable-next-line react/no-danger -- HTML is from trusted source.
-                dangerouslySetInnerHTML={item.rulingMarkup}
-              />
-              <p className={css["meta"]}>
-                <Tag className={css["citation"]} size="sm">
-                  {item.citation}
-                </Tag>
-                {item.date && (
-                  <Tag className={css["citation"]} size="sm">
-                    {item.date}
-                  </Tag>
-                )}
-              </p>
-            </li>
+          {faq.data.map((item) => (
+            <FaqItem faq={item} key={item.id} />
           ))}
         </ul>
       )}
