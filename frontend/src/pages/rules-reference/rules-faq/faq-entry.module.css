@@ -1,0 +1,16 @@
+.entry {
+  padding: 0.75rem;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--rounded);
+  background-color: var(--palette-point-five);
+}
+
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-divider);
+  font-family: var(--font-family-ui);
+}
