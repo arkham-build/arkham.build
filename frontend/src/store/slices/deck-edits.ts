@@ -5,6 +5,7 @@ import { cardLimit, displayAttribute } from "@/utils/card-utils";
 import { capitalize } from "@/utils/formatting";
 import { range } from "@/utils/range";
 import { clampAttachmentQuantity, moveAttachments } from "../lib/attachments";
+import { applyCardChanges } from "../lib/card-edits";
 import { parseCardTagNames, resolveCardTagCardCode } from "../lib/card-tags";
 import { randomBasicWeaknessForDeck } from "../lib/random-basic-weakness";
 import { getDeckLimitOverride } from "../lib/resolve-deck";
@@ -578,12 +579,13 @@ function getCardUpgrade(
 
     if (slots === "slots" && deck.attachments && edits) {
       const [from, to] = delta > 0 ? [code, upgradeCode] : [upgradeCode, code];
+      const target = metadata.cards[to];
 
       edits.attachments = moveAttachments(
         edits.attachments,
         deck,
         from,
-        metadata.cards[to],
+        applyCardChanges(target, metadata, deck.taboo_id, deck.customizations),
         edits.quantities?.slots?.[to] ?? 0,
       );
     }
