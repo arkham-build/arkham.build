@@ -107,3 +107,25 @@ function compareVersionsNewestFirst(a: FaqSourceVersion, b: FaqSourceVersion) {
     b.version.localeCompare(a.version, undefined, { numeric: true })
   );
 }
+
+export type FaqSourceSelectionState = "checked" | "mixed" | "unchecked";
+
+export function getSourceSelectionState(
+  citations: string[],
+  selected: string[],
+): FaqSourceSelectionState {
+  const selectedCount = citations.filter((citation) =>
+    selected.includes(citation),
+  ).length;
+
+  if (!selectedCount) return "unchecked";
+  return selectedCount === citations.length ? "checked" : "mixed";
+}
+
+export function toggleSourceCitations(citations: string[], selected: string[]) {
+  if (getSourceSelectionState(citations, selected) === "checked") {
+    return selected.filter((citation) => !citations.includes(citation));
+  }
+
+  return [...new Set([...selected, ...citations])];
+}
