@@ -12,14 +12,17 @@ type Props = {
   renderContent: (search: string) => React.ReactNode;
   renderToc: (search: string) => React.ReactNode;
   searchEnabled?: boolean;
+  title?: string;
 };
 
 export function RulesDocument({
   renderContent,
   renderToc,
   searchEnabled = true,
+  title,
 }: Props) {
   const { t } = useTranslation();
+  const panelTitle = title ?? t("rules.toc");
   const goBack = useGoBack();
 
   const [searchInput, setSearchInput] = useState("");
@@ -72,10 +75,10 @@ export function RulesDocument({
         size="xl"
         variant="primary"
       >
-        {tocOpen ? <XIcon /> : <ListIcon />} {t("rules.toc")}
+        {tocOpen ? <XIcon /> : <ListIcon />} {panelTitle}
       </Button>
       <div className={cx("toc-container", tocOpen && "open")} ref={tocRef}>
-        <h1 className="toc-title">{t("rules.toc")}</h1>
+        <h1 className="toc-title">{panelTitle}</h1>
 
         {searchEnabled && (
           <div className="toc-search">
