@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CheckboxGroup } from "@/components/ui/checkboxgroup";
 import { FAQ_TYPES, type FaqType } from "../rules-faq.helpers";
 import css from "./faq-filter.module.css";
 import { FaqFilterLegend } from "./faq-filter-legend";
@@ -24,24 +23,25 @@ export function FaqTypeFilter(props: Props) {
   };
 
   return (
-    <CheckboxGroup>
+    <fieldset className={css["fieldset"]}>
       <FaqFilterLegend
         onClear={value.length ? () => onValueChange([]) : undefined}
         title={t("filters.type.title")}
       />
-      {FAQ_TYPES.map((type) => (
-        <Checkbox
-          checked={value.includes(type)}
-          key={type}
-          label={
-            <>
-              {t(`rules.faq.types.${type}`)}
-              <span className={css["count"]}>{counts[type]}</span>
-            </>
-          }
-          onCheckedChange={(checked) => onToggle(type, checked)}
-        />
-      ))}
-    </CheckboxGroup>
+      <div className={css["rows"]}>
+        {FAQ_TYPES.map((type) => (
+          <div className={css["row"]} key={type}>
+            <Checkbox
+              checked={value.includes(type)}
+              className={css["option"]}
+              label={t(`rules.faq.types.${type}`)}
+              onCheckedChange={(checked) => onToggle(type, checked)}
+            />
+            <span className={css["count"]}>{counts[type]}</span>
+            <span aria-hidden="true" className={css["action"]} />
+          </div>
+        ))}
+      </div>
+    </fieldset>
   );
 }

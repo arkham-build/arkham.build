@@ -1,18 +1,18 @@
 import type { Faq } from "@arkham-build/shared";
 import type { Metadata } from "@/store/slices/metadata.types";
 import { displayAttribute } from "@/utils/card-utils";
+import {
+  FAQ_SOURCE_FAMILIES,
+  type FaqSourceFamily,
+  getFaqEntryDate,
+  type RulesVersions,
+} from "@/utils/faq";
 import { displayPackName } from "@/utils/formatting";
 import { prepareNeedle, prepareSearchText } from "@/utils/fuzzy";
-
-type RulesVersions = Metadata["rulesVersions"];
 
 export const FAQ_TYPES = ["cards", "scenarios", "general"] as const;
 
 export type FaqType = (typeof FAQ_TYPES)[number];
-
-export function getFaqEntryDate(faq: Faq, rulesVersions: RulesVersions) {
-  return faq.date ?? rulesVersions[faq.citation]?.date;
-}
 
 export function sortFaqNewestFirst(faqs: Faq[], rulesVersions: RulesVersions) {
   return faqs
@@ -46,14 +46,6 @@ export function countByType(faqs: Faq[]) {
 
   return counts;
 }
-
-const FAQ_SOURCE_FAMILIES = [
-  { family: "rules_form", prefix: "rules-form", versioned: false },
-  { family: "grimoire", prefix: "grimoire-", versioned: true },
-  { family: "faq", prefix: "faq-", versioned: true },
-] as const;
-
-export type FaqSourceFamily = (typeof FAQ_SOURCE_FAMILIES)[number]["family"];
 
 export type FaqSourceVersion = {
   citation: string;

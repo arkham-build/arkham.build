@@ -44,6 +44,13 @@ export function formatRecentDate(date: string | number, now = new Date()) {
   }).format(value);
 }
 
+export function formatMonth(date: string | number) {
+  return new Intl.DateTimeFormat(dateLocale(), {
+    month: "short",
+    year: "numeric",
+  }).format(new Date(date));
+}
+
 // `toLocaleString()` is slow, memoize it.
 export const formatDateTime = createSelector(
   (date: string | number) => date,
