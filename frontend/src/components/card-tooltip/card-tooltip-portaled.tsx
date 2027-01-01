@@ -17,7 +17,12 @@ export function PortaledCardTooltip(props: Props) {
 
   return (
     <FloatingPortal id={FLOATING_PORTAL_ID}>
-      <div className={css["floating"]} ref={ref} style={floatingStyles}>
+      <div
+        data-floating-passive
+        className={css["floating"]}
+        ref={ref}
+        style={floatingStyles}
+      >
         <div style={transitionStyles}>
           {tooltip ?? <CardTooltip code={card.code} />}
         </div>

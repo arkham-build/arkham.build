@@ -65,7 +65,8 @@ export function LeaveBrowseHint(props: Props) {
 }
 
 function escapeHandledElsewhere() {
-  if (document.getElementById(FLOATING_PORTAL_ID)?.childElementCount) {
+  const portal = document.getElementById(FLOATING_PORTAL_ID);
+  if (portal?.querySelector(":scope > * > :not([data-floating-passive])")) {
     return true;
   }
 

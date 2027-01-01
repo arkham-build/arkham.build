@@ -98,7 +98,12 @@ export function useCardLinkTooltip() {
 
   const cardLinkTooltip = isMounted && cardTooltip && (
     <FloatingPortal id={FLOATING_PORTAL_ID}>
-      <div className={css["floating"]} ref={setFloating} style={floatingStyles}>
+      <div
+        data-floating-passive
+        className={css["floating"]}
+        ref={setFloating}
+        style={floatingStyles}
+      >
         <div style={transitionStyles}>
           <CardTooltip code={cardTooltip} />
         </div>
