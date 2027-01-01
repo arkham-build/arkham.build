@@ -56,14 +56,21 @@
   display: none;
 }
 
-.meta {
-  align-self: flex-end;
+.header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.625rem;
+  font-family: var(--font-family-ui);
 }
 
-.meta .citation {
+.date {
+  font-size: var(--text-sm);
+}
+
+.source {
+  margin-left: auto;
   background-color: var(--palette-1);
-  padding: 0.25rem;
 }
