@@ -67,8 +67,7 @@ export function LevelFilter({ id, resolvedDeck, targetDeck }: FilterProps) {
       locked={locked}
       nonCollapsibleContent={
         !filter.open &&
-        listProperties.cardTypes.has("player") &&
-        listProperties.levels.size > 1 && (
+        listProperties.cardTypes.has("player") && (
           <ToggleGroup
             disabled={locked}
             data-testid="filters-level-shortcut"
