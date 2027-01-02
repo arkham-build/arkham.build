@@ -1,4 +1,4 @@
-import type { StorageProvider } from "@arkham-build/shared";
+import type { Pack, StorageProvider } from "@arkham-build/shared";
 import type { TFunction } from "i18next";
 import { CloudIcon, HardDriveIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +9,7 @@ import type { ResolvedDeck } from "@/store/lib/types";
 import { selectLimitedPoolPacks } from "@/store/selectors/lists";
 import { selectMetadata } from "@/store/selectors/shared";
 import type { StoreState } from "@/store/slices";
-import { resolveLimitedPoolPacks } from "@/utils/environments";
+import { environments } from "@/utils/environments";
 import { capitalize, formatProviderName } from "@/utils/formatting";
 import { isEmpty } from "@/utils/is-empty";
 import PackIcon from "../icons/pack-icon";
@@ -23,6 +23,8 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import css from "./deck-tags.module.css";
+
+const DIGITAL_CARD_POOL = environments.digital();
 
 const EVERGREEN_CYCLES = [
   "core",
@@ -198,30 +200,38 @@ export function LimitedCardPoolTag({
       }
     >
       <Tag as="li" size="xs" data-testid="limited-card-pool-tag">
-        <LimitedPoolLabel cardPool={cardPool} />
+        {cardPool?.length ? (
+          <LimitedPoolLabel packs={selectedPacks} />
+        ) : (
+          t("deck_edit.config.card_pool.legacy")
+        )}
       </Tag>
     </DefaultTooltip>
   );
 }
 
-function LimitedPoolLabel({ cardPool }: { cardPool: string[] | undefined }) {
+function LimitedPoolLabel({ packs }: { packs: Pack[] }) {
   const { t } = useTranslation();
-  const metadata = useStore(selectMetadata);
-
-  if (!cardPool?.length) {
-    return t("deck_edit.config.card_pool.legacy");
-  }
-
-  const packs = resolveLimitedPoolPacks(metadata, cardPool);
-
-  const nonEvergreenPacks = resolveLimitedPoolPacks(metadata, cardPool).filter(
-    (p) => !EVERGREEN_CYCLES.includes(p.cycle_code),
+  const digitalPacks = useStore((state) =>
+    selectLimitedPoolPacks(state, DIGITAL_CARD_POOL),
   );
 
   // XXX: this will need adjusting once the pool is "full"
   if (packs.every((p) => p.chapter === 2)) {
-    return <>{t("deck_edit.config.card_pool.current")}</>;
+    return t("deck_edit.config.card_pool.current");
   }
+
+  const packCodes = new Set(packs.map((pack) => pack.code));
+  if (
+    packCodes.size === digitalPacks.length &&
+    digitalPacks.every((pack) => packCodes.has(pack.code))
+  ) {
+    return t("deck_edit.config.card_pool.digital");
+  }
+
+  const nonEvergreenPacks = packs.filter(
+    (p) => !EVERGREEN_CYCLES.includes(p.cycle_code),
+  );
 
   if (nonEvergreenPacks.length !== 3) {
     return t("deck_edit.config.card_pool.custom");
