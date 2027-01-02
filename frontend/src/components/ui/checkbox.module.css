@@ -55,9 +55,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .checkbox:hover
-      .input:not(:disabled):not(:checked):not(:indeterminate)
-      + .box {
+    .input:hover:not(:disabled):not(:checked):not(:indeterminate) + .box {
       background-color: var(--palette-2);
     }
   }
