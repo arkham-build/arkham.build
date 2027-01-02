@@ -578,10 +578,14 @@ function mergeInitialState(
     ...persistedState,
     ...overrides,
     app: {
+      ...initialState.app,
       ...persistedState?.app,
       ...overrides?.app,
       clientId:
-        overrides?.app?.clientId || persistedState?.app?.clientId || randomId(),
+        overrides?.app?.clientId ||
+        persistedState?.app?.clientId ||
+        initialState.app.clientId ||
+        randomId(),
     },
     auth: {
       ...initialState.auth,
