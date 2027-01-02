@@ -11,6 +11,7 @@
 
     gap: var(--card-spacing-y) var(--card-spacing-x);
     display: var(--listcard-wrapper-display, grid);
+    isolation: isolate;
     vertical-align: top;
     align-items: center;
     grid-template-columns: max-content 1fr;
