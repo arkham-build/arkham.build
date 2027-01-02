@@ -473,6 +473,12 @@ export function selectActiveTabooSetFilterValue(state: StoreState) {
   return typeof filterValue?.value === "number" ? filterValue.value : undefined;
 }
 
+function selectShowUnusableCards(state: StoreState) {
+  return (
+    state.ui.showUnusableCards && !!selectActiveList(state)?.filtersEnabled
+  );
+}
+
 const selectListCardConstraints = createSelector(
   selectActiveList,
   selectCanonicalTabooSetId,
@@ -482,18 +488,19 @@ const selectListCardConstraints = createSelector(
     __: ResolvedDeck | undefined,
     targetDeck: TargetDeck | undefined,
   ) => targetDeck,
-  (state: StoreState) => state.ui.showUnusableCards,
+  selectShowUnusableCards,
   (list, tabooSetId, deck, targetDeck, showUnusableCards): CardConstraints => {
     const filterValues = Object.values(list?.filterValues ?? {});
+    const limitedAccess = list?.filtersEnabled
+      ? filterValues.find((filter) => filter.type === "limited_access")
+      : undefined;
 
     return {
       deck,
       targetDeck,
       tabooSetId,
       showUnusableCards,
-      limitedAccess: filterValues.find(
-        (filter) => filter.type === "limited_access",
-      )?.value as LimitedAccessFilter | undefined,
+      limitedAccess: limitedAccess?.value as LimitedAccessFilter | undefined,
       filter: list?.systemFilter,
       fanMadeCardCodes: list?.fanMadeCardCodes,
       matchBacks: !!list?.search.includeBacks,
@@ -532,7 +539,7 @@ const selectListPrintings = createSelector(
   selectLookupTables,
   (_: StoreState, deck: ResolvedDeck | undefined) => deck,
   (state: StoreState) => state.settings.collection,
-  (state: StoreState) => state.ui.showUnusableCards,
+  selectShowUnusableCards,
   (state: StoreState) => selectPrintingFilter(state, "pack"),
   (state: StoreState) => selectPrintingFilter(state, "cycle"),
   (
