@@ -144,12 +144,23 @@ export function CardList(props: CardListImplementationProps) {
   }, [data?.cards.length]);
   /* oxlint-enable react/exhaustive-deps */
 
+  const groupEndIndices = new Set<number>();
+
+  let offset = 0;
+
+  for (const count of data.groupCounts) {
+    offset += count;
+    groupEndIndices.add(offset - 1);
+  }
+
   const makeItemContent = (index: number, currentTop: number) => {
     const card = data.cards[index];
+    const listCardProps = getListCardProps?.(card);
 
     const itemProps = {
       listCardProps: {
-        ...getListCardProps?.(card),
+        ...listCardProps,
+        omitBorders: listCardProps?.omitBorders || groupEndIndices.has(index),
         limitOverride: getDeckLimitOverride(
           lookupTables,
           resolvedDeck,
