@@ -123,7 +123,6 @@
   @supports (-webkit-touch-callout: none) and (height: stretch) {
     @media (display-mode: standalone) {
       :root {
-        --app-viewport-height: 100lvh;
         --layout-safe-area-bottom: 0px;
       }
     }
